@@ -202,6 +202,50 @@ text is bitmap there too: one bold label = 12 `BITMAP` blocks, no `BeginFont`, n
 `selectfont`. All of this makes the ps path fine for a single-layer PostScript job and a poor
 way to build a multi-layer plate.
 
+## Translucent classes: composite them yourself (`g.pnmcomp`)
+
+There is no alpha in GRASS vector drawing: `Cairo_Color()` hardcodes `1.0`
+(`lib/cairodriver/color.c:25-33`), and the shipped class matrix's `opacity` column has no
+driver to honour it. The wxGUI's answer works headless and is the only one
+(`gui/wxpython/core/render.py:655-688`, mask naming at `:105`): render each translucent
+class to its **own image + mask pair**, then blend once — alpha is per class, not per
+vertex.
+
+```bash
+# per class (drawing twice with stacking is not enough — each class needs its own pair)
+GRASS_RENDER_FILE=$D/a.ppm GRASS_RENDER_FILE_READ=TRUE GRASS_RENDER_TRANSPARENT=TRUE \
+  d.vect map=grid type=area fill_color=255:0:0 color=none
+# -> $D/a.ppm (image) plus $D/a.pgm (mask)
+g.pnmcomp input=$D/a.ppm,$D/b.ppm mask=$D/a.pgm,$D/b.pgm \
+  opacity=1.0,0.5 bgcolor=255:255:255 width=200 height=200 output=$D/comp.ppm
+```
+
+File-trap density is high here, all three measured on this build:
+
+* **The mask exists only for `.ppm` names.** `write_image()` writes the mask in the PPM
+  branch alone — `write_ppm(); if (png.has_alpha) write_pgm();` (`lib/pngdriver/write.c:25-28`) —
+  so `…/a.png` gets **no** `.pgm` at all (measured: `.png` output produced one file; `.ppm`
+  produced `a.ppm a.pgm` twice over, with **both** the png and the cairo driver).
+* `g.pnmcomp` speaks PPM/PGM only: PNG input dies `ERROR: Invalid PPM file`, and its
+  `output=` is PPM **whatever name you give it** (an `output=comp.png` came back
+  `Netpbm image data`). Convert afterwards if you need PNG.
+* The mask is about the filename, `GRASS_RENDER_TRANSPARENT` about the surface's own alpha
+  (`lib/pngdriver/graph_set.c:132`, `lib/cairodriver/graph.c:262`): the `.pgm` mask
+  appeared in a control run **without** `GRASS_RENDER_TRANSPARENT` too.
+
+The opacity numbers are exact. Red area class at 1.0 over the whole frame and blue point
+class at 0.5 composited on top, 200×200 px (`/tmp/opencode/ps3_smoke.sh` in
+`grass --tmp-project XY --exec`):
+
+| file | colours (px) |
+|---|---|
+| `a.ppm` (opaque red area, opacity 1.0) | 1: 40 000 px `255:0:0` |
+| `b.ppm` (blue points, opacity 0.5) | 2: 38 793 px `255:255:255`, 1 207 px `0:0:255` |
+| `comp.ppm` | 2: 38 793 px `255:0:0`, 1 207 px **`127:0:126`** |
+
+`127:0:126` is 50 % blue over red to the rounding: `g.pnmcomp` composites per-class
+opacity exactly. `g.pnmcomp` also takes `output_mask=` for the composite's own mask.
+
 ## Monitors: what the `env` and `cmd` files really do
 
 `d.mon start=<name>` creates `MONITORS/<name>/` in the current mapset with three files —
@@ -457,6 +501,14 @@ true-colour FCELL maps* if this addon is installed.
    and any other run that removes them mid-flight silently drops every symbol from both
    (`cartography/grass-styling`). The colour count of the plate catches it: a sheet that draws
    556 colours came back with 64 after its glyph links were deleted under it.
+10. A class at 50 % opacity cannot be drawn by any `d.*` call: alpha is per-render, and the
+   only working route is one image + mask pair per translucent class composited with
+   `g.pnmcomp` (this page, above). Costs one extra render per translucent class — and the
+   pair only exists under `.ppm` names.
+11. Anything with fill patterns, dashed/cased lines, line offsets or a true print scale is
+   not a cairo problem to solve but a `ps.map` instruction file
+   (`cartography/psmap-print`). If a `ps2pdf` step "produced" a PDF, still check the page:
+   a failed run leaves a well-formed one-page error PDF behind.
 
 ## Check it yourself
 
@@ -469,6 +521,18 @@ sed -n '1,110p' ~/dev/grass/display/d.mon/render_cmd.py    # the queue, adjust_r
 awk '/^def calculate_frame/,/^def create_frame/' ~/dev/grass/scripts/d.frame/d.frame.py   # what d.frame stores
 sed -n '42,57p'  ~/dev/grass/scripts/d.out.file/d.out.file.py   # d.out.file only queues a command
 sed -n '110,135p' ~/dev/grass/scripts/r.blend/r.blend.py    # the r.composite call that -c runs
+sed -n '20,35p' ~/dev/grass/lib/pngdriver/write.c           # the mask .pgm exists only in the .ppm branch
+sed -n '1,55p' ~/dev/grass/ps/ps.map/input.c; sed -n '21,75p' ~/dev/grass/ps/ps.map/r_paper.c   # ps.map blocks read until a lone end
+# the alpha pair and the blend: comp ends 50 % blue over red (127:0:126)
+grass --tmp-project XY --exec bash -c '
+  g.region n=100 s=0 e=100 w=0 res=2 -a
+  v.mkgrid --overwrite map=g grid=5,5 type=area; v.random --overwrite output=p npoints=20
+  export GRASS_RENDER_WIDTH=200 GRASS_RENDER_HEIGHT=200
+  GRASS_RENDER_FILE=/tmp/a.ppm GRASS_RENDER_FILE_READ=TRUE GRASS_RENDER_TRANSPARENT=TRUE d.vect map=g type=area fill_color=255:0:0 color=none
+  GRASS_RENDER_FILE=/tmp/b.ppm GRASS_RENDER_FILE_READ=TRUE GRASS_RENDER_TRANSPARENT=TRUE d.vect map=p icon=basic/circle size=8 fcolor=0:0:255 color=0:0:255
+  g.pnmcomp input=/tmp/a.ppm,/tmp/b.ppm mask=/tmp/a.pgm,/tmp/b.pgm opacity=1.0,0.5 bgcolor=255:255:255 width=200 height=200 output=/tmp/comp.ppm
+  ls /tmp/a.ppm /tmp/a.pgm /tmp/b.ppm /tmp/b.pgm /tmp/comp.ppm
+  python3 -c "from PIL import Image; print(sorted(Image.open(\"/tmp/comp.ppm\").convert(\"RGB\").getcolors(), reverse=True))"'
 # the stacking rule, in one session: 1 colour without the variable, ~190 with it
 grass --tmp-project XY --exec bash -c '
   g.region n=1000 s=0 e=1000 w=0 res=10 -m

@@ -194,9 +194,10 @@ layer but its last).
   `RING` holds `LINE` elements - as generated they did not load at all), and one
   9-field `.legend` file per style passed to `d.legend.vect input=`. All 18
   `.rules` files load in `r.colors`. Each script's header counts its own rewrites.
-- Wrote the five practice pages (`cartography/{grass-styling,colour-tables,
-  type-labels,legends-layout,output-composition}.md`) plus a `cartography/README.md`
-  index, all measured on this build: the `r.colors` rule grammar (and the three-number
+- Wrote the six practice pages (`cartography/{grass-styling,colour-tables,
+  type-labels,legends-layout,output-composition,psmap-print}.md`) plus a
+  `cartography/README.md` index, all measured on this build: the `r.colors` rule
+  grammar (and the three-number
   line that is accepted but wrong), pinned bands vs measured interpolation, `d.vect`
   label pixels vs `d.text` percentages, the label halo that does exist, and the
   `d.legend.vect` legend file - including that a comment, a blank line or a short

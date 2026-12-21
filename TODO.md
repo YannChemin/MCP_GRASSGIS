@@ -140,6 +140,25 @@ index. The facts that were guesses are now either measured or gone:
   46 426 B / 624 427 / 556 for `render_ign_classique.sh` and the same specimen).
   `SECTIONS=contrast,areas,points,pdf` subsets it, `ONLY=` picks sheets, the exit code is the
   failure count.
+- [x] Print tier in `psmap-print.md`: the `ps.map` instruction grammar (every styled
+  keyword opens a block read to a lone `end`), `paper`/`maploc`/`border`/`scale`
+  geometry (`scalebar` refused in lon/lat), the **22** EPS fill patterns of
+  `$GISBASE/etc/paint/patterns` with `$GISBASE` expansion inside `pat`, cased
+  (`hcolor`/`hwidth`) and dashed (`style`) and offset lanes, at true `scale 1:25000`.
+  Measured with a scratch sheet: rc 0, 26 565 B PS **with** `setpagedevice`, 8 867 B
+  through `ps2pdf`. Finds: `vpoints symbol=` is unchecked at parse
+  (`r_vpoints.c:186-190`) and resolves via `S_read()`/`G_find_file()`, so the palette
+  glyphs draw here without `d.vect`'s list hack; `ps2pdf` over a missing input exits 1
+  yet leaves a well-formed 2 580-byte one-page PDF; and the report's "size in points"
+  is wrong — `size` multiplies the symbol's designed size (`ps.map.md`,
+  `ps_vpoints.c:142-179`, exact mm conversion `TODO verify`).
+- [x] The only working alpha recipe, in `output-composition.md`: one `.ppm` + `.pgm`
+  pair per translucent class (`lib/pngdriver/write.c:25-28` writes the mask only in
+  the `.ppm` branch — a `.png` name produces none) composited with `g.pnmcomp
+  opacity=`, measured exact (50 % blue over red = `127:0:126`; `g.pnmcomp` writes PPM
+  whatever the `output=` name). It is the wxGUI's own recipe
+  (`gui/wxpython/core/render.py:655-688`), and the driver proves there is no
+  `alpha=`: `Cairo_Color` hardcodes 1.0 (`lib/cairodriver/color.c:25-33`).
 
 Open in this section now: nothing structural. `d.grid -g/-w` (geographic grids)
 and the `wx0-7` monitors were only checked to exist and start, not measured.
@@ -259,11 +278,13 @@ are grouped by what they cost you - silent wrong output and crashes first.
 ### Value lists and option semantics
 
 - [ ] **`icon=` only accepts symbols installed under `$GISBASE/etc/symbol`**:
-  `icon_files()` (`display/d.vect/main.c:523-550`) builds the closed option list
-  from that one directory, while the reader `S_read()` would resolve a mapset or
-  `GIS_DATA_PATH` file through `G_find_file()`. Result: `Value <x/g> out of range
-  for parameter <icon>` and a symlink into the install as the only workaround.
-  Build the value list from the same search path the reader uses. [grass-styling]
+  `icon_files()` (`display/d.vect/main.c:528`, list built at 523-550) builds the
+  closed option list from that one directory, while the reader `S_read()` would
+  resolve a mapset or `GIS_DATA_PATH` file through `G_find_file()`. Result:
+  `Value <x/g> out of range for parameter <icon>` and a symlink into the install as
+  the only workaround. Build the value list from the same search path the reader
+  uses. `ps.map`'s `vpoints symbol=` has no such list and draws these glyphs fine
+  ([psmap-print]). [grass-styling]
 - [ ] **`d.vect type=auto` is refused** (`Legal range:
   point,line,boundary,centroid,area,face`) though the *omitted* default is
   `point,line,area,face` - so `boundary` and `centroid` are silently skipped by

@@ -105,10 +105,13 @@ exactly this reason, and each script's header lists every rewrite applied to it.
 ## Glyphs (`icon=`)
 
 `icon=dir/name` is a **closed option**: `d.vect` validates it against the list
-`icon_files()` builds by scanning `$GISBASE/etc/symbol` **only**. A glyph in the mapset, or
+`icon_files()` (`display/d.vect/main.c:528`) builds by scanning `$GISBASE/etc/symbol`
+**only**. A glyph in the mapset, or
 on `GIS_DATA_PATH`, is rejected before anything is read —
 `Value <mapstyle_x/glyph> out of range for parameter <icon>` — even though the reader
-(`S_read()` in `lib/symbol/read.c`) would have found it via `G_find_file()`. The shipped
+(`S_read()` in `lib/symbol/read.c`) would have found it via `G_find_file()`. (`ps.map`'s
+`vpoints symbol=` has exactly that free resolution and draws these glyphs —
+`cartography/psmap-print`.) The shipped
 scripts therefore link their glyph directory into `$GISBASE/etc/symbol` in a small
 preamble (11 links, one per style) and remove nothing afterwards; that directory is
 user-writable on this machine. Those links are **shared global state**: a second run that

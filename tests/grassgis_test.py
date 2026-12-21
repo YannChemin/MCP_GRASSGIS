@@ -102,9 +102,12 @@ def test_cartography_is_served():
         ("colour-tables", ("color_rules.c",)),
         ("type-labels", ("label_bcolor",)),
         ("legends-layout", ("SIGSEGV",)),
-        # the three facts the fifth page exists for: the stacking gate, why a monitor
-        # escapes it, and the only mechanism that places a panel headless
-        ("output-composition", ('strcmp(p, "TRUE")', "read_env_file", "GRASS_RENDER_FRAME")),
+        # the facts the fifth page exists for: the stacking gate, why a monitor
+        # escapes it, the only mechanism that places a panel headless, and the
+        # only working translucency recipe (g.pnmcomp over per-class pairs)
+        ("output-composition", ('strcmp(p, "TRUE")', "read_env_file", "GRASS_RENDER_FRAME", "g.pnmcomp")),
+        # the print tier: ps.map instruction grammar, patterns, the unchecked symbol
+        ("psmap-print", ("setpagedevice", "pwidth", "vlegend")),
     ):
         text = api.topic(page)
         assert text.startswith(f"<!-- corpus/cartography/{page}.md -->"), f"{page} must resolve bare"
