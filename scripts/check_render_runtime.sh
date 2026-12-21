@@ -110,10 +110,11 @@ run_style() { # $1 script  $2 specimen tag  $3 SPEC
 # --- the trap itself, first and on a clean session -------------------------------------------
 # This is the number the corpus quotes, so it is measured before anything else has run: the
 # same sheet, the same specimen, once without GRASS_RENDER_FILE_READ and once with it. The
-# "with" row must equal that sheet's row in the area table below - if it does not, something
-# outside the script changed between the two runs (the sheets link glyph directories into
-# $GISBASE/etc/symbol, so deleting those while a run is in flight makes later icon= calls fail,
-# and rebuilding the corpus rewrites the very files bash is still reading).
+# "with" row must equal that sheet's row in the area table below. If it does not, something
+# outside the script changed between the two runs: the sheets link glyph directories into
+# $GISBASE/etc/symbol at start, and deleting those links while a run is in flight made the
+# last sheet of one run drop from 556 colours to 64 (icon= calls stop resolving their symbols).
+# Rebuilding the corpus during a run is the other thing not to do, for the same reason.
 if want contrast; then
     echo "=== GRASS_RENDER_FILE_READ is load-bearing (same sheet, same specimen, twice)"
     SCRIPT=$S/render_ign_classique.sh
@@ -157,6 +158,11 @@ if want pdf; then
     echo "  rc=$? errors=$(grep -ciE '^ERROR|Traceback' $W/pdf.err)  file=$W/plate.pdf bytes=$(stat -c%s $W/plate.pdf 2>/dev/null) page=$(pdfinfo $W/plate.pdf 2>/dev/null | awk '/Page size/{print $3,$4,$5,$6}') images=$(pdfimages -list $W/plate.pdf 2>/dev/null | awk 'NR>2&&NF>3{n++}END{print n+0}')"
     pdftoppm -png -r 72 -singlefile $W/plate.pdf $W/pdf_page >/dev/null 2>&1
     echo "  rendered page (72 ppi): $(plate $W/pdf_page.png)   <- only d.legend.vect, the last call"
+    if [ ! -f $W/yesread.png ]; then    # the contrast section makes this; make it if it did not run
+        export GRASS_RENDER_FILE=$W/yesread.png
+        rm -f $W/yesread.png
+        DPI=$DPI bash $SCRIPT >/dev/null 2>$W/yesread.err
+    fi
     echo "  for comparison, the raster plate of the same sheet: $(plate $W/yesread.png)"
     echo
 fi

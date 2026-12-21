@@ -31,6 +31,16 @@ Verified behaviours:
 * `color=none fill_color=none width=0 attribute_column=…` draws **labels with no geometry**
   (measured: identical ink to the same call with no fill and no stroke) — the cheap way to
   add a text-only pass;
+* the label column has to exist, and its values have to be there: a column named by
+  `attribute_column=` that is **absent** from the layer-1 table is a hard error, once per
+  drawn feature — `ERROR: Unable to open select cursor: 'select name from <spec> where cat =
+  N'`, rc 1, after the geometry of that call was already drawn. A column that exists but is
+  **empty** says nothing at all: rc 0, no message, and in immediate mode not even an output
+  file, because no draw call reaches the driver (`d.vect map=sa type=point
+  attribute_column=name label_size=10` on 100 areas with `name` all NULL: 0 ink px);
+* labels follow the geometry `type=` selects, and the shipped sheets ask for `type=point`, so
+  an areas-only specimen draws no text whatever the table holds (identical plates with the
+  label column filled and with it empty — see `cartography/grass-styling`);
 * `label_bcolor=0:0:0` around white glyphs adds a dark outline (329 outline pixels on a
   18 px label, none without the option), so `d.vect` labels *do* have a one-colour halo;
 * there is no curved or along-line labelling, no label collision engine and no

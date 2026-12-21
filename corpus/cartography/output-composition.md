@@ -131,17 +131,19 @@ and contains only its last layer. `d.erase -f` is the way to *ask* for a blank p
 default is one anyway.
 
 The same rule, measured with a shipped style sheet: `assets/render/render_ign_classique.sh`
-(156 `d.vect`/`d.legend.vect` calls) on a synthetic 147-class specimen, 900×900 —
+(156 `d.vect`/`d.legend.vect` calls) on the specimen `scripts/check_render_runtime.sh` builds
+(625 areas carrying all 149 class codes), 900×900 px at `DPI=150` —
 
 | env | result | ink px | colours |
 |---|---|---|---|
-| `GRASS_RENDER_IMMEDIATE=cairo` only | 32 295 B PNG | 18 810 | 260 |
-| the same with `GRASS_RENDER_FILE_READ=TRUE` | 46 630 B PNG | **634 014** | 555 |
-| the same with `GRASS_RENDER_FILE=plate.pdf` | 266 337 B PDF, 1 page 900×900 pts | 98 500 | 258 |
+| `GRASS_RENDER_IMMEDIATE=cairo` only | 32 295 B PNG | 18 810 | 259 |
+| the same with `GRASS_RENDER_FILE_READ=TRUE` | 46 426 B PNG | **624 427** | 556 |
+| the same with `GRASS_RENDER_FILE=plate.pdf` | 266 335 B PDF, 1 page of 900×900 pts, 316 image XObjects | 24 410 | 257 |
 
 All three exit 0 and print nothing on stderr. The first PNG is missing everything before the
-last call; the PDF holds only the file's final command — `d.legend.vect`, whose 177 swatches
-account for the 258 colours left: a legend floating on empty paper.
+last call; the PDF holds only the file's final command — `d.legend.vect`, whose 147 swatches in
+177 rows account for the 257 colours the rendered page has left: a legend floating on empty
+paper, and 316 embedded images even so, because every one of its glyphs is a bitmap.
 
 On a **vector** surface no value works: `init_file()` sets `is_vector` from the extension and
 then forces `do_read = do_map = 0` (`lib/cairodriver/graph.c:184-187`), because cairo cannot
@@ -448,6 +450,11 @@ true-colour FCELL maps* if this addon is installed.
    `r.univar -g` settle it. This catches `r.mapcalc` expressions that quietly produce all
    NULL — a smooth `sin(x())`+`cos(y())` terrain did exactly that twice during the writing of
    this page, and every number measured on it looked plausible but wrong.
+9. If symbols stop drawing, look at the shared install, not at your script. `icon=` resolves
+   only in `$GISBASE/etc/symbol`, so a style sheet links its glyph directories there at start
+   and any other run that removes them mid-flight silently drops every symbol from both
+   (`cartography/grass-styling`). The colour count of the plate catches it: a sheet that draws
+   556 colours came back with 64 after its glyph links were deleted under it.
 
 ## Check it yourself
 
@@ -476,4 +483,10 @@ grass --tmp-project XY --exec bash -c 'export GRASS_RENDER_IMMEDIATE=cairo GRASS
 from PIL import Image
 im=Image.open(\"/tmp/f_$f.png\").convert(\"RGB\"); print(\"$f\", sum(1 for c in im.getdata() if c!=(255,255,255)))"; done'   # the last two numbers are equal: the fallback is silent
 d.mon --help; d.out.file --help; d.frame --help; d.grid --help; d.colortable --help; d.shade --help
+```
+
+And the whole set of shipped style sheets, at once, with the plate of each measured:
+
+```bash
+grass --tmp-project XY --exec bash scripts/check_render_runtime.sh       # ~15 min, SECTIONS= to subset
 ```

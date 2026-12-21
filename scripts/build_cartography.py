@@ -557,14 +557,16 @@ PX_PREAMBLE_TPL = """
 #
 # --- attribute columns this file reads (added by scripts/build_cartography.py) ---------------
 #   columns: {cols}
-# A column missing from where= makes every class call match nothing (an empty plate, rc 0); a
-# column missing from attribute_column= is a hard error, once per labelled call:
+# A column missing from where= makes every class call match nothing (an empty plate, rc 0).
+# Label calls (attribute_column=) are type=point, so an areas-only specimen never reaches them:
+# measured identical plates with and without the label column filled. On points it is a hard
+# error, once per labelled call:
 #   ERROR: Unable to open select cursor: 'select name from <spec> where cat = N'   (rc 1)
 # A quick specimen: v.mkgrid grid=25,25 type=area, then
-#   v.db.addcolumn map=spec columns="cls varchar(60)" and, if the style labels features,
-#   v.db.addcolumn map=spec columns="name varchar(60)"; a point specimen (v.random, then
-#   v.db.addtable BEFORE v.db.addcolumn - v.random writes no table) is what makes the icon=
-#   calls draw anything.
+#   v.db.addcolumn map=spec columns="cls varchar(60)" and, to reach the labels and icons, a
+#   point specimen too (v.random n=500 out=spec_pt, then v.db.addtable BEFORE v.db.addcolumn -
+#   v.random writes no attribute table) with cls and name filled. Fill value= verbatim:
+#   v.db.update has map/layer/column/value/query_column/where/sqliteextra and nothing else.
 #
 # --- paper units -> device pixels (added by scripts/build_cartography.py) --------------------
 # This GRASS's d.vect takes width=, label_size= and d.legend fontsize= as *device* units: width

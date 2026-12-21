@@ -44,6 +44,8 @@ Verified values on this build: `point, line, boundary, centroid, area, face`
 | `type=area fill_color=X color=none` | fills, leaves the boundary unstroked |
 | `type=boundary,centroid color=Y icon=…` | strokes boundaries, draws centroid symbols, **no fill** |
 | `type=boundary+centroid` | **rejected**: `ERROR: Value <boundary+centroid> out of range for parameter <type>` — legacy syntax; here it means `type=area` |
+| `type=auto` | **rejected**: `ERROR: Value <auto> out of range for parameter <type>`, `Legal range: point,line,boundary,centroid,area,face`, rc 1 — there is no "auto" here, even though omitting `type=` really does default to something (`point,line,area,face`, read out of the interface: **no `centroid`, no `boundary`**) |
+| `icon=… size=24` with no `type=`, on a map of areas | draws the areas and **no symbol** (measured on a 10×10 grid: 360 000 ink px, 6 colours). Symbols live on points; to put one on an area, ask for `type=centroid` (same call: 17 700 ink px, 53 colours). `type=point` on that map draws nothing at all: 0 ink px, rc 0, no message |
 
 `440` of those legacy `boundary+centroid` calls were rewritten during ingest, and the
 report's `type=area`-with-no-centroid cases are why the shipped scripts fill and stroke in
@@ -109,7 +111,10 @@ on `GIS_DATA_PATH`, is rejected before anything is read —
 (`S_read()` in `lib/symbol/read.c`) would have found it via `G_find_file()`. The shipped
 scripts therefore link their glyph directory into `$GISBASE/etc/symbol` in a small
 preamble (11 links, one per style) and remove nothing afterwards; that directory is
-user-writable on this machine.
+user-writable on this machine. Those links are **shared global state**: a second run that
+deletes them (a cleanup, a reinstall, `g.extension`) silently drops every symbol from the run
+still in progress — measured as a plate of 556 colours becoming one of 64 with no new error
+message. Count the plate's colours, do not read the exit code.
 
 The grammar the reader accepts (`lib/symbol/read.c`, all verified by running it):
 
@@ -173,21 +178,26 @@ That four-class smoke test is verified: rc 0, no stderr, `plate.png` 40 525 B, 6
 gives 46 426 B, 624 427 ink px, 556 colours.
 
 * without `GRASS_RENDER_FILE_READ=TRUE` the run is **silent and wrong**: `render_ign_classique.sh`
-  on a 149-class specimen gives 32 295 B / 18 810 ink px / 260 colours instead of
+  on the 625-area specimen gives 32 295 B / 18 810 ink px / 259 colours instead of
   46 426 B / 624 427 ink px / 556 colours, rc 0 and no stderr either way
   (`cartography/output-composition`);
-* an **areas-only specimen leaves every `icon=` call drawing nothing** — no error, just empty.
-  Add a point specimen for that: `v.random n=500 out=spec_pt`, then `v.db.addtable` **before**
-  `v.db.addcolumn` (`v.random` writes no attribute table, so an `addcolumn`+`UPDATE` alone
-  leaves `cls` empty and the filters match nothing). The same style sheet on points gives
-  93 734 B / 42 485 ink px / 1 424 colours - glyph anti-aliasing is what makes the colour count
-  jump;
-* a missing `name` column is a **hard error**, not a skip: `ERROR: Unable to open select
-  cursor: 'select name from spec where cat = 147'`, rc 1, once per labelled call, after the
-  symbols were already drawn.
+* an **areas-only specimen leaves the `icon=` and label calls drawing nothing** — no error,
+  just empty: a symbol needs point geometry, and the label calls in these sheets say
+  `type=point` explicitly. Add a point specimen for that:
+  `v.random n=500 out=spec_pt`, then `v.db.addtable` **before** `v.db.addcolumn` (`v.random`
+  writes no attribute table, so an `addcolumn`+`UPDATE` alone leaves `cls` empty and the
+  filters match nothing). `render_ign_classique.sh` on 500 such points: 93 442 B / 42 649 ink
+  px / 1 466 colours — glyph anti-aliasing is what makes the count jump over the area plate's
+  556. On areas, `render_ca_nts50.sh` measured 45 836 B / 530 colours **with and without** the
+  `name` column filled: the labels were never reached;
+* a missing `name` column is a **hard error** where the labels are reached, not a skip:
+  `ERROR: Unable to open select cursor: 'select name from spec_pt where cat = 147'`, rc 1, once
+  per labelled call, after the symbols were already drawn. With the column present the same
+  sheet paints its lettering: 101 175 B / 46 439 ink px / 1 800 colours on points.
 
 `scripts/check_render_runtime.sh` does all of this over the eleven sheets and prints the table
-(`grass --tmp-project XY --exec bash scripts/check_render_runtime.sh`, ~10 min). Set
+(`grass --tmp-project XY --exec bash scripts/check_render_runtime.sh`, ~15 min for all four
+sections, `SECTIONS=contrast,areas` or `ONLY=render_ign_*` to run part of it). Set
 `GRASS_RENDER_FILE` **per call** if you script it by hand (a named `layer=` or a session with no
 monitor aborts early in `--tmp-project`), and never export `GRASS_LEGEND_FILE` (see
 `cartography/legends-layout`).

@@ -100,7 +100,8 @@ index. The facts that were guesses are now either measured or gone:
   `GRASS_RENDER_FILE_READ` exactly `TRUE` to read the previous content back
   (`graph.c:180-181`, `graph_set.c:118-119`) while a vector surface forces it off
   (`graph.c:184-187`) - measured with `render_ign_classique.sh` on a 147-class
-  specimen (18 810 ink px without it, 634 014 with it, 98 500 straight to `.pdf` =
+  specimen (18 810 ink px without it, 624 427 with it, 24 410 ink px of paper straight to
+  `.pdf` =
   the last `d.legend.vect` only, all with rc 0); why `d.mon` works anyway (its `env`
   file carries `FILE_READ=TRUE`, `start.c:188-242`, loaded over the caller's env by
   `render_cmd.py:read_env_file()`); `d.out.file` writing nothing in 3 headless
@@ -128,6 +129,17 @@ index. The facts that were guesses are now either measured or gone:
   near-duplicate ink counts (`ign_attenue` 120 of 630 pairs within 30/255 vs
   `atkis_sk25` 0 of 136), and what each convention costs in GRASS (halo, casing
   pass, oblique fontcap face, one call per size band, lightened ink for alpha).
+
+- [x] Runtime gate for the assets: `scripts/check_render_runtime.sh` runs in a GRASS session,
+  builds the area and point specimens (all 149 class codes, `cls` + `name` filled), runs every
+  sheet with the env its header prescribes and measures each plate. Current state: **11/11 on
+  areas** (40-50 kB plates with 400-600 distinct colours), **3/3 on the point specimen** for
+  the icon-heavy sheets (91-101 kB, 1 423-1 800 colours), the `.pdf` row showing the vector
+  surface keeping only the last call (266 335 B, 24 410 ink px of paper, 316 image XObjects),
+  and the `GRASS_RENDER_FILE_READ` pair the pages quote (32 295 B / 18 810 / 259 against
+  46 426 B / 624 427 / 556 for `render_ign_classique.sh` and the same specimen).
+  `SECTIONS=contrast,areas,points,pdf` subsets it, `ONLY=` picks sheets, the exit code is the
+  failure count.
 
 Open in this section now: nothing structural. `d.grid -g/-w` (geographic grids)
 and the `wx0-7` monitors were only checked to exist and start, not measured.

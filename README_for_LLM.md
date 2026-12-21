@@ -213,9 +213,9 @@ layer but its last).
   `TRUE` (`do_read = p && strcmp(p, "TRUE") == 0`, `lib/cairodriver/graph.c:180-181`,
   `lib/pngdriver/graph_set.c:118-119`), and a vector surface forces `do_read = 0`
   (`graph.c:184-187`), so a plate is a raster surface, always. Measured with
-  `render_ign_classique.sh` on a 147-class specimen: 18 810 ink px without the
-  variable, 634 014 with it, and 98 500 straight to `.pdf` (only `d.legend.vect`, the
-  last call, survives) - all three with rc 0 and no stderr. `d.mon` works headless
+  `render_ign_classique.sh` and reproduced by `scripts/check_render_runtime.sh`: 18 810 ink
+  px without the variable, 624 427 with it, and 24 410 ink px (a legend-only page) straight
+  to `.pdf` - all three with rc 0 and no stderr. `d.mon` works headless
   because `d.mon start` writes `GRASS_RENDER_FILE_READ=TRUE` into the monitor's `env`
   file (`display/d.mon/start.c:188-242`) and `render_cmd.py:read_env_file()` loads it
   over the caller's environment (a shell `GRASS_RENDER_FILE_READ=FALSE` is ignored);
@@ -241,6 +241,26 @@ layer but its last).
   ink counts that show what the grey IGN styles separate by 5 levels, and what each
   convention costs in this GRASS (halo, casing pass, oblique face, one call per
   size band, lightened ink instead of alpha).
+- Proved the assets at runtime, not just against the module interfaces:
+  `scripts/check_render_runtime.sh` builds two specimens (625 areas and 500 points, both
+  carrying all 149 class codes, plus the `name` column the four labelling styles read), runs
+  every sheet against the environment its own header prescribes, and measures the plate
+  (bytes, non-white pixels, distinct colours). All 11 pass on areas, the three icon-heavy ones
+  pass on points too (91-101 kB, 1 423-1 800 colours - glyph anti-aliasing is what makes the
+  count jump; the areas numbers are lower because there is no text to anti-alias), and the
+  `GRASS_RENDER_FILE_READ` pair is measured in the same run: 32 295 B / 18 810 ink px /
+  259 colours against 46 426 B / 624 427 / 556 for the same sheet and specimen. `SECTIONS=`
+  subsets it, `ONLY=` one sheet. Exit status is the number of failing sheets, so it is a gate,
+  not a report.
+- Three traps found while writing that checker, all now in the corpus: an areas-only
+  specimen makes every `icon=` call draw nothing **without an error** (a point specimen is
+  needed, and `v.db.addtable` must come before `v.db.addcolumn` because `v.random` writes no
+  table); a missing `name` column is a hard `d.vect` error, not a skipped label
+  (`Unable to open select cursor: 'select name from <spec> where cat = N'`); and
+  `v.db.update` takes `map/layer/column/value/query_column/where/sqliteextra` and nothing
+  else - `query=`/`values=` is refused and `value=` stores its argument verbatim, so quoting
+  it stores the quote characters. Each shipped script's header now also names the attribute
+  columns it reads (`needed_columns()` in `scripts/build_cartography.py`).
 
 ## 7. Open work
 
