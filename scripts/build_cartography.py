@@ -135,18 +135,40 @@ def build_palettes_md(palettes: dict[str, dict]) -> str:
             f"| **{name}** | {p.get('standard', '')} | {p.get('coverage_pct', '')}% "
             f"| {p.get('distinct_inks', '')} | {p.get('inks_below_3:1', '')} | {band} m | {p.get('ink_model_short', '')} |"
         )
-    lines += ["", "## Applying a style in GRASS", "", "```bash", "# 1. a class-coded raster (cat = scheme class code) -> r.colors rules", "r.colors map=landcover rules=$GRASSGIS/corpus/cartography/assets/colors/ign_classique.rules", "", "# 2. vectors: GRASS styles a whole map per d.vect call, so one call per class,", "#    filtered on the class column - exactly what the generated render scripts do:", "SPEC=commune_style bash $GRASSGIS/corpus/cartography/assets/render/render_ign_classique.sh", "", "# 3. relief: the hypsometric ramp of the standard itself (empty below its lowest band)", "r.colors map=dem rules=$GRASSGIS/corpus/cartography/assets/colors/ign_classique_hypsometry.rules", "```", "", "> `$GRASSGIS` is this repository (`~/dev/MCP_GRASSGIS`). Inks are `R:G:B` - GRASS takes no hex.", "",]
+    lines += [
+        "",
+        "## Applying a style in GRASS",
+        "",
+        "```bash",
+        "# 1. a class-coded raster (cat = scheme class code) -> r.colors rules",
+        "r.colors map=landcover rules=$GRASSGIS/corpus/cartography/assets/colors/ign_classique.rules",
+        "",
+        "# 2. vectors: GRASS styles a whole map per d.vect call, so one call per class,",
+        "#    filtered on the class column - exactly what the generated render scripts do:",
+        "SPEC=commune_style bash $GRASSGIS/corpus/cartography/assets/render/render_ign_classique.sh",
+        "",
+        "# 3. relief: the hypsometric ramp of the standard itself (empty below its lowest band)",
+        "r.colors map=dem rules=$GRASSGIS/corpus/cartography/assets/colors/ign_classique_hypsometry.rules",
+        "```",
+        "",
+        "> `$GRASSGIS` is this repository (`~/dev/MCP_GRASSGIS`). Inks are `R:G:B` - GRASS takes no hex.",
+        "",
+    ]
     for name, p in sorted(palettes.items()):
         lines += [f"## {name} - {p.get('title', '')}", ""]
         lines += [f"- **standard**: `{p.get('standard', '')}` - **origin**: {p.get('origin', '')}"]
         lines += [f"- **ink model**: {p.get('ink_model', '')}"]
         lines += [
-            f"- **classes**: {p.get('classes_named', '?')} named / {p.get('classes_styled', '?')} styled of "
-            f"{p.get('classes_total', '?')} ({p.get('coverage_pct', '?')}%), {p.get('substitutions', '?')} substituted"
+            (
+                f"- **classes**: {p.get('classes_named', '?')} named / {p.get('classes_styled', '?')} styled of "
+                f"{p.get('classes_total', '?')} ({p.get('coverage_pct', '?')}%), {p.get('substitutions', '?')} substituted"
+            )
         ]
         lines += [
-            f"- **contrast**: min {p.get('min_contrast', '?')}:1, max {p.get('max_contrast', '?')}:1, "
-            f"{p.get('inks_below_3:1', '?')} inks below 3:1"
+            (
+                f"- **contrast**: min {p.get('min_contrast', '?')}:1, max {p.get('max_contrast', '?')}:1, "
+                f"{p.get('inks_below_3:1', '?')} inks below 3:1"
+            )
         ]
         if p.get("hypsometric_bands") and p["hypsometric_bands"] not in {"0", ""}:
             lines += [f"- **hypsometry**: {p['hypsometric_bands']} bands, lowest at {p.get('lowest_hypsometric_band_m', '?')} m"]
@@ -154,7 +176,12 @@ def build_palettes_md(palettes: dict[str, dict]) -> str:
             lines += [f"- **source**: {p['source']} (accessed 2026-12-20)"]
         lines += [f"- **provenance**: {p.get('provenance_short', '')}"]
         lines += ["", "**Assets**:", ""]
-        for key, label in (("rules", "r.colors rules"), ("hypsometry", "hypsometric rules"), ("class_csv", "class table (cat -> ink/width/casing)"), ("render", "d.vect render script")):
+        for key, label in (
+            ("rules", "r.colors rules"),
+            ("hypsometry", "hypsometric rules"),
+            ("class_csv", "class table (cat -> ink/width/casing)"),
+            ("render", "d.vect render script"),
+        ):
             if p.get(key):
                 lines.append(f"- `corpus/cartography/{p[key]}` - {label}")
         if p.get("usage"):
@@ -202,8 +229,10 @@ def build_standards_md(standards: dict[str, dict]) -> str:
     lines = [
         "# Surveyed cartographic standards index",
         "",
-        f"{len(standards)} entries (codes, issuers, status, URLs) surveyed by the map-styles report; "
-        "`inks` counts machine-readable colour values found, `->` is the drawing implication for a map.",
+        (
+            f"{len(standards)} entries (codes, issuers, status, URLs) surveyed by the map-styles report; "
+            "`inks` counts machine-readable colour values found, `->` is the drawing implication for a map."
+        ),
         "Colour values themselves are only in `assets/` for the compiled palettes (`palettes.md`); the rest",
         "of these entries document standards that publish no machine-readable colour.",
         "",
@@ -233,7 +262,7 @@ def build_glyphs_md(glyphs: dict, symbol_root: str) -> str:
     lines = [
         "# Point, line and area glyphs as GRASS symbols",
         "",
-        f"GRASS has no SVG support: a point sign is a text symbol file read by `d.vect icon=`, with the",
+        "GRASS has no SVG support: a point sign is a text symbol file read by `d.vect icon=`, with the",
         "grammar `VERSION/BOX/COLOR/FCOLOR/POLYGON/RING/LINE/ARC/POINT` (`POINT`/`LINE` primitives only,",
         "no text and no runtime colour - the ink is baked in the file). These glyphs were drawn from the",
         "public description of each sign, one file per palette variant so the ink matches that standard.",
@@ -246,7 +275,7 @@ def build_glyphs_md(glyphs: dict, symbol_root: str) -> str:
         "```",
         "",
         "```bash",
-        f"mkdir -p \"$MAPSET/symbol\" && cp -r corpus/cartography/{symbol_root}/mapstyle_ign_classique \"$MAPSET/symbol/mapstyle\"",
+        f'mkdir -p "$MAPSET/symbol" && cp -r corpus/cartography/{symbol_root}/mapstyle_ign_classique "$MAPSET/symbol/mapstyle"',
         "d.vect map=pois icon=mapstyle/church size=2000        # size is in map units",
         "```",
         "",
@@ -257,7 +286,12 @@ def build_glyphs_md(glyphs: dict, symbol_root: str) -> str:
     if glyphs.get("point"):
         lines += [f"## Point glyphs ({len(glyphs['point'])})", "", ", ".join(f"`{g}`" for g in glyphs["point"]), ""]
     if glyphs.get("line_symbols"):
-        lines += [f"## Line decorations used ({len(glyphs['line_symbols'])})", "", ", ".join(f"`{g}`" for g in glyphs["line_symbols"]), ""]
+        lines += [
+            f"## Line decorations used ({len(glyphs['line_symbols'])})",
+            "",
+            ", ".join(f"`{g}`" for g in glyphs["line_symbols"]),
+            "",
+        ]
     if glyphs.get("patterns"):
         lines += [
             f"## Area patterns named by the standards ({len(glyphs['patterns'])})",
@@ -311,7 +345,9 @@ def main() -> int:
             "ink_model_short": (row.get("ink_model", "") or "")[:60],
             "provenance_short": (row.get("provenance", "") or "")[:420],
             "rules": f"assets/colors/{name}.rules" if (ASSETS / "colors" / f"{name}.rules").is_file() else "",
-            "hypsometry": f"assets/colors/{name}_hypsometry.rules" if (ASSETS / "colors" / f"{name}_hypsometry.rules").is_file() else "",
+            "hypsometry": f"assets/colors/{name}_hypsometry.rules"
+            if (ASSETS / "colors" / f"{name}_hypsometry.rules").is_file()
+            else "",
             "class_csv": f"assets/colors/{name}_class.csv" if (ASSETS / "colors" / f"{name}_class.csv").is_file() else "",
             "render": f"assets/render/render_{name}.sh" if render.is_file() else "",
             "usage": header_comment(render),
@@ -377,7 +413,7 @@ def main() -> int:
         standards[code] = entry
 
     # ---- glyphs --------------------------------------------------------- #
-    first_palette = sorted(palettes)[0] if palettes else ""
+    first_palette = min(palettes) if palettes else ""
     symbol_dir = ASSETS / "symbols" / f"mapstyle_{first_palette}"
     point_glyphs = sorted(f.name for f in symbol_dir.iterdir() if f.is_file()) if symbol_dir.is_dir() else []
     line_symbols = set()
@@ -403,7 +439,12 @@ def main() -> int:
     payload = {
         "generated": time.strftime("%Y-%m-%d %H:%M:%S"),
         "source_report": str(src),
-        "counts": {"palettes": len(palettes), "classes": len(classes), "standards": len(standards), "point_glyphs": len(point_glyphs)},
+        "counts": {
+            "palettes": len(palettes),
+            "classes": len(classes),
+            "standards": len(standards),
+            "point_glyphs": len(point_glyphs),
+        },
         "palettes": palettes,
         "classes": classes,
         "standards": standards,

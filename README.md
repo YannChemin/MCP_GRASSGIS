@@ -6,7 +6,7 @@ served from this machine and read-only - a Model Context Protocol (MCP) server
 that lets OpenCode, Mistral Vibe and Claude Code (and any other MCP client) know
 the whole GRASS GIS (8.x) stack:
 
-- **modules and addons**: 1 264 registered module interfaces and 584 addon
+- **modules and addons**: 1 264 registered module interfaces and 765 addon
   pages harvested from this machine, including **local, unpublished addons**
   under `~/dev` (their provenance, flags, options and source map);
 - **manuals**: the complete GRASS manual, converted to Markdown (1 600+ pages);
@@ -25,8 +25,9 @@ the whole GRASS GIS (8.x) stack:
 - **cartography**: the machine-readable core of official map-making standards
   (IGN PLAN.IGN and 1:25 000, ATKIS-SK25, NTS 1:50 000, USGS Topo, Corine Land
   Cover, PPR hazard...) - 11 compiled palettes as `r.colors` rules and `d.vect`
-  render scripts, a 149-class entity vocabulary, 79 GRASS symbol files and an
-  index of 307 surveyed standards with their sources.
+  render scripts, a 149-class entity vocabulary, 79 point-sign glyphs drawn as
+  GRASS symbol files (one per palette variant, 948 files) and an index of 307
+  surveyed standards with their sources.
 
 Everything is local and read-only: the server serves files and registries that
 `scripts/` generators produced from the installed GRASS (`/usr/local/grass86`)
@@ -95,6 +96,11 @@ for example after a GRASS upgrade or when new addons land in `~/dev`:
 | `scripts/dump_python_api.py` | `import grass.*` in a GRASS session | `data/api_python.json`, `corpus/api/python/` |
 | `scripts/index_c_api.py` | `$GISBASE/include/grass/*.h`, `~/dev/grass` | `data/api_c.json`, `corpus/api/c/` |
 | `scripts/harvest_addons.py` | `~/dev`, `~/dev/grass-addons*`, addon install dirs | `data/addons.json`, `corpus/addons/` |
+| `scripts/build_cartography.py` | the map-styles/standards report (`$GRASSGIS_MAP_STYLES`) | `data/cartography.json`, `corpus/cartography/` |
+
+`build all` runs the first five; `build_cartography.py` is run by hand until
+`corpus/cartography/` is wired into the tools (it needs the report folder and
+degrades quietly when that folder is absent).
 
 ## Development
 

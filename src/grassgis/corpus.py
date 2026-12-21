@@ -10,6 +10,7 @@ SPDX-License-Identifier: Unlicense
 from __future__ import annotations
 
 import hashlib
+import re
 import sqlite3
 from pathlib import Path
 
@@ -82,10 +83,18 @@ def ensure_index(force: bool = False) -> Path:
     return path
 
 
+_WORD = re.compile(r"\w[\w.-]*", re.UNICODE)  # a token must start with a word char: a bare "-" is not one
+
+
 def _match_query(query: str) -> str:
-    """FTS5 query from free text: raw first; quoted phrase as fallback."""
-    q = query.strip()
-    return ' "' + q.replace('"', '""') + '" ' if any(c in q for c in ':"*()-^') else q
+    """FTS5 MATCH expression from free text: every word quoted, joined with AND.
+
+    Quoting each word keeps dotted module names searchable (``r.horizon.opencl`` passed to FTS5
+    raw raises a syntax error, which the caller reads as "no hit") and makes operator characters
+    in user input inert. Dots are tokenizer separators, so a quoted name still matches the
+    adjacent tokens of the page text.
+    """
+    return " AND ".join('"' + w.replace('"', '""') + '"' for w in _WORD.findall(query))
 
 
 def search(query: str, section: str = "", limit: int = 10) -> list[dict]:

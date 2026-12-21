@@ -49,6 +49,45 @@ DIRECTIVE = re.compile(r"^#\s*%(\w+)?[ \t]*(.*)$", re.MULTILINE)
 C_DEFINE = re.compile(r"\bG_define_(module|flag|option)\s*\(\s*\)")
 C_ASSIGN = re.compile(r"->(\w+)\s*=\s*(?:_\()?\"([^\"]*)\"")
 PY_DEF = re.compile(r"^def\s+(\w+)\s*\(", re.MULTILINE)
+# Vendored or generated trees inside an addon folder: never a module source, and
+# big enough to swallow the corpus (one local addon bundles a whole ANUGA venv).
+SKIP_DIR_NAMES = {
+    "site-packages",
+    "node_modules",
+    "bower_components",
+    "__pycache__",
+    ".git",
+    ".hg",
+    ".svn",
+    ".cache",
+    ".mypy_cache",
+    ".pytest_cache",
+    ".ruff_cache",
+    "htmlcov",
+    "build",
+    "dist",
+}
+SKIP_DIR_PREFIXES = (".venv", "venv", ".tox", ".virtualenv")
+
+
+def iter_files(root: Path):
+    """Files under ``root``, pruning vendored/build/venv trees instead of walking them."""
+
+    def skip(name: str) -> bool:
+        return name in SKIP_DIR_NAMES or name.startswith(SKIP_DIR_PREFIXES) or name.endswith(".egg-info")
+
+    for dirpath, dirnames, filenames in os.walk(root, onerror=lambda e: None):
+        dirnames[:] = sorted(d for d in dirnames if not skip(d))
+        for name in sorted(filenames):
+            yield Path(dirpath) / name
+
+
+def read_text(f: Path) -> str:
+    """File contents, empty when unreadable (permissions, broken symlink)."""
+    try:
+        return f.read_text(errors="replace")
+    except OSError:
+        return ""
 
 
 def dev_addon_dirs() -> list[tuple[Path, str]]:
@@ -98,27 +137,18 @@ def dev_addon_dirs() -> list[tuple[Path, str]]:
 
 def is_addon_dir(p: Path) -> bool:
     """Folder holding at least one GRASS module (script directives or G_define_module)."""
-    try:
-        entries = list(p.rglob("*"))
-    except OSError:
-        return False
-    for f in entries:
-        if not f.is_file() or f.stat().st_size > 2_000_000:
+    for f in iter_files(p):
+        try:
+            if f.stat().st_size > 2_000_000:
+                continue
+        except OSError:
             continue
         if f.suffix in SCRIPT_EXT or f.name in {p.name, p.name + ".py", p.name + ".sh"}:
-            try:
-                head = f.read_text(errors="replace")[:200_000]
-            except OSError:
-                continue
+            head = read_text(f)[:200_000]
             if DIRECTIVE.search(head) or "grass.script" in head and "g.parser" in head or "gs.parser" in head:
                 return True
-        if f.suffix == ".c":
-            try:
-                head = f.read_text(errors="replace")[:200_000]
-            except OSError:
-                continue
-            if "G_define_module" in head:
-                return True
+        elif f.suffix == ".c" and "G_define_module" in read_text(f)[:200_000]:
+            return True
     return (p / "Makefile").exists() and ((p / (p.name + ".html")).exists() or (p / (p.name + ".md")).exists())
 
 
@@ -241,6 +271,7 @@ def html_to_md(src: Path) -> str:
             capture_output=True,
             text=True,
             timeout=60,
+            check=False,  # returncode is inspected below; a missing manpage is normal
         )
         return r.stdout if r.returncode == 0 else ""
     except (OSError, subprocess.TimeoutExpired):
@@ -251,22 +282,25 @@ def source_map(path: Path) -> tuple[list[str], dict[str, list[str]]]:
     """(languages, {file: [function@line]}) for the addon sources."""
     langs: set[str] = set()
     funcs: dict[str, list[str]] = {}
-    for f in sorted(path.rglob("*")):
-        if not f.is_file() or f.stat().st_size > 2_000_000:
+    for f in sorted(iter_files(path)):
+        if f.suffix in {".png", ".jpg", ".pdf", ".zip", ".gz", ".tar", ".o", ".so"}:
             continue
-        if "__pycache__" in f.parts or f.suffix in {".png", ".jpg", ".pdf", ".zip", ".gz", ".tar", ".o", ".so"}:
+        try:
+            if f.stat().st_size > 2_000_000:
+                continue
+        except OSError:
             continue
         rel = f.relative_to(path)
         if f.suffix in SCRIPT_EXT:
             langs.add({".py": "python", ".sh": "shell", ".pl": "perl"}[f.suffix])
-            text = f.read_text(errors="replace")
+            text = read_text(f)
             for i, line in enumerate(text.splitlines(), 1):
                 m = PY_DEF.match(line)
                 if m:
                     funcs.setdefault(str(rel), []).append(f"{m.group(1)}@{i}")
         elif f.suffix in {".c", ".h", ".cpp"}:
             langs.add("c" if f.suffix != ".cpp" else "c++")
-            text = f.read_text(errors="replace")
+            text = read_text(f)
             for i, line in enumerate(text.splitlines(), 1):
                 if re.match(r"^[A-Za-z_][\w\* \t]*\b\w+\s*\(.*\)\s*\{?\s*$", line) and ";" not in line.split("(", 1)[0]:
                     name = re.search(r"\b(\w+)\s*\(", line)
@@ -281,33 +315,56 @@ def source_map(path: Path) -> tuple[list[str], dict[str, list[str]]]:
     return sorted(langs), funcs
 
 
+GENERIC_STEMS = {"main", "module", "script", "run", "app", "cli", "entrypoint"}
+
+
+def pgm_from_makefile(directory: Path) -> str:
+    """The ``PGM`` of a GRASS Makefile: the authoritative module name of that folder."""
+    mk = directory / "Makefile"
+    if not mk.is_file():
+        return ""
+    m = re.search(r"^\s*PGM\s*[:?]?=\s*([\w.-]+)", read_text(mk), re.MULTILINE)
+    return m.group(1) if m else ""
+
+
+def module_name(f: Path, folder: Path) -> str:
+    """Module name for a source file: its stem, or the folder/``PGM`` name when the stem is generic.
+
+    C addons are usually one module per folder with the source called ``main.c``, so naming
+    pages by file stem collapses every such addon into one page called ``main``.
+    """
+    stem = f.name
+    for ext in (".py", ".sh", ".pl", ".c"):
+        stem = stem.removesuffix(ext)
+    if stem not in GENERIC_STEMS:
+        return stem
+    return pgm_from_makefile(f.parent) or (folder.name if MODULE_NAME.match(folder.name) else stem)
+
+
 def analyze(path: Path, origin: str) -> list[dict]:
     """One entry per module found in an addon folder."""
     entries = []
-    try:
-        files = [f for f in path.rglob("*") if f.is_file() and f.stat().st_size < 2_000_000]
-    except OSError:
-        return entries
-    for f in files:
-        if "__pycache__" in f.parts:
+    for f in iter_files(path):
+        try:
+            if f.stat().st_size >= 2_000_000:
+                continue
+        except OSError:
             continue
         meta = None
         lang = None
         if f.suffix in SCRIPT_EXT:
-            text = f.read_text(errors="replace")
+            text = read_text(f)
             if DIRECTIVE.search(text):
                 meta = parse_parser(text)
                 lang = {".py": "python", ".sh": "shell", ".pl": "perl"}[f.suffix]
         elif f.suffix == ".c":
-            text = f.read_text(errors="replace")
+            text = read_text(f)
             if "G_define_module" in text:
                 meta = parse_c_module(text)
                 lang = "c"
         if not meta:
             continue
-        name = f.name
-        for ext in (".py", ".sh", ".pl", ".c"):
-            name = name[: -len(ext)] if name.endswith(ext) else name
+        name = module_name(f, path)
         entries.append({"name": name or path.name, "meta": meta, "language": lang or "unknown", "main": str(f.relative_to(path))})
     # de-duplicate per module name, prefer richer metadata
     by_name: dict[str, dict] = {}
@@ -428,15 +485,24 @@ def main() -> int:
     DATA.mkdir(parents=True, exist_ok=True)
     (DATA / "addons.json").write_text(json.dumps(payload, indent=1), encoding="utf-8")
 
+    # prune pages the harvest no longer produces (renamed or dropped modules), so the
+    # section cannot accumulate stale pages between runs
+    keep = {f"{name}.md" for name in registry} | {"_overview.md"}
+    stale = [f for f in sorted(pages.glob("*.md")) if f.name not in keep]
+    for f in stale:
+        f.unlink()
+
     fam: dict[str, list[str]] = {}
     for name in sorted(registry):
         fam.setdefault(name.split(".")[0], []).append(name)
     lines = [
         "# Addon overview (local harvest)",
         "",
-        f"{len(registry)} addon modules harvested from `{DEV}` and installed folders; "
-        f"{len(local_only)} of them are **local-only** (no grass-addons mirror on this machine, "
-        "so treat their docs as the authoritative source).",
+        (
+            f"{len(registry)} addon modules harvested from `{DEV}` and installed folders; "
+            f"{len(local_only)} of them are **local-only** (no grass-addons mirror on this machine, "
+            "so treat their docs as the authoritative source)."
+        ),
         "Details per module: `corpus/addons/<name>.md`; registry: `src/grassgis/data/addons.json`.",
         "",
     ]
@@ -450,7 +516,10 @@ def main() -> int:
         lines.append("")
     (pages / "_overview.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    print(f"{len(registry)} addon modules ({len(local_only)} local-only) -> {pages} in {time.time() - t0:.1f}s")
+    print(
+        f"{len(registry)} addon modules ({len(local_only)} local-only) -> {pages}"
+        f"{f', pruned {len(stale)} stale pages' if stale else ''} in {time.time() - t0:.1f}s"
+    )
     return 0
 
 

@@ -16,7 +16,7 @@ in GRASS GIS (8.x)**, on this machine and from this machine's own material:
 
 - every **module** (1 264 registered, core + installed addons) with its exact
   interface and manual page (1 600+ converted pages);
-- every **addon project in `~/dev`** (584 modules, 86 of them **local-only**,
+- every **addon project in `~/dev`** (765 modules, 126 of them **local-only**,
   not mirrored anywhere online) with provenance, parsed interface, source map
   and bundled docs;
 - the **programming APIs**: Python (grass.script/pygrass/temporal/jupyter,
@@ -120,7 +120,9 @@ MCP_GRASSGIS/
 .venv/bin/grassgis-mcp             # run the MCP server on stdio (debug)
 ```
 
-## 6. Development history (20 December 2026)
+## 6. Development history
+
+### 20 December 2026
 
 - Scaffolded like the sibling `MCP_geovision` / `MCP_Debian_tools`
   repositories (same `mcp>=2,<3` `MCPServer` surface).
@@ -147,6 +149,28 @@ MCP_GRASSGIS/
   (`grassgis register --only claude opencode vibe`; configs backed up next to
   themselves as `*.bak-grassgis-<date>`).
 
+### 21 December 2026
+
+- Added `corpus/cartography/`: the machine-readable core of official
+  map-making standards, ingested from the report
+  `~/Documents/LaTex/Report/20261220_PERSO_Map_Styles_Standards_Display` by the
+  new `scripts/build_cartography.py` - 11 compiled palettes as `r.colors` rules
+  (+ hypsometric ramps and per-class ink/width/casing tables), generated
+  `d.vect` render scripts, 948 GRASS symbol files, the 149-class entity scheme,
+  `registry/*.csv` (class matrix, substitutions) and an index of 307 surveyed
+  standards with URLs and provenance. Nothing but the GRASS-usable part was
+  taken: no figures, no 900 MB of raw agency data.
+- Fixed `harvest_addons.py`, which had two defects that mattered: it walked
+  bundled virtualenvs (one local addon ships `.venv-anuga/`, so three 1.1 MB
+  pages of ANUGA and Cython internals passed for addon docs), and it named each
+  page after the source file stem, so every C addon whose source is `main.c`
+  collapsed into a single page named `main` that carried the wrong provenance.
+  It now prunes vendored/build/venv trees (`site-packages`, `.venv*`,
+  `node_modules`, `build`, `dist`, caches), takes the module name from the
+  folder's Makefile `PGM` (or the folder itself) when the stem is generic, and
+  deletes pages a harvest no longer produces. Addon modules 584 -> 765,
+  local-only 86 -> 126, and no addon page above 90 kB.
+
 ## 7. Open work
 
 1. C API pages are header-ordered; group them by lib/ purpose in cards when
@@ -158,3 +182,8 @@ MCP_GRASSGIS/
 4. Consider serving corpus pages as MCP **resources** in addition to tools.
 5. The `grass84` distro install (`/usr/lib/grass84`) is listed but its manuals
    are not merged into the corpus (they belong to the older 8.4 series).
+6. `corpus/cartography/` is on disk but not served: add `cartography` to the
+   indexed sections (so `grass_search`/`grass_topic` reach it) and a
+   `grass_mapstyle` tool returning one palette's rules, class table and render
+   script paths; `build all` should call `scripts/build_cartography.py` (it
+   needs the report folder, so it must degrade quietly when absent).

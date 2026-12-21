@@ -19,15 +19,6 @@ Options:
 
 ## Source map
 
-- `gui/build/i-hypro-gui_0.1.0-1_all/usr/share/i-hypro-gui/i_hypro_gui.py`: `default_grass@46`, `build_steps@166`, `command_of@588`, `gnome_prefers_dark@599`, `gtk_prefer_dark@622`, `load_bitmap@674`, `merge_config@1431`, `main@1438`
-- `gui/build/i-hypro-gui_0.2.0-1_all/usr/share/i-hypro-gui/hypro_chain.py`: `default_grass@17`, `level_of@157`, `build_steps@164`, `command_of@656`, `merge_config@663`, `load_config@670`, `step_done@680`
-- `gui/build/i-hypro-gui_0.2.0-1_all/usr/share/i-hypro-gui/i_hypro_gui.py`: `_import_chain@43`, `gnome_prefers_dark@72`, `gtk_prefer_dark@95`, `load_bitmap@147`, `main@1005`
-- `gui/build/i-hypro-gui_0.2.1-1_all/usr/share/i-hypro-gui/hypro_chain.py`: `default_grass@17`, `level_of@157`, `build_steps@164`, `command_of@657`, `merge_config@664`, `load_config@671`, `step_done@681`
-- `gui/build/i-hypro-gui_0.2.1-1_all/usr/share/i-hypro-gui/i_hypro_gui.py`: `_import_chain@43`, `gnome_prefers_dark@72`, `gtk_prefer_dark@95`, `load_bitmap@147`, `main@1005`
-- `gui/build/i-hypro-gui_0.2.2-1_all/usr/share/i-hypro-gui/hypro_chain.py`: `default_grass@17`, `level_of@161`, `build_steps@168`, `command_of@668`, `merge_config@675`, `load_config@682`, `step_done@692`
-- `gui/build/i-hypro-gui_0.2.2-1_all/usr/share/i-hypro-gui/i_hypro_gui.py`: `_import_chain@43`, `gnome_prefers_dark@72`, `gtk_prefer_dark@95`, `load_bitmap@147`, `main@1012`
-- `gui/build/i-hypro-gui_0.2.3-1_all/usr/share/i-hypro-gui/hypro_chain.py`: `default_grass@17`, `level_of@161`, `build_steps@168`, `command_of@668`, `merge_config@675`, `load_config@682`, `step_done@692`
-- `gui/build/i-hypro-gui_0.2.3-1_all/usr/share/i-hypro-gui/i_hypro_gui.py`: `_import_chain@43`, `gnome_prefers_dark@72`, `gtk_prefer_dark@95`, `load_bitmap@147`, `main@1012`
 - `gui/i_hypro_gui.py`: `_import_chain@43`, `gnome_prefers_dark@72`, `gtk_prefer_dark@95`, `load_bitmap@147`, `main@1012`
 - `gui/tools/screenshots.py`: `shot@40`, `theme@57`, `select@62`, `wait_until@75`, `running@82`, `finished@86`, `scene_1@90`, `scene_2@97`, `scene_2b@104`, `scene_3@111`, `scene_4@121`, `scene_4b@126`, `scene_5@131`, `scene_6@135`, `scene_7@145`, `scene_8@149`, `done@160`
 - `i.hypro.L0.import/main.c`: `base_name@35`, `default_envi_path@45`, `envi_long@61`, `check_envi@78`, `json_uint@206`, `json_num@215`, `json_str@222`, `main@329`

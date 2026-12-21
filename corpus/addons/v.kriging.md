@@ -1,4 +1,4 @@
-# main
+# v.kriging
 
 > **Provenance**: grass-addons-emit-radiance (own GitHub repo) - `/home/yann/dev/grass-addons-emit-radiance/src/vector`
 > **Language**: c, c++, make, python, shell. Entry point: `v.kriging/main.c`.

@@ -69,6 +69,8 @@ def test_corpus_search_and_reading():
     hits = corpus.search("segmentation", limit=5)
     assert hits and hits[0]["path"].endswith(".md")
     assert corpus.search("qwertysmurf") == []
+    assert corpus.search("r.univar", limit=3), "dotted module names must be searchable"
+    assert corpus._match_query('r.univar OR "x" -') == '"r.univar" AND "OR" AND "x"', "FTS5 operators must stay inert"
     overview = corpus.read("modules/overview.md")
     assert "r.univar" in overview
     try:

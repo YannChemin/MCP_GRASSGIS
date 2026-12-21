@@ -1,45 +1,37 @@
 # i.hyper.vegcamopaint
 
-> **Provenance**: local repo (not necessarily online) - `/home/yann/dev/i.hyper.vegcamopaint.bak_20260925`
-> **Language**: make, python. Entry point: `i.hyper.vegcamopaint.py`.
+> **Provenance**: local repo (not necessarily online) - `/home/yann/dev/i.hyper.vegcamopaint.bak_20260925_prescreen`
+> **Language**: c, make, python. Entry point: `main.c`.
 > **Status**: local source; not necessarily published online.
 
-Detects vegetation, vehicle-paint and plastic camouflage-net endmembers in a hyperspectral cube and maps their abundance to an RGB raster composite.
+Input hyperspectral 3D raster map (e.g. imported by 
 
 ## Interface (from parser directives / C definitions)
-
-Flags:
-
-- `-u` Unsupervised mode: disable paint- and camo-endmember bootstrapping and extract all three endmembers purely from the image (pre-bootstrap behavior)
 
 Options:
 
 | name | type | required | multiple | default | description |
 |---|---|---|---|---|---|
-| input |  | yes |  |  | Input hyperspectral 3D raster map (e.g. imported by i.hyper.import) |
-| output | string | yes |  |  | Output basename for the abundance maps, RGB composite and imagery group |
-| redge | double | no |  | 717 | Red-edge wavelength (nm) used for the coarse NDRE vegetated-ROI mask |
-| nir | double | no |  | 800 | Near-infrared wavelength (nm) used for the coarse NDRE vegetated-ROI mask |
-| ndre_threshold | double | no |  | 0 | Minimum NDRE value to keep a pixel in the (coarse) vegetated ROI |
-| sample | integer | no |  | 20000 | Maximum number of ROI pixels used to search for endmembers (0 = use all) |
-| seed | integer | no |  | 42 | Random seed used when subsampling pixels for endmember extraction |
-| endmembers_out |  | no |  |  | Optional path to write the extracted endmember spectra as CSV (for QA) |
-| paint_threshold_method | string |  |  | zscore | How to threshold the paint abundance map into candidate/background (zscore is the safe default for a lone/rare target; otsu needs a genuinely bimodal candidate population, e.g. a target spanning many pixels) |
-| paint_threshold | double |  |  |  | Paint abundance threshold (0-255), used when paint_threshold_method=manual |
-| paint_percentile | double |  |  | 99 | Percentile of paint abundance kept as candidates, used when paint_threshold_method=percentile |
-| paint_zscore | double |  |  | 4 | Number of standard deviations above the ROI mean, used when paint_threshold_method=zscore (higher = fewer false alarms on large scenes, at the cost of missing weaker sub-pixel signals) |
-| camo_threshold_method | string |  |  | zscore | How to threshold the camo-net abundance map into candidate/background (zscore is the safe default for a lone/rare target; otsu needs a genuinely bimodal candidate population, e.g. a target spanning many pixels) |
-| camo_threshold | double |  |  |  | Camo-net abundance threshold (0-255), used when camo_threshold_method=manual |
-| camo_percentile | double |  |  | 99 | Percentile of camo-net abundance kept as candidates, used when camo_threshold_method=percentile |
-| camo_zscore | double |  |  | 4 | Number of standard deviations above the ROI mean, used when camo_threshold_method=zscore (higher = fewer false alarms on large scenes, at the cost of missing weaker sub-pixel signals) |
-| min_size | integer |  |  | 3 | Minimum contiguous candidate-pixel count kept as a candidate point (removes speckle) |
-| paint_reference |  | no |  |  | Reference reflectance spectrum/library (CSV: wavelength_nm,reflectance[,reflectance2,...]) used to bootstrap/anchor the vehicle-paint endmember instead of relying on the image containing a near-pure paint pixel. Defaults to a bundled real olive-drab spectrum (USGS splib07 GDS428). See NOTES. |
-| camo_reference |  | no |  |  | Reference reflectance library (CSV: wavelength_nm,material1,material2,...) used to bootstrap/anchor the camo-net endmember; the closest-matching material is picked automatically. Defaults to a bundled library of real tarp/tent/shade-cover spectra (USGS splib07). See NOTES. |
+| output |  |  |  |  | Output basename for the abundance maps, RGB  |
+| redge |  |  |  | 717 | Red-edge wavelength (nm) used for the coarse  |
+| nir |  |  |  | 800 | Near-infrared wavelength (nm) used for the  |
+| ndre_threshold |  |  |  | 0 | Minimum NDRE value to keep a pixel in the (coarse) vegetated ROI |
+| sample |  |  |  | 20000 | Maximum number of ROI pixels used to search  |
+| endmembers_out |  |  |  | 42 | Optional path to write the extracted  |
+| camo_reference |  |  |  | 3 | Reference reflectance library (CSV:  |
+| backend |  |  |  | auto | Unmixing backend: auto uses an OpenCL GPU when one is present  |
 
 ## Source map
 
-- `i.hyper.vegcamopaint.py`: `_band_wavelengths_from_comments@195`, `_nearest_index@226`, `_check_region@231`, `_extract_endmembers@246`, `_flatness@291`, `_classify_endmembers@303`, `_spectral_angle@386`, `_load_reference_csv@399`, `_resample_reference@447`, `_resample_library@455`, `_rescale_reference@463`, `_default_reference_path@479`, `_unmix@507`, `_otsu_threshold@526`, `_compute_threshold@554`, `_extract_candidate_points@573`, `main@653`
-- `tests/i_hyper_vegcamopaint_test.py`: `vegcamo_session@23`, `_build_cube@30`, `test_creates_expected_outputs@56`, `test_endmembers_are_labeled_correctly@75`, `test_abundance_is_pure_within_each_block@108`, `test_candidate_points_are_created@132`, `test_manual_threshold_method@176`, `test_bootstrap_with_matching_custom_reference@198`, `test_unsupervised_flag_skips_bootstrap_columns@235`, `test_default_bootstrap_reference_is_found@254`, `test_camo_bootstrap_with_matching_custom_library@277`, `test_classify_endmembers_picks_optimal_pairing@314`, `test_default_threshold_method_is_zscore_and_runs@349`
+- `cube.c`: `cube_open@20`, `cube_close@72`, `parse_band_lines@86`, `read_hyper_json@114`, `cube_read_wavelengths@169`, `cube_nearest_band@229`, `cube_read_block@239`, `cube_read_band@265`
+- `detect.c`: `hist_kth@25`, `otsu_threshold@39`, `uf_find@120`, `uf_union@129`
+- `endmembers.c`: `jacobi_eigen@26`, `cmp_hull_pt@85`, `convex_hull@104`, `extract_endmembers@122`, `spectral_angle@200`, `spectral_flatness@218`, `trim@240`, `parse_double@252`, `split_csv@266`, `cmp_wl_row@288`, `reflib_load@297`, `reflib_resample@389`, `reflib_free@424`, `reflib_spectrum@439`
+- `main.c`: `now@26`, `define_file_option@94`, `check_overwrite@127`, `main@136`
+- `output.c`: `finish_outputs@79`, `default_reference_path@131`
+- `roi.c`: `splitmix64@23`, `rng_seed@32`, `rotl@38`, `rng_next@43`, `rng_below@59`, `partial_shuffle@72`
+- `tests/i_hyper_vegcamopaint_test.py`: `vegcamo_session@24`, `_build_cube@35`, `test_creates_expected_outputs@61`, `test_endmembers_are_labeled_correctly@80`, `test_abundance_is_pure_within_each_block@113`, `test_candidate_points_are_created@137`, `test_manual_threshold_method@182`, `test_bootstrap_with_matching_custom_reference@204`, `test_unsupervised_flag_skips_bootstrap_columns@241`, `test_default_bootstrap_reference_is_found@260`, `test_camo_bootstrap_with_matching_custom_library@283`, `test_default_threshold_method_is_zscore_and_runs@320`, `test_min_size_drops_small_clumps@343`, `_run_capture@371`, `test_both_libraries_pick_optimal_pairing@385`, `test_abundance_rows_follow_the_cube@422`, `test_opencl_backend_matches_cpu@444`, `test_default_reference_found_in_addon_base@480`, `test_composite_colours_encode_abundance@511`
+- `unmix.c`: `unmix_backend_name@64`, `unmix_block@69`, `unmix_end@92`
+- `unmix_opencl.c`: `unmix_cl_destroy@122`, `unmix_cl_block@236`, `unmix_cl_finish@257`, `unmix_cl_block@306`, `unmix_cl_finish@312`, `unmix_cl_destroy@318`
 
 ## Documentation found in the project
 
@@ -57,7 +49,7 @@ Processing steps:
 4.  **Endmember bootstrapping (default).** Rather than trusting the raw data-extracted paint/camo candidates from step 2 — each only as pure as the least-vegetated matching pixel that happens to exist in the scene — their spectra are replaced with known reference spectra (resampled onto the cube's own bands and rescaled to the image's own reflectance/DN level): a single reference for paint, and whichever material best matches in a small library of tarp/tent/shade-cover materials for camo. This is what makes small, heavily vegetation-diluted signals detectable at all; see [ENDMEMBER BOOTSTRAPPING](#endmember-bootstrapping).
 5.  **Unmixing.** Every ROI pixel is unmixed against the 3 endmembers with an approximate fully-constrained (non-negative, sum-to-one) linear least squares, giving 3 abundance fractions per pixel.
 6.  **Output.** Abundances are scaled to 0–255 and written as 3 single-band rasters, bundled into an imagery group (`i.group`), and combined into a single browsable palette-mode RGB preview (`r.composite -p`).
-7.  **Candidate points.** The paint and camo-net abundance rasters are each thresholded into candidate/background, clumped (`r.clump -d`) into contiguous candidate blobs, and reduced to one point per blob (its area centroid) — written as two separate point vectors, `<output>_paint_points` and `<output>_camo_points`, ready to hand off to a field team or another GIS workflow. Blobs smaller than `min_size` pixels are dropped as speckle. Each point carries `mean_abundance`, `max_abundance`, `n_cells` and `candidate_type` attribute columns.
+7.  **Candidate points.** The paint and camo-net abundance rasters are each thresholded into candidate/background, clumped (8-connected, as `r.clump -d`) into contiguous candidate blobs, and reduced to one point per blob (the blob cell nearest its centroid) — written as two separate point vectors, `<output>_paint_points` and `<output>_camo_points`, ready to hand off to a field team or another GIS workflow. Blobs smaller than `min_size` pixels are dropped as speckle. Each point carries `mean_abundance`, `max_abundance`, `n_cells` and `candidate_type` attribute columns.
 
 ## ENDMEMBER BOOTSTRAPPING
 
@@ -131,13 +123,28 @@ Two results fell out of this:
 
 ## NOTES
 
-- The input 3D raster must carry per-band wavelength comments in `r3.info` (e.g. `Band 17: 848 nm`), as written by [i.hyper.import](i.hyper.import.html); otherwise the module aborts.
+- Band wavelengths are read from the `hyper.json` metadata written by [i.hyper.import](i.hyper.import.html), falling back to per-band wavelength comments in `r3.info` (e.g. `Band 17: 848 nm`); if neither is present the module aborts.
 - The 2D/3D computational region must exactly match the input cube (`g.region raster_3d=<input>`); the module checks rows/cols/depths and aborts with a clear message instead of silently resampling.
 - The **paint vs. camouflage-net** assignment is, by default, based on spectral similarity to the paint and camo reference libraries (much more reliable than guessing); with `-u` it falls back to a spectral-flatness heuristic, not a physical classification. Always inspect `endmembers_out` (a CSV of the three spectra) if the result looks swapped.
 - The bundled default references are real but generic materials (an olive-drab fabric for paint; a 10-material tarp/tent/shade-cover library for camo), not measurements of any specific vehicle or net — see [ENDMEMBER BOOTSTRAPPING](#endmember-bootstrapping) for what they are, their limitations, and how to supply your own.
 - Pixels outside the ROI are null in all three abundance outputs, so keeping `ndre_threshold` low is important: it directly controls whether camouflaged targets ever reach the unmixing step.
 - `sample` bounds the number of pixels used for the (expensive) convex-hull endmember search; it does not limit unmixing, which always runs on every ROI pixel.
 - If no pixel passes a given threshold, the corresponding `*_points` vector is created empty (not skipped), so downstream scripts can rely on the output always existing.
+- Unless **-u** is given, the bundled reference spectra (or the files passed as **paint_reference** / **camo_reference**) must be found; the module aborts rather than silently falling back to unsupervised endmembers.
+- Candidate clumps are 8-connected; each candidate point is placed on the clump cell nearest the clump centroid, so it always falls inside the clump.
+
+### Implementation and performance
+
+The module is written in C. The cube is never held in memory: it is streamed twice through `Rast3d_get_block()` in blocks one tile deep (bands), which reads every tile exactly once.
+
+1.  The first pass builds the NDRE ROI, drops pixels with a null in any band, and gathers the random spectra sample for the endmember search.
+2.  Since abundances are a linear projection of each spectrum, the second pass accumulates that projection block by block, then clips, renormalizes and scales the result.
+
+Memory use is about one block plus three abundance layers (roughly 0.3 GB for a 244-band, 4.9 Mpixel EMIT scene), instead of the whole cube.
+
+The second pass runs on an OpenCL device when one is available (`backend=auto` uses a GPU if present; `backend=opencl` accepts any OpenCL device, including CPU implementations such as PoCL; `backend=cpu` forces OpenMP). Both paths produce the same abundances to within one 0–255 step.
+
+The same sources also build a standalone binary on [libras3d](https://github.com/yannchemin/libras3d) (`make RAS3D=1`), which reads GeoTIFF or HDF5 cubes directly, with band wavelengths from a `<cube>.wl.json` sidecar. That build writes the abundance layers as GeoTIFF and the candidate points as CSV, and makes no RGB composite or imagery group.
 
 ## OPTIONS
 
@@ -157,6 +164,7 @@ Two results fell out of this:
 - `paint_percentile` / `camo_percentile` — percentile kept as candidates, used when the corresponding method is `percentile` (default: 99).
 - `paint_zscore` / `camo_zscore` — standard deviations above the ROI mean, used when the corresponding method is `zscore` (default: 4).
 - `min_size` — minimum contiguous candidate-pixel count kept as a candidate point; smaller blobs are discarded as speckle (default: 3).
+- `backend` — `auto` (default), `opencl` or `cpu`: where the unmixing pass runs; see [Implementation and performance](#implementation-and-performance).
 
 ## EXAMPLES
 
@@ -301,8 +309,9 @@ Processing steps:
    (`r.composite -p`).
 7. **Candidate points.** The paint and camo-net abundance rasters are
    each thresholded into candidate/background, clumped
-   (`r.clump -d`) into contiguous candidate blobs, and reduced to one
-   point per blob (its area centroid) — written as two separate point
+   (8-connected, as `r.clump -d`) into contiguous candidate blobs, and
+   reduced to one point per blob (the blob cell nearest its centroid)
+   — written as two separate point
    vectors, `<output>_paint_points` and `<output>_camo_points`, ready
    to hand off to a field team or another GIS workflow. Blobs smaller
    than `min_size` pixels are dropped as speckle. Each point carries
@@ -552,9 +561,10 @@ given image.
 
 ## NOTES
 
-- The input 3D raster must carry per-band wavelength comments in
-  `r3.info` (e.g. `Band 17: 848 nm`), as written by
-  [i.hyper.import](i.hyper.import.html); otherwise the module aborts.
+- Band wavelengths are read from the `hyper.json` metadata written by
+  [i.hyper.import](i.hyper.import.html), falling back to per-band
+  wavelength comments in `r3.info` (e.g. `Band 17: 848 nm`); if
+  neither is present the module aborts.
 - The 2D/3D computational region must exactly match the input cube
   (`g.region raster_3d=<input>`); the module checks rows/cols/depths
   and aborts with a clear message instead of silently resampling.
@@ -578,6 +588,43 @@ given image.
 - If no pixel passes a given threshold, the corresponding
   `*_points` vector is created empty (not skipped), so downstream
   scripts can rely on the output always existing.
+- Unless `-u` is given, the bundled reference spectra (or the files
+  passed as `paint_reference` / `camo_reference`) must be found; the
+  module aborts rather than silently falling back to unsupervised
+  endmembers.
+- Candidate clumps are 8-connected; each candidate point is placed on
+  the clump cell nearest the clump centroid, so it always falls inside
+  the clump.
+
+### Implementation and performance
+
+The module is written in C. The cube is never held in memory: it is
+streamed twice through `Rast3d_get_block()` in blocks one tile deep
+(bands), which reads every tile exactly once.
+
+1. The first pass builds the NDRE ROI, drops pixels with a null in any
+   band, and gathers the random spectra sample for the endmember
+   search.
+2. Since abundances are a linear projection of each spectrum, the
+   second pass accumulates that projection block by block, then clips,
+   renormalizes and scales the result.
+
+Memory use is about one block plus three abundance layers (roughly
+0.3 GB for a 244-band, 4.9 Mpixel EMIT scene), instead of the whole
+cube.
+
+The second pass runs on an OpenCL device when one is available
+(`backend=auto` uses a GPU if present; `backend=opencl` accepts any
+OpenCL device, including CPU implementations such as PoCL;
+`backend=cpu` forces OpenMP). Both paths produce the same abundances to
+within one 0-255 step.
+
+The same sources also build a standalone binary on
+[libras3d](https://github.com/yannchemin/libras3d)
+(`make RAS3D=1`), which reads GeoTIFF or HDF5 cubes directly, with band
+wavelengths from a `<cube>.wl.json` sidecar. That build writes the
+abundance layers as GeoTIFF and the candidate points as CSV, and makes
+no RGB composite or imagery group.
 
 ## OPTIONS
 
@@ -622,6 +669,9 @@ given image.
 - `min_size` — minimum contiguous candidate-pixel count kept as a
   candidate point; smaller blobs are discarded as speckle
   (default: 3).
+- `backend` — `auto` (default), `opencl` or `cpu`: where the
+  unmixing pass runs; see
+  [Implementation and performance](#implementation-and-performance).
 
 ## EXAMPLES
 
