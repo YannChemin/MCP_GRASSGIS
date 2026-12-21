@@ -71,6 +71,8 @@ MCP_GRASSGIS/
 ├── scripts/                corpus generators (run offline, at build time)
 │   ├── build_manuals.sh      $GISBASE/docs/html -> corpus/manuals (pandoc, parallel)
 │   ├── build_modules.py      --interface-description of every executable -> data/modules.json
+│   ├── build_cartography.py  the map-style report -> corpus/cartography + data/cartography.json
+│   ├── check_render_runtime.sh  runs every render script in a GRASS session and measures plates
 │   ├── dump_python_api.py    grass.* introspection -> data/api_python.json
 │   ├── index_c_api.py        include/grass/*.h + ~/dev/grass -> data/api_c.json
 │   └── harvest_addons.py     ~/dev + grass-addons* + addon dirs -> data/addons.json
@@ -117,8 +119,13 @@ MCP_GRASSGIS/
 .venv/bin/grassgis env             # what is installed, corpus provenance
 .venv/bin/pytest tests/            # or: python3 tests/grassgis_test.py
 .venv/bin/grassgis build all       # regenerate corpus after a GRASS upgrade
+grass --tmp-project XY --exec bash scripts/check_render_runtime.sh   # ~10 min, needs GRASS
 .venv/bin/grassgis-mcp             # run the MCP server on stdio (debug)
 ```
+
+`tests/` never needs a GRASS session; `scripts/check_render_runtime.sh` does, and is the only
+check that measures a rendered plate (a static option check cannot see that a plate lost every
+layer but its last).
 
 ## 6. Development history
 

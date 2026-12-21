@@ -555,6 +555,17 @@ PX_PREAMBLE_TPL = """
 # (the page comes out at px * 72 / resolution points: 400 px at 96 -> 300 x 300 pts, and
 # 1754x1240 px at 150 -> 842 x 595.2 pts, i.e. A4 landscape).
 #
+# --- attribute columns this file reads (added by scripts/build_cartography.py) ---------------
+#   columns: {cols}
+# A column missing from where= makes every class call match nothing (an empty plate, rc 0); a
+# column missing from attribute_column= is a hard error, once per labelled call:
+#   ERROR: Unable to open select cursor: 'select name from <spec> where cat = N'   (rc 1)
+# A quick specimen: v.mkgrid grid=25,25 type=area, then
+#   v.db.addcolumn map=spec columns="cls varchar(60)" and, if the style labels features,
+#   v.db.addcolumn map=spec columns="name varchar(60)"; a point specimen (v.random, then
+#   v.db.addtable BEFORE v.db.addcolumn - v.random writes no table) is what makes the icon=
+#   calls draw anything.
+#
 # --- paper units -> device pixels (added by scripts/build_cartography.py) --------------------
 # This GRASS's d.vect takes width=, label_size= and d.legend fontsize= as *device* units: width
 # and label_size are TYPE_INTEGER pixels and the cairo driver clamps the line width to >=1 px,
@@ -646,6 +657,24 @@ RENDER_CLAIM_FIXES = (
     ),
 )
 SYMBOL_DIR_RE = re.compile(r"(?<![\w-])(?:icon|icon_area|icon_line)=([a-z][\w-]*)/")
+# Columns the generated scripts read from the specimen's attribute table.
+WHERE_COL_RE = re.compile(r'where="(\w+) *=')
+ATTR_COL_RE = re.compile(r"attribute_column=(\w+)")
+
+
+def needed_columns(text: str) -> str:
+    """Name the attribute columns a generated render script reads from ``$SPEC``.
+
+    ``where=`` filters and ``attribute_column=`` labels are the only two places a style
+    reaches into the specimen's table; a filter column that is missing makes every class call
+    match nothing, while a missing label column is a hard ``d.vect`` error.
+    """
+    filtered = sorted(set(WHERE_COL_RE.findall(text)) - {"cat"})
+    labelled = sorted(set(ATTR_COL_RE.findall(text)) - set(filtered) - {"cat"})
+    parts = [f"{c} (filtered by where=)" for c in filtered] + [f"{c} (labelled by attribute_column=)" for c in labelled]
+    return ", ".join(parts) or "cat only"
+
+
 SYMBOL_LINK_TPL = """
 # --- glyph directories this build can actually see -------------------------------------------
 # d.vect builds the value list for icon= (and icon_area=/icon_line=) by scanning $GISBASE/etc/symbol
@@ -749,7 +778,11 @@ def grassify_render(path: Path, class_names: dict[str, str] | None = None) -> di
     notes = []
     if counts["units_converted"] or counts["layer_calls"]:
         if "px_pt()" not in text:  # idempotent: a converted script already has the helpers
-            preamble = PX_PREAMBLE_TPL.format(dpi=DEFAULT_DPI, layers=layer_stats.get("decl", ""))
+            preamble = PX_PREAMBLE_TPL.format(
+                dpi=DEFAULT_DPI,
+                layers=layer_stats.get("decl", ""),
+                cols=needed_columns(text),
+            )
             anchor = "set -euo pipefail\n"
             text = text.replace(anchor, anchor + preamble, 1) if anchor in text else text + "\n" + preamble
         if counts["units_converted"]:

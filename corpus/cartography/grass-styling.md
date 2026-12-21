@@ -149,22 +149,48 @@ the row `d.vect` appends, and `0` aborts the call.
 
 ## Reproducing a shipped plate
 
+The scripts read one vector map (`$SPEC`, default name `specimen`) and nothing else. What it
+needs in its table is printed in each script's header; in short, `cls` for every style and
+`name` for the four that label features (`ca_nts50`, `fr_ign25`, `ppr_hazard`, `us_usgs_tm`):
+
 ```bash
 grass --tmp-project XY --exec bash -c '
-  export GRASS_RENDER_IMMEDIATE=png GRASS_RENDER_WIDTH=900 GRASS_RENDER_HEIGHT=700 DPI=150
-  export GRASS_RENDER_FILE_READ=TRUE     # without this only the LAST d.* call is in the file
-  v.mkgrid --overwrite map=spec grid=3,3 type=area
-  v.db.addcolumn map=spec columns="cls varchar(60)"
-  v.db.update map=spec column=cls value="hydro.area" where="cat=1"
-  export SPEC=spec GRASS_RENDER_FILE=/tmp/plate.png
+  export GRASS_RENDER_IMMEDIATE=cairo GRASS_RENDER_FILE=/tmp/plate.png \
+         GRASS_RENDER_WIDTH=900 GRASS_RENDER_HEIGHT=900 GRASS_RENDER_FILE_READ=TRUE
+  export SPEC=spec DPI=150
+  v.mkgrid --overwrite map=spec grid=25,25 type=area
+  v.db.addcolumn map=spec columns="cls varchar(60), name varchar(60)"
+  v.db.update map=spec column=cls value="hydro.area"       where="cat%4=0"
+  v.db.update map=spec column=cls value="area.forest"      where="cat%4=1"
+  v.db.update map=spec column=cls value="boundary.commune" where="cat%4=2"
+  v.db.update map=spec column=cls value="pub.beacon"       where="cat%4=3"
+  v.db.update map=spec column=name value="spec feature"
   bash corpus/cartography/assets/render/render_ign_classique.sh'
 ```
 
-Set `GRASS_RENDER_FILE` **per call** (a named `layer=` or a session with no monitor aborts
-early in `--tmp-project`), and never export `GRASS_LEGEND_FILE` (see
-`cartography/legends-layout`). `GRASS_RENDER_FILE_READ=TRUE` is not optional: measured on the
-same script with a 147-class specimen, 18 810 ink px without it and 634 014 with it, both
-runs silent (`cartography/output-composition`).
+That four-class smoke test is verified: rc 0, no stderr, `plate.png` 40 525 B, 674 678 ink px,
+276 colours. Feeding it every code of the style (the loop in `scripts/check_render_runtime.sh`)
+gives 46 426 B, 624 427 ink px, 556 colours.
+
+* without `GRASS_RENDER_FILE_READ=TRUE` the run is **silent and wrong**: `render_ign_classique.sh`
+  on a 149-class specimen gives 32 295 B / 18 810 ink px / 260 colours instead of
+  46 426 B / 624 427 ink px / 556 colours, rc 0 and no stderr either way
+  (`cartography/output-composition`);
+* an **areas-only specimen leaves every `icon=` call drawing nothing** — no error, just empty.
+  Add a point specimen for that: `v.random n=500 out=spec_pt`, then `v.db.addtable` **before**
+  `v.db.addcolumn` (`v.random` writes no attribute table, so an `addcolumn`+`UPDATE` alone
+  leaves `cls` empty and the filters match nothing). The same style sheet on points gives
+  93 734 B / 42 485 ink px / 1 424 colours - glyph anti-aliasing is what makes the colour count
+  jump;
+* a missing `name` column is a **hard error**, not a skip: `ERROR: Unable to open select
+  cursor: 'select name from spec where cat = 147'`, rc 1, once per labelled call, after the
+  symbols were already drawn.
+
+`scripts/check_render_runtime.sh` does all of this over the eleven sheets and prints the table
+(`grass --tmp-project XY --exec bash scripts/check_render_runtime.sh`, ~10 min). Set
+`GRASS_RENDER_FILE` **per call** if you script it by hand (a named `layer=` or a session with no
+monitor aborts early in `--tmp-project`), and never export `GRASS_LEGEND_FILE` (see
+`cartography/legends-layout`).
 
 ## Check it yourself
 

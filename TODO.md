@@ -180,6 +180,15 @@ addons, so `~/dev/Planetary` (68 module Makefiles with `PGM`) and
 
 ## 6. User side
 
+- [ ] **`~/dev/r.composite` shadows core `r.composite` and breaks `r.blend -c`.**
+  `/usr/local/grass86/bin/r.composite` is that addon, and its default now writes
+  `out.r/.g/.b` instead of one true-colour map, while `r.blend.py:112-134` asks for a
+  single `output=` and then stamps it: `ERROR: Raster map <blc> not found in current
+  mapset` + `CalledModuleError`, rc 1, with `blc.r/.g/.b` left behind (`r.blend` without
+  `-c` is fine, and `-p` still gives one palette map). The addon's own README lists
+  `r.blend` under "See also" with no compatibility note. Either add that note or keep
+  the addon under another name (`r.composite.rgb`); this corpus documents the trap in
+  `cartography/output-composition` and `cartography/legends-layout`.
 - [x] Committed and pushed (`693a143 update`, `origin/main` in sync, working
   tree clean; 3 567 tracked files).
 - [ ] Restart OpenCode, Mistral Vibe and Claude Code: the running MCP servers

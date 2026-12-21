@@ -62,6 +62,17 @@ set -euo pipefail
 # (the page comes out at px * 72 / resolution points: 400 px at 96 -> 300 x 300 pts, and
 # 1754x1240 px at 150 -> 842 x 595.2 pts, i.e. A4 landscape).
 #
+# --- attribute columns this file reads (added by scripts/build_cartography.py) ---------------
+#   columns: cls (filtered by where=), name (labelled by attribute_column=)
+# A column missing from where= makes every class call match nothing (an empty plate, rc 0); a
+# column missing from attribute_column= is a hard error, once per labelled call:
+#   ERROR: Unable to open select cursor: 'select name from <spec> where cat = N'   (rc 1)
+# A quick specimen: v.mkgrid grid=25,25 type=area, then
+#   v.db.addcolumn map=spec columns="cls varchar(60)" and, if the style labels features,
+#   v.db.addcolumn map=spec columns="name varchar(60)"; a point specimen (v.random, then
+#   v.db.addtable BEFORE v.db.addcolumn - v.random writes no table) is what makes the icon=
+#   calls draw anything.
+#
 # --- paper units -> device pixels (added by scripts/build_cartography.py) --------------------
 # This GRASS's d.vect takes width=, label_size= and d.legend fontsize= as *device* units: width
 # and label_size are TYPE_INTEGER pixels and the cairo driver clamps the line width to >=1 px,
