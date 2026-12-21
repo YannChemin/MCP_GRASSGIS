@@ -151,11 +151,15 @@ addons, so `~/dev/Planetary` (68 module Makefiles with `PGM`) and
 
 ## 6. User side
 
-- [ ] Commit and push what is staged (`git commit -m update && git push`).
+- [x] Committed and pushed (`693a143 update`, `origin/main` in sync, working
+  tree clean; 3 567 tracked files).
 - [ ] Restart OpenCode, Mistral Vibe and Claude Code: the running MCP servers
     still hold the pre-fix `corpus.py` and the pre-`mapstyle` tool list, so
     dotted-name search, the recovered addon pages and `grass_mapstyle` stay
-    invisible to them until they respawn.
+    invisible to them until they respawn. All three spawn
+    `/home/yann/dev/MCP_GRASSGIS/.venv/bin/grassgis-mcp` from an editable
+    install (OpenCode `opencode.json`, Vibe `~/.vibe/config.toml`, Claude Code
+    user scope), so a plain restart picks up the new code - no reinstall.
 - [x] `~/dev/update.sh` ends with `grassgis build all`, reachable through the
     `~/.local/bin/grassgis` symlink - and since section 1 landed, that rebuild
     refreshes `corpus/cartography/` too (it skips quietly on a machine without
