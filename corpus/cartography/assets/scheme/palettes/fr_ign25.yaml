@@ -1,0 +1,234 @@
+# =====================================================================
+# La carte de France au 1:25 000: six encres, un millier de signes
+# =====================================================================
+# The printed SCAN 25 is a separation proof, not a colour list. The 2010
+# specification of the IGN 1:25 000 sheet (FR-IGN-0001) prescribes the sign,
+# the ink family and the screen percentage of every feature, because the sheet
+# is printed from a fixed number of plates; the numeric values of the plates
+# belong to the printing contract, not to the specification. What we can
+# measure is the family structure, and the family anchors we use are the inks
+# the same agency publishes today in its own machine-readable style
+# (FR-IGN-0004), collapsed onto the six paper separations. So every ink below
+# is `measured` as to its value and `reconstructed` as to its grouping, and the
+# grouping is the point of the palette: it shows what a paper standard buys
+# with its six plates, and what the digital style spends its 95 inks on.
+#
+# `tint` entries are screen percentages of the same plate: one ink, two tones.
+# The 2010 specification states the screen, the software reproduces it.
+
+meta:
+  id: fr_ign25
+  title: "Carte IGN 1:25 000 Type 2010 — séparation en six encres"
+  standard: FR-IGN-0001
+  origin: "reconstructed: six ink families of the printed sheet, anchored on the inks measured in FR-IGN-0004"
+  provenance: >
+    The 1:25 000 specification of IGN (edition 2010) assigns each sign to one
+    of six printing inks and prescribes screen percentages rather than colours.
+    The families below are taken from that document; the hex values are the
+    measured inks of the agency's own current digital style, one per family,
+    so the plate differs from the digital product only in the number of
+    inks allowed. Converting a family to a hue is an interpretation and is
+    marked as such; no published IGN colour value is contradicted here.
+  source: "research/A-france.md [FR-IGN-0001], [FR-IGN-0004]"
+  ink_model: "six separations, each with one full-strength value and one screen tint"
+  paper: "#FFFEF9"          # the off-white of the sheet: the paper is a 7th colour
+  max_inks: 6
+
+inks:
+  blanc:       {hex: "#FFFFFF", role: "l'encre du papier: chaussées non revêtues, sérigraphies", origin: paper}
+  noir:        {hex: "#141414", role: "construction, réseau, texte, limites de propriété", origin: reconstructed, cmyk: [0, 0, 0, 100]}
+  noir_tint:   {hex: "#8C8C8C", role: "screen 40 % de noir: zone bâtie non urbaine, ombres", origin: reconstructed, cmyk: [0, 0, 0, 45]}
+  bleu:        {hex: "#3F86BE", role: "hydrographie linéaire, toponymie hydrographique", origin: "measured (FR-IGN-0004 #447FB3)", cmyk: [70, 35, 0, 5]}
+  bleu_tint:   {hex: "#AAD5E9", role: "plaine d'eau: lacs, cours d'eau larges, zones inondables", origin: "measured (FR-IGN-0004)", cmyk: [35, 8, 0, 0]}
+  vert:        {hex: "#287B00", role: "végétation: toponymie forestière, limites de bois", origin: "measured (FR-IGN-0004)", cmyk: [75, 0, 100, 20]}
+  vert_tint:   {hex: "#DFE8D5", role: "tint du boisement, parcs, prés", origin: "measured (FR-IGN-0004)", cmyk: [15, 0, 25, 0]}
+  brun:        {hex: "#8A6B3F", role: "oronymie, points cotés, roc, sable, éboulis", origin: "reconstructed from FR-IGN-0004 oro inks", cmyk: [45, 55, 90, 15]}
+  brun_tint:   {hex: "#D9C8A9", role: "courbes de niveau, hipsométrie", origin: "measured (FR-IGN-0004)", cmyk: [20, 25, 45, 0]}
+  rouge:       {hex: "#DE460E", role: "routes principales, ouvrages, signes à l'encre rouge", origin: "measured (FR-IGN-0004)", cmyk: [0, 80, 95, 0]}
+  rouge_tint:  {hex: "#F3C66D", role: "routes secondaires, aire urbaine", origin: "measured (FR-IGN-0004)", cmyk: [0, 25, 65, 0]}
+  violet:      {hex: "#7E77B8", role: "limites administratives, zones protégées", origin: "measured (FR-IGN-0004, published at 50 % alpha)", cmyk: [65, 70, 0, 0]}
+  rose:        {hex: "#FFC2CB", role: "tint du bâti aggloméré, réserves", origin: "measured (FR-IGN-0004)", cmyk: [0, 30, 15, 0]}
+
+# Colour by themed block: how the specification itself is organised.
+by_group:
+  transport_road:    {ink: noir, casing: {ink: blanc, width_pt: 0.6}}
+  transport_rail:    {ink: noir}
+  hydrography:       {ink: bleu, fill: bleu_tint}
+  energy:            {ink: noir}
+  boundaries:        {ink: violet}
+  settlement:        {ink: noir, fill: rose}
+  vegetation:        {ink: vert, fill: vert_tint}
+  relief:            {ink: brun, fill: brun_tint}
+  services:          {ink: noir}
+  marks:             {ink: noir}
+  risk:              {ink: rouge, fill: bleu_tint}
+  toponymy:          {ink: noir}
+
+assign:
+  # --- the roads: the one family where the sheet uses three inks at once
+  road.motorway:     {ink: rouge, width_pt: 2.6, casing: {ink: noir, width_pt: 4.0}}
+  road.dual:         {ink: rouge, width_pt: 2.0, casing: {ink: noir, width_pt: 3.1}}
+  road.main:         {ink: rouge_tint, width_pt: 1.7, casing: {ink: noir, width_pt: 2.6}}
+  road.regional:     {ink: rouge_tint, width_pt: 1.3, casing: {ink: noir, width_pt: 2.0}}
+  road.local:        {ink: blanc, width_pt: 1.0, casing: {ink: noir, width_pt: 1.7}}
+  road.other:        {ink: blanc, width_pt: 0.7, casing: {ink: noir_tint, width_pt: 1.2}}
+  road.track:        {ink: noir_tint, width_pt: 0.7, dash: [3, 1.5]}
+  road.path:         {ink: noir, width_pt: 0.5, dash: [1, 1.5]}
+  road.cycle:        {ink: vert, width_pt: 1.0, dash: [4, 2]}
+  road.stairs:       {ink: noir, width_pt: 1.4, dash: [0.35, 1.1]}
+  line.fence:        {ink: noir, width_pt: 0.5, symbol_line: fence_tick}
+  line.wall:         {ink: noir, width_pt: 0.9, symbol_line: wall_tick}
+  line.hedge:        {ink: vert, width_pt: 0.7, dash: [2, 1]}
+  line.layon:        {ink: vert, width_pt: 0.5, dash: [4, 2]}
+  rail.double:       {ink: noir, width_pt: 1.3, symbol_line: rail_tie}
+  rail.narrow:       {ink: noir, width_pt: 0.8, symbol_line: rail_tie}
+  rail.disused:      {ink: noir_tint, width_pt: 0.9, dash: [3, 2]}
+  cable.car:         {ink: noir, width_pt: 0.8, symbol_line: cable_support}
+  route.ferry:       {ink: bleu, width_pt: 0.8, dash: [6, 3]}
+  line.power:        {ink: noir, width_pt: 0.6, dash: [8, 3], symbol_line: pylon}
+  line.pipeline:     {ink: noir, width_pt: 0.8, dash: [10, 2, 2, 2]}
+  # --- water
+  stream.river:      {ink: bleu, width_pt: 1.0}
+  stream.canal:      {ink: bleu, width_pt: 1.2, casing: {ink: bleu_tint, width_pt: 2.2}}
+  hydro.area:        {fill: bleu_tint, outline: {ink: bleu, width_pt: 0.4}}
+  cover.marsh:       {fill: bleu_tint, outline: {ink: bleu, width_pt: 0.3}, pattern: marsh}
+  cover.tidal:       {fill: bleu_tint, pattern: tidal, outline: {ink: bleu, width_pt: 0.3}}
+  cover.wet:         {fill: bleu_tint, pattern: marsh}
+  # --- limits: one ink, five dash patterns (the paper answer to colour overload)
+  boundary.state:    {ink: violet, width_pt: 1.6, dash: [7, 2, 1.5, 2]}
+  boundary.region:   {ink: violet, width_pt: 1.4, dash: [11, 3, 1.5, 3]}
+  boundary.department: {ink: violet, width_pt: 1.1, dash: [8, 3]}
+  boundary.arrondissement: {ink: violet, width_pt: 0.9, dash: [5, 3]}
+  boundary.canton:   {ink: violet, width_pt: 0.8, dash: [4, 2.5]}
+  boundary.commune:  {ink: violet, width_pt: 0.8, dash: [3, 2]}
+  parcellaire.parcel: {ink: violet, width_pt: 0.35}
+  parcellaire.section: {ink: vert, width_pt: 1.2}
+  area.forest:       {ink: vert, width_pt: 1.2, dash: [4, 2, 1, 2]}
+  area.park:         {ink: vert, width_pt: 1.5}
+  area.reserve:      {ink: rose, width_pt: 1.5, dash: [2, 2]}
+  area.regulated:    {ink: rouge, width_pt: 1.2, dash: [6, 3]}
+  area.military:     {fill: rose, outline: {ink: rouge, width_pt: 1.0, dash: [5, 3]}, hatch: diagonal}
+  area.firing:       {fill: rose, outline: {ink: rouge, width_pt: 1.0, dash: [5, 3]}, hatch: cross}
+  # --- settlement
+  place.city:        {fill: rose}
+  place.town:        {fill: rose}
+  place.village:     {fill: rose}
+  place.hamlet:      {fill: rose}
+  admin.area.industrial: {fill: rose, outline: {ink: noir_tint, width_pt: 0.4}}
+  admin.area.commercial: {fill: rose, outline: {ink: noir_tint, width_pt: 0.4}}
+  admin.area.residential: {fill: rose, outline: {ink: noir_tint, width_pt: 0.4}}
+  admin.area.sports: {fill: vert_tint, outline: {ink: vert, width_pt: 0.5}}
+  admin.area.cemetery: {fill: noir_tint, outline: {ink: noir, width_pt: 0.5}, pattern: cemetery}
+  admin.area.park:   {fill: vert_tint}
+  structure.building: {fill: noir, outline: {ink: noir, width_pt: 0.3}}
+  structure.greenhouse: {fill: blanc, outline: {ink: vert, width_pt: 0.4}}
+  structure.ruins:   {fill: noir, outline: {ink: noir, width_pt: 0.5}, pattern: ruin}
+  # --- vegetation: a tint, then a symbol on top, then the species name
+  cover.wood.broadleaf: {fill: vert_tint, outline: {ink: vert, width_pt: 0.4}, symbol_area: tree_broadleaf}
+  cover.wood.conifer: {fill: vert_tint, outline: {ink: vert, width_pt: 0.4}, symbol_area: tree_conifer}
+  cover.wood.mixed:  {fill: vert_tint, outline: {ink: vert, width_pt: 0.4}, symbol_area: tree_mixed}
+  cover.wood.open:   {fill: vert_tint, outline: {ink: vert, width_pt: 0.4}}
+  cover.heath:       {fill: vert_tint, pattern: heath}
+  cover.vine:        {fill: brun_tint, outline: {ink: brun, width_pt: 0.4}, symbol_area: vine}
+  cover.orchard:     {fill: vert_tint, outline: {ink: vert, width_pt: 0.4}, symbol_area: orchard}
+  cover.grass:       {fill: vert_tint, symbol_area: grass_tuft}
+  cover.crop:        {fill: blanc, outline: {ink: brun, width_pt: 0.3}}
+  cover.sand:        {fill: brun_tint, pattern: sand}
+  cover.scree:       {fill: brun_tint, pattern: scree}
+  cover.rock:        {fill: brun_tint, pattern: rock}
+  cover.glacier:     {fill: blanc, outline: {ink: bleu, width_pt: 0.4}, pattern: crevasse}
+  cover.tree.remarkable: {ink: vert, glyph: tree}
+  # --- relief: the brown plate, with the contour hierarchy in weight
+  relief.contour:    {ink: brun_tint, width_pt: 0.8}
+  relief.contour.normal: {ink: brun_tint, width_pt: 0.4}
+  relief.contour.intermediate: {ink: brun_tint, width_pt: 0.3, dash: [3, 1.5]}
+  relief.contour.depression: {ink: brun_tint, width_pt: 0.5}
+  relief.crag:       {ink: brun, width_pt: 1.1, symbol_line: crag}
+  relief.cliff:      {ink: brun, width_pt: 1.0, symbol_line: crag}
+  relief.embankment: {ink: brun, width_pt: 0.8, symbol_line: talus}
+  relief.cut:        {ink: brun, width_pt: 0.8, symbol_line: talus_down}
+  relief.retaining:  {ink: noir, width_pt: 1.0, symbol_line: retaining}
+  relief.block:      {ink: brun, glyph: boulder}
+  relief.hole:       {ink: brun, glyph: sinkhole}
+  relief.sandpit:    {fill: brun_tint, outline: {ink: brun, width_pt: 0.5}, pattern: scree}
+  relief.crevasse:   {ink: bleu, width_pt: 0.5}
+  relief.spot:       {ink: brun, glyph: spot_height}
+  pub.mark.geodetic: {ink: brun, glyph: triangulation}
+  # --- structures and services
+  structure.bridge:  {ink: noir, glyph: bridge}
+  structure.tunnel:  {ink: noir}
+  structure.ford:    {ink: bleu, glyph: ford}
+  structure.lock:    {ink: bleu, glyph: lock}
+  structure.toll:    {ink: rouge, glyph: toll}
+  structure.barrier: {ink: noir, glyph: barrier}
+  structure.levelcross: {ink: noir, glyph: levelcross}
+  structure.pier:    {ink: noir, glyph: pier}
+  structure.pylone:  {ink: noir, glyph: pylon}
+  structure.dam:     {ink: bleu, glyph: dam}
+  structure.weir:    {ink: bleu, glyph: dam}
+  pub.aerodrome:     {ink: violet, glyph: aerodrome}
+  admin.area.airport: {fill: rose, outline: {ink: violet, width_pt: 0.5}}
+  pub.church:        {ink: noir, glyph: church}
+  pub.chapel:        {ink: noir, glyph: chapel}
+  pub.moslem:        {ink: noir, glyph: mosque}
+  pub.jewish:        {ink: noir, glyph: synagogue}
+  pub.cemetery:      {ink: noir, glyph: cemetery}
+  pub.townhall:      {ink: noir, glyph: townhall}
+  pub.school:        {ink: noir, glyph: school}
+  pub.hospital:      {ink: rouge, glyph: hospital}
+  pub.pharmacy:      {ink: vert, glyph: pharmacy}
+  pub.doctor:        {ink: rouge, glyph: doctor}
+  pub.police:        {ink: noir, glyph: police}
+  pub.post:          {ink: noir, glyph: post}
+  pub.fuel:          {ink: rouge, glyph: fuel}
+  pub.parking:       {ink: violet, glyph: parking}
+  pub.station:       {ink: noir, glyph: station}
+  pub.cablecar:      {ink: noir, glyph: cablecar}
+  pub.industry:      {ink: noir, glyph: industry}
+  pub.silo:          {ink: noir, glyph: silo}
+  pub.mast:          {ink: noir, glyph: mast}
+  pub.windturbine:   {ink: noir, glyph: windturbine}
+  pub.windmill:      {ink: noir, glyph: windmill}
+  pub.tower:         {ink: noir, glyph: tower}
+  pub.fort:          {ink: noir, glyph: castle}
+  pub.blockhouse:    {ink: noir, glyph: bunker}
+  pub.ruins:         {ink: noir, glyph: ruins}
+  pub.archaeologic:  {ink: noir, glyph: monument}
+  pub.menhir:        {ink: noir, glyph: menhir}
+  pub.information:   {ink: rouge, glyph: information}
+  pub.viewpoint:     {ink: brun, glyph: viewpoint}
+  pub.picnic:        {ink: vert, glyph: picnic}
+  pub.camping:       {ink: vert, glyph: camping}
+  pub.hostel:        {ink: rouge, glyph: hostel}
+  pub.hut:           {ink: noir, glyph: hut}
+  pub.shelter:       {ink: noir, glyph: shelter}
+  pub.sports:        {ink: vert, glyph: sports}
+  pub.pool:          {ink: bleu, glyph: pool}
+  pub.golf:          {ink: vert, glyph: golf}
+  pub.hiking:        {ink: rouge, glyph: hiking}
+  pub.climbing:      {ink: brun, glyph: climbing}
+  pub.layby:         {ink: vert, glyph: picnic}
+  pub.lighthouse:    {ink: noir, glyph: lighthouse}
+  pub.beacon:        {ink: rouge, glyph: beacon}
+  pub.light:         {ink: rouge, glyph: light}
+  # --- risk: the sheet has no hazard plate; see FR-ENV-0001
+  hazard.flood:      {fill: bleu_tint, opacity: 0.55}
+  ppr.zone:          {fill: rose, outline: {ink: rouge, width_pt: 0.8}, opacity: 0.75}
+  hazard.clay:       {fill: rouge_tint, opacity: 0.6}
+  hazard.slide:      {fill: rouge_tint, outline: {ink: rouge, width_pt: 0.6}, opacity: 0.6, hatch: diagonal}
+  hazard.erosion:    {ink: rouge, width_pt: 0.9, dash: [2, 2]}
+  hazard.submersion: {fill: bleu_tint, opacity: 0.55}
+
+label_kinds:
+  city:       {family: serif, case: upper, ink: noir, size_pt: 10, halo: paper, provenance: "FR-IGN-0001: agglomération de plus de 100 000 habitants, capitales en grand"}
+  town:       {family: serif, case: upper, ink: noir, size_pt: 8, halo: paper, provenance: "FR-IGN-0001: chef-lieu d'arrondissement"}
+  village:    {family: serif, case: as-is, ink: noir, size_pt: 7, halo: paper, provenance: "FR-IGN-0001"}
+  hamlet:     {family: serif, case: as-is, ink: noir, size_pt: 6, halo: paper, provenance: "FR-IGN-0001: hameaux, de 200 à 100 000 habitants selon le niveau"}
+  locality:   {family: serif, case: as-is, ink: noir, size_pt: 6, italic: true, halo: paper, provenance: "FR-IGN-0001: lieux-dits non habités en italique"}
+  hydro:      {family: italic, case: as-is, ink: bleu, size_pt: 7, halo: paper, provenance: "FR-IGN-0001: l'encre dit l'élément, pas la légende"}
+  forest:     {family: italic, case: as-is, ink: vert, size_pt: 7, halo: paper, provenance: "FR-IGN-0001"}
+  vegetation: {family: italic, case: as-is, ink: vert, size_pt: 6, halo: paper, provenance: "FR-IGN-0001"}
+  oronym:     {family: serif, case: as-is, ink: brun, size_pt: 7, halo: paper, provenance: "FR-IGN-0001: sommets, cols, gorges"}
+  poi:        {family: sans, case: as-is, ink: noir, size_pt: 6, halo: paper, provenance: "FR-IGN-0001"}
+  area:       {family: italic, case: as-is, ink: violet, size_pt: 6, halo: paper, provenance: "FR-IGN-0001: zones protégées, parcs"}
+  route:      {family: sans, case: upper, ink: noir, size_pt: 6, halo: paper, provenance: "FR-IGN-0001: numéros de route dans un cartouche"}

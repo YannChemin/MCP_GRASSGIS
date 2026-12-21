@@ -1,0 +1,20 @@
+code cited in the scheme,defined in a dossier?,what the scheme uses it for
+CA-CHS-0001,yes,palette standard
+CA-NRCAN-0001,yes,"road.motorway, road.track, structure.bridge, structure.levelcross, rail.double, stream.river"
+EU-CLC-COLOURS,NO,"cover.marsh, admin.area.park, cover.wood.broadleaf, cover.wood.conifer, cover.wood.mixed, cover.heath"
+EU-COP-0001,yes,clc
+EU-DE-0001,yes,palette standard
+EU-DE-0002,yes,boundary.commune
+FR-CAD-0001,yes,"parcellaire.parcel, parcellaire.section"
+FR-ENV-0001,yes,"hazard.flood, ppr.zone, hazard.slide, hazard.erosion, hazard.submersion"
+FR-ENV-0002,yes,"hazard.clay, hazard.slide"
+FR-IGN-0001,yes,"road.motorway, road.dual, road.main, road.regional, road.local, road.other"
+FR-IGN-0002,yes,"road.cycle, pub.hiking"
+FR-IGN-0004,yes,"road.motorway, road.dual, road.main, road.regional, road.local, road.other"
+FR-IGN-0005,yes,pub.port
+FR-TOPONYM-0001,yes,label
+ICAO-ANNEX4,yes,"pub.aerodrome, relief.spot, cover.glacier, pub.radioalt"
+IHO-S4,yes,"structure.lock, route.ferry, structure.pier, cover.tidal, structure.weir, relief.cliff"
+US-NOAA-0001,yes,"cover.tidal, pub.lighthouse, pub.beacon"
+US-USGS-0002,yes,"road.motorway, structure.ford, line.wall, rail.double, stream.river, hydro.area"
+US-USGS-0008,yes,palette standard

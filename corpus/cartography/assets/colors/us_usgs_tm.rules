@@ -1,0 +1,20 @@
+# USGS topographic quadrangle, modèle à cinq séparations
+# standard US-USGS-0008  compiled 2026-12-20
+# r.color map=<dem> rules=<this file>
+# The classes of a topographic standard are not ordered; the ramp
+# below sorts them by ink, which is an ordering the standard does not
+# define. Use the class table, not this file, for vector styling.
+1 28:28:28
+2 46:125:191
+3 63:139:58
+4 124:95:163
+5 154:113:72
+6 168:203:228
+7 183:214:208
+8 196:80:74
+9 207:228:242
+10 220:232:213
+11 232:220:192
+12 234:244:250
+13 241:223:220
+14 255:255:255

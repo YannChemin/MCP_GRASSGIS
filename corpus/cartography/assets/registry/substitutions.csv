@@ -1,0 +1,431 @@
+palette,class,geometry,what the standard lacks,value used instead,how filled
+ca_nts50,pub.port,point,this standard prescribes nothing for the class; the themed block's ink was used,#FF0059,GROUP
+ca_nts50,pub.radioalt,point,this standard prescribes nothing for the class; the themed block's ink was used,#FF0059,GROUP
+ca_nts50,clc,area,this standard prescribes nothing for the class; the themed block's ink was used,#D1FFD9,GROUP
+ca_nts50,label,label,this standard prescribes nothing for the class; the themed block's ink was used,#000000,GROUP
+eu_clc,road.motorway,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,road.dual,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,road.main,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,road.regional,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,road.local,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,road.other,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,road.track,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,road.path,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,road.cycle,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,road.stairs,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,structure.bridge,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,structure.ford,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,structure.lock,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,structure.toll,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,structure.barrier,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,structure.levelcross,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,line.fence,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,line.wall,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,line.hedge,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,line.layon,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,rail.double,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,rail.narrow,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,rail.disused,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,cable.car,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,route.ferry,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,structure.pier,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,pub.aerodrome,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,admin.area.airport,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,stream.river,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,stream.canal,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,cover.tidal,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,relief.spot,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,line.power,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,line.pipeline,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,structure.pylone,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,structure.weir,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,boundary.state,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,boundary.department,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,boundary.region,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,boundary.arrondissement,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,boundary.canton,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,boundary.commune,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,parcellaire.parcel,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,parcellaire.section,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,area.forest,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,area.park,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,area.reserve,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,area.regulated,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,area.military,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,area.firing,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,admin.area.residential,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,admin.area.sports,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,admin.area.cemetery,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,structure.building,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,structure.greenhouse,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,structure.dam,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,relief.embankment,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,relief.cut,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,relief.retaining,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,structure.ruins,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,cover.tree.remarkable,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,relief.contour,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,relief.contour.normal,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,relief.contour.intermediate,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,relief.contour.depression,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,relief.crag,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,relief.cliff,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,relief.block,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,relief.hole,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,relief.sandpit,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,relief.crevasse,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,pub.mark.geodetic,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,pub.church,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,pub.chapel,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,pub.moslem,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,pub.jewish,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,pub.cemetery,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,pub.townhall,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,pub.school,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,pub.hospital,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,pub.pharmacy,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,pub.doctor,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,pub.police,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,pub.post,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,pub.fuel,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,pub.parking,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,pub.station,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,pub.cablecar,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,pub.industry,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,pub.silo,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,pub.mast,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,pub.windturbine,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,pub.windmill,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,pub.tower,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,pub.fort,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,pub.blockhouse,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,pub.ruins,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,pub.archaeologic,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,pub.menhir,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,pub.information,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,pub.viewpoint,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,pub.picnic,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,pub.camping,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,pub.hostel,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,pub.hut,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,pub.shelter,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,pub.sports,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,pub.pool,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,pub.golf,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,pub.hiking,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,pub.climbing,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,pub.port,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,pub.layby,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,pub.radioalt,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,pub.lighthouse,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,pub.beacon,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,pub.light,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,hazard.flood,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,ppr.zone,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,hazard.clay,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,hazard.slide,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,hazard.erosion,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,hazard.submersion,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+eu_clc,clc,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,road.cycle,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,structure.ford,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,structure.barrier,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,structure.levelcross,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,cable.car,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,route.ferry,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,structure.pier,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,admin.area.airport,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,structure.weir,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,parcellaire.parcel,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,parcellaire.section,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,area.forest,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,area.regulated,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,structure.greenhouse,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,structure.ruins,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,relief.block,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,relief.hole,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,relief.sandpit,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,relief.crevasse,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,pub.moslem,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,pub.jewish,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,pub.cemetery,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,pub.pharmacy,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,pub.doctor,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,pub.police,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,pub.post,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,pub.cablecar,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,pub.industry,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,pub.silo,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,pub.windmill,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,pub.blockhouse,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,pub.ruins,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,pub.archaeologic,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,pub.menhir,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,pub.information,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,pub.picnic,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,pub.hut,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,pub.shelter,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,pub.sports,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,pub.pool,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,pub.golf,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,pub.hiking,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,pub.climbing,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,pub.port,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,pub.layby,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,pub.radioalt,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,pub.light,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+atkis_sk25,clc,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+fr_ign25,pub.port,point,this standard prescribes nothing for the class; the themed block's ink was used,#141414,GROUP
+fr_ign25,pub.radioalt,point,this standard prescribes nothing for the class; the themed block's ink was used,#141414,GROUP
+fr_ign25,clc,area,this standard prescribes nothing for the class; the themed block's ink was used,#287B00,GROUP
+fr_ign25,label,label,this standard prescribes nothing for the class; the themed block's ink was used,#141414,GROUP
+ign_attenue,structure.levelcross,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_attenue,line.hedge,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_attenue,relief.crag,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_attenue,pub.cemetery,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_attenue,pub.pharmacy,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_attenue,pub.doctor,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_attenue,pub.police,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_attenue,pub.post,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_attenue,pub.fuel,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_attenue,pub.ruins,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_attenue,pub.menhir,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_attenue,pub.information,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_attenue,pub.viewpoint,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_attenue,pub.picnic,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_attenue,pub.hut,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_attenue,pub.shelter,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_attenue,pub.hiking,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_attenue,pub.radioalt,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_attenue,hazard.flood,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_attenue,ppr.zone,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_attenue,hazard.clay,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_attenue,hazard.slide,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_attenue,hazard.erosion,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_attenue,hazard.submersion,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_attenue,clc,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_classique,structure.levelcross,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_classique,line.hedge,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_classique,relief.crag,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_classique,pub.cemetery,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_classique,pub.pharmacy,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_classique,pub.doctor,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_classique,pub.police,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_classique,pub.post,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_classique,pub.fuel,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_classique,pub.ruins,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_classique,pub.menhir,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_classique,pub.information,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_classique,pub.viewpoint,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_classique,pub.picnic,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_classique,pub.hut,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_classique,pub.shelter,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_classique,pub.hiking,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_classique,pub.radioalt,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_classique,hazard.flood,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_classique,ppr.zone,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_classique,hazard.clay,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_classique,hazard.slide,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_classique,hazard.erosion,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_classique,hazard.submersion,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_classique,clc,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_gris,structure.levelcross,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_gris,line.hedge,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_gris,relief.crag,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_gris,pub.cemetery,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_gris,pub.pharmacy,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_gris,pub.doctor,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_gris,pub.police,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_gris,pub.post,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_gris,pub.fuel,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_gris,pub.ruins,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_gris,pub.menhir,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_gris,pub.information,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_gris,pub.viewpoint,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_gris,pub.picnic,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_gris,pub.hut,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_gris,pub.shelter,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_gris,pub.hiking,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_gris,pub.radioalt,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_gris,hazard.flood,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_gris,ppr.zone,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_gris,hazard.clay,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_gris,hazard.slide,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_gris,hazard.erosion,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_gris,hazard.submersion,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_gris,clc,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_planign,structure.levelcross,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_planign,line.hedge,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_planign,relief.crag,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_planign,pub.cemetery,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_planign,pub.pharmacy,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_planign,pub.doctor,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_planign,pub.police,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_planign,pub.post,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_planign,pub.fuel,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_planign,pub.ruins,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_planign,pub.menhir,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_planign,pub.information,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_planign,pub.viewpoint,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_planign,pub.picnic,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_planign,pub.hut,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_planign,pub.shelter,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_planign,pub.hiking,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_planign,pub.radioalt,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_planign,hazard.flood,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_planign,ppr.zone,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_planign,hazard.clay,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_planign,hazard.slide,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_planign,hazard.erosion,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_planign,hazard.submersion,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_planign,clc,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_transparent,structure.levelcross,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_transparent,line.hedge,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_transparent,relief.crag,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_transparent,pub.cemetery,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_transparent,pub.pharmacy,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_transparent,pub.doctor,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_transparent,pub.police,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_transparent,pub.post,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_transparent,pub.fuel,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_transparent,pub.ruins,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_transparent,pub.menhir,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_transparent,pub.information,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_transparent,pub.viewpoint,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_transparent,pub.picnic,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_transparent,pub.hut,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_transparent,pub.shelter,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_transparent,pub.hiking,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_transparent,pub.radioalt,point,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_transparent,hazard.flood,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_transparent,ppr.zone,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_transparent,hazard.clay,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_transparent,hazard.slide,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_transparent,hazard.erosion,line,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_transparent,hazard.submersion,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ign_transparent,clc,area,this standard prescribes nothing for the class; the palette fallback was used,#9E9E9E,FALL
+ppr_hazard,road.dual,line,this standard prescribes nothing for the class; the themed block's ink was used,#1A1A1A,GROUP
+ppr_hazard,road.other,line,this standard prescribes nothing for the class; the themed block's ink was used,#1A1A1A,GROUP
+ppr_hazard,road.track,line,this standard prescribes nothing for the class; the themed block's ink was used,#1A1A1A,GROUP
+ppr_hazard,road.path,line,this standard prescribes nothing for the class; the themed block's ink was used,#1A1A1A,GROUP
+ppr_hazard,road.cycle,line,this standard prescribes nothing for the class; the themed block's ink was used,#1A1A1A,GROUP
+ppr_hazard,road.stairs,line,this standard prescribes nothing for the class; the themed block's ink was used,#1A1A1A,GROUP
+ppr_hazard,structure.bridge,point,this standard prescribes nothing for the class; the themed block's ink was used,#1A1A1A,GROUP
+ppr_hazard,structure.tunnel,label,this standard prescribes nothing for the class; the themed block's ink was used,#1A1A1A,GROUP
+ppr_hazard,structure.ford,point,this standard prescribes nothing for the class; the themed block's ink was used,#1A1A1A,GROUP
+ppr_hazard,structure.lock,point,this standard prescribes nothing for the class; the themed block's ink was used,#1A1A1A,GROUP
+ppr_hazard,structure.toll,point,this standard prescribes nothing for the class; the themed block's ink was used,#1A1A1A,GROUP
+ppr_hazard,structure.barrier,point,this standard prescribes nothing for the class; the themed block's ink was used,#1A1A1A,GROUP
+ppr_hazard,structure.levelcross,point,this standard prescribes nothing for the class; the themed block's ink was used,#1A1A1A,GROUP
+ppr_hazard,line.fence,line,this standard prescribes nothing for the class; the themed block's ink was used,#1A1A1A,GROUP
+ppr_hazard,line.wall,line,this standard prescribes nothing for the class; the themed block's ink was used,#1A1A1A,GROUP
+ppr_hazard,line.hedge,line,this standard prescribes nothing for the class; the themed block's ink was used,#1A1A1A,GROUP
+ppr_hazard,line.layon,line,this standard prescribes nothing for the class; the themed block's ink was used,#1A1A1A,GROUP
+ppr_hazard,rail.double,line,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,rail.narrow,line,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,rail.disused,line,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,cable.car,line,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,route.ferry,line,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,structure.pier,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,pub.aerodrome,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,admin.area.airport,area,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,relief.spot,point,this standard prescribes nothing for the class; the themed block's ink was used,#4E8EC4,GROUP
+ppr_hazard,line.power,line,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,line.pipeline,line,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,structure.pylone,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,structure.weir,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,parcellaire.section,line,this standard prescribes nothing for the class; the themed block's ink was used,#1A1A1A,GROUP
+ppr_hazard,area.forest,line,this standard prescribes nothing for the class; the themed block's ink was used,#1A1A1A,GROUP
+ppr_hazard,area.park,line,this standard prescribes nothing for the class; the themed block's ink was used,#1A1A1A,GROUP
+ppr_hazard,area.reserve,line,this standard prescribes nothing for the class; the themed block's ink was used,#1A1A1A,GROUP
+ppr_hazard,area.regulated,line,this standard prescribes nothing for the class; the themed block's ink was used,#1A1A1A,GROUP
+ppr_hazard,area.military,area,this standard prescribes nothing for the class; the themed block's ink was used,#1A1A1A,GROUP
+ppr_hazard,area.firing,area,this standard prescribes nothing for the class; the themed block's ink was used,#1A1A1A,GROUP
+ppr_hazard,place.town,area,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,place.village,area,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,place.hamlet,area,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,admin.area.industrial,area,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,admin.area.commercial,area,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,admin.area.residential,area,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,admin.area.sports,area,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,admin.area.park,area,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,structure.greenhouse,area,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,structure.dam,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,relief.embankment,line,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,relief.cut,line,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,relief.retaining,line,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,structure.ruins,area,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,cover.wood.broadleaf,area,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,cover.wood.conifer,area,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,cover.wood.mixed,area,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,cover.wood.open,area,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,cover.heath,area,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,cover.vine,area,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,cover.orchard,area,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,cover.grass,area,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,cover.crop,area,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,cover.sand,area,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,cover.scree,area,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,cover.rock,area,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,cover.glacier,area,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,cover.tree.remarkable,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,relief.contour.intermediate,line,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,relief.contour.depression,line,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,relief.crag,line,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,relief.cliff,line,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,relief.block,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,relief.hole,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,relief.sandpit,area,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,relief.crevasse,line,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,pub.mark.geodetic,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,pub.church,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,pub.chapel,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,pub.moslem,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,pub.jewish,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,pub.cemetery,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,pub.townhall,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,pub.school,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,pub.hospital,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,pub.pharmacy,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,pub.doctor,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,pub.police,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,pub.post,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,pub.fuel,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,pub.parking,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,pub.station,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,pub.cablecar,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,pub.industry,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,pub.silo,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,pub.mast,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,pub.windturbine,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,pub.windmill,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,pub.tower,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,pub.fort,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,pub.blockhouse,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,pub.ruins,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,pub.archaeologic,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,pub.menhir,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,pub.information,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,pub.viewpoint,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,pub.picnic,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,pub.camping,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,pub.hostel,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,pub.hut,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,pub.shelter,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,pub.sports,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,pub.pool,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,pub.golf,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,pub.hiking,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,pub.climbing,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,pub.port,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,pub.layby,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,pub.radioalt,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,pub.lighthouse,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,pub.beacon,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,pub.light,point,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,clc,area,this standard prescribes nothing for the class; the themed block's ink was used,#A6A6A6,GROUP
+ppr_hazard,label,label,this standard prescribes nothing for the class; the themed block's ink was used,#1A1A1A,GROUP
+us_usgs_tm,pub.port,point,this standard prescribes nothing for the class; the themed block's ink was used,#1C1C1C,GROUP
+us_usgs_tm,pub.radioalt,point,this standard prescribes nothing for the class; the themed block's ink was used,#1C1C1C,GROUP
+us_usgs_tm,clc,area,this standard prescribes nothing for the class; the themed block's ink was used,#3F8B3A,GROUP
+us_usgs_tm,label,label,this standard prescribes nothing for the class; the themed block's ink was used,#1C1C1C,GROUP

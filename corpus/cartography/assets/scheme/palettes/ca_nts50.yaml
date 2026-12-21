@@ -1,0 +1,228 @@
+# =====================================================================
+# NTS Polychrome 1:50 000: neuf encres nommées par recette d'impression
+# =====================================================================
+# Canada is the one surveyed country whose topographic standard publishes its
+# colours as CMYK recipes, plate by plate, screen by screen (CA-NRCAN-0001,
+# "NTS Polychrome Map Colour List"). The plate assignment is the normative
+# content: the same blue does double duty for water and for the UTM grid, and
+# two of the nine inks exist only as screens of another.
+#
+# The hex values below are a *synthetic* conversion of the published quadruplets,
+# with no ICC profile and no paper gain. Converting the recipes this way turns
+# the NTS blue 100/43/0/0 into #0091FF, which is far brighter than any printed
+# sheet: the gap is not an error in the standard but the absence of a profile,
+# and it is measured and shown as fig-nts-conversion in the report. A colour
+# standard without a colour management statement is only half a standard.
+#
+# `nts_block` is the symbol number range the specification allocates to the
+# class, so a reader can find the sign in the catalogue.
+
+meta:
+  id: ca_nts50
+  title: "National Topographic System, polychrome 1:50 000"
+  standard: CA-NRCAN-0001
+  origin: "converted: CMYK recipes as published, hex by synthetic conversion (no ICC)"
+  provenance: >
+    Colour recipes and symbol number blocks from the NTS Polychrome Map
+    Standards and Specifications at 1:50 000, version 2.0, as retrieved from the
+    official mirror (see research/D-north-america.md [CA-NRCAN-0001],
+    [CA-NRCAN-0007]). Nine printing colours; boundaries are drawn in three
+    screens of black; hydrography and the UTM grid share one blue.
+  source: "https://ftp.maps.canada.ca/pub/nrcan_rncan/raster/toporama/doc/maps.nrcan.gc.ca_cartospecs.pdf"
+  ink_model: "CMYK percent (normative) -> sRGB (converted, unprofiled)"
+  paper: "#FFFFFF"
+  max_inks: 9
+
+inks:
+  black:        {cmyk: [0, 0, 0, 100], hex: "#000000",  role: "cultural detail, text, survey, margins"}
+  black10:      {cmyk: [0, 0, 0, 10],  hex: "#E6E6E6",  role: "screen: 1st-3rd class boundaries"}
+  black25:      {cmyk: [0, 0, 0, 25],  hex: "#BFBFBF",  role: "screen: 6th-7th class boundaries"}
+  blue:         {cmyk: [100, 43, 0, 0], hex: "#0091FF", role: "hydrographic lines and names, and the UTM grid"}
+  water:        {cmyk: [12, 3, 0, 0],  hex: "#E0F7FF",  role: "screen: water bodies"}
+  intlake:      {cmyk: [18, 0, 0, 0],  hex: "#D1FFFF",  role: "screen: intermittent lakes"}
+  glacier:      {cmyk: [20, 0, 3, 0],  hex: "#CCFFF7",  role: "screen: glacier ice"}
+  grid:         {cmyk: [44, 14, 0, 0], hex: "#8FDBFF",  role: "screen: UTM grid lines"}
+  wetland:      {cmyk: [50, 15, 0, 0], hex: "#80D9FF",  role: "screen: marsh, muskeg, tundra polygons"}
+  brown:        {cmyk: [50, 70, 90, 0], hex: "#804D19", role: "relief: contours, elevations, landforms"}
+  green:        {cmyk: [18, 0, 15, 0], hex: "#D1FFD9",  role: "screen: wooded areas; green tint for vegetation"}
+  red:          {cmyk: [0, 100, 65, 0], hex: "#FF0059", role: "transportation detail, built-up areas, airport marks"}
+  builtin:      {cmyk: [0, 20, 3, 0],  hex: "#FFCCF7",  role: "screen: built-up area tint"}
+  orange:       {cmyk: [0, 50, 78, 0], hex: "#FF8038",  role: "highlight: place names, census subdivisions"}
+  purple:       {cmyk: [60, 78, 0, 0], hex: "#6638FF",  role: "overprint: revisions since the last edition"}
+  yellow:       {cmyk: [0, 0, 100, 0], hex: "#FFFF00",  role: "index box: the sheet's own NTS number"}
+  blanc:        {hex: "#FFFFFF", role: "paper"}
+
+by_group:
+  transport_road:    {ink: black, casing: {ink: blanc, width_pt: 0.5}}
+  transport_rail:    {ink: black}
+  hydrography:       {ink: blue, fill: water}
+  energy:            {ink: black}
+  boundaries:        {ink: black25}
+  settlement:        {ink: black, fill: builtin}
+  vegetation:        {ink: green}
+  relief:            {ink: brown}
+  services:          {ink: red}
+  marks:             {ink: black}
+  risk:              {ink: red, fill: water}
+  toponymy:          {ink: black}
+
+assign:
+  road.motorway:   {ink: red, width_pt: 2.4, casing: {ink: black, width_pt: 3.6}, nts_block: "221-241"}
+  road.dual:       {ink: red, width_pt: 1.9, casing: {ink: black, width_pt: 2.9}, nts_block: "221-241"}
+  road.main:       {ink: red, width_pt: 1.5, casing: {ink: black, width_pt: 2.3}, nts_block: "221-241"}
+  road.regional:   {ink: builtin, width_pt: 1.2, casing: {ink: black, width_pt: 1.9}, nts_block: "221-241"}
+  road.local:      {ink: blanc, width_pt: 1.0, casing: {ink: black, width_pt: 1.6}, nts_block: "221-241"}
+  road.other:      {ink: blanc, width_pt: 0.7, casing: {ink: black25, width_pt: 1.2}, nts_block: "221-241"}
+  road.track:      {ink: black25, width_pt: 0.7, dash: [3, 1.5], nts_block: "221-241"}
+  road.path:       {ink: black, width_pt: 0.5, dash: [1, 1.5], nts_block: "221-241"}
+  road.cycle:      {ink: green, width_pt: 0.9, dash: [4, 2]}
+  road.stairs:     {ink: black, width_pt: 1.3, dash: [0.35, 1.1]}
+  line.fence:      {ink: black, width_pt: 0.5, symbol_line: fence_tick, nts_block: "315-331"}
+  line.wall:       {ink: black, width_pt: 0.9, symbol_line: wall_tick, nts_block: "315-331"}
+  line.hedge:      {ink: green, width_pt: 0.7, dash: [2, 1]}
+  line.layon:      {ink: green, width_pt: 0.5, dash: [4, 2]}
+  rail.double:     {ink: black, width_pt: 1.3, symbol_line: rail_tie, nts_block: "221-241"}
+  rail.narrow:     {ink: black, width_pt: 0.8, symbol_line: rail_tie}
+  rail.disused:    {ink: black25, width_pt: 0.9, dash: [3, 2]}
+  cable.car:       {ink: black, width_pt: 0.8, symbol_line: cable_support}
+  route.ferry:     {ink: blue, width_pt: 0.8, dash: [6, 3]}
+  line.power:      {ink: black, width_pt: 0.6, dash: [8, 3], symbol_line: pylon, nts_block: "315-331"}
+  line.pipeline:   {ink: black, width_pt: 0.8, dash: [10, 2, 2, 2], nts_block: "315-331"}
+  stream.river:    {ink: blue, width_pt: 1.0, nts_block: "101-119"}
+  stream.canal:    {ink: blue, width_pt: 1.2, casing: {ink: water, width_pt: 2.2}, nts_block: "101-119"}
+  hydro.area:      {fill: water, outline: {ink: blue, width_pt: 0.4}, nts_block: "101-119"}
+  cover.marsh:     {fill: wetland, outline: {ink: blue, width_pt: 0.3}, pattern: marsh, nts_block: "101-119"}
+  cover.tidal:     {fill: wetland, pattern: tidal, outline: {ink: blue, width_pt: 0.3}}
+  cover.wet:       {fill: wetland, pattern: marsh}
+  boundary.state:  {ink: black, width_pt: 1.6, dash: [7, 2, 1.5, 2], nts_block: "401-417"}
+  boundary.region: {ink: black, width_pt: 1.3, dash: [11, 3, 1.5, 3], nts_block: "401-417"}
+  boundary.department: {ink: black, width_pt: 1.1, dash: [8, 3], nts_block: "401-417"}
+  boundary.arrondissement: {ink: black25, width_pt: 0.9, dash: [5, 3], nts_block: "401-417"}
+  boundary.canton: {ink: black25, width_pt: 0.8, dash: [4, 2.5], nts_block: "401-417"}
+  boundary.commune: {ink: black10, width_pt: 0.8, dash: [3, 2], nts_block: "401-417"}
+  parcellaire.parcel: {ink: black10, width_pt: 0.3}
+  parcellaire.section: {ink: black25, width_pt: 1.0}
+  area.forest:     {ink: green, width_pt: 1.2, dash: [4, 2, 1, 2]}
+  area.park:       {ink: green, width_pt: 1.5, nts_block: "703-705"}
+  area.reserve:    {ink: green, width_pt: 1.5, dash: [2, 2]}
+  area.regulated:  {ink: red, width_pt: 1.2, dash: [6, 3]}
+  area.military:   {fill: builtin, outline: {ink: red, width_pt: 1.0, dash: [5, 3]}, hatch: diagonal}
+  area.firing:     {fill: builtin, outline: {ink: red, width_pt: 1.0, dash: [5, 3]}, hatch: cross}
+  place.city:      {fill: builtin, nts_block: "315-331"}
+  place.town:      {fill: builtin}
+  place.village:   {fill: builtin}
+  place.hamlet:    {fill: blanc, outline: {ink: black, width_pt: 0.3}}
+  admin.area.industrial: {fill: builtin, outline: {ink: black25, width_pt: 0.4}}
+  admin.area.commercial: {fill: builtin, outline: {ink: black25, width_pt: 0.4}}
+  admin.area.residential: {fill: builtin, outline: {ink: black25, width_pt: 0.4}}
+  admin.area.sports: {fill: green, outline: {ink: black25, width_pt: 0.5}}
+  admin.area.cemetery: {fill: black25, outline: {ink: black, width_pt: 0.5}, pattern: cemetery, nts_block: "315-331"}
+  admin.area.park: {fill: green}
+  structure.building: {fill: black, outline: {ink: black, width_pt: 0.3}, nts_block: "315-331"}
+  structure.greenhouse: {fill: blanc, outline: {ink: green, width_pt: 0.4}}
+  structure.ruins: {fill: black, outline: {ink: black, width_pt: 0.5}, pattern: ruin}
+  cover.wood.broadleaf: {fill: green, outline: {ink: green, width_pt: 0.4}, symbol_area: tree_broadleaf, nts_block: "703-705"}
+  cover.wood.conifer: {fill: green, outline: {ink: green, width_pt: 0.4}, symbol_area: tree_conifer, nts_block: "703-705"}
+  cover.wood.mixed: {fill: green, outline: {ink: green, width_pt: 0.4}, symbol_area: tree_mixed}
+  cover.wood.open:  {fill: green, outline: {ink: green, width_pt: 0.4}}
+  cover.heath:      {fill: green, pattern: heath}
+  cover.vine:       {fill: green, outline: {ink: green, width_pt: 0.4}, symbol_area: vine}
+  cover.orchard:    {fill: green, outline: {ink: green, width_pt: 0.4}, symbol_area: orchard}
+  cover.grass:      {fill: blanc, symbol_area: grass_tuft}
+  cover.crop:       {fill: blanc, outline: {ink: brown, width_pt: 0.3}}
+  cover.sand:       {fill: brown, pattern: sand, nts_block: "601-611"}
+  cover.scree:      {fill: brown, pattern: scree, nts_block: "601-611"}
+  cover.rock:       {fill: brown, pattern: rock, nts_block: "601-611"}
+  cover.glacier:    {fill: glacier, outline: {ink: blue, width_pt: 0.4}, pattern: crevasse, nts_block: "601-611"}
+  cover.tree.remarkable: {ink: green, glyph: tree}
+  relief.contour:   {ink: brown, width_pt: 0.9, nts_block: "501-507"}
+  relief.contour.normal: {ink: brown, width_pt: 0.45, nts_block: "501-507"}
+  relief.contour.intermediate: {ink: brown, width_pt: 0.3, dash: [3, 1.5]}
+  relief.contour.depression: {ink: brown, width_pt: 0.6, nts_block: "501-507"}
+  relief.crag:      {ink: brown, width_pt: 1.1, symbol_line: crag, nts_block: "601-611"}
+  relief.cliff:     {ink: brown, width_pt: 1.0, symbol_line: crag}
+  relief.embankment: {ink: brown, width_pt: 0.8, symbol_line: talus}
+  relief.cut:       {ink: brown, width_pt: 0.8, symbol_line: talus_down}
+  relief.retaining: {ink: black, width_pt: 1.0, symbol_line: retaining}
+  relief.block:     {ink: brown, glyph: boulder}
+  relief.hole:      {ink: brown, glyph: sinkhole, nts_block: "601-611"}
+  relief.sandpit:   {fill: brown, outline: {ink: brown, width_pt: 0.5}, pattern: scree}
+  relief.crevasse:  {ink: blue, width_pt: 0.5}
+  relief.spot:      {ink: brown, glyph: spot_height, nts_block: "501-507"}
+  pub.mark.geodetic: {ink: black, glyph: triangulation, nts_block: "315-331"}
+  structure.bridge: {ink: black, glyph: bridge, nts_block: "221-241"}
+  structure.tunnel: {ink: black}
+  structure.ford:   {ink: blue, glyph: ford, nts_block: "101-119"}
+  structure.lock:   {ink: blue, glyph: lock}
+  structure.toll:   {ink: red, glyph: toll}
+  structure.barrier: {ink: black, glyph: barrier}
+  structure.levelcross: {ink: black, glyph: levelcross}
+  structure.pier:   {ink: black, glyph: pier}
+  structure.pylone: {ink: black, glyph: pylon}
+  structure.dam:    {ink: blue, glyph: dam, nts_block: "101-119"}
+  structure.weir:   {ink: blue, glyph: dam}
+  pub.aerodrome:    {ink: red, glyph: aerodrome, nts_block: "315-331"}
+  admin.area.airport: {fill: builtin, outline: {ink: red, width_pt: 0.5}}
+  pub.church:       {ink: black, glyph: church, nts_block: "315-331"}
+  pub.chapel:       {ink: black, glyph: chapel}
+  pub.moslem:       {ink: black, glyph: mosque}
+  pub.jewish:       {ink: black, glyph: synagogue}
+  pub.cemetery:     {ink: black, glyph: cemetery}
+  pub.townhall:     {ink: red, glyph: townhall}
+  pub.school:       {ink: black, glyph: school}
+  pub.hospital:     {ink: red, glyph: hospital}
+  pub.pharmacy:     {ink: red, glyph: pharmacy}
+  pub.doctor:       {ink: red, glyph: doctor}
+  pub.police:       {ink: black, glyph: police}
+  pub.post:         {ink: black, glyph: post}
+  pub.fuel:         {ink: red, glyph: fuel}
+  pub.parking:      {ink: red, glyph: parking}
+  pub.station:      {ink: black, glyph: station, nts_block: "221-241"}
+  pub.cablecar:     {ink: black, glyph: cablecar}
+  pub.industry:     {ink: black, glyph: industry}
+  pub.silo:         {ink: black, glyph: silo}
+  pub.mast:         {ink: black, glyph: mast}
+  pub.windturbine:  {ink: black, glyph: windturbine}
+  pub.windmill:     {ink: black, glyph: windmill}
+  pub.tower:        {ink: black, glyph: tower}
+  pub.fort:         {ink: black, glyph: castle}
+  pub.blockhouse:   {ink: black, glyph: bunker}
+  pub.ruins:        {ink: black, glyph: ruins}
+  pub.archaeologic: {ink: black, glyph: monument}
+  pub.menhir:       {ink: black, glyph: menhir}
+  pub.information:  {ink: red, glyph: information}
+  pub.viewpoint:    {ink: brown, glyph: viewpoint}
+  pub.picnic:       {ink: green, glyph: picnic}
+  pub.camping:      {ink: green, glyph: camping, nts_block: "315-331"}
+  pub.hostel:       {ink: red, glyph: hostel}
+  pub.hut:          {ink: black, glyph: hut}
+  pub.shelter:      {ink: black, glyph: shelter}
+  pub.sports:       {ink: green, glyph: sports}
+  pub.pool:         {ink: blue, glyph: pool}
+  pub.golf:         {ink: green, glyph: golf}
+  pub.hiking:       {ink: red, glyph: hiking}
+  pub.climbing:     {ink: brown, glyph: climbing}
+  pub.layby:        {ink: green, glyph: picnic}
+  pub.lighthouse:   {ink: black, glyph: lighthouse, nts_block: "101-119"}
+  pub.beacon:       {ink: red, glyph: beacon}
+  pub.light:        {ink: red, glyph: light}
+  hazard.flood:     {fill: water, opacity: 0.55}
+  ppr.zone:         {fill: builtin, outline: {ink: red, width_pt: 0.8}, opacity: 0.75}
+  hazard.clay:      {fill: orange, opacity: 0.6}
+  hazard.slide:     {fill: orange, outline: {ink: red, width_pt: 0.6}, opacity: 0.6, hatch: diagonal}
+  hazard.erosion:   {ink: red, width_pt: 0.9, dash: [2, 2]}
+  hazard.submersion: {fill: water, opacity: 0.55}
+
+label_kinds:
+  city:       {family: serif, case: upper, ink: orange, size_pt: 11, halo: paper, provenance: "CA-NRCAN-0001: 'Maj. Century Text' 24 pt caps for a major city, orange ink"}
+  town:       {family: serif, case: upper, ink: orange, size_pt: 8, halo: paper, provenance: "CA-NRCAN-0001"}
+  village:    {family: serif, case: as-is, ink: black, size_pt: 7, halo: paper, provenance: "CA-NRCAN-0001"}
+  hamlet:     {family: serif, case: as-is, ink: black, size_pt: 6, halo: paper, provenance: "CA-NRCAN-0001"}
+  locality:   {family: italic, case: as-is, ink: black, size_pt: 6, halo: paper, provenance: "CA-NRCAN-0001: 'M/m Century Text Roman/Italic'"}
+  hydro:      {family: italic, case: as-is, ink: blue, size_pt: 7, halo: paper, provenance: "CA-NRCAN-0001"}
+  forest:     {family: italic, case: as-is, ink: green, size_pt: 7, halo: paper, provenance: "CA-NRCAN-0001: 'CG Trade Light Roman' for vegetation"}
+  vegetation: {family: italic, case: as-is, ink: green, size_pt: 6, halo: paper, provenance: "CA-NRCAN-0001"}
+  oronym:     {family: serif, case: as-is, ink: brown, size_pt: 7, halo: paper, provenance: "CA-NRCAN-0001"}
+  poi:        {family: sans, case: as-is, ink: black, size_pt: 6, halo: paper, provenance: "CA-NRCAN-0001"}
+  area:       {family: italic, case: as-is, ink: green, size_pt: 6, halo: paper, provenance: "CA-NRCAN-0001"}
+  route:      {family: sans, case: upper, ink: black, size_pt: 6, halo: paper, provenance: "CA-NRCAN-0001: 'CG Trade Condensed = FT 37'"}

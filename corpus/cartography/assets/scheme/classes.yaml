@@ -1,0 +1,1148 @@
+# =====================================================================
+# Entity classes: the comparative matrix of the surveyed standards
+# =====================================================================
+# One record per cartographic entity. `code` is the value of the `cls`
+# column in data/specimen/specimen.gpkg, so every renderer in this project
+# styles the same vocabulary.
+#
+# Provenance fields:
+#   refs:  standard codes from research/*.md that define this entity
+#   ign:   the BD TOPO / Plan IGN `symbo` values that carry the same class
+#          (machine-readable source of the FR-IGN-0004 palette)
+#   qty:   the quantitative rule attached to the class in the standards
+#          (a threshold is part of the sign, not of the data)
+#
+# Geometry fields:
+#   geom:  area | line | point | label
+#   group: ordering block for legends, following the nine themed blocks of
+#          the French 1:25 000 specification (FR-IGN-0001), extended with
+#          risk/planning and marks blocks
+#   shape: engine-neutral recipe; palettes may override any key
+#     area:  {fill_ink, outline: {ink, width_pt}, pattern, opacity}
+#     line:  {ink, width_pt, casing: {ink, width_pt}, dash, symbol_line}
+#     point: {glyph, size_pt, ink, halo}
+#     label: {family, case, size_pt, ink, halo, placement}
+# =====================================================================
+
+meta:
+  version: "1.0"
+  built: 2026-12-20
+  crs: EPSG:2154
+  groups:
+    - id: transport_road
+      title: {fr: "Voies de communication", en: "Roads and ways"}
+      refs: [FR-IGN-0001, CA-NRCAN-0001, US-USGS-0002, EU-DE-0002]
+    - id: transport_rail
+      title: {fr: "Voies ferrées et autres transports", en: "Railways and other transport"}
+      refs: [FR-IGN-0001, CA-NRCAN-0001, US-USGS-0002]
+    - id: hydrography
+      title: {fr: "Hydrographie", en: "Hydrography"}
+      refs: [FR-IGN-0001, US-USGS-0002, IHO-S4, US-NOAA-0001]
+    - id: energy
+      title: {fr: "Transport d'énergie", en: "Energy and pipelines"}
+      refs: [FR-IGN-0001, CA-NRCAN-0001]
+    - id: boundaries
+      title: {fr: "Limites administratives", en: "Boundaries and limits"}
+      refs: [FR-IGN-0001, EU-DE-0002, CA-NRCAN-0001]
+    - id: settlement
+      title: {fr: "Occupation du sol agglomérations", en: "Buildings and constructed areas"}
+      refs: [FR-IGN-0001, FR-IGN-0004, US-USGS-0002, CA-NRCAN-0001]
+    - id: vegetation
+      title: {fr: "Occupation du sol végétation", en: "Land cover and vegetation"}
+      refs: [FR-IGN-0001, EU-CLC-COLOURS, CA-NRCAN-0001]
+    - id: relief
+      title: {fr: "Orographie", en: "Relief"}
+      refs: [FR-IGN-0001, US-USGS-0002, CA-NRCAN-0001, ICAO-ANNEX4]
+    - id: services
+      title: {fr: "Signes particuliers et informations touristiques", en: "Public services and tourist signs"}
+      refs: [FR-IGN-0001, EU-DE-0001]
+    - id: marks
+      title: {fr: "Marques nautiques et aéronautiques", en: "Nautical and aeronautical marks"}
+      refs: [IHO-S4, US-NOAA-0001, CA-CHS-0001, ICAO-ANNEX4]
+    - id: risk
+      title: {fr: "Risques et planification", en: "Risk and planning"}
+      refs: [FR-ENV-0001, FR-ENV-0002]
+    - id: toponymy
+      title: {fr: "Toponymie et lettrage", en: "Toponymy and lettering"}
+      refs: [FR-IGN-0001, FR-TOPONYM-0001, CA-NRCAN-0001, US-USGS-0002]
+
+classes:
+  # ------------------------------------------------------------------ roads
+  - code: road.motorway
+    group: transport_road
+    geom: line
+    name: {fr: "Autoroute", en: "Motorway"}
+    refs: [FR-IGN-0001, FR-IGN-0004, US-USGS-0002, CA-NRCAN-0001]
+    ign: [AUTOROU_PEAGE, AUTOROU_LIBRE]
+    qty: "defined by function (limited access, double carriageway); drawn with a double casing at 1:25 000"
+    shape: {width_pt: 2.6, casing: {width_pt: 4.2}}
+  - code: road.dual
+    group: transport_road
+    geom: line
+    name: {fr: "Route à 2 chaussées séparées", en: "Trunk road, dual carriageway"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [PRINCIPALE_1, PRINCIPALE_2]
+    shape: {width_pt: 2.0, casing: {width_pt: 3.2}}
+  - code: road.main
+    group: transport_road
+    geom: line
+    name: {fr: "Route nationale", en: "Main road"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [PRINCIPALE_3, PRINCIPALE_4]
+    shape: {width_pt: 1.5, casing: {width_pt: 2.4}}
+  - code: road.regional
+    group: transport_road
+    geom: line
+    name: {fr: "Route départementale", en: "Regional road"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [REGIONALE_1, REGIONALE_2, REGIONALE_3, REGIONALE_4]
+    shape: {width_pt: 1.1, casing: {width_pt: 1.9}}
+  - code: road.local
+    group: transport_road
+    geom: line
+    name: {fr: "Chemin vicinal ordinaire", en: "Local road"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [LOCALE_1, LOCALE_2, LOCALE_3, LOCALE_4]
+    shape: {width_pt: 0.8, casing: {width_pt: 1.4}}
+  - code: road.other
+    group: transport_road
+    geom: line
+    name: {fr: "Voie non classée", en: "Unclassified road"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [NON_CLASSEE, NON_CLASSEE_4]
+    shape: {width_pt: 0.6, casing: {width_pt: 1.0}}
+  - code: road.track
+    group: transport_road
+    geom: line
+    name: {fr: "Chemin carrossable, piste", en: "Track, driveable path"}
+    refs: [FR-IGN-0001, FR-IGN-0004, CA-NRCAN-0001]
+    ign: [NON_REVETUE_CARRO, CHEMIN]
+    qty: "carrossable = passable by an ordinary vehicle; viabilité classes good/medium/narrow/irregularly maintained"
+    shape: {width_pt: 0.6, dash: [3, 1.5], casing: null}
+  - code: road.path
+    group: transport_road
+    geom: line
+    name: {fr: "Sentier, chemin", en: "Path, footpath"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [SENTIER, CHEMIN, RUE_PIETONNE]
+    shape: {width_pt: 0.6, dash: [1, 1.5], casing: null}
+  - code: road.cycle
+    group: transport_road
+    geom: line
+    name: {fr: "Piste cyclable, voie verte", en: "Cycle track, greenway"}
+    refs: [FR-IGN-0002, FR-IGN-0004]
+    ign: [PISTE_CYCLABLE, VOIE_VERTE]
+    qty: "added emphasis in the 2026 SCAN 25 legend revision"
+    shape: {width_pt: 1.1, dash: null}
+  - code: road.stairs
+    group: transport_road
+    geom: line
+    name: {fr: "Escalier", en: "Stairway"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [ESCALIER, ESCALIER_SURF]
+    shape: {width_pt: 1.6, dash: [0.35, 1.1], casing: null}
+  - code: structure.bridge
+    group: transport_road
+    geom: point
+    name: {fr: "Pont", en: "Bridge"}
+    refs: [FR-IGN-0001, CA-NRCAN-0001]
+    ign: [PONT_LIN, PONT_SURF, PONT, PONTCHEVAN]
+    shape: {glyph: bridge, size_pt: 9}
+  - code: structure.tunnel
+    group: transport_road
+    geom: label
+    name: {fr: "Tunnel", en: "Tunnel"}
+    refs: [FR-IGN-0001]
+    shape: {family: sans, case: as-is, size_pt: 6, placement: line}
+  - code: structure.ford
+    group: transport_road
+    geom: point
+    name: {fr: "Gué", en: "Ford"}
+    refs: [FR-IGN-0001, FR-IGN-0004, US-USGS-0002]
+    ign: [GUE_ROUTE, GUE_CHEMIN, GUE]
+    shape: {glyph: ford, size_pt: 8}
+  - code: structure.lock
+    group: transport_road
+    geom: point
+    name: {fr: "Écluse", en: "Lock"}
+    refs: [FR-IGN-0001, IHO-S4]
+    ign: [ECLUSE_PONC, ECLUSE_SURF]
+    shape: {glyph: lock, size_pt: 8}
+  - code: structure.toll
+    group: transport_road
+    geom: point
+    name: {fr: "Péage", en: "Toll booth"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [PEAGE_PONC, BATI_PEAGE]
+    shape: {glyph: toll, size_pt: 7}
+  - code: structure.barrier
+    group: transport_road
+    geom: point
+    name: {fr: "Barrière", en: "Barrier"}
+    refs: [FR-IGN-0001]
+    ign: [BARRIERE, LIM_ENCEINTE]
+    shape: {glyph: barrier, size_pt: 7}
+  - code: structure.levelcross
+    group: transport_road
+    geom: point
+    name: {fr: "Passage à niveau", en: "Level crossing"}
+    refs: [FR-IGN-0001, CA-NRCAN-0001]
+    shape: {glyph: levelcross, size_pt: 8}
+  - code: line.fence
+    group: transport_road
+    geom: line
+    name: {fr: "Clôture", en: "Fence"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [CLOTURE]
+    shape: {width_pt: 0.6, dash: null, symbol_line: fence_tick, symbol_step_pt: 4, symbol_size_pt: 4}
+  - code: line.wall
+    group: transport_road
+    geom: line
+    name: {fr: "Mur", en: "Wall"}
+    refs: [FR-IGN-0001, FR-IGN-0004, US-USGS-0002]
+    ign: [MUR]
+    qty: "a wall is only shown when it is more than 2 m high (FR-IGN-0001)"
+    shape: {width_pt: 1.0, symbol_line: wall_tick, symbol_step_pt: 5, symbol_size_pt: 5}
+  - code: line.hedge
+    group: transport_road
+    geom: line
+    name: {fr: "Haie", en: "Hedge"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    shape: {width_pt: 0.8, dash: [2, 1], symbol_line: null}
+  - code: line.layon
+    group: transport_road
+    geom: line
+    name: {fr: "Ligne à main, layon", en: "Ridge and furrow, forest ride"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [LAYON]
+    shape: {width_pt: 0.5, dash: [4, 2]}
+
+  # ----------------------------------------------------------- railways etc
+  - code: rail.double
+    group: transport_rail
+    geom: line
+    name: {fr: "Voie ferrée 1 ou 2 voies", en: "Railway, one or two tracks"}
+    refs: [FR-IGN-0001, FR-IGN-0004, US-USGS-0002, CA-NRCAN-0001]
+    ign: [VF_1, VF_2]
+    qty: "the number of parallel strokes encodes the number of tracks (1 to 4+)"
+    shape: {width_pt: 1.4, symbol_line: rail_tie, symbol_step_pt: 5, symbol_size_pt: 5}
+  - code: rail.narrow
+    group: transport_rail
+    geom: line
+    name: {fr: "Voie ferrée à écartement réduit", en: "Narrow-gauge railway"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [VF_ETROITE, VF_ETROITE_1]
+    shape: {width_pt: 0.9, symbol_line: rail_tie, symbol_step_pt: 4, symbol_size_pt: 4.5}
+  - code: rail.disused
+    group: transport_rail
+    geom: line
+    name: {fr: "Voie ferrée désaffectée", en: "Disused railway"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [VF_NON_EXPLOITEE, VF_SERVICE]
+    shape: {width_pt: 1.0, dash: [3, 2], symbol_line: null}
+  - code: cable.car
+    group: transport_rail
+    geom: line
+    name: {fr: "Téléphérique, remontée mécanique", en: "Aerial cableway, ski lift"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [REMONTEE_MEC, TELEPHERIE, FUNICULAIRE, FUNI_CREMAILLERE]
+    shape: {width_pt: 0.9, symbol_line: cable_support, symbol_step_pt: 16, symbol_size_pt: 9}
+  - code: route.ferry
+    group: transport_rail
+    geom: line
+    name: {fr: "Liaison maritime, bac", en: "Ferry route"}
+    refs: [FR-IGN-0004, IHO-S4]
+    ign: [BAC, BAC_AUTO, LIAISON_MARITIME]
+    shape: {width_pt: 0.9, dash: [6, 3]}
+  - code: structure.pier
+    group: transport_rail
+    geom: point
+    name: {fr: "Embarcadère, appontement", en: "Pier, jetty"}
+    refs: [FR-IGN-0001, IHO-S4]
+    ign: [QUAI, DIGUE, JETEE]
+    shape: {glyph: pier, size_pt: 8}
+  - code: pub.aerodrome
+    group: transport_rail
+    geom: point
+    name: {fr: "Aérodrome", en: "Aerodrome"}
+    refs: [FR-IGN-0001, ICAO-ANNEX4]
+    ign: [AERODROME_PONC, AEROPORT_PONC, AERODROME_IMPORT_PONC]
+    shape: {glyph: aerodrome, size_pt: 11}
+  - code: admin.area.airport
+    group: transport_rail
+    geom: area
+    name: {fr: "Emprise aéroportuaire", en: "Airfield area"}
+    refs: [FR-IGN-0004]
+    ign: ['Aérodrome', 'Aéroport']
+    shape: {outline: {width_pt: 0.5}}
+
+  # ----------------------------------------------------------- hydrography
+  - code: stream.river
+    group: hydrography
+    geom: line
+    name: {fr: "Cours d'eau permanent", en: "Perennial stream"}
+    refs: [FR-IGN-0001, FR-IGN-0004, US-USGS-0002, CA-NRCAN-0001]
+    ign: [COURS_D_EAU_LIN, COURS_D_EAU, COURS_D_EAU_MOY, COURS_D_EAU_LAR]
+    qty: "a watercourse wider than 7.50 m at its mouth must be drawn as a double line (FR-IGN-0001); intermittent courses are dashed"
+    shape: {width_pt: 1.1}
+  - code: stream.canal
+    group: hydrography
+    geom: line
+    name: {fr: "Canal, aqueduc", en: "Canal, aqueduct"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [CANAL, AQUEDUC_AU_SOL]
+    shape: {width_pt: 1.3}
+  - code: hydro.area
+    group: hydrography
+    geom: area
+    name: {fr: "Surface d'eau", en: "Water body"}
+    refs: [FR-IGN-0001, FR-IGN-0004, US-USGS-0002]
+    ign: [SURFACE_D_EAU, BASSIN, ZONE_MARINE, Etang, Plan d'eau]
+    qty: "all standing water is one blue; temporary water is the same blue at reduced opacity (FR-IGN-0004)"
+    shape: {outline: {width_pt: 0.4}}
+  - code: cover.marsh
+    group: hydrography
+    geom: area
+    name: {fr: "Zone marécageuse", en: "Marsh, wetland"}
+    refs: [FR-IGN-0001, FR-IGN-0004, EU-CLC-COLOURS]
+    ign: [ZONE_MARAIS, ZONE_MARAIS_SALANT, MARAIS, TOURBIERE]
+    shape: {outline: {width_pt: 0.4}, pattern: marsh}
+  - code: cover.tidal
+    group: hydrography
+    geom: area
+    name: {fr: "Zone d'estran", en: "Intertidal flat"}
+    refs: [FR-IGN-0001, IHO-S4, US-NOAA-0001]
+    ign: [ZONE_D_ESTRAN, ZONE_SABLE_HUMIDE]
+    qty: "the 0 m datum line separates wetted from drying area; drying heights are printed in metres and decimetres"
+    shape: {outline: {width_pt: 0.3}, pattern: tidal}
+  - code: relief.spot
+    group: hydrography
+    geom: point
+    name: {fr: "Point coté", en: "Spot height"}
+    refs: [FR-IGN-0001, US-USGS-0002, ICAO-ANNEX4]
+    ign: [POINT_COTE, POINT_COTE_GEOS]
+    shape: {glyph: spot_height, size_pt: 6}
+
+  # ------------------------------------------------------- energy, pipelines
+  - code: line.power
+    group: energy
+    geom: line
+    name: {fr: "Ligne électrique", en: "Power transmission line"}
+    refs: [FR-IGN-0001, FR-IGN-0004, CA-NRCAN-0001]
+    ign: [LIGNE_ELECTRIQUE]
+    qty: "pylons are shown at intervals; the voltage is printed alongside when known"
+    shape: {width_pt: 0.7, dash: [8, 3], symbol_line: pylon, symbol_step_pt: 18, symbol_size_pt: 10}
+  - code: line.pipeline
+    group: energy
+    geom: line
+    name: {fr: "Conduite forcée, oléoduc", en: "Pipeline"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [CONDUITE_MATIERES_P, HYDROCARBURES]
+    shape: {width_pt: 0.9, dash: [10, 2, 2, 2]}
+  - code: structure.pylone
+    group: energy
+    geom: point
+    name: {fr: "Pylône électrique", en: "Transmission pylon"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [PYLONE_ELEC]
+    shape: {glyph: pylon, size_pt: 9}
+  - code: structure.weir
+    group: energy
+    geom: point
+    name: {fr: "Barrage, seuil, digue", en: "Dam, weir, dyke"}
+    refs: [FR-IGN-0001, FR-IGN-0004, IHO-S4]
+    ign: [BARRAGE_PONC, BARRAGE_LIN, BARRAGE_SURF]
+    shape: {glyph: dam, size_pt: 8}
+
+  # ------------------------------------------------------------ boundaries
+  - code: boundary.state
+    group: boundaries
+    geom: line
+    name: {fr: "Frontière internationale", en: "International boundary"}
+    refs: [FR-IGN-0001, FR-IGN-0004, US-USGS-0002, CA-NRCAN-0001]
+    ign: [LIM_ETAT, LIM_ETAT_ETRANGER, LIM_ETAT_CONTESTE]
+    qty: "a disputed line is dashed and its colour attuned (FR-IGN-0004 LIM_ETAT_CONTESTE)"
+    shape: {width_pt: 1.6, dash: [7, 2, 1.5, 2]}
+  - code: boundary.department
+    group: boundaries
+    geom: line
+    name: {fr: "Limite de département", en: "Department boundary"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [LIM_DEPARTEMENT]
+    shape: {width_pt: 1.2, dash: [8, 3]}
+  - code: boundary.region
+    group: boundaries
+    geom: line
+    name: {fr: "Limite de région", en: "Region boundary"}
+    refs: [FR-IGN-0004]
+    ign: [LIM_REGION]
+    shape: {width_pt: 1.4, dash: [11, 3, 1.5, 3]}
+  - code: boundary.arrondissement
+    group: boundaries
+    geom: line
+    name: {fr: "Limite d'arrondissement", en: "District boundary"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [LIM_ARRONDISSEMENT]
+    shape: {width_pt: 1.0, dash: [5, 3]}
+  - code: boundary.canton
+    group: boundaries
+    geom: line
+    name: {fr: "Limite de canton", en: "Cantonal boundary"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [LIM_CANTON]
+    shape: {width_pt: 0.9, dash: [4, 2.5]}
+  - code: boundary.commune
+    group: boundaries
+    geom: line
+    name: {fr: "Limite de commune", en: "Municipal boundary"}
+    refs: [FR-IGN-0001, FR-IGN-0004, EU-DE-0002]
+    ign: [LIM_COMMUNE]
+    qty: "shown only where the commune limit is not also the limit of a built-up area"
+    shape: {width_pt: 0.9, dash: [3, 2]}
+  - code: parcellaire.parcel
+    group: boundaries
+    geom: line
+    name: {fr: "Parcelle cadastrale", en: "Cadastral parcel"}
+    refs: [FR-CAD-0001, FR-IGN-0004]
+    ign: [PARCELLE]
+    qty: "the cadastre is its own colour family: parcel lines violet, section lines green (FR-IGN-0004)"
+    shape: {width_pt: 0.4}
+  - code: parcellaire.section
+    group: boundaries
+    geom: line
+    name: {fr: "Section cadastrale", en: "Cadastral section"}
+    refs: [FR-CAD-0001, FR-IGN-0004]
+    ign: [SECTION]
+    shape: {width_pt: 1.4}
+  - code: area.forest
+    group: boundaries
+    geom: line
+    name: {fr: "Limite de forêt domaniale", en: "State forest boundary"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [LIM_BOIS_ETAT, LIM_BOISE_ETAT]
+    shape: {width_pt: 1.3, dash: [4, 2, 1, 2]}
+  - code: area.park
+    group: boundaries
+    geom: line
+    name: {fr: "Limite de parc naturel", en: "Natural park boundary"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [LIM_PARC_NATUREL]
+    shape: {width_pt: 1.6}
+  - code: area.reserve
+    group: boundaries
+    geom: line
+    name: {fr: "Limite de réserve naturelle", en: "Nature reserve boundary"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [LIM_RESERVE_NATURELLE, LIM_ZONE_NATURELLE]
+    shape: {width_pt: 1.6, dash: [2, 2]}
+  - code: area.regulated
+    group: boundaries
+    geom: line
+    name: {fr: "Zone réglementée", en: "Regulated area"}
+    refs: [FR-IGN-0004]
+    ign: [LIM_ZONE_REGLEMENTEE]
+    shape: {width_pt: 1.4, dash: [6, 3]}
+  - code: area.military
+    group: boundaries
+    geom: area
+    name: {fr: "Enceinte militaire", en: "Military area"}
+    refs: [FR-IGN-0001, FR-IGN-0004, US-USGS-0002]
+    ign: [LIM_ENCEINTE_MILI, LIM_ENCEINTE]
+    shape: {outline: {width_pt: 1.2, dash: [5, 3]}, hatch: diagonal}
+  - code: area.firing
+    group: boundaries
+    geom: area
+    name: {fr: "Champ de tir", en: "Firing ground"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [LIM_CHAMP_TIR]
+    shape: {outline: {width_pt: 1.2, dash: [5, 3]}, hatch: cross}
+
+  # ----------------------------------------------------------- settlement
+  - code: place.city
+    group: settlement
+    geom: area
+    name: {fr: "Ville agglomérée", en: "City, urban fabric"}
+    refs: [FR-IGN-0001, FR-IGN-0004, US-USGS-0002]
+    ign: [ZONE_BATI]
+    qty: "the built-up area is a tint; individual buildings above 40 m² at 1:25 000 are added in ink"
+    shape: {outline: null}
+  - code: place.town
+    group: settlement
+    geom: area
+    name: {fr: "Bourg", en: "Town fabric"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [ZONE_BATI]
+    shape: {outline: null}
+  - code: place.village
+    group: settlement
+    geom: area
+    name: {fr: "Village", en: "Village"}
+    refs: [FR-IGN-0001]
+    ign: [ZONE_BATI]
+    qty: "named from 200 inhabitants at 1:25 000; below that a hamlet, in smaller type"
+    shape: {outline: null}
+  - code: place.hamlet
+    group: settlement
+    geom: area
+    name: {fr: "Hameau", en: "Hamlet"}
+    refs: [FR-IGN-0001]
+    ign: [ZONE_BATI, BAT_HAMEAU]
+    qty: "100 000 to under 200 inhabitants get a name; isolated dwellings do not"
+    shape: {outline: null}
+  - code: admin.area.industrial
+    group: settlement
+    geom: area
+    name: {fr: "Zone industrielle", en: "Industrial area"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [ZONE_INDUS_ACTI]
+    shape: {outline: {width_pt: 0.4}}
+  - code: admin.area.commercial
+    group: settlement
+    geom: area
+    name: {fr: "Zone commerciale", en: "Commercial area"}
+    refs: [FR-IGN-0004]
+    ign: [BATI_COMMERCIAL]
+    shape: {outline: {width_pt: 0.4}}
+  - code: admin.area.residential
+    group: settlement
+    geom: area
+    name: {fr: "Zone résidentielle, campus", en: "Residential area, campus"}
+    refs: [FR-IGN-0004]
+    ign: [BATI_QQUE]
+    shape: {outline: {width_pt: 0.4}}
+  - code: admin.area.sports
+    group: settlement
+    geom: area
+    name: {fr: "Enceinte sportive", en: "Sports ground"}
+    refs: [FR-IGN-0004]
+    ign: [BATI_SPORTIF, FOOT_SURF, TENNIS_SURF]
+    shape: {outline: {width_pt: 0.5}}
+  - code: admin.area.cemetery
+    group: settlement
+    geom: area
+    name: {fr: "Cimetière", en: "Cemetery"}
+    refs: [FR-IGN-0001, FR-IGN-0004, US-USGS-0002]
+    ign: [CIMETIERE_SURF, CIMETIERE_MILI_SURF]
+    shape: {outline: {width_pt: 0.5}, pattern: cemetery}
+  - code: admin.area.park
+    group: settlement
+    geom: area
+    name: {fr: "Parc, jardin public", en: "Park, public garden"}
+    refs: [FR-IGN-0004, EU-CLC-COLOURS]
+    ign: ['Espace public de type vert']
+    shape: {outline: null}
+  - code: structure.building
+    group: settlement
+    geom: area
+    name: {fr: "Construction en dur", en: "Building"}
+    refs: [FR-IGN-0001, FR-IGN-0004, US-USGS-0002]
+    ign: [BATI_INDUSTRIEL, BATI_COMMERCIAL, HANGAR]
+    qty: "filled in ink when the smallest side exceeds 0.5 mm on the sheet, outline only below (FR-IGN-0001)"
+    shape: {outline: {width_pt: 0.3}}
+  - code: structure.greenhouse
+    group: settlement
+    geom: area
+    name: {fr: "Serre", en: "Greenhouse"}
+    refs: [FR-IGN-0004]
+    ign: [SERRE_SURF]
+    shape: {outline: {width_pt: 0.4}}
+  - code: structure.dam
+    group: settlement
+    geom: point
+    name: {fr: "Barrage en travers d'un cours d'eau", en: "Dam across a watercourse"}
+    refs: [FR-IGN-0001]
+    ign: [BARRAGE_PONC, BARRAGE_LIN]
+    shape: {glyph: dam, size_pt: 8}
+  - code: relief.embankment
+    group: relief
+    geom: line
+    name: {fr: "Talus, remblai", en: "Embankment, cut"}
+    refs: [FR-IGN-0001, FR-IGN-0004, US-USGS-0002]
+    ign: [TALUS]
+    qty: "hachures point downslope; the sign is given at the top of the slope"
+    shape: {width_pt: 1.0, symbol_line: talus, symbol_step_pt: 5, symbol_size_pt: 5}
+  - code: relief.cut
+    group: relief
+    geom: line
+    name: {fr: "Déblai", en: "Cutting"}
+    refs: [FR-IGN-0001]
+    ign: [TALUS]
+    shape: {width_pt: 1.0, symbol_line: talus_down, symbol_step_pt: 5, symbol_size_pt: 5}
+  - code: relief.retaining
+    group: relief
+    geom: line
+    name: {fr: "Mur de soutènement", en: "Retaining wall"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [MUR_SOUTENEMENT]
+    shape: {width_pt: 1.1, symbol_line: retaining, symbol_step_pt: 4, symbol_size_pt: 5}
+  - code: structure.ruins
+    group: settlement
+    geom: area
+    name: {fr: "Ruine", en: "Ruined structure"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [RUINE_LIN, RUINE_SURF]
+    shape: {outline: {width_pt: 0.6}, pattern: ruin}
+
+  # ----------------------------------------------------------- land cover
+  - code: cover.wood.broadleaf
+    group: vegetation
+    geom: area
+    name: {fr: "Forêt de feuillus", en: "Broad-leaved forest"}
+    refs: [FR-IGN-0001, FR-IGN-0004, EU-CLC-COLOURS, US-USGS-0002]
+    ign: [ZONE_FORET_FERMEE_FEUIL]
+    qty: "a wood is a tint plus, where deciduous, an annual-tree symbol every ~1 cm²; the species is named when uniform"
+    shape: {outline: null, symbol_area: tree_broadleaf, symbol_step_pt: 12, symbol_size_pt: 6}
+  - code: cover.wood.conifer
+    group: vegetation
+    geom: area
+    name: {fr: "Forêt de résineux", en: "Coniferous forest"}
+    refs: [FR-IGN-0001, FR-IGN-0004, EU-CLC-COLOURS]
+    ign: [ZONE_FORET_FERMEE_CONI]
+    shape: {outline: null, symbol_area: tree_conifer, symbol_step_pt: 12, symbol_size_pt: 6}
+  - code: cover.wood.mixed
+    group: vegetation
+    geom: area
+    name: {fr: "Forêt mixte", en: "Mixed forest"}
+    refs: [FR-IGN-0001, FR-IGN-0004, EU-CLC-COLOURS]
+    ign: [ZONE_FORET_FERMEE_MIXTE]
+    shape: {outline: null, symbol_area: tree_mixed, symbol_step_pt: 13, symbol_size_pt: 6.5}
+  - code: cover.wood.open
+    group: vegetation
+    geom: area
+    name: {fr: "Bois clair, peupleraie", en: "Open woodland"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [ZONE_FORET_OUVERTE, ZONE_PEUPLERAIE]
+    shape: {outline: null}
+  - code: cover.heath
+    group: vegetation
+    geom: area
+    name: {fr: "Lande, maquis", en: "Heath, moorland"}
+    refs: [FR-IGN-0001, FR-IGN-0004, EU-CLC-COLOURS]
+    ign: [ZONE_LANDE_LIGNEUSE]
+    shape: {outline: null, pattern: heath}
+  - code: cover.vine
+    group: vegetation
+    geom: area
+    name: {fr: "Vigne", en: "Vineyard"}
+    refs: [FR-IGN-0001, FR-IGN-0004, EU-CLC-COLOURS]
+    ign: [ZONE_VIGNE]
+    qty: "vines are shown as a regular hatched pattern; the sign is used from 0.25 mm² on the sheet"
+    shape: {outline: {width_pt: 0.4}, symbol_area: vine, symbol_step_pt: 11, symbol_size_pt: 6}
+  - code: cover.orchard
+    group: vegetation
+    geom: area
+    name: {fr: "Verger, houblon, riz", en: "Orchard, hop garden, rice field"}
+    refs: [FR-IGN-0001, FR-IGN-0004, EU-CLC-COLOURS]
+    ign: [ZONE_VERGER]
+    shape: {outline: {width_pt: 0.4}, symbol_area: orchard, symbol_step_pt: 14, symbol_size_pt: 8}
+  - code: cover.grass
+    group: vegetation
+    geom: area
+    name: {fr: "Prairie, pelouse", en: "Grassland, meadow"}
+    refs: [FR-IGN-0001, FR-IGN-0004, EU-CLC-COLOURS]
+    ign: [ZONE_PRAIRIE, ZONE_VERSE, PRE]
+    shape: {outline: null, symbol_area: grass_tuft, symbol_step_pt: 10, symbol_size_pt: 5}
+  - code: cover.crop
+    group: vegetation
+    geom: area
+    name: {fr: "Terre arable", en: "Arable land"}
+    refs: [FR-IGN-0001, EU-CLC-COLOURS, US-USGS-0002]
+    ign: [TERRE_AGRICOLE, ZONE_CULTURE]
+    shape: {outline: {width_pt: 0.3}}
+  - code: cover.sand
+    group: vegetation
+    geom: area
+    name: {fr: "Sable sec et humide", en: "Sand, dune"}
+    refs: [FR-IGN-0001, FR-IGN-0004, US-USGS-0002]
+    ign: [ZONE_SABLE_SEC, ZONE_SABLE_HUMIDE]
+    shape: {outline: {width_pt: 0.3}, pattern: sand}
+  - code: cover.scree
+    group: vegetation
+    geom: area
+    name: {fr: "Éboulis", en: "Scree, talus"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [ZONE_EBOULIS, ZONE_EBLOUEUSE]
+    shape: {outline: {width_pt: 0.3}, pattern: scree}
+  - code: cover.rock
+    group: vegetation
+    geom: area
+    name: {fr: "Zone rocheuse", en: "Rock outcrop"}
+    refs: [FR-IGN-0001, FR-IGN-0004, US-USGS-0002]
+    ign: [ZONE_ROCHEUSE, ZONE_ROCHER_HYDRO]
+    shape: {outline: {width_pt: 0.3}, pattern: rock}
+  - code: cover.glacier
+    group: vegetation
+    geom: area
+    name: {fr: "Glacier, névé", en: "Glacier, snowfield"}
+    refs: [FR-IGN-0001, FR-IGN-0004, US-USGS-0002, ICAO-ANNEX4]
+    ign: [ZONE_GLACIER, GLACIER, NEVE]
+    shape: {outline: {width_pt: 0.4}, pattern: crevasse}
+  - code: cover.wet
+    group: vegetation
+    geom: area
+    name: {fr: "Prairie humide", en: "Wet meadow"}
+    refs: [FR-IGN-0004]
+    ign: [FOND_CUVETTE_HUMIDE, ZONE_MARAIS]
+    shape: {outline: {width_pt: 0.3}, pattern: marsh}
+  - code: cover.tree.remarkable
+    group: vegetation
+    geom: point
+    name: {fr: "Arbre remarquable", en: "Individual tree"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [ARBRE_REMARQUABLE, ARBRE_ISOLE]
+    qty: "an isolated tree is shown when it is a landmark (FR-IGN-0001)"
+    shape: {glyph: tree, size_pt: 8}
+
+  # -------------------------------------------------------------- relief
+  - code: relief.contour
+    group: relief
+    geom: line
+    name: {fr: "Courbe de niveau maitresse", en: "Index contour"}
+    refs: [FR-IGN-0001, FR-IGN-0004, US-USGS-0002, CA-NRCAN-0001]
+    ign: [CNV_MAITRESSE, CUVETTE_MAITRESSE]
+    qty: "at 1:25 000 the interval is 5 m, the index contour every 20 m, with intermediate 2.5 m and supplementary 1 m ranks; ground, glacier and rock contours are three separate inks"
+    shape: {width_pt: 0.9}
+  - code: relief.contour.normal
+    group: relief
+    geom: line
+    name: {fr: "Courbe de niveau normale", en: "Intermediate contour"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [CNV_NORMALE, CUVETTE_NORMALE]
+    shape: {width_pt: 0.45}
+  - code: relief.contour.intermediate
+    group: relief
+    geom: line
+    name: {fr: "Courbe intercalaire", en: "Supplementary contour"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [CNV_INTERCALAIRE, CNV_SS_INTERCALAIRE, CUVETTE_INTERCAL]
+    shape: {width_pt: 0.3, dash: [3, 1.5]}
+  - code: relief.contour.depression
+    group: relief
+    geom: line
+    name: {fr: "Courbe de cuvette", en: "Depression contour"}
+    refs: [FR-IGN-0001, US-USGS-0002]
+    ign: [CUVETTE_MAITRESSE, CUVETTE_NORMALE]
+    shape: {width_pt: 0.6}
+  - code: relief.crag
+    group: relief
+    geom: line
+    name: {fr: "Barre rocheuse, falaise", en: "Cliff, crag"}
+    refs: [FR-IGN-0001, FR-IGN-0004, US-USGS-0002]
+    ign: [ZONE_ROCHER_HYDRO, BARRROCHEUSE]
+    shape: {width_pt: 1.2, symbol_line: crag, symbol_step_pt: 8, symbol_size_pt: 7}
+  - code: relief.cliff
+    group: relief
+    geom: line
+    name: {fr: "Falaise maritime", en: "Sea cliff"}
+    refs: [FR-IGN-0001, IHO-S4]
+    ign: [LIM_COTE]
+    shape: {width_pt: 1.0, symbol_line: crag, symbol_step_pt: 8, symbol_size_pt: 7}
+  - code: relief.block
+    group: relief
+    geom: point
+    name: {fr: "Bloc rocheux isolé", en: "Boulder"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [BLOC_ROCHEUX]
+    shape: {glyph: boulder, size_pt: 6}
+  - code: relief.hole
+    group: relief
+    geom: point
+    name: {fr: "Gouffre, excavations", en: "Sinkhole, excavation"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [GROTTE]
+    shape: {glyph: sinkhole, size_pt: 7}
+  - code: relief.sandpit
+    group: relief
+    geom: area
+    name: {fr: "Carrière, ballastière", en: "Sand and gravel pit"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [DEPRESSION_RELIEF, TERRIL]
+    shape: {outline: {width_pt: 0.5}, pattern: scree}
+  - code: relief.crevasse
+    group: relief
+    geom: line
+    name: {fr: "Crevasse", en: "Crevasse"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [CREVASSE]
+    shape: {width_pt: 0.6}
+  - code: pub.mark.geodetic
+    group: relief
+    geom: point
+    name: {fr: "Signal géodésique", en: "Geodetic mark"}
+    refs: [FR-IGN-0001, US-USGS-0002, CA-NRCAN-0001]
+    ign: [POINT_COTE_GEOS, TOUR_HERTZIENNE]
+    qty: "a triangle with a dot; the height is printed only for a triangulation station"
+    shape: {glyph: triangulation, size_pt: 8}
+
+  # ------------------------------------------------------ public services
+  - code: pub.church
+    group: services
+    geom: point
+    name: {fr: "Église", en: "Church"}
+    refs: [FR-IGN-0001, FR-IGN-0004, US-USGS-0002, CA-NRCAN-0001]
+    ign: [EGLISE_SURF, CHRETIEN_SURF, RELIGIEUX_QQUE]
+    qty: "a cross is added to the building only when the tower carries a steeple (FR-IGN-0001)"
+    shape: {glyph: church, size_pt: 10}
+  - code: pub.chapel
+    group: services
+    geom: point
+    name: {fr: "Chapelle", en: "Chapel"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [CHAPELLE_SURF]
+    shape: {glyph: chapel, size_pt: 8}
+  - code: pub.moslem
+    group: services
+    geom: point
+    name: {fr: "Mosquée", en: "Mosque"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [MOSQUEE_SURF]
+    shape: {glyph: mosque, size_pt: 9}
+  - code: pub.jewish
+    group: services
+    geom: point
+    name: {fr: "Synagogue", en: "Synagogue"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [SYNAGOGUE_SURF]
+    shape: {glyph: synagogue, size_pt: 9}
+  - code: pub.cemetery
+    group: services
+    geom: point
+    name: {fr: "Cimetière (signe)", en: "Cemetery sign"}
+    refs: [FR-IGN-0001]
+    shape: {glyph: cemetery, size_pt: 8}
+  - code: pub.townhall
+    group: services
+    geom: point
+    name: {fr: "Mairie", en: "Town hall"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [MAIRIE, MAIRIE_ANNEXE]
+    shape: {glyph: townhall, size_pt: 9}
+  - code: pub.school
+    group: services
+    geom: point
+    name: {fr: "École, lycée", en: "School"}
+    refs: [FR-IGN-0001, CA-NRCAN-0001]
+    ign: [BATI_PUBLIC]
+    shape: {glyph: school, size_pt: 8}
+  - code: pub.hospital
+    group: services
+    geom: point
+    name: {fr: "Hôpital, soins", en: "Hospital"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [HOPITAL_PONC]
+    shape: {glyph: hospital, size_pt: 9}
+  - code: pub.pharmacy
+    group: services
+    geom: point
+    name: {fr: "Pharmacie", en: "Pharmacy"}
+    refs: [FR-IGN-0001]
+    shape: {glyph: pharmacy, size_pt: 8}
+  - code: pub.doctor
+    group: services
+    geom: point
+    name: {fr: "Médecin", en: "Doctor"}
+    refs: [FR-IGN-0001]
+    shape: {glyph: doctor, size_pt: 8}
+  - code: pub.police
+    group: services
+    geom: point
+    name: {fr: "Gendarmerie, police", en: "Police"}
+    refs: [FR-IGN-0001]
+    shape: {glyph: police, size_pt: 8}
+  - code: pub.post
+    group: services
+    geom: point
+    name: {fr: "Bureau de poste", en: "Post office"}
+    refs: [FR-IGN-0001]
+    shape: {glyph: post, size_pt: 8}
+  - code: pub.fuel
+    group: services
+    geom: point
+    name: {fr: "Station-service", en: "Fuel station"}
+    refs: [FR-IGN-0001, CA-NRCAN-0001]
+    shape: {glyph: fuel, size_pt: 8}
+  - code: pub.parking
+    group: services
+    geom: point
+    name: {fr: "Parking", en: "Car park"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [Parking]
+    shape: {glyph: parking, size_pt: 8}
+  - code: pub.station
+    group: services
+    geom: point
+    name: {fr: "Gare", en: "Railway station"}
+    refs: [FR-IGN-0001, FR-IGN-0004, US-USGS-0002]
+    ign: [BATI_GARE, GARE_VOYAGEURS]
+    shape: {glyph: station, size_pt: 9}
+  - code: pub.cablecar
+    group: services
+    geom: point
+    name: {fr: "Gare de téléphérique", en: "Aerial lift station"}
+    refs: [FR-IGN-0001]
+    ign: [REMONTEE_MEC, CHEVALEMENT]
+    shape: {glyph: cablecar, size_pt: 9}
+  - code: pub.industry
+    group: services
+    geom: point
+    name: {fr: "Usine, atelier", en: "Industry"}
+    refs: [FR-IGN-0001]
+    ign: [BATI_INDUSTRIEL, CHEMINEE]
+    shape: {glyph: industry, size_pt: 8}
+  - code: pub.silo
+    group: services
+    geom: point
+    name: {fr: "Silo", en: "Silo"}
+    refs: [FR-IGN-0004]
+    ign: [SILO_SURF, SILO_PONC, USINE_ELEVATRICE]
+    shape: {glyph: silo, size_pt: 8}
+  - code: pub.mast
+    group: services
+    geom: point
+    name: {fr: "Antenne, émetteur", en: "Mast, transmitter"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [ANTENNE, PYLONE_ELEC, TORCHERE]
+    shape: {glyph: mast, size_pt: 9}
+  - code: pub.windturbine
+    group: services
+    geom: point
+    name: {fr: "Éolienne", en: "Wind turbine"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [EOLIENNE]
+    shape: {glyph: windturbine, size_pt: 10}
+  - code: pub.windmill
+    group: services
+    geom: point
+    name: {fr: "Moulin à vent", en: "Windmill"}
+    refs: [FR-IGN-0001]
+    ign: [TOUR_MOULIN_SURF]
+    shape: {glyph: windmill, size_pt: 8}
+  - code: pub.tower
+    group: services
+    geom: point
+    name: {fr: "Tour", en: "Tower"}
+    refs: [FR-IGN-0001]
+    ign: [CHATEAU_EAU_SURF, TOURELLE, TOUR_HERTZIENNE]
+    shape: {glyph: tower, size_pt: 9}
+  - code: pub.fort
+    group: services
+    geom: point
+    name: {fr: "Fort, château", en: "Fort, castle"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [FORTIF_SURF, CHATEAU_SURF]
+    shape: {glyph: castle, size_pt: 10}
+  - code: pub.blockhouse
+    group: services
+    geom: point
+    name: {fr: "Blockhaus", en: "Bunker"}
+    refs: [FR-IGN-0001]
+    ign: [FORTIF_SURF]
+    shape: {glyph: bunker, size_pt: 7}
+  - code: pub.ruins
+    group: services
+    geom: point
+    name: {fr: "Ruine (signe)", en: "Ruin sign"}
+    refs: [FR-IGN-0001]
+    shape: {glyph: ruins, size_pt: 8}
+  - code: pub.archaeologic
+    group: services
+    geom: point
+    name: {fr: "Vestige archéologique", en: "Archaeological site"}
+    refs: [FR-IGN-0001]
+    ign: [ARC_TRIOMPHE_SURF, ARENE_THEATRE]
+    shape: {glyph: monument, size_pt: 8}
+  - code: pub.menhir
+    group: services
+    geom: point
+    name: {fr: "Menhir, dolmen", en: "Menhir, dolmen"}
+    refs: [FR-IGN-0001]
+    shape: {glyph: menhir, size_pt: 7}
+  - code: pub.information
+    group: services
+    geom: point
+    name: {fr: "Office de tourisme", en: "Tourist information"}
+    refs: [FR-IGN-0001]
+    shape: {glyph: information, size_pt: 9}
+  - code: pub.viewpoint
+    group: services
+    geom: point
+    name: {fr: "Point de vue", en: "Viewpoint"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: []
+    shape: {glyph: viewpoint, size_pt: 8}
+  - code: pub.picnic
+    group: services
+    geom: point
+    name: {fr: "Aire de pique-nique", en: "Picnic site"}
+    refs: [FR-IGN-0001]
+    shape: {glyph: picnic, size_pt: 9}
+  - code: pub.camping
+    group: services
+    geom: point
+    name: {fr: "Camping", en: "Campsite"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [CAMPING]
+    shape: {glyph: camping, size_pt: 9}
+  - code: pub.hostel
+    group: services
+    geom: point
+    name: {fr: "Gîte, refuge", en: "Hostel, mountain hut"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [REFUGE, REFUGE_GARDE]
+    shape: {glyph: hostel, size_pt: 9}
+  - code: pub.hut
+    group: services
+    geom: point
+    name: {fr: "Cabane", en: "Shelter hut"}
+    refs: [FR-IGN-0001]
+    shape: {glyph: hut, size_pt: 8}
+  - code: pub.shelter
+    group: services
+    geom: point
+    name: {fr: "Abri", en: "Open shelter"}
+    refs: [FR-IGN-0001]
+    shape: {glyph: shelter, size_pt: 8}
+  - code: pub.sports
+    group: services
+    geom: point
+    name: {fr: "Terrain de sport", en: "Sports ground"}
+    refs: [FR-IGN-0001]
+    ign: [BATI_SPORTIF, STADE]
+    shape: {glyph: sports, size_pt: 9}
+  - code: pub.pool
+    group: services
+    geom: point
+    name: {fr: "Piscine", en: "Swimming pool"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [NATATION_SURF]
+    shape: {glyph: pool, size_pt: 9}
+  - code: pub.golf
+    group: services
+    geom: point
+    name: {fr: "Golf", en: "Golf course"}
+    refs: [FR-IGN-0001]
+    ign: ['Golf']
+    shape: {glyph: golf, size_pt: 9}
+  - code: pub.hiking
+    group: services
+    geom: point
+    name: {fr: "Sentier de randonnée balisé", en: "Marked hiking route"}
+    refs: [FR-IGN-0002, FR-IGN-0004]
+    ign: []
+    qty: "the 2026 revision lifts waymarked routes (GR, PR, GR de pays) to their own colour family"
+    shape: {glyph: hiking, size_pt: 8}
+  - code: pub.climbing
+    group: services
+    geom: point
+    name: {fr: "Site d'escalade, via ferrata", en: "Climbing, via ferrata"}
+    refs: [FR-IGN-0001, FR-IGN-0004]
+    ign: [SPORT_MONTAGNE_LIN]
+    shape: {glyph: climbing, size_pt: 8}
+  - code: pub.port
+    group: services
+    geom: point
+    name: {fr: "Port", en: "Port, harbour"}
+    refs: [FR-IGN-0001, FR-IGN-0004, FR-IGN-0005]
+    ign: [PORT]
+    qty: >-
+      BD TOPO nomme une classe « Port » (§13.3 Équipement de transport) dont
+      l'attribut « Nature détaillée » la divise en Port de commerce, de pêche,
+      de plaisance, halte fluviale, rade, darse, port militaire, port national
+      : un seul signe, huit natures juridiques
+    shape: {glyph: port, size_pt: 8}
+  - code: pub.layby
+    group: services
+    geom: point
+    name: {fr: "Aire de repos", en: "Lay-by, rest area"}
+    refs: [FR-IGN-0004]
+    ign: ['Aire de repos ou de service']
+    shape: {glyph: picnic, size_pt: 8}
+  - code: pub.radioalt
+    group: services
+    geom: point
+    name: {fr: "Altitude radio (aéronautique)", en: "Radio altitude marker"}
+    refs: [ICAO-ANNEX4]
+    shape: {glyph: radio_alt, size_pt: 8}
+
+  # ------------------------------------------------------ nautical / aero
+  - code: pub.lighthouse
+    group: marks
+    geom: point
+    name: {fr: "Phare", en: "Lighthouse"}
+    refs: [FR-IGN-0001, IHO-S4, US-NOAA-0001]
+    ign: [PHARE]
+    qty: "a lighthouse is a landmark and is always shown; its colour and character of light are given on charts, not on topographic maps"
+    shape: {glyph: lighthouse, size_pt: 10}
+  - code: pub.beacon
+    group: marks
+    geom: point
+    name: {fr: "Balise, amer", en: "Beacon, landmark"}
+    refs: [FR-IGN-0001, IHO-S4, US-NOAA-0001]
+    ign: [AMER, FEU, BALISE, TOURELLE_LUMINEUSE]
+    shape: {glyph: beacon, size_pt: 8}
+  - code: pub.light
+    group: marks
+    geom: point
+    name: {fr: "Feu", en: "Light"}
+    refs: [FR-IGN-0001, IHO-S4]
+    ign: [FEU_PONC]
+    shape: {glyph: light, size_pt: 8}
+
+  # ---------------------------------------------------------- risk, plans
+  - code: hazard.flood
+    group: risk
+    geom: area
+    name: {fr: "Aléa d'inondation", en: "Flood hazard"}
+    refs: [FR-ENV-0001]
+    qty: "three hazard levels, blue tints deepening with the hazard; the standard fixes the classes, not the RGB"
+    shape: {outline: null, opacity: 0.55}
+  - code: ppr.zone
+    group: risk
+    geom: area
+    name: {fr: "Zonage de PPR", en: "Risk-plan zoning"}
+    refs: [FR-ENV-0001]
+    qty: "R prohibitive, B prescribed, V restrained urbanisation; the code prescribes the document, not the colours"
+    shape: {outline: {width_pt: 0.8}, opacity: 0.75}
+  - code: hazard.clay
+    group: risk
+    geom: area
+    name: {fr: "Aléa retrait-gonflement des argiles", en: "Clay shrink-swell hazard"}
+    refs: [FR-ENV-0002]
+    qty: "national map at 1:125 000: orange = medium, yellow = weak, white = presumed unexposed"
+    shape: {outline: null, opacity: 0.6}
+  - code: hazard.slide
+    group: risk
+    geom: area
+    name: {fr: "Mouvement de terrain", en: "Mass movement"}
+    refs: [FR-ENV-0001, FR-ENV-0002]
+    shape: {outline: {width_pt: 0.6}, opacity: 0.6, hatch: diagonal}
+  - code: hazard.erosion
+    group: risk
+    geom: line
+    name: {fr: "Érosion de rive", en: "Bank erosion"}
+    refs: [FR-ENV-0001]
+    shape: {width_pt: 1.0, dash: [2, 2]}
+  - code: hazard.submersion
+    group: risk
+    geom: area
+    name: {fr: "Submersion marine", en: "Marine submersion"}
+    refs: [FR-ENV-0001]
+    shape: {outline: null, opacity: 0.55}
+
+  # ------------------------------------------------------------- land cover codes
+  - code: clc
+    group: vegetation
+    geom: area
+    name: {fr: "Classe Corine Land Cover", en: "Corine Land Cover class"}
+    refs: [EU-CLC-COLOURS, EU-COP-0001]
+    qty: "a closed code list; the colour is bound to the 5-digit code, not to the class name"
+    shape: {outline: {width_pt: 0.3}}
+
+  # --------------------------------------------------------------- lettering
+  - code: label
+    group: toponymy
+    geom: label
+    name: {fr: "Toponyme", en: "Toponym"}
+    refs: [FR-IGN-0001, FR-TOPONYM-0001, US-USGS-0002, CA-NRCAN-0001]
+    qty: "the typeface family, size and case carry the class: a city of more than 100 000 inhabitants is set in large capitals, a hamlet under 200 in small roman; water is blue italic, woods are green roman, relief is brown"
+    shape: {family: serif, case: as-is, size_pt: 8, placement: point}

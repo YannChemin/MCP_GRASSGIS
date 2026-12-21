@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grassgis-mcp"
+version = "0.1.0"
+description = "MCP server giving LLMs the full GRASS GIS toolbox: modules and manuals, Python and C APIs, languages, low-level architecture, local addons and recipes"
+readme = "README.md"
+license = "Unlicense"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+# mcp is the only third-party dependency; everything else reads local files.
+dependencies = [
+    "mcp>=2,<3",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+grassgis = "grassgis.cli:main"
+grassgis-mcp = "grassgis.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+grassgis = ["data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["*_test.py"]
+
+[tool.ruff]
+line-length = 130

@@ -1,0 +1,98 @@
+"""Smoke tests over the generated corpus and registries.
+
+They assert structural facts (a real module manual, a local addon, an API
+symbol) so a broken or half-generated corpus fails loudly. GRASS itself is not
+executed: everything comes from the registries and the corpus tree.
+
+SPDX-License-Identifier: Unlicense
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from grassgis import api, config, corpus, registry
+
+REPO = Path(__file__).resolve().parents[1]
+
+
+def test_registries_are_populated():
+    assert len(registry.modules()) > 300, "run: grassgis build modules"
+    assert len(registry.addons()) > 50, "run: grassgis build addons"
+    assert registry.modules_meta()["count"] == len(registry.modules())
+    json.loads((config.DATA / "api_c.json").read_text())
+
+
+def test_module_registry_has_r_univar_interface():
+    info = registry.modules()["r.univar"]
+    params = {p["name"]: p for p in info["params"]}
+    assert params["map"]["required"]
+    assert "statistics" in info["keywords"]
+    assert info["family"] == "raster"
+
+
+def test_manual_modes():
+    card = api.manual("r.univar", mode="fields")
+    assert "**map**" in card and "Flags" in card
+    full = api.manual("r.univar", mode="full")
+    assert "EXAMPLES" in full or "SYNOPSIS" in full
+    missing = api.manual("no.such.module")
+    assert missing.startswith("No module")
+
+
+def test_modules_match_finds_hydrology():
+    out = api.modules_match("watershed")
+    assert "r.water.outlet" in out or "r.watershed" in out
+    fam = api.modules_match(family="temporal", limit=200)
+    assert "t.rast" in fam
+
+
+def test_local_addon_is_harvested():
+    rec = registry.addons().get("i.hyper.indices")
+    assert rec, "i.hyper.indices should be harvested from ~/dev"
+    assert rec["variants"][0]["path"].startswith(str(config.DEV_ROOT))
+    page = corpus.read("addons/i.hyper.indices.md")
+    assert "Provenance" in page
+    out = api.addons_list(local_only=True, limit=300)
+    assert "local-only" in out
+
+
+def test_api_lookup():
+    py = api.api_lookup("run_command")
+    assert "grass.script.run_command" in py
+    c = api.api_lookup("Rast_open_old")
+    assert "raster.h" in c and "```c" in c
+
+
+def test_corpus_search_and_reading():
+    hits = corpus.search("segmentation", limit=5)
+    assert hits and hits[0]["path"].endswith(".md")
+    assert corpus.search("qwertysmurf") == []
+    overview = corpus.read("modules/overview.md")
+    assert "r.univar" in overview
+    try:
+        corpus.read("../README.md")
+        raise AssertionError("path traversal must be refused")
+    except ValueError:
+        pass
+
+
+def test_curated_sections_have_index_pages():
+    for section in ("languages", "architecture", "recipes"):
+        pages = corpus.pages(section)
+        assert pages, f"corpus/{section} is empty"
+        assert any(p.endswith("README.md") or p.endswith("index.md") for p in pages), f"corpus/{section} needs an index page"
+
+
+def test_env_info():
+    out = api.env_info()
+    assert "installations" in out and str(config.CORPUS) in out
+
+
+if __name__ == "__main__":
+    for name, fn in sorted(globals().items()):
+        if name.startswith("test_") and callable(fn):
+            fn()
+            print(f"ok {name}")
+    print("all tests passed")

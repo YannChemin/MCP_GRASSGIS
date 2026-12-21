@@ -1,0 +1,19 @@
+# Carte IGN 1:25 000 Type 2010 — séparation en six encres
+# standard FR-IGN-0001  compiled 2026-12-20
+# r.color map=<dem> rules=<this file>
+# The classes of a topographic standard are not ordered; the ramp
+# below sorts them by ink, which is an ordering the standard does not
+# define. Use the class table, not this file, for vector styling.
+1 20:20:20
+2 40:123:0
+3 63:134:190
+4 126:119:184
+5 138:107:63
+6 140:140:140
+7 170:213:233
+8 217:200:169
+9 222:70:14
+10 223:232:213
+11 243:198:109
+12 255:194:203
+13 255:255:255

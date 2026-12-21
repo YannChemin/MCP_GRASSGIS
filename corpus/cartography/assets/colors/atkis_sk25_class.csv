@@ -1,0 +1,148 @@
+cls,geom,group,ink_rgb,fill_rgb,width_pt,dash,casing_rgb,casing_pt,glyph,symbol_line,opacity,named_in_standard,provenance
+road.motorway,line,transport_road,255:178:0,,2.6,,0:0:0,3.4,,,,PASS,ColorTable-SYCAT025 Straßenorange (COL00022)
+road.dual,line,transport_road,255:178:0,,2.0,,0:0:0,2.8,,,,PASS,ColorTable-SYCAT025 Straßenorange (COL00022)
+road.main,line,transport_road,255:255:0,,1.8,,0:0:0,2.6,,,,PASS,ColorTable-SYCAT025 Straßengelb (COL00021)
+road.regional,line,transport_road,255:255:0,,1.4,,0:0:0,2.0,,,,PASS,ColorTable-SYCAT025 Straßengelb (COL00021)
+road.local,line,transport_road,255:255:255,,1.1,,0:0:0,1.7,,,,PASS,ColorTable-SYCAT025 Weiß (COL00002)
+road.other,line,transport_road,255:255:255,,0.8,,0:0:0,1.2,,,,PASS,ColorTable-SYCAT025 Weiß (COL00002)
+road.track,line,transport_road,0:0:0,,0.6,3 1.5,,,,,,PASS,ColorTable-SYCAT025 Schwarz (COL00030)
+road.path,line,transport_road,0:0:0,,0.5,1 1.5,,,,,,PASS,ColorTable-SYCAT025 Schwarz (COL00030)
+road.cycle,line,transport_road,158:158:158,,1.1,,,,,,,FALL,
+road.stairs,line,transport_road,0:0:0,,1.4,0.35 1.1,,,,,,PASS,ColorTable-SYCAT025 Schwarz (COL00030)
+structure.bridge,point,transport_road,0:0:0,,,,,,bridge,,,PASS,ColorTable-SYCAT025 Schwarz (COL00030)
+structure.ford,point,transport_road,158:158:158,,,,,,ford,,,FALL,
+structure.lock,point,transport_road,0:255:255,,,,,,lock,,,PASS,ColorTable-SYCAT025 Bachblau (COL00027)
+structure.toll,point,transport_road,0:0:0,,,,,,toll,,,PASS,ColorTable-SYCAT025 Schwarz (COL00030)
+structure.barrier,point,transport_road,158:158:158,,,,,,barrier,,,FALL,
+structure.levelcross,point,transport_road,158:158:158,,,,,,levelcross,,,FALL,
+line.fence,line,transport_road,102:0:0,,0.6,,,,,fence_tick,,PASS,ColorTable-SYCAT025 Grundrissbraun (COL00029)
+line.wall,line,transport_road,102:0:0,,1.0,,,,,wall_tick,,PASS,ColorTable-SYCAT025 Grundrissbraun (COL00029)
+line.hedge,line,transport_road,0:255:0,,0.8,2 1,,,,,,PASS,ColorTable-SYCAT025 Baumgrün (COL00026)
+line.layon,line,transport_road,191:255:128,,0.5,4 2,,,,,,PASS,ColorTable-SYCAT025 Waldgrün (COL00006)
+rail.double,line,transport_rail,0:0:0,,1.3,,,,,rail_tie,,PASS,ColorTable-SYCAT025 Schwarz (COL00030)
+rail.narrow,line,transport_rail,0:0:0,,0.9,,,,,rail_tie,,PASS,ColorTable-SYCAT025 Schwarz (COL00030)
+rail.disused,line,transport_rail,0:0:0,,0.9,3 2,,,,,,PASS,ColorTable-SYCAT025 Schwarz (COL00030)
+cable.car,line,transport_rail,158:158:158,,0.9,,,,,cable_support,,FALL,
+route.ferry,line,transport_rail,158:158:158,,0.9,6 3,,,,,,FALL,
+structure.pier,point,transport_rail,158:158:158,,,,,,pier,,,FALL,
+pub.aerodrome,point,transport_rail,0:0:0,,,,,,aerodrome,,,PASS,ColorTable-SYCAT025 Schwarz (COL00030)
+admin.area.airport,area,transport_rail,,226:226:226,,,,,,,,FALL,
+stream.river,line,hydrography,0:255:255,,1.1,,,,,,,PASS,ColorTable-SYCAT025 Bachblau (COL00027)
+stream.canal,line,hydrography,191:255:255,,1.3,,0:255:255,1.8,,,,PASS,ColorTable-SYCAT025 Seeblau (COL00009)
+hydro.area,area,hydrography,,191:255:255,,,,,,,,PASS,ColorTable-SYCAT025 Seeblau (COL00009)
+cover.marsh,area,hydrography,,191:255:255,,,,,,,,PASS,ColorTable-SYCAT025 Seeblau (COL00009)
+cover.tidal,area,hydrography,,191:230:230,,,,,,,,PASS,ColorTable-SYCAT025 Wattgrau (COL00003)
+relief.spot,point,hydrography,204:102:102,,,,,,spot_height,,,PASS,ColorTable-SYCAT025 Reliefbraun (COL00028)
+line.power,line,energy,0:0:0,,0.7,8 3,,,,pylon,,PASS,ColorTable-SYCAT025 Schwarz (COL00030)
+line.pipeline,line,energy,0:0:0,,0.9,10 2 2 2,,,,,,PASS,ColorTable-SYCAT025 Schwarz (COL00030)
+structure.pylone,point,energy,0:0:0,,,,,,pylon,,,PASS,ColorTable-SYCAT025 Schwarz (COL00030)
+structure.weir,point,energy,158:158:158,,,,,,dam,,,FALL,
+boundary.state,line,boundaries,153:0:255,,1.6,7 2 1.5 2,,,,,,PASS,ColorTable-SYCAT025 Grenzviolett (COL00025)
+boundary.department,line,boundaries,153:0:255,,1.1,8 3,,,,,,PASS,ColorTable-SYCAT025 Grenzviolett (COL00025)
+boundary.region,line,boundaries,153:0:255,,1.4,11 3 1.5 3,,,,,,PASS,ColorTable-SYCAT025 Grenzviolett (COL00025)
+boundary.arrondissement,line,boundaries,153:0:255,,0.9,5 3,,,,,,PASS,ColorTable-SYCAT025 Grenzviolett (COL00025)
+boundary.canton,line,boundaries,153:0:255,,0.8,4 2.5,,,,,,PASS,ColorTable-SYCAT025 Grenzviolett (COL00025)
+boundary.commune,line,boundaries,153:0:255,,0.8,3 2,,,,,,PASS,ColorTable-SYCAT025 Grenzviolett (COL00025)
+parcellaire.parcel,line,boundaries,158:158:158,,0.4,,,,,,,FALL,
+parcellaire.section,line,boundaries,158:158:158,,1.4,,,,,,,FALL,
+area.forest,line,boundaries,158:158:158,,1.3,4 2 1 2,,,,,,FALL,
+area.park,line,boundaries,128:255:128,,1.6,,,,,,,PASS,ColorTable-SYCAT025 Schutzgebietegrün (COL00032)
+area.reserve,line,boundaries,128:255:128,,1.6,2 2,,,,,,PASS,ColorTable-SYCAT025 Schutzgebietegrün (COL00032)
+area.regulated,line,boundaries,158:158:158,,1.4,6 3,,,,,,FALL,
+area.military,area,boundaries,,153:0:255,,,,,,,,PASS,ColorTable-SYCAT025 Grenzviolett (COL00025)
+area.firing,area,boundaries,,153:0:255,,,,,,,,PASS,ColorTable-SYCAT025 Grenzviolett (COL00025)
+place.city,area,settlement,,255:204:230,,,,,,,,PASS,ColorTable-SYCAT025 Wohnflächenhellrot (COL00011)
+place.town,area,settlement,,255:204:230,,,,,,,,PASS,ColorTable-SYCAT025 Wohnflächenhellrot (COL00011)
+place.village,area,settlement,,255:204:230,,,,,,,,PASS,ColorTable-SYCAT025 Wohnflächenhellrot (COL00011)
+place.hamlet,area,settlement,,255:204:230,,,,,,,,PASS,ColorTable-SYCAT025 Wohnflächenhellrot (COL00011)
+admin.area.industrial,area,settlement,,204:204:204,,,,,,,,PASS,ColorTable-SYCAT025 Industrieflächengrau (COL00010)
+admin.area.commercial,area,settlement,,204:204:204,,,,,,,,PASS,ColorTable-SYCAT025 Industrieflächengrau (COL00010)
+admin.area.residential,area,settlement,,255:204:230,,,,,,,,PASS,ColorTable-SYCAT025 Wohnflächenhellrot (COL00011)
+admin.area.sports,area,settlement,,153:255:178,,,,,,,,PASS,ColorTable-SYCAT025 Parkgrün (COL00004)
+admin.area.cemetery,area,settlement,,102:102:102,,,,,,,,PASS,ColorTable-SYCAT025 Gebäudegrau (COL00020)
+admin.area.park,area,settlement,,153:255:178,,,,,,,,PASS,ColorTable-SYCAT025 Parkgrün (COL00004)
+structure.building,area,settlement,,102:102:102,,,,,,,,PASS,ColorTable-SYCAT025 Gebäudegrau (COL00020)
+structure.greenhouse,area,settlement,,226:226:226,,,,,,,,FALL,
+structure.dam,point,settlement,102:0:0,,,,,,dam,,,PASS,ColorTable-SYCAT025 Grundrissbraun (COL00029)
+relief.embankment,line,relief,204:102:102,,0.9,,,,,talus,,PASS,ColorTable-SYCAT025 Reliefbraun (COL00028)
+relief.cut,line,relief,204:102:102,,0.9,,,,,talus_down,,PASS,ColorTable-SYCAT025 Reliefbraun (COL00028)
+relief.retaining,line,relief,102:102:102,,1.1,,,,,retaining,,PASS,ColorTable-SYCAT025 Gebäudegrau (COL00020)
+structure.ruins,area,settlement,,255:255:255,,,,,,,,FALL,
+cover.wood.broadleaf,area,vegetation,,230:255:217,,,,,,,,PASS,ColorTable-SYCAT025 TK25-hellgrün (COL00055)
+cover.wood.conifer,area,vegetation,,230:255:217,,,,,,,,PASS,ColorTable-SYCAT025 TK25-hellgrün (COL00055)
+cover.wood.mixed,area,vegetation,,230:255:217,,,,,,,,PASS,ColorTable-SYCAT025 TK25-hellgrün (COL00055)
+cover.wood.open,area,vegetation,,230:255:217,,,,,,,,PASS,ColorTable-SYCAT025 TK25-hellgrün (COL00055)
+cover.heath,area,vegetation,,230:255:204,,,,,,,,PASS,ColorTable-SYCAT025 Wiesengrün (COL00005)
+cover.vine,area,vegetation,,255:255:230,,,,,,,,PASS,ColorTable-SYCAT025 Ackerocker (COL00008)
+cover.orchard,area,vegetation,,255:255:230,,,,,,,,PASS,ColorTable-SYCAT025 Ackerocker (COL00008)
+cover.grass,area,vegetation,,230:255:204,,,,,,,,PASS,ColorTable-SYCAT025 Wiesengrün (COL00005)
+cover.crop,area,vegetation,,255:255:230,,,,,,,,PASS,ColorTable-SYCAT025 Ackerocker (COL00008)
+cover.sand,area,vegetation,,255:255:230,,,,,,,,PASS,ColorTable-SYCAT025 Ackerocker (COL00008)
+cover.scree,area,vegetation,,242:242:204,,,,,,,,PASS,ColorTable-SYCAT025 Brachbraun (COL00007)
+cover.rock,area,vegetation,,102:0:0,,,,,,,,PASS,ColorTable-SYCAT025 Grundrissbraun (COL00029)
+cover.glacier,area,vegetation,,191:255:255,,,,,,,,PASS,ColorTable-SYCAT025 Seeblau (COL00009)
+cover.wet,area,vegetation,,230:255:204,,,,,,,,PASS,ColorTable-SYCAT025 Wiesengrün (COL00005)
+cover.tree.remarkable,point,vegetation,0:255:0,,,,,,tree,,,PASS,ColorTable-SYCAT025 Baumgrün (COL00026)
+relief.contour,line,relief,204:102:102,,0.9,,,,,,,PASS,ColorTable-SYCAT025 Reliefbraun (COL00028)
+relief.contour.normal,line,relief,204:102:102,,0.45,,,,,,,PASS,ColorTable-SYCAT025 Reliefbraun (COL00028)
+relief.contour.intermediate,line,relief,204:102:102,,0.3,3 1.5,,,,,,PASS,ColorTable-SYCAT025 Reliefbraun (COL00028)
+relief.contour.depression,line,relief,204:102:102,,0.6,,,,,,,PASS,ColorTable-SYCAT025 Reliefbraun (COL00028)
+relief.crag,line,relief,102:0:0,,1.2,,,,,crag,,PASS,ColorTable-SYCAT025 Grundrissbraun (COL00029)
+relief.cliff,line,relief,102:0:0,,1.0,,,,,crag,,PASS,ColorTable-SYCAT025 Grundrissbraun (COL00029)
+relief.block,point,relief,158:158:158,,,,,,boulder,,,FALL,
+relief.hole,point,relief,158:158:158,,,,,,sinkhole,,,FALL,
+relief.sandpit,area,relief,,255:255:255,,,,,,,,FALL,
+relief.crevasse,line,relief,158:158:158,,0.6,,,,,,,FALL,
+pub.mark.geodetic,point,relief,204:102:102,,,,,,triangulation,,,PASS,ColorTable-SYCAT025 Reliefbraun (COL00028)
+pub.church,point,services,255:0:0,,,,,,church,,,PASS,ColorTable-SYCAT025 Gebäuderot (COL00024)
+pub.chapel,point,services,255:0:0,,,,,,chapel,,,PASS,ColorTable-SYCAT025 Gebäuderot (COL00024)
+pub.moslem,point,services,158:158:158,,,,,,mosque,,,FALL,
+pub.jewish,point,services,158:158:158,,,,,,synagogue,,,FALL,
+pub.cemetery,point,services,158:158:158,,,,,,cemetery,,,FALL,
+pub.townhall,point,services,102:102:102,,,,,,townhall,,,PASS,ColorTable-SYCAT025 Gebäudegrau (COL00020)
+pub.school,point,services,102:102:102,,,,,,school,,,PASS,ColorTable-SYCAT025 Gebäudegrau (COL00020)
+pub.hospital,point,services,255:102:255,,,,,,hospital,,,PASS,ColorTable-SYCAT025 Gefahrenrot (COL00018)
+pub.pharmacy,point,services,158:158:158,,,,,,pharmacy,,,FALL,
+pub.doctor,point,services,158:158:158,,,,,,doctor,,,FALL,
+pub.police,point,services,158:158:158,,,,,,police,,,FALL,
+pub.post,point,services,158:158:158,,,,,,post,,,FALL,
+pub.fuel,point,services,153:0:255,,,,,,fuel,,,PASS,ColorTable-SYCAT025 Grenzviolett (COL00025)
+pub.parking,point,services,153:0:255,,,,,,parking,,,PASS,ColorTable-SYCAT025 Grenzviolett (COL00025)
+pub.station,point,services,0:0:0,,,,,,station,,,PASS,ColorTable-SYCAT025 Schwarz (COL00030)
+pub.cablecar,point,services,158:158:158,,,,,,cablecar,,,FALL,
+pub.industry,point,services,158:158:158,,,,,,industry,,,FALL,
+pub.silo,point,services,158:158:158,,,,,,silo,,,FALL,
+pub.mast,point,services,0:0:0,,,,,,mast,,,PASS,ColorTable-SYCAT025 Schwarz (COL00030)
+pub.windturbine,point,services,0:0:0,,,,,,windturbine,,,PASS,ColorTable-SYCAT025 Schwarz (COL00030)
+pub.windmill,point,services,158:158:158,,,,,,windmill,,,FALL,
+pub.tower,point,services,255:0:0,,,,,,tower,,,PASS,ColorTable-SYCAT025 Gebäuderot (COL00024)
+pub.fort,point,services,255:0:0,,,,,,castle,,,PASS,ColorTable-SYCAT025 Gebäuderot (COL00024)
+pub.blockhouse,point,services,158:158:158,,,,,,bunker,,,FALL,
+pub.ruins,point,services,158:158:158,,,,,,ruins,,,FALL,
+pub.archaeologic,point,services,158:158:158,,,,,,monument,,,FALL,
+pub.menhir,point,services,158:158:158,,,,,,menhir,,,FALL,
+pub.information,point,services,158:158:158,,,,,,information,,,FALL,
+pub.viewpoint,point,services,204:102:102,,,,,,viewpoint,,,PASS,ColorTable-SYCAT025 Reliefbraun (COL00028)
+pub.picnic,point,services,158:158:158,,,,,,picnic,,,FALL,
+pub.camping,point,services,153:255:178,,,,,,camping,,,PASS,ColorTable-SYCAT025 Parkgrün (COL00004)
+pub.hostel,point,services,255:0:0,,,,,,hostel,,,PASS,ColorTable-SYCAT025 Gebäuderot (COL00024)
+pub.hut,point,services,158:158:158,,,,,,hut,,,FALL,
+pub.shelter,point,services,158:158:158,,,,,,shelter,,,FALL,
+pub.sports,point,services,158:158:158,,,,,,sports,,,FALL,
+pub.pool,point,services,158:158:158,,,,,,pool,,,FALL,
+pub.golf,point,services,158:158:158,,,,,,golf,,,FALL,
+pub.hiking,point,services,158:158:158,,,,,,hiking,,,FALL,
+pub.climbing,point,services,158:158:158,,,,,,climbing,,,FALL,
+pub.port,point,services,158:158:158,,,,,,port,,,FALL,
+pub.layby,point,services,158:158:158,,,,,,picnic,,,FALL,
+pub.radioalt,point,services,158:158:158,,,,,,radio_alt,,,FALL,
+pub.lighthouse,point,marks,0:0:0,,,,,,lighthouse,,,PASS,ColorTable-SYCAT025 Schwarz (COL00030)
+pub.beacon,point,marks,255:102:255,,,,,,beacon,,,PASS,ColorTable-SYCAT025 Gefahrenrot (COL00018)
+pub.light,point,marks,158:158:158,,,,,,light,,,FALL,
+hazard.flood,area,risk,,191:255:255,,,,,,,0.55,PASS,ColorTable-SYCAT025 Seeblau (COL00009)
+ppr.zone,area,risk,,255:102:255,,,,,,,0.75,PASS,ColorTable-SYCAT025 Gefahrenrot (COL00018)
+hazard.clay,area,risk,,255:178:0,,,,,,,0.6,PASS,ColorTable-SYCAT025 Straßenorange (COL00022)
+hazard.slide,area,risk,,255:102:255,,,,,,,0.6,PASS,ColorTable-SYCAT025 Gefahrenrot (COL00018)
+hazard.erosion,line,risk,255:102:255,,1.0,2 2,,,,,,PASS,ColorTable-SYCAT025 Gefahrenrot (COL00018)
+hazard.submersion,area,risk,,191:255:255,,,,,,,0.55,PASS,ColorTable-SYCAT025 Seeblau (COL00009)
+clc,area,vegetation,,226:226:226,,,,,,,,FALL,

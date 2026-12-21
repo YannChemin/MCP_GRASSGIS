@@ -1,0 +1,148 @@
+cls,geom,group,ink_rgb,fill_rgb,width_pt,dash,casing_rgb,casing_pt,glyph,symbol_line,opacity,named_in_standard,provenance
+road.motorway,line,transport_road,241:136:0,,2.6,,255:255:255,0.3,,,,PASS,Routier a niveau - filet interieur - autoroute
+road.dual,line,transport_road,243:198:109,,2.0,,,3.2,,,,PASS,Routier a niveau - filet interieur - route principale
+road.main,line,transport_road,243:198:109,,1.5,,,2.4,,,,PASS,Routier a niveau - filet interieur - route principale
+road.regional,line,transport_road,253:242:139,,1.1,,,1.9,,,,PASS,Routier a niveau - filet interieur - route regionale
+road.local,line,transport_road,252:244:168,,0.8,,,1.4,,,,PASS,Routier a niveau - filet interieur - route locale
+road.other,line,transport_road,150:150:150,,0.6,,255:255:255,0.3,,,,PASS,Routier a niveau - filet extérieur - route non classee
+road.track,line,transport_road,140:114:116,,0.6,3 1.5,255:255:255,0.3,,,,PASS,Chemin a niveau - chemin
+road.path,line,transport_road,140:114:116,,0.6,1 3,,,,,,PASS,Chemin a niveau - Rue pietonne
+road.cycle,line,transport_road,155:92:204,,1.1,6 2,,,,,,PASS,Chemin a niveau - piste cyclable
+road.stairs,line,transport_road,140:114:116,,1.6,0.35 1.1,255:255:255,0.3,,,,PASS,Chemin a niveau - filet exterieur - escalier
+structure.bridge,point,transport_road,200:200:200,,,,,,bridge,,,PASS,liaison routiere - filet extérieur - Pont passerelle
+structure.ford,point,transport_road,190:190:190,,,,,,ford,,,PASS,liaison routiere - Gue route
+structure.lock,point,transport_road,0:0:0,,,,,,lock,,,PASS,bati ponctuel hydrographique - Ecluse
+structure.toll,point,transport_road,226:165:42,,,,,,toll,,,PASS,routier ponctuel - peage ponctuel
+structure.barrier,point,transport_road,0:0:0,,,,,,barrier,,,PASS,routier ponctuel - barriere
+structure.levelcross,point,transport_road,158:158:158,,,,,,levelcross,,,FALL,
+line.fence,line,transport_road,0:0:0,,0.6,1.5 4,,,,fence_tick,,PASS,Limite - cloture
+line.wall,line,transport_road,140:140:140,,1.0,,,,,wall_tick,,PASS,construction linéaire - mur
+line.hedge,line,transport_road,158:158:158,,0.8,2 1,,,,,,FALL,
+line.layon,line,transport_road,179:152:154,,0.5,4 7,,,,,,PASS,Limite - layon
+rail.double,line,transport_rail,120:120:120,,1.4,,,,,rail_tie,,PASS,Ferre a niveau - voie normale
+rail.narrow,line,transport_rail,120:120:120,,0.9,,,,,rail_tie,,PASS,Ferre a niveau - voie etroite
+rail.disused,line,transport_rail,120:120:120,,1.0,5 2 1 2,,,,,,PASS,Ferre a niveau - voie service
+cable.car,line,transport_rail,120:120:120,,0.9,,,,,cable_support,,PASS,Ferre a niveau - funic/urbain
+route.ferry,line,transport_rail,87:146:194,,0.9,6 3,,,,,,PASS,liaison routiere - Bac Liaison Maritime
+structure.pier,point,transport_rail,130:130:130,,,,,,pier,,,PASS,construction hydrographique linéaire - Quai
+pub.aerodrome,point,transport_rail,0:0:0,,,,,,aerodrome,,,PASS,bati ponctuel transport aerien - Aeroport FXX
+admin.area.airport,area,transport_rail,,200:200:200,,,,,,,0.3,PASS,bati ZAI - Gris 14à18
+stream.river,line,hydrography,170:213:233,,1.1,,,,,,,PASS,réseau hydro - cours d'eau
+stream.canal,line,hydrography,170:213:233,,1.3,,,,,,,PASS,réseau hydro - canal
+hydro.area,area,hydrography,,170:213:233,,,,,,,,PASS,hydro surfacique
+cover.marsh,area,hydrography,,158:158:158,,,,,,,,PASS,ocs - vegetation - marais
+cover.tidal,area,hydrography,,195:221:233,,,,,,,,PASS,hydro surfacique - Estran
+relief.spot,point,hydrography,80:80:80,,,,,,spot_height,,,PASS,point coté
+line.power,line,energy,128:128:128,,0.7,8 3,,,,pylon,,PASS,ligne electrique
+line.pipeline,line,energy,128:128:128,,0.9,10 2 2 2,,,,,,PASS,autre construction linéaire
+structure.pylone,point,energy,0:0:0,,,,,,pylon,,,PASS,bati ponctuel infrastructure - pylone électrique
+structure.weir,point,energy,0:0:0,,,,,,dam,,,PASS,bati ponctuel hydrographique - Barrage
+boundary.state,line,boundaries,159:156:184,,1.6,4 2,,,,,,PASS,limite etat 2
+boundary.department,line,boundaries,126:119:184,,1.2,4 2 1 1 1 2,,,,,,PASS,limite admin - limite de département tiret
+boundary.region,line,boundaries,126:119:184,,1.4,4 2 1 2,,,,,,PASS,limite admin - limite de région tiret
+boundary.arrondissement,line,boundaries,126:119:184,,1.0,4 2 1 1 1 1 1 2,,,,,,PASS,limite admin - limite de commune
+boundary.canton,line,boundaries,126:119:184,,0.9,4 2 1 1 1 1 1 2,,,,,,PASS,limite admin - limite de commune
+boundary.commune,line,boundaries,126:119:184,,0.9,4 2 1 1 1 1 1 2,,,,,,PASS,limite admin - limite de commune
+parcellaire.parcel,line,boundaries,153:51:255,,0.4,,,,,,,PASS,parcellaire - parcelle bordure
+parcellaire.section,line,boundaries,40:123:0,,1.4,2 4 2,,,,,,PASS,parcellaire - section
+area.forest,line,boundaries,158:158:158,,1.3,4 2 1 2,,,,,,PASS,
+area.park,line,boundaries,66:162:102,,1.6,2 1,,,,,,PASS,limite zone naturelle - Parc naturel 10
+area.reserve,line,boundaries,255:194:203,,1.6,2 1,,,,,,PASS,limite zone naturelle
+area.regulated,line,boundaries,226:130:92,,1.4,4 1 2 5,,,,,,PASS,Zone Règlementee - Enceinte militaire
+area.military,area,boundaries,,158:158:158,,,,,,,,PASS,Zone Règlementee - Enceinte militaire
+area.firing,area,boundaries,,158:158:158,,,,,,,,PASS,Zone Règlementee - Enceinte militaire
+place.city,area,settlement,,232:226:209,,,,,,,0.5,PASS,zone batie
+place.town,area,settlement,,232:226:209,,,,,,,0.5,PASS,zone batie
+place.village,area,settlement,,232:226:209,,,,,,,0.5,PASS,zone batie
+place.hamlet,area,settlement,,232:226:209,,,,,,,0.5,PASS,zone batie
+admin.area.industrial,area,settlement,,217:217:217,,,,,,,,PASS,zone d'activité
+admin.area.commercial,area,settlement,,200:200:200,,,,,,,,PASS,"bati surfacique fonctionnel industriel ou commercial - Zoom 14,15"
+admin.area.residential,area,settlement,,214:198:184,,,,,,,,PASS,bati surfacique quelconque - Zoom 15
+admin.area.sports,area,settlement,,220:230:228,,,,,,,,PASS,bati surfacique fonctionnel sportif
+admin.area.cemetery,area,settlement,,240:240:240,,,,,,,0.5,PASS,cimetiere surfacique 1
+admin.area.park,area,settlement,,158:158:158,,,,,,,,PASS,
+structure.building,area,settlement,,200:200:200,,,,,,,,PASS,"bati surfacique fonctionnel industriel ou commercial - Zoom 14,15"
+structure.greenhouse,area,settlement,,202:214:217,,,,,,,,PASS,bati infra surfacique - Serre
+structure.dam,point,settlement,0:0:0,,,,,,dam,,,PASS,bati ponctuel hydrographique - Barrage
+relief.embankment,line,relief,217:200:169,,1.0,,,,,talus,,PASS,oro lin - talus
+relief.cut,line,relief,217:200:169,,1.0,,,,,talus_down,,PASS,oro lin - talus
+relief.retaining,line,relief,100:100:100,,1.1,,,,,retaining,,PASS,construction linéaire - autre
+structure.ruins,area,settlement,,158:158:158,,,,,,,,PASS,construction linéaire - autre
+cover.wood.broadleaf,area,vegetation,,223:232:213,,,,,,,,PASS,"ocs - vegetation - zone boiséee, foret fermee, peupleraie"
+cover.wood.conifer,area,vegetation,,223:232:213,,,,,,,,PASS,"ocs - vegetation - zone boiséee, foret fermee, peupleraie"
+cover.wood.mixed,area,vegetation,,223:232:213,,,,,,,,PASS,"ocs - vegetation - zone boiséee, foret fermee, peupleraie"
+cover.wood.open,area,vegetation,,223:232:213,,,,,,,,PASS,"ocs - vegetation - zone boiséee, foret fermee, peupleraie"
+cover.heath,area,vegetation,,242:238:205,,,,,,,,PASS,ocs - vegetation - lande ligneuse
+cover.vine,area,vegetation,,255:237:217,,,,,,,,PASS,ocs - vegetation - vigne
+cover.orchard,area,vegetation,,250:226:197,,,,,,,,PASS,ocs - vegetation - verger
+cover.grass,area,vegetation,,158:158:158,,,,,,,,PASS,
+cover.crop,area,vegetation,,158:158:158,,,,,,,,PASS,
+cover.sand,area,vegetation,,158:158:158,,,,,,,,PASS,ocs - Zone sable sec
+cover.scree,area,vegetation,,158:158:158,,,,,,,,PASS,
+cover.rock,area,vegetation,,208:208:208,,,,,,,0.3,PASS,ocs - Zone
+cover.glacier,area,vegetation,,255:255:255,,,,,,,0.7,PASS,orographie : relief - glacier
+cover.wet,area,vegetation,,158:158:158,,,,,,,,PASS,ocs - vegetation - marais
+cover.tree.remarkable,point,vegetation,158:158:158,,,,,,tree,,,PASS,
+relief.contour,line,relief,217:200:169,,0.9,,,,,,,PASS,oro - courbe et cuvette maitresse
+relief.contour.normal,line,relief,217:200:169,,0.45,,,,,,,PASS,oro - courbe et cuvette normale
+relief.contour.intermediate,line,relief,217:200:169,,0.3,20 7,,,,,,PASS,oro - courbe et cuvette intercalaire
+relief.contour.depression,line,relief,217:200:169,,0.6,,,,,,,PASS,oro - courbe et cuvette normale
+relief.crag,line,relief,158:158:158,,1.2,,,,,crag,,FALL,
+relief.cliff,line,relief,130:163:178,,1.0,,,,,crag,,PASS,limite cote
+relief.block,point,relief,158:158:158,,,,,,boulder,,,PASS,
+relief.hole,point,relief,134:56:49,,,,,,sinkhole,,,PASS,toponyme - oro ponc 4
+relief.sandpit,area,relief,,158:158:158,,,,,,,,PASS,
+relief.crevasse,line,relief,158:158:158,,0.6,,,,,,,PASS,
+pub.mark.geodetic,point,relief,0:0:0,,,,,,triangulation,,,PASS,bati ponctuel infrastructure - Constr spé
+pub.church,point,services,247:203:203,,,,,,church,,,PASS,bati religieux surfacique - Zoom 14
+pub.chapel,point,services,247:203:203,,,,,,chapel,,,PASS,bati religieux surfacique - Zoom 14
+pub.moslem,point,services,247:203:203,,,,,,mosque,,,PASS,bati religieux surfacique - Zoom 14
+pub.jewish,point,services,247:203:203,,,,,,synagogue,,,PASS,bati religieux surfacique - Zoom 14
+pub.cemetery,point,services,158:158:158,,,,,,cemetery,,,FALL,
+pub.townhall,point,services,255:166:166,,,,,,townhall,,,PASS,bati surfacique mairie - Zoom 14
+pub.school,point,services,185:182:214,,,,,,school,,,PASS,"bati surfacique fonctionnel public - Zoom 14,15"
+pub.hospital,point,services,0:0:0,,,,,,hospital,,,PASS,bati ponctuel : Hopital
+pub.pharmacy,point,services,158:158:158,,,,,,pharmacy,,,FALL,
+pub.doctor,point,services,158:158:158,,,,,,doctor,,,FALL,
+pub.police,point,services,158:158:158,,,,,,police,,,FALL,
+pub.post,point,services,158:158:158,,,,,,post,,,FALL,
+pub.fuel,point,services,158:158:158,,,,,,fuel,,,FALL,
+pub.parking,point,services,235:235:245,,,,,,parking,,,PASS,bati ZAI - Gris clair
+pub.station,point,services,0:0:0,,,,,,station,,,PASS,bati ponctuel transport ferroviaire
+pub.cablecar,point,services,0:0:0,,,,,,cablecar,,,PASS,bati ponctuel infrastructure - Constr spé
+pub.industry,point,services,0:0:0,,,,,,industry,,,PASS,bati ponctuel infrastructure - Constr spé
+pub.silo,point,services,0:0:0,,,,,,silo,,,PASS,bati ponctuel hydrographique
+pub.mast,point,services,0:0:0,,,,,,mast,,,PASS,bati ponctuel infrastructure - Constr spé
+pub.windturbine,point,services,0:0:0,,,,,,windturbine,,,PASS,bati ponctuel infrastructure - Eolienne
+pub.windmill,point,services,155:155:155,,,,,,windmill,,,PASS,bati remarquable surfacique
+pub.tower,point,services,0:0:0,,,,,,tower,,,PASS,bati ponctuel hydrographique - Balise
+pub.fort,point,services,155:155:155,,,,,,castle,,,PASS,bati remarquable surfacique
+pub.blockhouse,point,services,155:155:155,,,,,,bunker,,,PASS,bati remarquable surfacique
+pub.ruins,point,services,158:158:158,,,,,,ruins,,,FALL,
+pub.archaeologic,point,services,155:155:155,,,,,,monument,,,PASS,bati remarquable surfacique
+pub.menhir,point,services,158:158:158,,,,,,menhir,,,FALL,
+pub.information,point,services,158:158:158,,,,,,information,,,FALL,
+pub.viewpoint,point,services,158:158:158,,,,,,viewpoint,,,FALL,
+pub.picnic,point,services,158:158:158,,,,,,picnic,,,FALL,
+pub.camping,point,services,158:158:158,,,,,,camping,,,PASS,
+pub.hostel,point,services,0:0:0,,,,,,hostel,,,PASS,bati ponctuel montagne - Refuge Garde
+pub.hut,point,services,158:158:158,,,,,,hut,,,FALL,
+pub.shelter,point,services,158:158:158,,,,,,shelter,,,FALL,
+pub.sports,point,services,0:0:0,,,,,,sports,,,PASS,toponyme bati divers zoom 15
+pub.pool,point,services,241:245:231,,,,,,pool,,,PASS,bati sportif surfacique fond
+pub.golf,point,services,153:193:43,,,,,,golf,,,PASS,bati ZAI - Vert foncé
+pub.hiking,point,services,158:158:158,,,,,,hiking,,,FALL,
+pub.climbing,point,services,128:128:128,,,,,,climbing,,,PASS,autre construction linéaire
+pub.port,point,services,158:158:158,,,,,,port,,,PASS,
+pub.layby,point,services,200:200:200,,,,,,picnic,,,PASS,bati ZAI - Gris 16à18
+pub.radioalt,point,services,158:158:158,,,,,,radio_alt,,,FALL,
+pub.lighthouse,point,marks,0:0:0,,,,,,lighthouse,,,PASS,bati ponctuel hydrographique - Phare
+pub.beacon,point,marks,0:0:0,,,,,,beacon,,,PASS,bati ponctuel hydrographique - Amer-Feu
+pub.light,point,marks,0:0:0,,,,,,light,,,PASS,bati ponctuel hydrographique - Amer-Feu
+hazard.flood,area,risk,,158:158:158,,,,,,,0.55,FALL,
+ppr.zone,area,risk,,158:158:158,,,,,,,0.75,FALL,
+hazard.clay,area,risk,,158:158:158,,,,,,,0.6,FALL,
+hazard.slide,area,risk,,158:158:158,,,,,,,0.6,FALL,
+hazard.erosion,line,risk,158:158:158,,1.0,2 2,,,,,,FALL,
+hazard.submersion,area,risk,,158:158:158,,,,,,,0.55,FALL,
+clc,area,vegetation,,158:158:158,,,,,,,,FALL,

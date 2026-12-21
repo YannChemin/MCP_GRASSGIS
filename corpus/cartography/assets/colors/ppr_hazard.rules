@@ -1,0 +1,16 @@
+# Plans de prévention des risques et aléas nationaux
+# standard FR-ENV-0001  compiled 2026-12-20
+# r.color map=<dem> rules=<this file>
+# The classes of a topographic standard are not ordered; the ramp
+# below sorts them by ink, which is an ordering the standard does not
+# define. Use the class table, not this file, for vector styling.
+1 11:61:107
+2 26:26:26
+3 78:142:196
+4 166:166:166
+5 168:203:230
+6 213:37:24
+7 217:217:214
+8 217:217:215
+9 242:242:240
+10 245:126:32

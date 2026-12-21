@@ -1,0 +1,225 @@
+# =====================================================================
+# USGS topographic quadrangle: the ink is a *plate*, and plates are numbered
+# =====================================================================
+# The United States prescribes colour as a separation assignment. Table 5-1 of
+# "Standards for topographic maps", Part 5 (US-USGS-0008) does not give colour
+# values at all: it lists each numbered feature code and the plate that prints
+# it, so 521-527 (transportation) goes to 2-RED and 541-549 (hydrography) to
+# 4-BLUE, and Appendix 5-A prescribes the screen percentages, lines per inch
+# and screen angles that build the tints. A USGS map is therefore specified as
+# a printing instruction; the hue is the printer's, and the 2006 series moved
+# the whole scheme to a composited raster without changing the semantics
+# (US-USGS-0025, US-FGDC-0007).
+#
+# The hex values here are our reconstruction of the traditional inks, marked
+# `reconstructed`. What is measured, and what the report compares, is the
+# `usgs_sep` field: the plate assignment.
+
+meta:
+  id: us_usgs_tm
+  title: "USGS topographic quadrangle, modèle à cinq séparations"
+  standard: US-USGS-0008
+  origin: "reconstructed: plate assignment measured from Table 5-1, ink values ours"
+  provenance: >
+    Feature-to-separation assignment from Table 5-1 "Color Composites and
+    Feature Separations" of USGS Standards for Topographic Maps, Part 5, and
+    from the six-colour statement of US-USGS-0025 (black, blue, green, red,
+    brown, purple: green for woodland, brown for contours). The USGS publishes
+    no numeric colour in that document, so the inks below are reconstructions
+    of the traditional quadrangle hues and are marked as such; they are not
+    attributed to the agency.
+  source: "research/D-north-america.md [US-USGS-0008], [US-USGS-0025], [US-USGS-0006]"
+  ink_model: "five numbered separations plus screens; ink values reconstructed"
+  paper: "#FFFFFF"
+  max_inks: 6
+
+inks:
+  black:   {hex: "#1C1C1C", origin: reconstructed, role: "1-BLACK: cultural detail, survey control, boundaries, text, margins", sep: "1-BLACK", codes: "511-518"}
+  red:     {hex: "#C4504A", origin: reconstructed, role: "2-RED: transportation, Public Land Survey lines, revision overprint", sep: "2-RED", codes: "521-527"}
+  brown:   {hex: "#9A7148", origin: reconstructed, role: "3-BROWN: hypsography, contours, spot elevations, relief form lines", sep: "3-BROWN", codes: "532-539"}
+  blue:    {hex: "#2E7DBF", origin: reconstructed, role: "4-BLUE: hydrography and hydrographic names", sep: "4-BLUE", codes: "541-549"}
+  green:   {hex: "#3F8B3A", origin: reconstructed, role: "5-GREEN: woodland, scrub, orchards, vineyards", sep: "5-GREEN", codes: "552-557"}
+  purple:  {hex: "#7C5FA3", origin: reconstructed, role: "6th plate: revisions, and in some series electric and pipeline lines"}
+  blanc:   {hex: "#FFFFFF", origin: paper, role: "paper"}
+  built_tint:  {hex: "#F1DFDC", origin: "screen of 2-RED (Appendix 5-A)", role: "urban built-up tint"}
+  sand_tint:   {hex: "#E8DCC0", origin: "screen of 3-BROWN", role: "sand, dry lake"}
+  wood_tint:   {hex: "#DCE8D5", origin: "screen of 5-GREEN", role: "woods tint"}
+  water_tint:  {hex: "#CFE4F2", origin: "screen of 4-BLUE", role: "open water"}
+  marsh_tint:  {hex: "#B7D6D0", origin: "screen of 4-BLUE with marsh pattern", role: "marsh, swamp"}
+  glacier_tint: {hex: "#EAF4FA", origin: "screen of 4-BLUE", role: "snow and ice"}
+  bathy:       {hex: "#A8CBE4", origin: "545A-545G", role: "the seven bathymetric gradient tints, deep to shallow"}
+
+by_group:
+  transport_road:    {ink: red, casing: {ink: blanc, width_pt: 0.5}}
+  transport_rail:    {ink: black}
+  hydrography:       {ink: blue, fill: water_tint}
+  energy:            {ink: purple}
+  boundaries:        {ink: black}
+  settlement:        {ink: black, fill: built_tint}
+  vegetation:        {ink: green, fill: wood_tint}
+  relief:            {ink: brown}
+  services:          {ink: black}
+  marks:             {ink: black}
+  risk:              {ink: blue, fill: water_tint}
+  toponymy:          {ink: black}
+
+assign:
+  road.motorway:   {ink: red, width_pt: 2.2, casing: {ink: black, width_pt: 3.2}, usgs_sep: "2-RED", usgs: "521"}
+  road.dual:       {ink: red, width_pt: 1.8, casing: {ink: black, width_pt: 2.6}, usgs_sep: "2-RED", usgs: "521"}
+  road.main:       {ink: blanc, width_pt: 1.6, casing: {ink: red, width_pt: 2.4}, usgs_sep: "2-RED", usgs: "522"}
+  road.regional:   {ink: blanc, width_pt: 1.2, casing: {ink: red, width_pt: 1.9}, usgs_sep: "2-RED", usgs: "523"}
+  road.local:      {ink: blanc, width_pt: 0.9, casing: {ink: black, width_pt: 1.5}, usgs_sep: "2-RED", usgs: "524"}
+  road.other:      {ink: blanc, width_pt: 0.7, casing: {ink: black, width_pt: 1.1}, usgs_sep: "2-RED", usgs: "525"}
+  road.track:      {ink: black, width_pt: 0.6, dash: [3, 1.5], usgs_sep: "2-RED", usgs: "526"}
+  road.path:       {ink: black, width_pt: 0.5, dash: [1, 1.5], usgs_sep: "2-RED", usgs: "526"}
+  road.cycle:      {ink: green, width_pt: 0.9, dash: [4, 2]}
+  road.stairs:     {ink: black, width_pt: 1.3, dash: [0.35, 1.1]}
+  line.fence:      {ink: black, width_pt: 0.5, symbol_line: fence_tick, usgs_sep: "1-BLACK", usgs: "515"}
+  line.wall:       {ink: black, width_pt: 0.9, symbol_line: wall_tick, usgs_sep: "1-BLACK", usgs: "515"}
+  line.hedge:      {ink: green, width_pt: 0.7, dash: [2, 1]}
+  line.layon:      {ink: green, width_pt: 0.5, dash: [4, 2]}
+  rail.double:     {ink: black, width_pt: 1.3, symbol_line: rail_tie, usgs_sep: "1-BLACK", usgs: "516"}
+  rail.narrow:     {ink: black, width_pt: 0.8, symbol_line: rail_tie, usgs_sep: "1-BLACK", usgs: "516"}
+  rail.disused:    {ink: black, width_pt: 0.9, dash: [3, 2]}
+  cable.car:       {ink: black, width_pt: 0.8, symbol_line: cable_support}
+  route.ferry:     {ink: blue, width_pt: 0.8, dash: [6, 3], usgs_sep: "4-BLUE"}
+  line.power:      {ink: purple, width_pt: 0.6, dash: [8, 3], symbol_line: pylon, usgs_sep: "6th"}
+  line.pipeline:   {ink: purple, width_pt: 0.8, dash: [10, 2, 2, 2], usgs_sep: "6th"}
+  stream.river:    {ink: blue, width_pt: 1.0, usgs_sep: "4-BLUE", usgs: "541"}
+  stream.canal:    {ink: blue, width_pt: 1.2, casing: {ink: water_tint, width_pt: 2.2}, usgs_sep: "4-BLUE", usgs: "542"}
+  hydro.area:      {fill: water_tint, outline: {ink: blue, width_pt: 0.4}, usgs_sep: "4-BLUE", usgs: "543"}
+  cover.marsh:     {fill: marsh_tint, outline: {ink: blue, width_pt: 0.3}, pattern: marsh, usgs_sep: "4-BLUE", usgs: "544"}
+  cover.tidal:     {fill: bathy, pattern: tidal, outline: {ink: blue, width_pt: 0.3}, usgs_sep: "4-BLUE", usgs: "545"}
+  cover.wet:       {fill: marsh_tint, pattern: marsh}
+  boundary.state:  {ink: black, width_pt: 1.6, dash: [7, 2, 1.5, 2], usgs_sep: "1-BLACK", usgs: "513"}
+  boundary.region: {ink: black, width_pt: 1.3, dash: [11, 3, 1.5, 3], usgs_sep: "1-BLACK", usgs: "513"}
+  boundary.department: {ink: black, width_pt: 1.1, dash: [8, 3], usgs_sep: "1-BLACK", usgs: "513"}
+  boundary.arrondissement: {ink: black, width_pt: 0.9, dash: [5, 3], usgs_sep: "1-BLACK", usgs: "513"}
+  boundary.canton: {ink: black, width_pt: 0.8, dash: [4, 2.5], usgs_sep: "1-BLACK", usgs: "513"}
+  boundary.commune: {ink: black, width_pt: 0.8, dash: [3, 2], usgs_sep: "1-BLACK", usgs: "513"}
+  parcellaire.parcel: {ink: black, width_pt: 0.3}
+  parcellaire.section: {ink: black, width_pt: 1.0}
+  area.forest:     {ink: green, width_pt: 1.2, dash: [4, 2, 1, 2], usgs_sep: "5-GREEN"}
+  area.park:       {ink: green, width_pt: 1.5, usgs_sep: "5-GREEN", usgs: "552"}
+  area.reserve:    {ink: green, width_pt: 1.5, dash: [2, 2], usgs_sep: "5-GREEN"}
+  area.regulated:  {ink: red, width_pt: 1.2, dash: [6, 3]}
+  area.military:   {fill: built_tint, outline: {ink: red, width_pt: 1.0, dash: [5, 3]}, hatch: diagonal, usgs_sep: "1-BLACK", usgs: "517"}
+  area.firing:     {fill: built_tint, outline: {ink: red, width_pt: 1.0, dash: [5, 3]}, hatch: cross, usgs_sep: "1-BLACK", usgs: "517"}
+  place.city:      {fill: built_tint, usgs_sep: "1-BLACK", usgs: "514"}
+  place.town:      {fill: built_tint}
+  place.village:   {fill: built_tint}
+  place.hamlet:    {fill: blanc, outline: {ink: black, width_pt: 0.3}}
+  admin.area.industrial: {fill: built_tint, outline: {ink: black, width_pt: 0.4}}
+  admin.area.commercial: {fill: built_tint, outline: {ink: black, width_pt: 0.4}}
+  admin.area.residential: {fill: built_tint, outline: {ink: black, width_pt: 0.4}}
+  admin.area.sports: {fill: blanc, outline: {ink: green, width_pt: 0.5}, usgs_sep: "5-GREEN", usgs: "557"}
+  admin.area.cemetery: {fill: built_tint, outline: {ink: black, width_pt: 0.5}, pattern: cemetery, usgs_sep: "1-BLACK", usgs: "517"}
+  admin.area.park: {fill: wood_tint, usgs_sep: "5-GREEN", usgs: "552"}
+  structure.building: {fill: black, outline: {ink: black, width_pt: 0.3}, usgs_sep: "1-BLACK", usgs: "514"}
+  structure.greenhouse: {fill: blanc, outline: {ink: green, width_pt: 0.4}}
+  structure.ruins: {fill: black, outline: {ink: black, width_pt: 0.5}, pattern: ruin}
+  cover.wood.broadleaf: {fill: wood_tint, outline: {ink: green, width_pt: 0.4}, symbol_area: tree_broadleaf, usgs_sep: "5-GREEN", usgs: "552"}
+  cover.wood.conifer: {fill: wood_tint, outline: {ink: green, width_pt: 0.4}, symbol_area: tree_conifer, usgs_sep: "5-GREEN", usgs: "553"}
+  cover.wood.mixed: {fill: wood_tint, outline: {ink: green, width_pt: 0.4}, symbol_area: tree_mixed, usgs_sep: "5-GREEN", usgs: "554"}
+  cover.wood.open:  {fill: wood_tint, outline: {ink: green, width_pt: 0.4}, usgs_sep: "5-GREEN", usgs: "555"}
+  cover.heath:      {fill: wood_tint, pattern: heath, usgs_sep: "5-GREEN"}
+  cover.vine:       {fill: blanc, outline: {ink: green, width_pt: 0.4}, symbol_area: vine, usgs_sep: "5-GREEN", usgs: "556"}
+  cover.orchard:    {fill: blanc, outline: {ink: green, width_pt: 0.4}, symbol_area: orchard, usgs_sep: "5-GREEN", usgs: "556"}
+  cover.grass:      {fill: blanc, symbol_area: grass_tuft}
+  cover.crop:       {fill: blanc, outline: {ink: brown, width_pt: 0.3}}
+  cover.sand:       {fill: sand_tint, pattern: sand, usgs_sep: "3-BROWN", usgs: "537"}
+  cover.scree:      {fill: blanc, pattern: scree, outline: {ink: brown, width_pt: 0.3}, usgs_sep: "3-BROWN"}
+  cover.rock:       {fill: blanc, pattern: rock, outline: {ink: brown, width_pt: 0.3}, usgs_sep: "3-BROWN", usgs: "537"}
+  cover.glacier:    {fill: glacier_tint, outline: {ink: blue, width_pt: 0.4}, pattern: crevasse, usgs_sep: "3-BROWN", usgs: "539"}
+  cover.tree.remarkable: {ink: green, glyph: tree, usgs_sep: "5-GREEN"}
+  relief.contour:   {ink: brown, width_pt: 0.9, usgs_sep: "3-BROWN", usgs: "532"}
+  relief.contour.normal: {ink: brown, width_pt: 0.45, usgs_sep: "3-BROWN", usgs: "532"}
+  relief.contour.intermediate: {ink: brown, width_pt: 0.3, dash: [3, 1.5], usgs_sep: "3-BROWN"}
+  relief.contour.depression: {ink: brown, width_pt: 0.6, usgs_sep: "3-BROWN", usgs: "533"}
+  relief.crag:      {ink: brown, width_pt: 1.1, symbol_line: crag, usgs_sep: "3-BROWN", usgs: "534"}
+  relief.cliff:     {ink: brown, width_pt: 1.0, symbol_line: crag, usgs_sep: "3-BROWN"}
+  relief.embankment: {ink: brown, width_pt: 0.8, symbol_line: talus, usgs_sep: "3-BROWN", usgs: "535"}
+  relief.cut:       {ink: brown, width_pt: 0.8, symbol_line: talus_down}
+  relief.retaining: {ink: black, width_pt: 1.0, symbol_line: retaining}
+  relief.block:     {ink: brown, glyph: boulder}
+  relief.hole:      {ink: brown, glyph: sinkhole}
+  relief.sandpit:   {fill: sand_tint, outline: {ink: brown, width_pt: 0.5}, pattern: scree}
+  relief.crevasse:  {ink: blue, width_pt: 0.5}
+  relief.spot:      {ink: brown, glyph: spot_height, usgs_sep: "3-BROWN", usgs: "536"}
+  pub.mark.geodetic: {ink: black, glyph: triangulation, usgs_sep: "1-BLACK", usgs: "512"}
+  structure.bridge: {ink: black, glyph: bridge, usgs_sep: "2-RED", usgs: "527"}
+  structure.tunnel: {ink: black}
+  structure.ford:   {ink: blue, glyph: ford, usgs_sep: "4-BLUE"}
+  structure.lock:   {ink: blue, glyph: lock}
+  structure.toll:   {ink: red, glyph: toll}
+  structure.barrier: {ink: black, glyph: barrier}
+  structure.levelcross: {ink: black, glyph: levelcross}
+  structure.pier:   {ink: black, glyph: pier}
+  structure.pylone: {ink: purple, glyph: pylon}
+  structure.dam:    {ink: black, glyph: dam, usgs_sep: "4-BLUE", usgs: "547"}
+  structure.weir:   {ink: black, glyph: dam}
+  pub.aerodrome:    {ink: purple, glyph: aerodrome, usgs_sep: "6th", usgs: "527A"}
+  admin.area.airport: {fill: built_tint, outline: {ink: purple, width_pt: 0.5}}
+  pub.church:       {ink: black, glyph: church, usgs_sep: "1-BLACK", usgs: "517"}
+  pub.chapel:       {ink: black, glyph: chapel}
+  pub.moslem:       {ink: black, glyph: mosque}
+  pub.jewish:       {ink: black, glyph: synagogue}
+  pub.cemetery:     {ink: black, glyph: cemetery, usgs_sep: "1-BLACK", usgs: "517"}
+  pub.townhall:     {ink: black, glyph: townhall}
+  pub.school:       {ink: black, glyph: school}
+  pub.hospital:     {ink: red, glyph: hospital}
+  pub.pharmacy:     {ink: red, glyph: pharmacy}
+  pub.doctor:       {ink: red, glyph: doctor}
+  pub.police:       {ink: black, glyph: police}
+  pub.post:         {ink: black, glyph: post}
+  pub.fuel:         {ink: red, glyph: fuel}
+  pub.parking:      {ink: black, glyph: parking}
+  pub.station:      {ink: black, glyph: station, usgs_sep: "1-BLACK", usgs: "516"}
+  pub.cablecar:     {ink: black, glyph: cablecar}
+  pub.industry:     {ink: black, glyph: industry}
+  pub.silo:         {ink: black, glyph: silo}
+  pub.mast:         {ink: black, glyph: mast}
+  pub.windturbine:  {ink: black, glyph: windturbine}
+  pub.windmill:     {ink: black, glyph: windmill}
+  pub.tower:        {ink: black, glyph: tower}
+  pub.fort:         {ink: black, glyph: castle}
+  pub.blockhouse:   {ink: black, glyph: bunker}
+  pub.ruins:        {ink: black, glyph: ruins}
+  pub.archaeologic: {ink: black, glyph: monument}
+  pub.menhir:       {ink: black, glyph: menhir}
+  pub.information:  {ink: green, glyph: information}
+  pub.viewpoint:    {ink: brown, glyph: viewpoint}
+  pub.picnic:       {ink: green, glyph: picnic}
+  pub.camping:      {ink: green, glyph: camping, usgs_sep: "5-GREEN"}
+  pub.hostel:       {ink: black, glyph: hostel}
+  pub.hut:          {ink: black, glyph: hut}
+  pub.shelter:      {ink: black, glyph: shelter}
+  pub.sports:       {ink: green, glyph: sports}
+  pub.pool:         {ink: blue, glyph: pool}
+  pub.golf:         {ink: green, glyph: golf}
+  pub.hiking:       {ink: black, glyph: hiking}
+  pub.climbing:     {ink: brown, glyph: climbing}
+  pub.layby:        {ink: green, glyph: picnic}
+  pub.lighthouse:   {ink: black, glyph: lighthouse, usgs_sep: "4-BLUE", usgs: "548"}
+  pub.beacon:       {ink: red, glyph: beacon}
+  pub.light:        {ink: red, glyph: light}
+  hazard.flood:     {fill: water_tint, opacity: 0.55, usgs_sep: "4-BLUE"}
+  ppr.zone:         {fill: built_tint, outline: {ink: red, width_pt: 0.8}, opacity: 0.75}
+  hazard.clay:      {fill: sand_tint, opacity: 0.6}
+  hazard.slide:     {fill: sand_tint, outline: {ink: brown, width_pt: 0.6}, opacity: 0.6, hatch: diagonal}
+  hazard.erosion:   {ink: brown, width_pt: 0.9, dash: [2, 2]}
+  hazard.submersion: {fill: water_tint, opacity: 0.55}
+
+label_kinds:
+  city:       {family: serif, case: upper, ink: black, size_pt: 10, halo: paper, provenance: "US-USGS-0008: place names in caps, size by population class"}
+  town:       {family: serif, case: upper, ink: black, size_pt: 8, halo: paper, provenance: "US-USGS-0008"}
+  village:    {family: serif, case: as-is, ink: black, size_pt: 7, halo: paper, provenance: "US-USGS-0008"}
+  hamlet:     {family: serif, case: as-is, ink: black, size_pt: 6, halo: paper, provenance: "US-USGS-0008"}
+  locality:   {family: italic, case: as-is, ink: black, size_pt: 6, halo: paper, provenance: "US-USGS-0008"}
+  hydro:      {family: italic, case: as-is, ink: blue, size_pt: 7, halo: paper, provenance: "US-USGS-0008: 4-BLUE italic"}
+  forest:     {family: italic, case: as-is, ink: green, size_pt: 7, halo: paper, provenance: "US-USGS-0008: 5-GREEN"}
+  vegetation: {family: italic, case: as-is, ink: green, size_pt: 6, halo: paper, provenance: "US-USGS-0008"}
+  oronym:     {family: serif, case: as-is, ink: brown, size_pt: 7, halo: paper, provenance: "US-USGS-0008: 3-BROWN"}
+  poi:        {family: sans, case: as-is, ink: black, size_pt: 6, halo: paper, provenance: "US-USGS-0008"}
+  area:       {family: italic, case: as-is, ink: green, size_pt: 6, halo: paper, provenance: "US-USGS-0008"}
+  route:      {family: sans, case: upper, ink: red, size_pt: 6, halo: paper, provenance: "US-USGS-0008: 2-RED"}

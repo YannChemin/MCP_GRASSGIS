@@ -1,0 +1,108 @@
+# =====================================================================
+# Plans de prévention des risques: un document obligatoire, sans code couleur
+# =====================================================================
+# French law (C. envir. art. R. 562-1 et seq., FR-ENV-0001) requires the PPR to
+# be expressed as a graphic document and defines the zones by their *regulatory
+# effect* — R prohibited, B prescribed, V restrained urbanisation — but prescribes
+# no colour. The red/blue/green convention that every French préfecture uses is
+# a professional de-facto practice, transmitted by the example of published
+# plans, not by a text. The dossier records that as a negative finding, and this
+# palette is the consequence of it: the ink is not attributable to a standard,
+# so `origin` is `de-facto`, the base map is deliberately neutral (an overlay
+# plan is read *against* a greyed context), and the only measurable rule is the
+# one the service publishes for its national hazard maps (FR-ENV-0002: clay
+# shrink-swell at 1:125 000, orange for medium, yellow for weak).
+#
+# Compiling this palette against the same class list as the topographic ones
+# shows what a thematic standard costs: 25 of the 148 entity classes have a
+# prescribed appearance at all, and the rest fall back to neutral grey.
+
+meta:
+  id: ppr_hazard
+  title: "Plans de prévention des risques et aléas nationaux"
+  standard: FR-ENV-0001
+  origin: "de-facto: the code prescribes the document, not the ink; orange/yellow for clay hazard are published values"
+  provenance: >
+    Zone definitions from articles R. 562-1 to R. 562-11-9 of the Code de
+    l'environnement (FR-ENV-0001) and from the national clay shrink-swell hazard
+    map specification at 1:125 000 (FR-ENV-0002). No colour value is prescribed
+    by the PPR text; the palette records the convention observed in published
+    plans and marks it as unattributable, which is itself the finding.
+  source: "research/A-france.md [FR-ENV-0001], [FR-ENV-0002]"
+  ink_model: "sRGB, thematic overlay over a neutralised base"
+  paper: "#F2F2F0"
+  max_inks: 7
+
+inks:
+  rouge:     {hex: "#D52518", origin: "de-facto", role: "R: zone rouge, constructibilité interdite"}
+  bleu:      {hex: "#1F5FA8", origin: "de-facto", role: "B: zone bleue, construction sous prescription"}
+  vert:      {hex: "#2E8540", origin: "de-facto", role: "V/A: zone verte, urbanisation maîtrisée"}
+  noir:      {hex: "#1A1A1A", origin: neutral, role: "lieu de passage du document graphique: emprises, bâti"}
+  gris:      {hex: "#A6A6A6", origin: neutral, role: "fond neutralisé: tout ce que le plan ne réglemente pas"}
+  gris_clair: {hex: "#D9D9D6", origin: neutral, role: "tint du fond"}
+  orange:    {hex: "#F57E20", origin: "published (FR-ENV-0002)", role: "aléa retrait-gonflement des argiles: moyen"}
+  jaune:     {hex: "#F7E017", origin: "published (FR-ENV-0002)", role: "aléa argiles: faible"}
+  bleu_fonce: {hex: "#0B3D6B", origin: "de-facto", role: "aléa d'inondation fort"}
+  bleu_moyen: {hex: "#4E8EC4", origin: "de-facto", role: "aléa d'inondation moyen"}
+  bleu_clair: {hex: "#A8CBE6", origin: "de-facto", role: "aléa d'inondation faible"}
+
+# The base map of a risk plan is a service layer, not a standard: everything not
+# regulated collapses into two greys. The compiler records one substitution per
+# class that falls through to this value.
+by_group:
+  transport_road:    {ink: noir}
+  transport_rail:    {ink: gris}
+  hydrography:       {ink: bleu_moyen, fill: bleu_clair}
+  energy:            {ink: gris}
+  boundaries:        {ink: noir}
+  settlement:        {ink: gris, fill: gris_clair}
+  vegetation:        {ink: gris, fill: gris_clair}
+  relief:            {ink: gris}
+  services:          {ink: gris}
+  marks:             {ink: gris}
+  risk:              {ink: rouge, fill: bleu_moyen}
+  toponymy:          {ink: noir}
+
+assign:
+  hazard.flood:      {fill: bleu_moyen, opacity: 0.55, note: "l'aléa est une teinte, la réglementation est un zonage: deux encres, deux régimes juridiques"}
+  hazard.submersion: {fill: bleu_fonce, opacity: 0.5}
+  hazard.clay:       {fill: orange, opacity: 0.6, note: "valeur publiée: orange = aléa moyen, jaune = faible (FR-ENV-0002)"}
+  hazard.slide:      {fill: rouge, opacity: 0.35, hatch: diagonal}
+  hazard.erosion:    {ink: rouge, width_pt: 1.0, dash: [2, 2]}
+  ppr.zone:          {fill: rouge, outline: {ink: noir, width_pt: 0.9}, opacity: 0.85}
+  admin.area.cemetery: {fill: gris_clair, outline: {ink: gris, width_pt: 0.5}, pattern: cemetery}
+  hydro.area:        {fill: bleu_clair, outline: {ink: bleu_moyen, width_pt: 0.4}}
+  stream.river:      {ink: bleu_moyen, width_pt: 1.1}
+  stream.canal:      {ink: bleu_moyen, width_pt: 1.2}
+  cover.marsh:       {fill: bleu_clair, pattern: marsh}
+  cover.tidal:       {fill: bleu_clair, pattern: tidal}
+  cover.wet:         {fill: bleu_clair, pattern: marsh}
+  boundary.commune:  {ink: noir, width_pt: 0.8, dash: [3, 2]}
+  boundary.department: {ink: noir, width_pt: 1.1, dash: [8, 3]}
+  boundary.region:   {ink: noir, width_pt: 1.4, dash: [11, 3, 1.5, 3]}
+  boundary.state:    {ink: noir, width_pt: 1.6, dash: [7, 2, 1.5, 2]}
+  boundary.arrondissement: {ink: gris, width_pt: 0.9, dash: [5, 3]}
+  boundary.canton:   {ink: gris, width_pt: 0.8, dash: [4, 2.5]}
+  road.motorway:     {ink: noir, width_pt: 1.6, casing: {ink: gris_clair, width_pt: 2.6}}
+  road.main:         {ink: noir, width_pt: 1.1, casing: {ink: gris_clair, width_pt: 1.8}}
+  road.regional:     {ink: noir, width_pt: 0.9, casing: {ink: gris_clair, width_pt: 1.5}}
+  road.local:        {ink: gris, width_pt: 0.8, casing: {ink: gris_clair, width_pt: 1.3}}
+  parcellaire.parcel: {ink: gris, width_pt: 0.3}
+  place.city:        {fill: gris_clair}
+  structure.building: {fill: noir}
+  relief.contour:    {ink: gris, width_pt: 0.35}
+  relief.contour.normal: {ink: gris, width_pt: 0.25}
+
+label_kinds:
+  city:       {family: sans, case: upper, ink: noir, size_pt: 9, halo: paper, provenance: "usage: la commune est nommée en noir, le zonage en rouge"}
+  town:       {family: sans, case: as-is, ink: noir, size_pt: 7, halo: paper, provenance: "usage"}
+  village:    {family: sans, case: as-is, ink: noir, size_pt: 6.5, halo: paper, provenance: "usage"}
+  hamlet:     {family: sans, case: as-is, ink: gris, size_pt: 6, halo: paper, provenance: "usage"}
+  locality:   {family: sans, case: as-is, ink: gris, size_pt: 6, halo: paper, provenance: "usage"}
+  hydro:      {family: italic, case: as-is, ink: bleu_moyen, size_pt: 6.5, halo: paper, provenance: "usage"}
+  forest:     {family: sans, case: as-is, ink: gris, size_pt: 6, halo: paper, provenance: "le fond n'est pas réglementé: il est grisé"}
+  vegetation: {family: sans, case: as-is, ink: gris, size_pt: 6, halo: paper, provenance: "usage"}
+  oronym:     {family: sans, case: as-is, ink: gris, size_pt: 6, halo: paper, provenance: "usage"}
+  poi:        {family: sans, case: as-is, ink: noir, size_pt: 6, halo: paper, provenance: "usage"}
+  area:       {family: sans, case: upper, ink: rouge, size_pt: 7, halo: paper, provenance: "les lettres R, B, V du règlement, sur la zone"}
+  route:      {family: sans, case: upper, ink: noir, size_pt: 6, halo: paper, provenance: "usage"}

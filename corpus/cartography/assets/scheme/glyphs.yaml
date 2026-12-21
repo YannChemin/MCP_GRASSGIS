@@ -1,0 +1,521 @@
+# =====================================================================
+# Point-sign glyphs, drawn once and compiled to four engines
+# =====================================================================
+# These are *independent re-drawings* of the classes named in the
+# surveyed standards, not reproductions of the published artwork of any
+# agency: the geometry here is ours, the class it stands for is theirs.
+#
+# Box: unit square, origin bottom-left, x right, y up, size 1.
+# parts:
+#   path:  {pts: [[x,y]...], close: bool, fill: ink|paper|none, stroke: ink|none, w: pt}
+#   circle:{c: [x,y], r: float, fill: ..., stroke: ...}
+#   rect:  {box: [x0,y0,x1,y1], fill: ..., stroke: ...}
+#
+# The generator scripts/compile_scheme.py emits, per glyph:
+#   templates/gmt/custom/<name>.def          GMT custom-symbol macro
+#   templates/grass/symbol/mapstyle/<name>   GRASS symbol file
+#   templates/qgis/svg/<name>.svg            SVG for QGIS marker layers
+#   and uses the same primitives inline through matplotlib.
+# =====================================================================
+
+glyphs:
+  # ------------------------------------------------ places of worship
+  church:
+    desc: "nave with steeple and cross"
+    parts:
+      - {type: path, close: true, fill: body, pts: [[0.1,0.05],[0.1,0.45],[0.42,0.45],[0.42,0.05]]}
+      - {type: path, close: true, fill: body, pts: [[0.55,0.05],[0.55,0.6],[0.85,0.6],[0.85,0.05]]}
+      - {type: path, close: true, fill: body, pts: [[0.52,0.6],[0.7,0.85],[0.88,0.6]]}
+      - {type: path, stroke: contrast, pts: [[0.7,0.86],[0.7,1.0]]}
+      - {type: path, stroke: contrast, pts: [[0.62,0.94],[0.78,0.94]]}
+  chapel:
+    desc: "small square building with a bell-cote cross"
+    parts:
+      - {type: path, close: true, fill: body, pts: [[0.2,0.05],[0.2,0.5],[0.8,0.5],[0.8,0.05]]}
+      - {type: path, close: true, fill: body, pts: [[0.15,0.5],[0.5,0.72],[0.85,0.5]]}
+      - {type: path, stroke: contrast, pts: [[0.5,0.74],[0.5,0.92]]}
+      - {type: path, stroke: contrast, pts: [[0.42,0.85],[0.58,0.85]]}
+  mosque:
+    desc: "dome with crescent, minaret at the side"
+    parts:
+      - {type: path, close: true, fill: body, pts: [[0.25,0.05],[0.25,0.45],[0.75,0.45],[0.75,0.05]]}
+      - {type: path, close: true, fill: body, pts: [[0.28,0.45],[0.5,0.78],[0.72,0.45]]}
+      - {type: path, close: true, fill: body, pts: [[0.82,0.05],[0.82,0.85],[0.9,0.85],[0.9,0.05]]}
+      - {type: circle, c: [0.5,0.88], r: 0.09, fill: none, stroke: contrast}
+  synagogue:
+    desc: "square building with a six-pointed star"
+    parts:
+      - {type: path, close: true, fill: body, pts: [[0.15,0.05],[0.15,0.75],[0.85,0.75],[0.85,0.05]]}
+      - {type: path, close: true, fill: none, stroke: contrast, pts: [[0.5,0.62],[0.36,0.38],[0.64,0.38]]}
+      - {type: path, close: true, fill: none, stroke: contrast, pts: [[0.5,0.2],[0.36,0.44],[0.64,0.44]]}
+  cemetery:
+    desc: "cross over a mound, the French cemetery sign"
+    parts:
+      - {type: path, stroke: body, pts: [[0.5,0.1],[0.5,0.85]]}
+      - {type: path, stroke: body, pts: [[0.25,0.62],[0.75,0.62]]}
+      - {type: path, close: true, fill: body, pts: [[0.15,0.02],[0.85,0.02],[0.7,0.14],[0.3,0.14]]}
+  # -------------------------------------------------------------- public
+  townhall:
+    desc: "building with a flagstaff: the mairie"
+    parts:
+      - {type: path, close: true, fill: body, pts: [[0.12,0.05],[0.12,0.6],[0.88,0.6],[0.88,0.05]]}
+      - {type: path, close: true, fill: body, pts: [[0.38,0.6],[0.38,0.8],[0.62,0.8],[0.62,0.6]]}
+      - {type: path, stroke: contrast, pts: [[0.5,0.8],[0.5,1.0]]}
+      - {type: path, close: true, fill: contrast, pts: [[0.5,0.98],[0.72,0.92],[0.5,0.86]]}
+  school:
+    desc: "open book"
+    parts:
+      - {type: path, close: true, fill: body, pts: [[0.08,0.25],[0.08,0.7],[0.5,0.6],[0.5,0.15]]}
+      - {type: path, close: true, fill: body, pts: [[0.92,0.25],[0.92,0.7],[0.5,0.6],[0.5,0.15]]}
+      - {type: path, stroke: contrast, pts: [[0.5,0.15],[0.5,0.6]]}
+  hospital:
+    desc: "the equal cross, the international hospital sign"
+    parts:
+      - {type: rect, box: [0.4,0.1,0.6,0.9], fill: body}
+      - {type: rect, box: [0.1,0.4,0.9,0.6], fill: body}
+  pharmacy:
+    desc: "the green cross of a French pharmacy"
+    parts:
+      - {type: rect, box: [0.42,0.12,0.58,0.88], fill: body}
+      - {type: rect, box: [0.12,0.42,0.88,0.58], fill: body}
+  doctor:
+    desc: "caduceus-staff, simplified to a rod with a cross"
+    parts:
+      - {type: path, stroke: body, pts: [[0.5,0.08],[0.5,0.8]]}
+      - {type: circle, c: [0.5,0.86], r: 0.1, fill: none, stroke: body}
+      - {type: path, stroke: body, pts: [[0.3,0.55],[0.7,0.55]]}
+  police:
+    desc: "shield"
+    parts:
+      - {type: path, close: true, fill: body, pts: [[0.2,0.75],[0.8,0.75],[0.8,0.4],[0.5,0.1],[0.2,0.4]]}
+      - {type: path, stroke: contrast, pts: [[0.5,0.66],[0.5,0.24]]}
+  post:
+    desc: "letter box with a flag"
+    parts:
+      - {type: rect, box: [0.2,0.1,0.8,0.65], fill: body}
+      - {type: path, stroke: contrast, pts: [[0.3,0.55],[0.7,0.55]]}
+      - {type: path, stroke: body, pts: [[0.8,0.65],[0.8,0.95]]}
+      - {type: path, close: true, fill: body, pts: [[0.8,0.95],[0.98,0.88],[0.8,0.8]]}
+  fuel:
+    desc: "pump with a nozzle"
+    parts:
+      - {type: rect, box: [0.18,0.08,0.6,0.75], fill: body}
+      - {type: path, stroke: body, pts: [[0.68,0.08],[0.68,0.6]]}
+      - {type: path, close: true, fill: body, pts: [[0.6,0.6],[0.76,0.6],[0.76,0.72]]}
+      - {type: rect, box: [0.28,0.5,0.5,0.66], fill: contrast}
+  parking:
+    desc: "the letter P in a box"
+    parts:
+      - {type: rect, box: [0.1,0.1,0.9,0.9], fill: none, stroke: body}
+      - {type: path, stroke: body, pts: [[0.35,0.2],[0.35,0.8],[0.62,0.8],[0.62,0.55],[0.35,0.55]]}
+  station:
+    desc: "locomotive front"
+    parts:
+      - {type: rect, box: [0.2,0.2,0.8,0.65], fill: body}
+      - {type: path, close: true, fill: body, pts: [[0.25,0.65],[0.75,0.65],[0.65,0.85],[0.35,0.85]]}
+      - {type: circle, c: [0.35,0.15], r: 0.1, fill: none, stroke: body}
+      - {type: circle, c: [0.65,0.15], r: 0.1, fill: none, stroke: body}
+  cablecar:
+    desc: "cabin hanging from a cable"
+    parts:
+      - {type: path, stroke: body, pts: [[0.05,0.9],[0.95,0.75]]}
+      - {type: path, stroke: body, pts: [[0.5,0.84],[0.5,0.62]]}
+      - {type: rect, box: [0.28,0.2,0.72,0.62], fill: body}
+  industry:
+    desc: "factory with a saw-tooth roof and a stack"
+    parts:
+      - {type: path, close: true, fill: body, pts: [[0.1,0.1],[0.1,0.45],[0.28,0.62],[0.28,0.45],[0.46,0.62],[0.46,0.45],[0.64,0.62],[0.64,0.1]]}
+      - {type: rect, box: [0.76,0.1,0.88,0.85], fill: body}
+  silo:
+    desc: "cylindrical silo with a conical cap"
+    parts:
+      - {type: path, close: true, fill: body, pts: [[0.3,0.1],[0.3,0.7],[0.7,0.7],[0.7,0.1]]}
+      - {type: path, close: true, fill: body, pts: [[0.3,0.7],[0.5,0.92],[0.7,0.7]]}
+  mast:
+    desc: "lattice transmitter mast with aerials"
+    parts:
+      - {type: path, stroke: body, pts: [[0.25,0.05],[0.5,0.9],[0.75,0.05]]}
+      - {type: path, stroke: body, pts: [[0.33,0.6],[0.67,0.6]]}
+      - {type: path, stroke: body, pts: [[0.4,0.35],[0.6,0.35]]}
+      - {type: path, stroke: body, pts: [[0.5,0.9],[0.5,1.0]]}
+  windturbine:
+    desc: "three-blade turbine"
+    parts:
+      - {type: path, stroke: body, pts: [[0.5,0.05],[0.5,0.55]]}
+      - {type: circle, c: [0.5,0.6], r: 0.07, fill: body, stroke: none}
+      - {type: path, stroke: body, pts: [[0.5,0.6],[0.5,0.98]]}
+      - {type: path, stroke: body, pts: [[0.5,0.6],[0.17,0.42]]}
+      - {type: path, stroke: body, pts: [[0.5,0.6],[0.83,0.42]]}
+  windmill:
+    desc: "tower mill with four sails in a cross"
+    parts:
+      - {type: path, close: true, fill: body, pts: [[0.35,0.05],[0.42,0.55],[0.58,0.55],[0.65,0.05]]}
+      - {type: path, stroke: body, pts: [[0.2,0.82],[0.8,0.5]]}
+      - {type: path, stroke: body, pts: [[0.2,0.5],[0.8,0.82]]}
+      - {type: circle, c: [0.5,0.66], r: 0.06, fill: body, stroke: none}
+  tower:
+    desc: "keep: a square tower with battlements"
+    parts:
+      - {type: rect, box: [0.3,0.1,0.7,0.7], fill: body}
+      - {type: path, close: true, fill: body, pts: [[0.25,0.7],[0.25,0.82],[0.4,0.82],[0.4,0.7],[0.6,0.7],[0.6,0.82],[0.75,0.82],[0.75,0.7]]}
+  castle:
+    desc: "fortified front with two round towers"
+    parts:
+      - {type: rect, box: [0.3,0.1,0.7,0.6], fill: body}
+      - {type: rect, box: [0.15,0.1,0.3,0.78], fill: body}
+      - {type: rect, box: [0.7,0.1,0.85,0.78], fill: body}
+      - {type: path, close: true, fill: body, pts: [[0.15,0.78],[0.225,0.92],[0.3,0.78]]}
+      - {type: path, close: true, fill: body, pts: [[0.7,0.78],[0.775,0.92],[0.85,0.78]]}
+  bunker:
+    desc: "reinforced block with an embrasure"
+    parts:
+      - {type: path, close: true, fill: body, pts: [[0.12,0.15],[0.12,0.6],[0.88,0.6],[0.88,0.15]]}
+      - {type: rect, box: [0.35,0.32,0.65,0.44], fill: contrast}
+  ruins:
+    desc: "broken wall with two column stubs"
+    parts:
+      - {type: path, close: true, fill: body, pts: [[0.1,0.1],[0.1,0.6],[0.25,0.45],[0.25,0.7],[0.45,0.5],[0.45,0.35],[0.6,0.75],[0.6,0.1]]}
+      - {type: path, stroke: body, pts: [[0.7,0.1],[0.7,0.5]]}
+      - {type: path, stroke: body, pts: [[0.85,0.1],[0.85,0.62]]}
+  monument:
+    desc: "arch / monument: a plinth with a laurel column"
+    parts:
+      - {type: rect, box: [0.2,0.1,0.8,0.25], fill: body}
+      - {type: rect, box: [0.42,0.25,0.58,0.8], fill: body}
+      - {type: circle, c: [0.5,0.86], r: 0.12, fill: body, stroke: none}
+  menhir:
+    desc: "standing stone"
+    parts:
+      - {type: path, close: true, fill: body, pts: [[0.38,0.08],[0.34,0.7],[0.52,0.9],[0.64,0.66],[0.6,0.08]]}
+  # -------------------------------------------------------- tourist signs
+  information:
+    desc: "lower-case i in a square, the tourist-office sign"
+    parts:
+      - {type: rect, box: [0.12,0.12,0.88,0.88], fill: none, stroke: body}
+      - {type: circle, c: [0.5,0.72], r: 0.07, fill: body, stroke: none}
+      - {type: path, stroke: body, pts: [[0.5,0.6],[0.5,0.26]]}
+  viewpoint:
+    desc: "eye with radiating lines"
+    parts:
+      - {type: path, close: true, fill: none, stroke: body, pts: [[0.1,0.5],[0.5,0.78],[0.9,0.5],[0.5,0.22]]}
+      - {type: circle, c: [0.5,0.5], r: 0.13, fill: body, stroke: none}
+  picnic:
+    desc: "table with benches"
+    parts:
+      - {type: path, stroke: body, pts: [[0.1,0.55],[0.9,0.55]]}
+      - {type: path, stroke: body, pts: [[0.22,0.55],[0.15,0.15]]}
+      - {type: path, stroke: body, pts: [[0.78,0.55],[0.85,0.15]]}
+      - {type: path, stroke: body, pts: [[0.05,0.38],[0.32,0.38]]}
+      - {type: path, stroke: body, pts: [[0.68,0.38],[0.95,0.38]]}
+  camping:
+    desc: "A-shaped tent"
+    parts:
+      - {type: path, close: true, fill: body, pts: [[0.05,0.15],[0.5,0.9],[0.95,0.15]]}
+      - {type: path, close: true, fill: contrast, pts: [[0.5,0.28],[0.32,0.15],[0.68,0.15]]}
+  hostel:
+    desc: "house with a door: gite, refuge"
+    parts:
+      - {type: rect, box: [0.22,0.1,0.78,0.55], fill: body}
+      - {type: path, close: true, fill: body, pts: [[0.12,0.55],[0.5,0.86],[0.88,0.55]]}
+      - {type: rect, box: [0.44,0.1,0.56,0.36], fill: contrast}
+  hut:
+    desc: "bothy: a low cabin"
+    parts:
+      - {type: rect, box: [0.25,0.12,0.75,0.5], fill: body}
+      - {type: path, close: true, fill: body, pts: [[0.18,0.5],[0.5,0.72],[0.82,0.5]]}
+  shelter:
+    desc: "open lean-to"
+    parts:
+      - {type: path, stroke: body, pts: [[0.15,0.75],[0.85,0.35]]}
+      - {type: path, stroke: body, pts: [[0.25,0.72],[0.25,0.12]]}
+      - {type: path, stroke: body, pts: [[0.78,0.38],[0.78,0.12]]}
+  sports:
+    desc: "running figure"
+    parts:
+      - {type: circle, c: [0.62,0.82], r: 0.11, fill: body, stroke: none}
+      - {type: path, stroke: body, pts: [[0.58,0.7],[0.44,0.42]]}
+      - {type: path, stroke: body, pts: [[0.44,0.42],[0.62,0.2]]}
+      - {type: path, stroke: body, pts: [[0.44,0.42],[0.24,0.5]]}
+      - {type: path, stroke: body, pts: [[0.52,0.6],[0.74,0.52]]}
+      - {type: path, stroke: body, pts: [[0.24,0.1],[0.36,0.28]]}
+  pool:
+    desc: "swimmer over two wave lines"
+    parts:
+      - {type: circle, c: [0.7,0.68], r: 0.1, fill: body, stroke: none}
+      - {type: path, stroke: body, pts: [[0.2,0.55],[0.6,0.6]]}
+      - {type: path, stroke: body, pts: [[0.08,0.3],[0.28,0.42],[0.48,0.3],[0.68,0.42],[0.9,0.3]]}
+      - {type: path, stroke: body, pts: [[0.08,0.12],[0.28,0.24],[0.48,0.12],[0.68,0.24],[0.9,0.12]]}
+  golf:
+    desc: "flag on a hole"
+    parts:
+      - {type: path, stroke: body, pts: [[0.4,0.1],[0.4,0.92]]}
+      - {type: path, close: true, fill: body, pts: [[0.4,0.92],[0.86,0.76],[0.4,0.6]]}
+      - {type: path, close: true, fill: body, pts: [[0.3,0.05],[0.62,0.05],[0.55,0.16],[0.37,0.16]]}
+  hiking:
+    desc: "boot print, the waymarked-route sign"
+    parts:
+      - {type: path, close: true, fill: body, pts: [[0.3,0.75],[0.5,0.85],[0.6,0.7],[0.58,0.4],[0.75,0.3],[0.7,0.1],[0.35,0.16],[0.36,0.45],[0.26,0.55]]}
+  climbing:
+    desc: "carabiner and rope: via ferrata"
+    parts:
+      - {type: path, close: true, fill: none, stroke: body, pts: [[0.42,0.15],[0.3,0.45],[0.36,0.75],[0.55,0.88],[0.72,0.72],[0.76,0.4],[0.62,0.14]]}
+      - {type: path, stroke: body, pts: [[0.42,0.15],[0.62,0.14]]}
+  # --------------------------------------------- transport structures
+  bridge:
+    desc: "bridge deck with two abutments"
+    parts:
+      - {type: path, stroke: body, pts: [[0.05,0.55],[0.95,0.55]]}
+      - {type: path, stroke: body, pts: [[0.2,0.55],[0.2,0.15]]}
+      - {type: path, stroke: body, pts: [[0.8,0.55],[0.8,0.15]]}
+      - {type: path, stroke: body, pts: [[0.05,0.75],[0.95,0.75]]}
+  ford:
+    desc: "two posts in a crossed-channel: the gué"
+    parts:
+      - {type: path, stroke: body, pts: [[0.25,0.2],[0.25,0.8]]}
+      - {type: path, stroke: body, pts: [[0.75,0.2],[0.75,0.8]]}
+      - {type: path, stroke: contrast, pts: [[0.1,0.42],[0.9,0.6]]}
+  lock:
+    desc: "canal lock: chamber with gates"
+    parts:
+      - {type: path, stroke: body, pts: [[0.15,0.25],[0.85,0.25]]}
+      - {type: path, stroke: body, pts: [[0.15,0.75],[0.85,0.75]]}
+      - {type: path, stroke: body, pts: [[0.3,0.15],[0.3,0.85]]}
+      - {type: path, stroke: body, pts: [[0.7,0.15],[0.7,0.85]]}
+  toll:
+    desc: "barrier gate at a toll"
+    parts:
+      - {type: rect, box: [0.1,0.1,0.28,0.5], fill: body}
+      - {type: path, stroke: body, pts: [[0.28,0.45],[0.95,0.75]]}
+  barrier:
+    desc: "hinged barrier across a track"
+    parts:
+      - {type: path, stroke: body, pts: [[0.1,0.1],[0.1,0.6]]}
+      - {type: path, stroke: body, pts: [[0.1,0.55],[0.9,0.55]]}
+      - {type: path, stroke: contrast, pts: [[0.3,0.45],[0.42,0.65]]}
+      - {type: path, stroke: contrast, pts: [[0.6,0.45],[0.72,0.65]]}
+  levelcross:
+    desc: "St Andrew's cross"
+    parts:
+      - {type: path, stroke: body, pts: [[0.12,0.15],[0.88,0.85]]}
+      - {type: path, stroke: body, pts: [[0.12,0.85],[0.88,0.15]]}
+  pier:
+    desc: "jetty on piles"
+    parts:
+      - {type: rect, box: [0.1,0.5,0.9,0.62], fill: body}
+      - {type: path, stroke: body, pts: [[0.25,0.5],[0.25,0.1]]}
+      - {type: path, stroke: body, pts: [[0.5,0.5],[0.5,0.1]]}
+      - {type: path, stroke: body, pts: [[0.75,0.5],[0.75,0.1]]}
+  aerodrome:
+    desc: "aircraft seen from above"
+    parts:
+      - {type: path, close: true, fill: body, pts: [[0.47,0.05],[0.53,0.05],[0.55,0.55],[0.95,0.72],[0.95,0.8],[0.55,0.72],[0.53,0.92],[0.62,0.99],[0.38,0.99],[0.47,0.92],[0.45,0.72],[0.05,0.8],[0.05,0.72],[0.45,0.55]]}
+  dam:
+    desc: "dam wall with upstream water"
+    parts:
+      - {type: path, close: true, fill: body, pts: [[0.2,0.15],[0.2,0.5],[0.8,0.5],[0.8,0.15]]}
+      - {type: path, stroke: contrast, pts: [[0.05,0.68],[0.25,0.78],[0.45,0.68],[0.65,0.78],[0.85,0.68]]}
+  pylon:
+    desc: "lattice pylon with three cross-arms"
+    parts:
+      - {type: path, stroke: body, pts: [[0.28,0.02],[0.5,0.95],[0.72,0.02]]}
+      - {type: path, stroke: body, pts: [[0.36,0.7],[0.64,0.7]]}
+      - {type: path, stroke: body, pts: [[0.3,0.52],[0.7,0.52]]}
+      - {type: path, stroke: body, pts: [[0.24,0.34],[0.76,0.34]]}
+      - {type: path, stroke: body, pts: [[0.12,0.72],[0.88,0.72]]}
+  tree:
+    desc: "broad-crown tree with a trunk"
+    parts:
+      - {type: circle, c: [0.5,0.66], r: 0.3, fill: body, stroke: none}
+      - {type: path, stroke: body, pts: [[0.5,0.36],[0.5,0.06]]}
+  # ------------------------------------------------------ hydro points
+  spring:
+    desc: "spring: a mound with three drops"
+    parts:
+      - {type: path, close: true, fill: body, pts: [[0.15,0.1],[0.85,0.1],[0.65,0.4],[0.35,0.4]]}
+      - {type: circle, c: [0.5,0.62], r: 0.11, fill: body, stroke: none}
+      - {type: circle, c: [0.3,0.55], r: 0.07, fill: body, stroke: none}
+      - {type: circle, c: [0.7,0.55], r: 0.07, fill: body, stroke: none}
+  well:
+    desc: "covered well on a curb"
+    parts:
+      - {type: rect, box: [0.3,0.12,0.7,0.45], fill: body}
+      - {type: path, close: true, fill: body, pts: [[0.25,0.45],[0.75,0.45],[0.5,0.62]]}
+      - {type: path, stroke: body, pts: [[0.5,0.62],[0.5,0.85]]}
+  waterfall:
+    desc: "stepped falls"
+    parts:
+      - {type: path, stroke: body, pts: [[0.15,0.85],[0.5,0.85],[0.5,0.6],[0.8,0.6]]}
+      - {type: path, stroke: contrast, pts: [[0.25,0.75],[0.25,0.2]]}
+      - {type: path, stroke: contrast, pts: [[0.62,0.5],[0.62,0.12]]}
+  spot_height:
+    desc: "x with the height beside it"
+    parts:
+      - {type: path, stroke: body, pts: [[0.3,0.3],[0.7,0.7]]}
+      - {type: path, stroke: body, pts: [[0.3,0.7],[0.7,0.3]]}
+  triangulation:
+    desc: "triangle with a central dot: the geodetic mark"
+    parts:
+      - {type: path, close: true, fill: none, stroke: body, pts: [[0.5,0.9],[0.1,0.1],[0.9,0.1]]}
+      - {type: circle, c: [0.5,0.36], r: 0.09, fill: body, stroke: none}
+  boulder:
+    desc: "isolated block"
+    parts:
+      - {type: path, close: true, fill: body, pts: [[0.2,0.25],[0.35,0.7],[0.7,0.8],[0.85,0.4]]}
+  sinkhole:
+    desc: "depression with hachures pointing in"
+    parts:
+      - {type: path, close: true, fill: none, stroke: body, pts: [[0.5,0.85],[0.85,0.5],[0.5,0.15],[0.15,0.5]]}
+      - {type: path, stroke: body, pts: [[0.35,0.6],[0.5,0.5]]}
+      - {type: path, stroke: body, pts: [[0.65,0.6],[0.5,0.5]]}
+      - {type: path, stroke: body, pts: [[0.5,0.3],[0.5,0.5]]}
+  # ---------------------------------------------------- maritime, aero
+  lighthouse:
+    desc: "tapered tower with a light room"
+    parts:
+      - {type: path, close: true, fill: body, pts: [[0.3,0.05],[0.38,0.6],[0.62,0.6],[0.7,0.05]]}
+      - {type: rect, box: [0.34,0.6,0.66,0.68], fill: body}
+      - {type: rect, box: [0.4,0.68,0.6,0.84], fill: contrast}
+      - {type: path, close: true, fill: body, pts: [[0.36,0.84],[0.64,0.84],[0.5,0.98]]}
+  beacon:
+    desc: "conical beacon with a topmark"
+    parts:
+      - {type: path, close: true, fill: body, pts: [[0.28,0.05],[0.5,0.75],[0.72,0.05]]}
+      - {type: path, close: true, fill: body, pts: [[0.42,0.78],[0.58,0.78],[0.58,0.95],[0.42,0.95]]}
+  light:
+    desc: "flame-shaped light with rays"
+    parts:
+      - {type: circle, c: [0.5,0.55], r: 0.18, fill: body, stroke: none}
+      - {type: path, stroke: body, pts: [[0.5,0.82],[0.5,0.98]]}
+      - {type: path, stroke: body, pts: [[0.75,0.72],[0.88,0.85]]}
+      - {type: path, stroke: body, pts: [[0.25,0.72],[0.12,0.85]]}
+      - {type: path, stroke: body, pts: [[0.82,0.55],[0.98,0.55]]}
+      - {type: path, stroke: body, pts: [[0.02,0.55],[0.18,0.55]]}
+  radio_alt:
+    desc: "radio-altimetry marker: a mast with concentric arcs"
+    parts:
+      - {type: path, stroke: body, pts: [[0.5,0.1],[0.5,0.5]]}
+      - {type: path, close: false, fill: none, stroke: body, pts: [[0.28,0.55],[0.4,0.66],[0.6,0.66],[0.72,0.55]]}
+      - {type: path, close: false, fill: none, stroke: body, pts: [[0.16,0.7],[0.34,0.86],[0.66,0.86],[0.84,0.7]]}
+  # ------------------------------------------------------------ misc ink
+  port:
+    desc: "harbour: circular breakwater with two entrances and a central quay"
+    parts:
+      - {type: path, close: false, stroke: body, pts: [[0.124,0.617],[0.155,0.682],[0.197,0.741],[0.249,0.792],[0.309,0.832],[0.376,0.86],[0.446,0.876],[0.519,0.88],[0.591,0.87],[0.659,0.847],[0.723,0.812],[0.779,0.767],[0.826,0.712],[0.863,0.649]]}
+      - {type: path, close: false, stroke: body, pts: [[0.124,0.343],[0.155,0.278],[0.197,0.219],[0.249,0.168],[0.309,0.128],[0.376,0.1],[0.446,0.084],[0.519,0.08],[0.591,0.09],[0.659,0.113],[0.723,0.148],[0.779,0.193],[0.826,0.248],[0.863,0.311]]}
+      - {type: path, close: false, stroke: body, pts: [[0.3,0.48],[0.7,0.48]]}
+      - {type: circle, c: [0.5,0.48], r: 0.08, fill: body, stroke: none}
+  anchor:
+    desc: "anchor"
+    parts:
+      - {type: path, stroke: body, pts: [[0.5,0.2],[0.5,0.85]]}
+      - {type: circle, c: [0.5,0.9], r: 0.1, fill: none, stroke: body}
+      - {type: path, stroke: body, pts: [[0.3,0.68],[0.7,0.68]]}
+      - {type: path, close: false, fill: none, stroke: body, pts: [[0.2,0.35],[0.3,0.18],[0.7,0.18],[0.8,0.35]]}
+  quarry:
+    desc: "excavation with picks"
+    parts:
+      - {type: path, close: true, fill: none, stroke: body, pts: [[0.1,0.7],[0.35,0.25],[0.65,0.25],[0.9,0.7]]}
+      - {type: path, stroke: body, pts: [[0.3,0.5],[0.7,0.5]]}
+  cave:
+    desc: "cave mouth"
+    parts:
+      - {type: path, close: true, fill: body, pts: [[0.1,0.15],[0.1,0.5],[0.3,0.85],[0.7,0.85],[0.9,0.5],[0.9,0.15]]}
+      - {type: path, close: true, fill: contrast, pts: [[0.3,0.15],[0.5,0.6],[0.7,0.15]]}
+
+# =====================================================================
+# Line marks: the sign that runs along a line (rail tie, fence tick,
+# talus hachure, pylon). Same unit box as the point signs, with one
+# convention added: the line itself passes through y = 0.5, and the box
+# is rotated to the local bearing, placed every `symbol_step_pt`.
+# =====================================================================
+line_symbols:
+  rail_tie:
+    desc: "one sleeper between two rails, the track through y=0.5"
+    parts:
+      - {type: path, close: false, stroke: body, pts: [[0.5,0.0],[0.5,1.0]]}
+      - {type: path, close: false, stroke: body, pts: [[0.0,0.26],[1.0,0.26]]}
+      - {type: path, close: false, stroke: body, pts: [[0.0,0.74],[1.0,0.74]]}
+  fence_tick:
+    desc: "a post on the uphill side of the fence line"
+    parts:
+      - {type: path, close: false, stroke: body, pts: [[0.5,0.5],[0.5,1.0]]}
+  wall_tick:
+    desc: "a hump of masonry resting on the wall line"
+    parts:
+      - {type: circle, c: [0.5, 0.66], r: 0.34, fill: body, stroke: none}
+  retaining:
+    desc: "teeth on both faces: a wall seen in section"
+    parts:
+      - {type: path, close: false, stroke: body, pts: [[0.5,0.0],[0.5,0.34]]}
+      - {type: path, close: false, stroke: body, pts: [[0.5,0.66],[0.5,1.0]]}
+  talus:
+    desc: "hachure pointing upslope, the head crossed: an embankment"
+    parts:
+      - {type: path, close: false, stroke: body, pts: [[0.5,0.5],[0.5,1.0]]}
+      - {type: path, close: false, stroke: body, pts: [[0.3,0.72],[0.7,0.72]]}
+  talus_down:
+    desc: "hachure pointing downslope: a cutting"
+    parts:
+      - {type: path, close: false, stroke: body, pts: [[0.5,0.5],[0.5,0.0]]}
+      - {type: path, close: false, stroke: body, pts: [[0.3,0.28],[0.7,0.28]]}
+  cable_support:
+    desc: "the mast of a surface cableway, carrying its span wire"
+    parts:
+      - {type: path, close: false, stroke: body, pts: [[0.5,0.05],[0.5,0.86]]}
+      - {type: path, close: false, stroke: body, pts: [[0.24,0.86],[0.76,0.86]]}
+      - {type: circle, c: [0.5, 0.94], r: 0.09, fill: body, stroke: none}
+  pylon:
+    desc: "lattice transmission tower with two cross-arms"
+    parts:
+      - {type: path, close: false, stroke: body, pts: [[0.26,0.02],[0.44,0.6],[0.56,0.6],[0.74,0.02]]}
+      - {type: path, close: false, stroke: body, pts: [[0.5,0.02],[0.5,0.6]]}
+      - {type: path, close: false, stroke: body, pts: [[0.24,0.6],[0.76,0.6]]}
+      - {type: path, close: false, stroke: body, pts: [[0.32,0.82],[0.68,0.82]]}
+      - {type: path, close: false, stroke: body, pts: [[0.5,0.6],[0.5,0.95]]}
+  crag:
+    desc: "three hachures of unequal length: a rock face"
+    parts:
+      - {type: path, close: false, stroke: body, pts: [[0.24,0.08],[0.38,0.9]]}
+      - {type: path, close: false, stroke: body, pts: [[0.5,0.04],[0.58,0.68]]}
+      - {type: path, close: false, stroke: body, pts: [[0.74,0.12],[0.86,0.84]]}
+
+# =====================================================================
+# Area motifs: the individual sign repeated over a polygon (orchard,
+# vine, scattered trees, tufts). The box is one motif; the placement is
+# the staggered field of scripts/figlib and of every engine template.
+# =====================================================================
+area_symbols:
+  tree_broadleaf:
+    desc: "crown and trunk, a deciduous tree"
+    parts:
+      - {type: circle, c: [0.5, 0.64], r: 0.32, fill: body, stroke: none}
+      - {type: path, close: false, stroke: body, pts: [[0.5,0.06],[0.5,0.36]]}
+  tree_conifer:
+    desc: "a conifer: pointed crown on a trunk"
+    parts:
+      - {type: path, close: true, fill: body, pts: [[0.5,0.96],[0.22,0.4],[0.78,0.4]]}
+      - {type: path, close: false, stroke: body, pts: [[0.5,0.06],[0.5,0.4]]}
+  tree_mixed:
+    desc: "a broadleaf beside a conifer: mixed wood"
+    parts:
+      - {type: circle, c: [0.36, 0.6], r: 0.26, fill: body, stroke: none}
+      - {type: path, close: true, fill: body, pts: [[0.72,0.94],[0.52,0.36],[0.92,0.36]]}
+      - {type: path, close: false, stroke: body, pts: [[0.36,0.06],[0.36,0.34],[0.72,0.06],[0.72,0.36]]}
+  grass_tuft:
+    desc: "three blades"
+    parts:
+      - {type: path, close: false, stroke: body, pts: [[0.28,0.14],[0.24,0.6]]}
+      - {type: path, close: false, stroke: body, pts: [[0.5,0.1],[0.5,0.72]]}
+      - {type: path, close: false, stroke: body, pts: [[0.72,0.14],[0.76,0.6]]}
+  vine:
+    desc: "two stools on a row: a vineyard seen from above"
+    parts:
+      - {type: circle, c: [0.34, 0.62], r: 0.2, fill: none, stroke: body}
+      - {type: circle, c: [0.66, 0.62], r: 0.2, fill: none, stroke: body}
+      - {type: path, close: false, stroke: body, pts: [[0.1,0.28],[0.9,0.28]]}
+  orchard:
+    desc: "one tree inside its spacing circle"
+    parts:
+      - {type: circle, c: [0.5, 0.5], r: 0.44, fill: none, stroke: body}
+      - {type: circle, c: [0.5, 0.6], r: 0.2, fill: body, stroke: none}
+      - {type: path, close: false, stroke: body, pts: [[0.5,0.24],[0.5,0.42]]}

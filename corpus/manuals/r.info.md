@@ -1,0 +1,279 @@
+<div id="container">
+
+[![GRASS logo](grass_logo.png)](index.html)
+
+------------------------------------------------------------------------
+
+## NAME
+
+***r.info*** - Outputs basic information about a raster map.
+
+## KEYWORDS
+
+[raster](raster.html), [metadata](topic_metadata.html), [extent](keywords.html#extent), [history](keywords.html#history)
+
+## SYNOPSIS
+
+<div id="name">
+
+**r.info**  
+
+</div>
+
+**r.info --help**  
+
+<div id="synopsis">
+
+**r.info** \[-**grseh**\] **map**=*name* \[**format**=*name*\] \[--**help**\] \[--**verbose**\] \[--**quiet**\] \[--**ui**\]
+
+</div>
+
+<div id="flags">
+
+### Flags:
+
+**-g**  
+Print raster array information
+
+**-r**  
+Print range
+
+**-s**  
+Print stats
+
+**-e**  
+Print extended metadata information
+
+**-h**  
+Print raster history instead of info
+
+**--help**  
+Print usage summary
+
+**--verbose**  
+Verbose module output
+
+**--quiet**  
+Quiet module output
+
+**--ui**  
+Force launching GUI dialog
+
+</div>
+
+<div id="parameters">
+
+### Parameters:
+
+**map**=*name* **\[required\]**  
+Name of raster map
+
+**format**=*name*  
+Output format
+
+Options: *plain, shell, json*
+
+**plain**: Human readable text output
+
+**shell**: shell script style text output
+
+**json**: JSON (JavaScript Object Notation)
+
+</div>
+
+<div class="toc">
+
+#### Table of contents
+
+- <a href="#description" class="toc">DESCRIPTION</a>
+- <a href="#notes" class="toc">NOTES</a>
+- <a href="#examples" class="toc">EXAMPLES</a>
+- <a href="#see-also" class="toc">SEE ALSO</a>
+- <a href="#author" class="toc">AUTHOR</a>
+
+</div>
+
+## <span id="description">DESCRIPTION</span>
+
+*r.info* reports some basic information about a user-specified raster map layer. This map layer must exist in the user's current mapset search path. Information about the map's boundaries, resolution, projection, data type, category number, project, mapset, project parent directory (database directory), the timestamp and history are put into a table and written to standard output. The types of information listed can also be found in the *cats*, *cellhd*, and *hist* directories under the mapset in which the named map is stored.
+
+The user can save the tabular output to a file by using the UNIX redirection mechanism (\>); for example, the user might save a report on the *soils* map layer in a file called *soil.txt* by typing:
+
+<div class="code">
+
+    r.info map=soils > soil.txt
+
+</div>
+
+## <span id="notes">NOTES</span>
+
+On large maps, the total number of cells in the map may not be displayed with an accurate number. This is only cosmetic.
+
+Some standards (ISO-C90) and compilers do not support the 'long long' type as a 64-bit type. In the case that GRASS was built with such a compiler, an accuracy message may be displayed in the output of *r.info* after Total Cells.
+
+## <span id="examples">EXAMPLES</span>
+
+Below is a full report produced by *r.info* for the raster map *slope* in the North Carolina sample data base:
+
+<div class="code">
+
+    r.info slope
+     +----------------------------------------------------------------------------+
+     | Map:      slope                          Date: Tue Nov  7 01:11:23 2006    |
+     | Mapset:   PERMANENT                      Login of Creator: helena          |
+     | Project:  nc_spm_08_grass7                                                 |
+     | DataBase: /grassdata                                                       |
+     | Title:    South-West Wake county: slope in degrees ( slope_ned10m )        |
+     | Timestamp: none                                                            |
+     |----------------------------------------------------------------------------|
+     |                                                                            |
+     |   Type of Map:  raster               Number of Categories: 255             |
+     |   Data Type:    FCELL                                                      |
+     |   Rows:         1350                                                       |
+     |   Columns:      1500                                                       |
+     |   Total Cells:  2025000                                                    |
+     |        Projection: Lambert Conformal Conic                                 |
+     |            N:     228500    S:     215000   Res:    10                     |
+     |            E:     645000    W:     630000   Res:    10                     |
+     |   Range of data:    min = 0  max = 38.68939                                |
+     |                                                                            |
+     |   Data Source:                                                             |
+     |    raster elevation file elev_ned10m                                       |
+     |                                                                            |
+     |                                                                            |
+     |   Data Description:                                                        |
+     |    generated by r.slope.aspect                                             |
+     |                                                                            |
+     |   Comments:                                                                |
+     |    slope map elev = elev_ned10m                                            |
+     |    zfactor = 1.00 format = degrees                                         |
+     |    min_slope = 0.000000                                                    |
+     |                                                                            |
+     +----------------------------------------------------------------------------+
+
+</div>
+
+Alternatively, the output from *r.info* may be confined to a more terse subset of the available information by passing various flags to the module:
+
+Output in shell script style, useful for eval (`` eval `r.info -g slope` ``):
+
+<div class="code">
+
+    r.info -g slope
+    north=228500
+    south=215000
+    east=645000
+    west=630000
+    nsres=10
+    ewres=10
+    rows=1350
+    cols=1500
+    cells=2025000
+    datatype=FCELL
+    ncats=255
+
+</div>
+
+Output the map data range:
+
+<div class="code">
+
+    r.info -r slope
+    min=0
+    max=38.68939
+
+</div>
+
+Output the extended map data metadata in shell style:
+
+<div class="code">
+
+    r.info -e slope
+    map=slope
+    mapset=PERMANENT
+    project=nc_spm_08_grass7
+    database=/grassdata
+    date="Tue Nov  7 01:11:23 2006"
+    creator="helena"
+    title="South-West Wake county: slope in degrees (slope_ned10m)"
+    timestamp="none"
+    units="none"
+    vdatum="none"
+    semantic_label="none"
+    source1="raster elevation file elev_ned10m"
+    source2=""
+    description="generated by r.slope.aspect"
+    comments="slope map elev = elev_ned10mzfactor = 1.00 format = degreesmin_slp_allowed = 0.000000"
+
+</div>
+
+Finally, the output from *r.info* can be output in JSON by passing the **format=json** option.
+
+<div class="code">
+
+    r.info slope format=json
+
+</div>
+
+<div class="code">
+
+    {
+        "north": 228500,
+        "south": 215000,
+        "nsres": 10,
+        "east": 645000,
+        "west": 630000,
+        "ewres": 10,
+        "rows": 1350,
+        "cols": 1500,
+        "cells": 2025000,
+        "datatype": "FCELL",
+        "ncats": 255,
+        "min": 0,
+        "max": 38.68939208984375,
+        "map": "slope",
+        "maptype": "raster",
+        "mapset": "PERMANENT",
+        "location": "nc_spm_08_grass7",
+        "project": "nc_spm_08_grass7",
+        "database": "/grassdata",
+        "date": "Tue Nov  7 01:11:23 2006",
+        "creator": "helena",
+        "title": "South-West Wake county: slope in degrees",
+        "timestamp": null,
+        "units": null,
+        "vdatum": null,
+        "semantic_label": null,
+        "source1": "raster elevation file elev_ned10m",
+        "source2": "",
+        "description": "generated by r.slope.aspect",
+        "comments": [
+            "slope map elev = elev_ned10m",
+            "zfactor = 1.00 format = degrees",
+            "min_slp_allowed = 0.000000"
+        ]
+    }
+
+</div>
+
+## <span id="see-also">SEE ALSO</span>
+
+*[g.mapsets](g.mapsets.html), [r.coin](r.coin.html), [r.describe](r.describe.html), [r.report](r.report.html), [r.stats](r.stats.html), [r.support](r.support.html), [r.univar](r.univar.html), [r.what](r.what.html)*
+
+## <span id="author">AUTHOR</span>
+
+Michael O'Shea, [U.S. Army Construction Engineering Research Laboratory](http://www.cecer.army.mil/)
+
+## SOURCE CODE
+
+Available at: [r.info source code](https://github.com/OSGeo/grass/tree/main/raster/r.info) ([history](https://github.com/OSGeo/grass/commits/main/raster/r.info))
+
+Latest change: Friday Oct 16 06:49:33 2026 in commit: cbb8ab27f4de90e98b934442c9ee23562786b39e
+
+------------------------------------------------------------------------
+
+[Main index](index.html) \| [Raster index](raster.html) \| [Topics index](topics.html) \| [Keywords index](keywords.html) \| [Graphical index](graphical_index.html) \| [Full index](full_index.html)
+
+© 2003-2026 [GRASS Development Team](https://grass.osgeo.org), GRASS 8.6.0dev Reference Manual
+
+</div>

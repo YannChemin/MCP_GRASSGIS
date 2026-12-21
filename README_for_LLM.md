@@ -1,0 +1,160 @@
+# README for LLM agents: grassgis-mcp
+
+This file is for a language model (or a new developer) taking over work on
+this repository. It records the goal, the design rules, the code and corpus
+map, how to run and test, the development history and the open work. The user
+README (`README.md`) covers installation and the tool surface; read it too.
+
+State as of 20 December 2026. Licence: Unlicense (no copyright line).
+
+---
+
+## 1. Goal
+
+grassgis is a **Model Context Protocol (MCP) server that makes an LLM fluent
+in GRASS GIS (8.x)**, on this machine and from this machine's own material:
+
+- every **module** (1 264 registered, core + installed addons) with its exact
+  interface and manual page (1 600+ converted pages);
+- every **addon project in `~/dev`** (584 modules, 86 of them **local-only**,
+  not mirrored anywhere online) with provenance, parsed interface, source map
+  and bundled docs;
+- the **programming APIs**: Python (grass.script/pygrass/temporal/jupyter,
+  564 symbols with docstrings) and C (4 497 prototypes with header, brief and
+  `file:line` in `~/dev/grass`);
+- **languages** (how to write a module in Python, C, shell; how to build it)
+  and **low-level architecture** (library map, raster/vector engines, runtime
+  environment, module system, TGRASS, g.extension);
+- **recipes**: runnable workflows plus a curated index of online recipe
+  sources (`corpus/recipes/ONLINE_SOURCES.md`).
+
+It answered to three clients out of the box: **OpenCode**, **Mistral Vibe**
+and **Claude Code**, via `grassgis register` (see `clients.py`).
+
+## 2. Non-negotiable design rules
+
+1. **Read-only at query time.** The server reads files and registries only; it
+   never runs GRASS, never touches the network, never writes outside
+   `~/.cache/grassgis/` (the FTS index).
+2. **Everything is regenerable.** Generated pages come from `scripts/`
+   generators over local sources (installed GRASS headers/manuals, `~/dev/grass`,
+   `~/dev` addon repos). Hand-edits belong only in `corpus/languages`,
+   `corpus/architecture`, `corpus/recipes`, `corpus/INDEX.md`.
+3. **Provenance over prose.** Registry records carry the exact path (and
+   `file:line` where parsed) so the agent can go read the source: `~/dev/...`
+   or `$GISBASE/...` locations are the ground truth.
+4. **Local addons are first-class.** Many `~/dev` addons are unpublished; the
+   harvester marks `local-only` vs `in grass-addons` and the corpus page is
+   often the only documentation that exists.
+5. **Token-efficient answers.** Tools return compact cards (tables, bullets,
+   `truncate()` bounds); `mode="full"` is the opt-in for whole pages.
+
+User-level rules from `~/.claude/CLAUDE.md` also apply:
+
+- **Git**: never commit or push. The user commits, and their commit message is
+  always the single word `update`.
+- **Credits**: no tool attribution in published work.
+- **Style**: Python formatted with `ruff format` (line length 130, configured
+  in `pyproject.toml`), Sphinx-style docstrings, Unlicense (`SPDX`) headers.
+- **Source lookup**: read `~/dev` sources first; XERJ indexes them
+  (`xerj def "Rast_open_old" --prefix dev-grass`).
+
+## 3. Repository map
+
+```
+MCP_GRASSGIS/
+├── install.sh              uv venv, editable install, then `grassgis register`
+├── pyproject.toml          package grassgis-mcp 0.1.0; scripts grassgis, grassgis-mcp
+├── README.md               user documentation (tools, CLI, rebuild)
+├── README_for_LLM.md       this file
+├── AGENTS.md               working rules for agents in this repo
+├── scripts/                corpus generators (run offline, at build time)
+│   ├── build_manuals.sh      $GISBASE/docs/html -> corpus/manuals (pandoc, parallel)
+│   ├── build_modules.py      --interface-description of every executable -> data/modules.json
+│   ├── dump_python_api.py    grass.* introspection -> data/api_python.json
+│   ├── index_c_api.py        include/grass/*.h + ~/dev/grass -> data/api_c.json
+│   └── harvest_addons.py     ~/dev + grass-addons* + addon dirs -> data/addons.json
+├── src/grassgis/
+│   ├── config.py           corpus/data/cache paths, installation discovery
+│   ├── corpus.py           FTS5 index over corpus/ (cached in ~/.cache/grassgis)
+│   ├── registry.py         lazy loaders for data/*.json
+│   ├── api.py              all operations (shared by MCP server and CLI)
+│   ├── mcp_server.py       MCPServer tools + prompts (stdio)
+│   ├── cli.py              `grassgis` subcommands incl. build and register
+│   ├── clients.py          register the server in LLM clients (JSONC/TOML-aware)
+│   └── data/               modules.json, addons.json, api_python.json, api_c.json
+├── corpus/                 the knowledge itself (see corpus/INDEX.md)
+└── tests/grassgis_test.py  structural smoke tests over registries + corpus
+```
+
+## 4. How the pieces work
+
+- `api.py` is the only place with answer formatting; `mcp_server.py` and
+  `cli.py` are thin wrappers. Keep it that way so every new capability gets a
+  CLI flag for free.
+- `corpus.py` builds one SQLite FTS5 database (`~/.cache/grassgis/corpus.db`)
+  over all `corpus/**/*.md` (about 2 300 pages) keyed by a fingerprint of
+  path+length; rebuild is automatic when the tree changes.
+- `registry.py` loads the four `data/*.json` once and caches them
+  (`registry.reload()` after a rebuild).
+- `modules.json` came from `--interface-description` XML (task.dtd): the
+  parser tolerates modules that only carry `<description>` (no `<label>`);
+  standard flags (`help`, `ui`, `overwrite`, `verbose`, `quiet`) are stored but
+  hidden from cards.
+- `harvest_addons.py` detects modules by g.parser directives (`# %module`,
+  legacy `#%Module`) in scripts and `G_define_module()` in C, parses their
+  flags/options from the same blocks, converts bundled manpages with pandoc
+  and maps `def`/top-level functions per source file.
+- `clients.py` is carried over from `~/dev/MCP_geovision` (same author's
+  convention): it edits JSON-with-comments configs as text (span parser) so
+  comments survive, backs up before writing, and supports OpenCode style,
+  Codex/Vibe TOML, and `claude mcp add` for Claude Code.
+
+## 5. Run and test
+
+```sh
+./install.sh                       # venv + install + register
+.venv/bin/grassgis env             # what is installed, corpus provenance
+.venv/bin/pytest tests/            # or: python3 tests/grassgis_test.py
+.venv/bin/grassgis build all       # regenerate corpus after a GRASS upgrade
+.venv/bin/grassgis-mcp             # run the MCP server on stdio (debug)
+```
+
+## 6. Development history (20 December 2026)
+
+- Scaffolded like the sibling `MCP_geovision` / `MCP_Debian_tools`
+  repositories (same `mcp>=2,<3` `MCPServer` surface).
+- Built the corpus in one pass: 1 602 manual pages (pandoc), 1 264 module
+  interfaces (after fixing `<label>`-less XML tasks), 564 Python API symbols,
+  4 497 C prototypes in 130 headers, 584 addon modules harvested from `~/dev`.
+- Fixed while building: (a) `--json-description` is not usable in this build,
+  `--interface-description` is the structured source of truth; (b) many tasks
+  only emit `<description>`, so label falls back to its first sentence;
+  (c) module executables can fail transiently under load - one retry.
+- `mistral-vibe` configures MCP servers in `~/.vibe/config.toml` with
+  `mcp_servers = [{ name = ..., transport = "stdio", command = ... }]` - the
+  `toml-vibe` editor in `clients.py` writes exactly that.
+- Hand-written corpus completed the same day: `corpus/languages/` (8 pages:
+  grass.script, pygrass, jupyter, TGRASS, C modules, shell modules,
+  Makefile/CMake), `corpus/architecture/` (10 pages: library map,
+  project/mapset/region, runtime env, raster and vector engines, module system,
+  temporal framework, addon distribution, wxGUI), `corpus/recipes/` (16
+  workflows + index + `ONLINE_SOURCES.md` with 40 online recipe sources, every
+  flag verified with `--help` against this build). Claims the authors could not
+  confirm locally are marked `TODO verify` (56 across the curated pages) -
+  these are the natural first fixes when someone can check them.
+- Registered on 20 December 2026 in OpenCode, Mistral Vibe and Claude Code
+  (`grassgis register --only claude opencode vibe`; configs backed up next to
+  themselves as `*.bak-grassgis-<date>`).
+
+## 7. Open work
+
+1. C API pages are header-ordered; group them by lib/ purpose in cards when
+   the list is long (`api_lookup` currently flattens).
+2. `harvest_addons.py` parses g.parser and C options but not wxGUI
+   `toolboxes.xml` toolchains (core GUI addons in `grass-addons/src/gui`).
+3. Recipe coverage of radar (InSAR) is thin though several local
+   `i.sar.*` / `insar_*` repos in `~/dev` deserve harvested workflow pages.
+4. Consider serving corpus pages as MCP **resources** in addition to tools.
+5. The `grass84` distro install (`/usr/lib/grass84`) is listed but its manuals
+   are not merged into the corpus (they belong to the older 8.4 series).

@@ -1,0 +1,20 @@
+# National Topographic System, polychrome 1:50 000
+# standard CA-NRCAN-0001  compiled 2026-12-20
+# r.color map=<dem> rules=<this file>
+# The classes of a topographic standard are not ordered; the ramp
+# below sorts them by ink, which is an ordering the standard does not
+# define. Use the class table, not this file, for vector styling.
+1 0:0:0
+2 0:145:255
+3 128:77:25
+4 128:217:255
+5 191:191:191
+6 204:255:247
+7 209:255:217
+8 224:247:255
+9 226:226:226
+10 230:230:230
+11 255:0:89
+12 255:128:56
+13 255:204:247
+14 255:255:255
