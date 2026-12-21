@@ -8,10 +8,12 @@ remote-sensing scientist; write for that level.
 
 - Read `README_for_LLM.md` first: goal, design rules, code map, open work.
 - The corpus is mostly **generated** - `corpus/manuals/`, `corpus/addons/`,
-  `corpus/api/`, `corpus/modules/overview.md` and `src/grassgis/data/*.json`
-  come from `scripts/`. Change the generator, then rebuild; never hand-edit
-  generated pages. Hand-written: `corpus/languages/`, `corpus/architecture/`,
-  `corpus/recipes/`, `corpus/INDEX.md`.
+  `corpus/api/`, `corpus/modules/overview.md`, `corpus/cartography/{palettes,
+  classes,standards,glyphs}.md` and `src/grassgis/data/*.json` come from
+  `scripts/`. Change the generator, then rebuild; never hand-edit generated
+  pages. Hand-written: `corpus/languages/`, `corpus/architecture/`,
+  `corpus/recipes/`, `corpus/cartography/{README,grass-styling,colour-tables,
+  type-labels,legends-layout}.md`, `corpus/INDEX.md`.
 - For GRASS internals, prefer the local sources over the web: `~/dev/grass`
   (core source), `~/dev/grass-addons`, and the many local addon repos in
   `~/dev`. XERJ indexes them (`xerj def "Rast_open_old" --prefix dev-grass`);

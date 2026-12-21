@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "grassgis-mcp"
 version = "0.1.0"
-description = "MCP server giving LLMs the full GRASS GIS toolbox: modules and manuals, Python and C APIs, languages, low-level architecture, local addons and recipes"
+description = "GRASS GIS knowledge and toolbox: modules, local addons, manuals, Python/C APIs, architecture, recipes and cartographic style standards from this machine - read-only"
 readme = "README.md"
 license = "Unlicense"
 license-files = ["LICENSE"]

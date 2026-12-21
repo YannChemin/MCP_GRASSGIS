@@ -170,6 +170,30 @@ MCP_GRASSGIS/
   folder's Makefile `PGM` (or the folder itself) when the stem is generic, and
   deletes pages a harvest no longer produces. Addon modules 584 -> 765,
   local-only 86 -> 126, and no addon page above 90 kB.
+- Served the cartography: `cartography` is now an indexed section (reachable from
+  `grass_search`, `grass_topics`, `grass_topic`), `api.mapstyle` plus the
+  `grass_mapstyle` MCP tool and the `grassgis mapstyle` CLI answer palette /
+  class / standard queries, `config.SECTIONS` and `registry.cartography()` carry
+  the registry, and `grassgis build all` runs `scripts/build_cartography.py`
+  (quietly skipping a machine without the report folder).
+- Made the shipped assets actually run here, and verified it: all 11 render
+  scripts (1 740 `d.*` calls) now complete in a scratch session with no error,
+  after the ingest ports them onto this build - legacy option names,
+  `type=boundary+centroid`->`type=area`, paper units wrapped in `px_pt()`/`px_cm()`
+  with `DPI` at the top, themed `layer=<name>` -> numeric `$L_<name>`, `alpha=` and
+  `icon_area=0`/`icon_line=0` dropped, glyph dirs linked into
+  `$GISBASE/etc/symbol` (the only place `icon=` resolves), 948 glyph files
+  rewritten onto the grammar `lib/symbol/read.c` parses (`COLOR r g b`, and a
+  `RING` holds `LINE` elements - as generated they did not load at all), and one
+  9-field `.legend` file per style passed to `d.legend.vect input=`. All 18
+  `.rules` files load in `r.colors`. Each script's header counts its own rewrites.
+- Wrote the four practice pages (`cartography/{grass-styling,colour-tables,
+  type-labels,legends-layout}.md`) plus a `cartography/README.md` index, all
+  measured on this build: the `r.colors` rule grammar (and the three-number line
+  that is accepted but wrong), pinned bands vs measured interpolation, `d.vect`
+  label pixels vs `d.text` percentages, the label halo that does exist, and the
+  `d.legend.vect` legend file - including that a comment, a blank line or a short
+  row segfaults it (`draw.c` indexes `tokens[7]` with no count check).
 
 ## 7. Open work
 
@@ -182,8 +206,3 @@ MCP_GRASSGIS/
 4. Consider serving corpus pages as MCP **resources** in addition to tools.
 5. The `grass84` distro install (`/usr/lib/grass84`) is listed but its manuals
    are not merged into the corpus (they belong to the older 8.4 series).
-6. `corpus/cartography/` is on disk but not served: add `cartography` to the
-   indexed sections (so `grass_search`/`grass_topic` reach it) and a
-   `grass_mapstyle` tool returning one palette's rules, class table and render
-   script paths; `build all` should call `scripts/build_cartography.py` (it
-   needs the report folder, so it must degrade quietly when absent).

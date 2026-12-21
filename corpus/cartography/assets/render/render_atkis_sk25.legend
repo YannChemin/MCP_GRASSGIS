@@ -1,0 +1,177 @@
+Hydro||||||||
+Surface d'eau [hydro.area]|legend/area|5|lf|0:255:255|191:255:255|1|area|0
+Cover||||||||
+Zone marécageuse [cover.marsh]|legend/area|5|lf|0:255:255|191:255:255|1|area|0
+Zone d'estran [cover.tidal]|legend/area|5|lf|191:230:230|191:230:230|1|area|0
+Stream||||||||
+Cours d'eau permanent [stream.river]|legend/area|5|lf|0:255:255|none|2|area|0
+Canal, aqueduc [stream.canal]|legend/area|5|lf|191:255:255|none|3|area|0
+Relief||||||||
+Point coté [relief.spot]|mapstyle_atkis_sk25/spot_height|5|lf|none|none|1|area|0
+Cover||||||||
+Forêt de feuillus [cover.wood.broadleaf]|legend/area|5|lf|none|230:255:217|1|area|0
+Forêt de résineux [cover.wood.conifer]|legend/area|5|lf|none|230:255:217|1|area|0
+Forêt mixte [cover.wood.mixed]|legend/area|5|lf|none|230:255:217|1|area|0
+Bois clair, peupleraie [cover.wood.open]|legend/area|5|lf|none|230:255:217|1|area|0
+Lande, maquis [cover.heath]|legend/area|5|lf|none|230:255:204|1|area|0
+Vigne [cover.vine]|legend/area|5|lf|242:242:204|255:255:230|1|area|0
+Verger, houblon, riz [cover.orchard]|legend/area|5|lf|255:255:230|255:255:230|1|area|0
+Prairie, pelouse [cover.grass]|legend/area|5|lf|none|230:255:204|1|area|0
+Terre arable [cover.crop]|legend/area|5|lf|255:255:230|255:255:230|1|area|0
+Sable sec et humide [cover.sand]|legend/area|5|lf|255:255:230|255:255:230|1|area|0
+Éboulis [cover.scree]|legend/area|5|lf|242:242:204|242:242:204|1|area|0
+Zone rocheuse [cover.rock]|legend/area|5|lf|102:0:0|102:0:0|1|area|0
+Glacier, névé [cover.glacier]|legend/area|5|lf|191:255:255|191:255:255|1|area|0
+Prairie humide [cover.wet]|legend/area|5|lf|230:255:204|230:255:204|1|area|0
+Classe Corine Land Cover [clc]|legend/area|5|lf|226:226:226|226:226:226|1|area|0
+Cover||||||||
+Arbre remarquable [cover.tree.remarkable]|mapstyle_atkis_sk25/tree|5|lf|none|none|1|area|0
+Hazard||||||||
+Aléa d'inondation [hazard.flood]|legend/area|5|lf|none|191:255:255|1|area|0
+Ppr||||||||
+Zonage de PPR [ppr.zone]|legend/area|5|lf|0:0:0|255:102:255|2|area|0
+Hazard||||||||
+Aléa retrait-gonflement des argiles [hazard.clay]|legend/area|5|lf|none|255:178:0|1|area|0
+Mouvement de terrain [hazard.slide]|legend/area|5|lf|255:102:255|255:102:255|1|area|0
+Submersion marine [hazard.submersion]|legend/area|5|lf|none|191:255:255|1|area|0
+Érosion de rive [hazard.erosion]|legend/area|5|lf|255:102:255|none|2|area|0
+Relief||||||||
+Carrière, ballastière [relief.sandpit]|legend/area|5|lf|255:255:255|255:255:255|1|area|0
+Talus, remblai [relief.embankment]|legend/area|5|lf|204:102:102|none|2|area|0
+Déblai [relief.cut]|legend/area|5|lf|204:102:102|none|2|area|0
+Mur de soutènement [relief.retaining]|legend/area|5|lf|102:102:102|none|2|area|0
+Courbe de niveau maitresse [relief.contour]|legend/area|5|lf|204:102:102|none|2|area|0
+Courbe de niveau normale [relief.contour.normal]|legend/area|5|lf|204:102:102|none|1|area|0
+Courbe intercalaire [relief.contour.intermediate]|legend/area|5|lf|204:102:102|none|1|area|0
+Courbe de cuvette [relief.contour.depression]|legend/area|5|lf|204:102:102|none|1|area|0
+Barre rocheuse, falaise [relief.crag]|legend/area|5|lf|102:0:0|none|3|area|0
+Falaise maritime [relief.cliff]|legend/area|5|lf|102:0:0|none|2|area|0
+Crevasse [relief.crevasse]|legend/area|5|lf|158:158:158|none|1|area|0
+Bloc rocheux isolé [relief.block]|mapstyle_atkis_sk25/boulder|5|lf|none|none|1|area|0
+Gouffre, excavations [relief.hole]|mapstyle_atkis_sk25/sinkhole|5|lf|none|none|1|area|0
+Pub||||||||
+Signal géodésique [pub.mark.geodetic]|mapstyle_atkis_sk25/triangulation|5|lf|none|none|1|area|0
+Place||||||||
+Ville agglomérée [place.city]|legend/area|5|lf|none|255:204:230|1|area|0
+Bourg [place.town]|legend/area|5|lf|none|255:204:230|1|area|0
+Village [place.village]|legend/area|5|lf|none|255:204:230|1|area|0
+Hameau [place.hamlet]|legend/area|5|lf|none|255:204:230|1|area|0
+Admin||||||||
+Zone industrielle [admin.area.industrial]|legend/area|5|lf|102:102:102|204:204:204|1|area|0
+Zone commerciale [admin.area.commercial]|legend/area|5|lf|102:102:102|204:204:204|1|area|0
+Zone résidentielle, campus [admin.area.residential]|legend/area|5|lf|102:102:102|255:204:230|1|area|0
+Enceinte sportive [admin.area.sports]|legend/area|5|lf|102:102:102|153:255:178|1|area|0
+Cimetière [admin.area.cemetery]|legend/area|5|lf|102:102:102|102:102:102|1|area|0
+Parc, jardin public [admin.area.park]|legend/area|5|lf|none|153:255:178|1|area|0
+Structure||||||||
+Construction en dur [structure.building]|legend/area|5|lf|255:0:0|102:102:102|1|area|0
+Serre [structure.greenhouse]|legend/area|5|lf|226:226:226|226:226:226|1|area|0
+Ruine [structure.ruins]|legend/area|5|lf|255:255:255|255:255:255|1|area|0
+Barrage en travers d'un cours d'eau [structure.dam]|mapstyle_atkis_sk25/dam|5|lf|none|none|1|area|0
+Area||||||||
+Enceinte militaire [area.military]|legend/area|5|lf|153:0:255|153:0:255|3|area|0
+Champ de tir [area.firing]|legend/area|5|lf|153:0:255|153:0:255|3|area|0
+Boundary||||||||
+Frontière internationale [boundary.state]|legend/area|5|lf|153:0:255|none|3|area|0
+Limite de département [boundary.department]|legend/area|5|lf|153:0:255|none|2|area|0
+Limite de région [boundary.region]|legend/area|5|lf|153:0:255|none|3|area|0
+Limite d'arrondissement [boundary.arrondissement]|legend/area|5|lf|153:0:255|none|2|area|0
+Limite de canton [boundary.canton]|legend/area|5|lf|153:0:255|none|2|area|0
+Limite de commune [boundary.commune]|legend/area|5|lf|153:0:255|none|2|area|0
+Parcellaire||||||||
+Parcelle cadastrale [parcellaire.parcel]|legend/area|5|lf|158:158:158|none|1|area|0
+Section cadastrale [parcellaire.section]|legend/area|5|lf|158:158:158|none|3|area|0
+Area||||||||
+Limite de forêt domaniale [area.forest]|legend/area|5|lf|158:158:158|none|3|area|0
+Limite de parc naturel [area.park]|legend/area|5|lf|128:255:128|none|3|area|0
+Limite de réserve naturelle [area.reserve]|legend/area|5|lf|128:255:128|none|3|area|0
+Zone réglementée [area.regulated]|legend/area|5|lf|158:158:158|none|3|area|0
+Line||||||||
+Ligne électrique [line.power]|legend/area|5|lf|0:0:0|none|1|area|0
+Conduite forcée, oléoduc [line.pipeline]|legend/area|5|lf|0:0:0|none|2|area|0
+Structure||||||||
+Pylône électrique [structure.pylone]|mapstyle_atkis_sk25/pylon|5|lf|none|none|1|area|0
+Barrage, seuil, digue [structure.weir]|mapstyle_atkis_sk25/dam|5|lf|none|none|1|area|0
+Admin||||||||
+Emprise aéroportuaire [admin.area.airport]|legend/area|5|lf|226:226:226|226:226:226|1|area|0
+Rail||||||||
+Voie ferrée 1 ou 2 voies [rail.double]|legend/area|5|lf|0:0:0|none|3|area|0
+Voie ferrée à écartement réduit [rail.narrow]|legend/area|5|lf|0:0:0|none|2|area|0
+Voie ferrée désaffectée [rail.disused]|legend/area|5|lf|0:0:0|none|2|area|0
+Cable||||||||
+Téléphérique, remontée mécanique [cable.car]|legend/area|5|lf|158:158:158|none|2|area|0
+Route||||||||
+Liaison maritime, bac [route.ferry]|legend/area|5|lf|158:158:158|none|2|area|0
+Structure||||||||
+Embarcadère, appontement [structure.pier]|mapstyle_atkis_sk25/pier|5|lf|none|none|1|area|0
+Pub||||||||
+Aérodrome [pub.aerodrome]|mapstyle_atkis_sk25/aerodrome|5|lf|none|none|1|area|0
+Road||||||||
+Autoroute [road.motorway]|legend/area|5|lf|255:178:0|none|5|area|0
+Route à 2 chaussées séparées [road.dual]|legend/area|5|lf|255:178:0|none|4|area|0
+Route nationale [road.main]|legend/area|5|lf|255:255:0|none|4|area|0
+Route départementale [road.regional]|legend/area|5|lf|255:255:0|none|3|area|0
+Chemin vicinal ordinaire [road.local]|legend/area|5|lf|255:255:255|none|2|area|0
+Voie non classée [road.other]|legend/area|5|lf|255:255:255|none|2|area|0
+Chemin carrossable, piste [road.track]|legend/area|5|lf|0:0:0|none|1|area|0
+Sentier, chemin [road.path]|legend/area|5|lf|0:0:0|none|1|area|0
+Piste cyclable, voie verte [road.cycle]|legend/area|5|lf|158:158:158|none|2|area|0
+Escalier [road.stairs]|legend/area|5|lf|0:0:0|none|3|area|0
+Line||||||||
+Clôture [line.fence]|legend/area|5|lf|102:0:0|none|1|area|0
+Mur [line.wall]|legend/area|5|lf|102:0:0|none|2|area|0
+Haie [line.hedge]|legend/area|5|lf|0:255:0|none|2|area|0
+Ligne à main, layon [line.layon]|legend/area|5|lf|191:255:128|none|1|area|0
+Structure||||||||
+Pont [structure.bridge]|mapstyle_atkis_sk25/bridge|5|lf|none|none|1|area|0
+Gué [structure.ford]|mapstyle_atkis_sk25/ford|5|lf|none|none|1|area|0
+Écluse [structure.lock]|mapstyle_atkis_sk25/lock|5|lf|none|none|1|area|0
+Péage [structure.toll]|mapstyle_atkis_sk25/toll|5|lf|none|none|1|area|0
+Barrière [structure.barrier]|mapstyle_atkis_sk25/barrier|5|lf|none|none|1|area|0
+Passage à niveau [structure.levelcross]|mapstyle_atkis_sk25/levelcross|5|lf|none|none|1|area|0
+Pub||||||||
+Église [pub.church]|mapstyle_atkis_sk25/church|5|lf|none|none|1|area|0
+Chapelle [pub.chapel]|mapstyle_atkis_sk25/chapel|5|lf|none|none|1|area|0
+Mosquée [pub.moslem]|mapstyle_atkis_sk25/mosque|5|lf|none|none|1|area|0
+Synagogue [pub.jewish]|mapstyle_atkis_sk25/synagogue|5|lf|none|none|1|area|0
+Cimetière (signe) [pub.cemetery]|mapstyle_atkis_sk25/cemetery|5|lf|none|none|1|area|0
+Mairie [pub.townhall]|mapstyle_atkis_sk25/townhall|5|lf|none|none|1|area|0
+École, lycée [pub.school]|mapstyle_atkis_sk25/school|5|lf|none|none|1|area|0
+Hôpital, soins [pub.hospital]|mapstyle_atkis_sk25/hospital|5|lf|none|none|1|area|0
+Pharmacie [pub.pharmacy]|mapstyle_atkis_sk25/pharmacy|5|lf|none|none|1|area|0
+Médecin [pub.doctor]|mapstyle_atkis_sk25/doctor|5|lf|none|none|1|area|0
+Gendarmerie, police [pub.police]|mapstyle_atkis_sk25/police|5|lf|none|none|1|area|0
+Bureau de poste [pub.post]|mapstyle_atkis_sk25/post|5|lf|none|none|1|area|0
+Station-service [pub.fuel]|mapstyle_atkis_sk25/fuel|5|lf|none|none|1|area|0
+Parking [pub.parking]|mapstyle_atkis_sk25/parking|5|lf|none|none|1|area|0
+Gare [pub.station]|mapstyle_atkis_sk25/station|5|lf|none|none|1|area|0
+Gare de téléphérique [pub.cablecar]|mapstyle_atkis_sk25/cablecar|5|lf|none|none|1|area|0
+Usine, atelier [pub.industry]|mapstyle_atkis_sk25/industry|5|lf|none|none|1|area|0
+Silo [pub.silo]|mapstyle_atkis_sk25/silo|5|lf|none|none|1|area|0
+Antenne, émetteur [pub.mast]|mapstyle_atkis_sk25/mast|5|lf|none|none|1|area|0
+Éolienne [pub.windturbine]|mapstyle_atkis_sk25/windturbine|5|lf|none|none|1|area|0
+Moulin à vent [pub.windmill]|mapstyle_atkis_sk25/windmill|5|lf|none|none|1|area|0
+Tour [pub.tower]|mapstyle_atkis_sk25/tower|5|lf|none|none|1|area|0
+Fort, château [pub.fort]|mapstyle_atkis_sk25/castle|5|lf|none|none|1|area|0
+Blockhaus [pub.blockhouse]|mapstyle_atkis_sk25/bunker|5|lf|none|none|1|area|0
+Ruine (signe) [pub.ruins]|mapstyle_atkis_sk25/ruins|5|lf|none|none|1|area|0
+Vestige archéologique [pub.archaeologic]|mapstyle_atkis_sk25/monument|5|lf|none|none|1|area|0
+Menhir, dolmen [pub.menhir]|mapstyle_atkis_sk25/menhir|5|lf|none|none|1|area|0
+Office de tourisme [pub.information]|mapstyle_atkis_sk25/information|5|lf|none|none|1|area|0
+Point de vue [pub.viewpoint]|mapstyle_atkis_sk25/viewpoint|5|lf|none|none|1|area|0
+Aire de pique-nique [pub.picnic]|mapstyle_atkis_sk25/picnic|5|lf|none|none|1|area|0
+Camping [pub.camping]|mapstyle_atkis_sk25/camping|5|lf|none|none|1|area|0
+Gîte, refuge [pub.hostel]|mapstyle_atkis_sk25/hostel|5|lf|none|none|1|area|0
+Cabane [pub.hut]|mapstyle_atkis_sk25/hut|5|lf|none|none|1|area|0
+Abri [pub.shelter]|mapstyle_atkis_sk25/shelter|5|lf|none|none|1|area|0
+Terrain de sport [pub.sports]|mapstyle_atkis_sk25/sports|5|lf|none|none|1|area|0
+Piscine [pub.pool]|mapstyle_atkis_sk25/pool|5|lf|none|none|1|area|0
+Golf [pub.golf]|mapstyle_atkis_sk25/golf|5|lf|none|none|1|area|0
+Sentier de randonnée balisé [pub.hiking]|mapstyle_atkis_sk25/hiking|5|lf|none|none|1|area|0
+Site d'escalade, via ferrata [pub.climbing]|mapstyle_atkis_sk25/climbing|5|lf|none|none|1|area|0
+Port [pub.port]|mapstyle_atkis_sk25/port|5|lf|none|none|1|area|0
+Aire de repos [pub.layby]|mapstyle_atkis_sk25/picnic|5|lf|none|none|1|area|0
+Altitude radio (aéronautique) [pub.radioalt]|mapstyle_atkis_sk25/radio_alt|5|lf|none|none|1|area|0
+Phare [pub.lighthouse]|mapstyle_atkis_sk25/lighthouse|5|lf|none|none|1|area|0
+Balise, amer [pub.beacon]|mapstyle_atkis_sk25/beacon|5|lf|none|none|1|area|0
+Feu [pub.light]|mapstyle_atkis_sk25/light|5|lf|none|none|1|area|0

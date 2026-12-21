@@ -259,9 +259,315 @@ def api_lookup(symbol: str, limit: int = 15) -> str:
     return truncate(f"# {symbol}\n\n" + "\n---\n".join(t for _, t in out[:limit]), 16000)
 
 
+# --------------------------------------------------------------------------- #
+
+
+_MAPSTYLE_LIMIT = 20
+
+_STYLE_LIMITS = (
+    "**dashes**: this GRASS has no `dash`/`dashpattern` option anywhere - draw the class in its own"
+    " colour, or cut a dashed symbol if the distinction is load-bearing;",
+    "**casings**: no line offset - draw the same geometry twice, wide+light first, narrow+dark on top;",
+    "**fill patterns/hatching**: no fill patterns - keep the tint and name the engraving in the legend;",
+    "**vector transparency**: `d.vect` has no alpha - lighten the ink toward paper instead;",
+    "**units**: `width=` and `label_size=` are device pixels while standards state pt at print scale"
+    " (`px = pt x DPI / 72`) - see `cartography/grass-styling.md`.",
+)
+
+
+def mapstyle(query: str = "", palette: str = "", cls: str = "", standard: str = "", max_chars: int = 16000) -> str:
+    """Cartographic style lookup: palettes, per-class inks, standards, GRASS rendering.
+
+    *palette*: compiled style name (``ign_classique``) or standard code -> the ink model,
+    coverage, contrast, provenance and the exact paths of its ``r.colors`` rules, class table
+    and ``d.vect`` render script, each with the build-time check verdict.
+    *cls*: a class code from the 149-class scheme (``road.motorway``) -> ink, fill, width, dash,
+    casing and glyph in every palette that styles it, plus the calls that draw it.
+    *standard*: a standard code or words from its title -> issuer, year, status, sources.
+    *query*: free text, searched across all three (falls back to a corpus search).
+    """
+    reg = registry.cartography()
+    if not reg:
+        return (
+            "No cartography registry. Run `grassgis build cartography` (needs the map-styles "
+            "report; set GRASSGIS_MAP_STYLES if it is not in ~/Documents/LaTex/Report)."
+        )
+    palettes = reg.get("palettes") or {}
+    classes = reg.get("classes") or []
+    standards = reg.get("standards") or {}
+    if palette:
+        return truncate(_mapstyle_palette(palette, palettes), max_chars)
+    if cls:
+        return truncate(_mapstyle_class(cls, classes, palettes), max_chars)
+    if standard:
+        return truncate(_mapstyle_standard(standard, standards), max_chars)
+    if query:
+        return truncate(_mapstyle_find(query, palettes, classes, standards), max_chars)
+
+    lines = [
+        f"# Compiled map styles ({len(palettes)} palettes, {len(classes)} classes, {len(standards)} standards)",
+        "",
+        f"From {reg.get('source_report', 'the map-styles report')}, ingested {reg.get('generated', '?')}.",
+        "",
+        "| palette | standard | coverage | inks | inks<3:1 | hypsometry | rules load |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    for name, p in sorted(palettes.items()):
+        lines.append(
+            f"| **{name}** | {p.get('standard', '')} | {p.get('coverage_pct', '')}% | {p.get('distinct_inks', '')} "
+            f"| {p.get('inks_below_3:1', '')} | {p.get('lowest_hypsometric_band_m') or '-'} m "
+            f"| {p.get('rules_ok') or p.get('hypsometry_ok') or 'unverified'} |"
+        )
+    check = reg.get("render_check") or {}
+    if check.get("calls"):
+        lines += [
+            "",
+            "Render scripts checked against this build: "
+            + ", ".join(f"{n} `{m}` calls" for m, n in sorted(check["calls"].items()))
+            + ("; no unknown options." if not check.get("unknown") else f"; unknown: {check['unknown']}"),
+        ]
+    lines += [
+        "",
+        "Ask for one palette (`grass_mapstyle(palette='ign_classique')`), a class",
+        "(`grass_mapstyle(cls='road.motorway')`), a standard (`grass_mapstyle(standard='ATKIS')`)",
+        "or words (`grass_mapstyle(query='hypsometric')`). How to express any of it in GRASS:",
+        "`grass_topic('cartography/grass-styling')`.",
+    ]
+    return truncate("\n".join(lines), max_chars)
+
+
+def _mapstyle_palette(name: str, palettes: dict[str, dict]) -> str:
+    key = name.strip().lower()
+    hit = palettes.get(key) or next((p for k, p in palettes.items() if key in k), None)
+    hit = hit or next((p for p in palettes.values() if key in (p.get("standard") or "").lower()), None)
+    if not hit:
+        near = sorted(palettes)[:_MAPSTYLE_LIMIT]
+        return f"No compiled palette {name!r}. Available: {', '.join(near)}."
+    lines = [f"# {hit.get('palette', key)} - {hit.get('title', '')}", ""]
+    lines += [f"- **standard**: `{hit.get('standard', '')}` - **origin**: {hit.get('origin', '')}"]
+    lines += [f"- **ink model**: {hit.get('ink_model', '')}"]
+    lines += [
+        f"- **classes**: {hit.get('classes_named', '?')} named / {hit.get('classes_styled', '?')} styled of "
+        f"{hit.get('classes_total', '?')} ({hit.get('coverage_pct', '?')}%), {hit.get('substitutions', '?')} substituted"
+    ]
+    lines += [
+        f"- **contrast to paper**: min {hit.get('min_contrast', '?')}:1, max {hit.get('max_contrast', '?')}:1, "
+        f"{hit.get('inks_below_3:1', '?')} inks below 3:1"
+    ]
+    if hit.get("hypsometric_bands") not in (None, "", "0"):
+        lines += [
+            f"- **hypsometry**: {hit['hypsometric_bands']} bands, lowest at {hit.get('lowest_hypsometric_band_m', '?')} m "
+            "(below that the standard paints nothing, and so do these rules)"
+        ]
+    if (hit.get("source") or "").startswith("http"):
+        lines += [f"- **source**: {hit['source']}"]
+    if hit.get("provenance_short"):
+        lines += [f"- **provenance**: {hit['provenance_short']}"]
+    lines += ["", "## Assets (paths relative to this repository)", ""]
+    for key, label in (
+        ("rules", "r.colors rules"),
+        ("hypsometry", "hypsometric rules"),
+        ("class_csv", "class table"),
+        ("render", "d.vect render script"),
+    ):
+        if hit.get(key):
+            verdict = hit.get(f"{key}_ok", "")
+            note = f" - {label}; `r.colors` check: {verdict}" if verdict else f" - {label}"
+            lines.append(f"- `corpus/cartography/{hit[key]}`{note}")
+            if key == "render":
+                lines.append(
+                    f"- `corpus/cartography/{hit[key].replace('.sh', '.legend')}` - the 9-field legend file"
+                    " the script passes to `d.legend.vect input=` (that module stops without one,"
+                    " and a comment or blank line in it segfaults it)"
+                )
+    lines += ["", "## Apply it", "", "```bash", "# class-coded raster: cat values are the scheme class codes"]
+    if hit.get("rules"):
+        lines.append(f"r.colors map=landcover rules=$GRASSGIS/corpus/cartography/{hit['rules']}")
+    if hit.get("hypsometry"):
+        lines.append(f"r.colors map=dem rules=$GRASSGIS/corpus/cartography/{hit['hypsometry']}")
+    if hit.get("render"):
+        lines.append(f"SPEC=my_vector bash $GRASSGIS/corpus/cartography/{hit['render']}   # one d.vect per class")
+    lines += [
+        "```",
+        "",
+        "> The script draws one `d.vect` per class, filtered on `where=\"cls = '…'\"`. Two things differ",
+        "> from the way a standard writes a legend line: `layer=` is numeric (the scripts keep one",
+        "> `layer=$L_<theme>` each, default 1) and `width=` is device pixels, so paper widths arrive",
+        "> as `$(px_pt <pt>)` with `DPI` set at the top:",
+        "",
+        "```bash",
+    ]
+    example = next((c for c in (registry.cartography().get("classes") or []) if hit.get("palette", "") in c["palettes"]), None)
+    if example:
+        style = example["palettes"][hit["palette"]]
+        geom = example.get("geom") or "line"
+        ink = style.get("ink_rgb") or style.get("hex") or "<ink>"
+        width = style.get("width_pt") or "1"
+        if style.get("casing_rgb"):
+            lines.append(
+                f"d.vect map=$SPEC layer=$L type={geom} where=\"cls = '{example['cls']}'\" "
+                f"color={style['casing_rgb']} width=$(px_pt {style.get('casing_pt') or '3'})   # casing first,"
+            )
+            lines.append("# then the ink above it: this d.vect has no line offset")
+        lines.append(
+            f"d.vect map=$SPEC layer=$L type={geom} where=\"cls = '{example['cls']}'\" color={ink} width=$(px_pt {width})"
+        )
+    else:
+        lines.append("d.vect map=$SPEC type=line where=\"cls = 'road.motorway'\" color=255:0:51 width=$(px_pt 2.6)")
+    lines += ["```", "", "## What this GRASS cannot express from a standard", ""]
+    lines += [f"- {line}" for line in _STYLE_LIMITS]
+    lines += ["", "`grass_topic('cartography/grass-styling')` has the conversions and workarounds."]
+    return "\n".join(lines)
+
+
+def _mapstyle_class(name: str, classes: list[dict], palettes: dict[str, dict]) -> str:
+    key = name.strip().lower()
+    hits = [c for c in classes if c["cls"].lower() == key] or [c for c in classes if key in c["cls"].lower()]
+    if not hits:
+        near = [c["cls"] for c in classes if key.split(".")[0] in c["cls"]][:15]
+        hint = f" Closest class codes: {', '.join(near)}." if near else ""
+        return f"No class code {name!r} in the {len(classes)}-class scheme.{hint}"
+    lines: list[str] = []
+    for c in hits[:_MAPSTYLE_LIMIT]:
+        lines += [f"# {c['cls']} - {c.get('name_en') or c.get('name_fr', '')}", ""]
+        lines += [f"- **geometry**: {c.get('geom', '')} - **group**: {c.get('group', '')}"]
+        if c.get("ign_symbo"):
+            lines += [f"- **IGN symbol codes**: {', '.join(c['ign_symbo'][:8])}"]
+        if c.get("refs"):
+            lines += [f"- **named by**: {', '.join(c['refs'][:10])}"]
+        if c.get("qty_rule"):
+            lines += [f"- **quantitative rule**: {c['qty_rule']}"]
+        lines += ["", "| palette | status | ink | fill | width pt | dash | casing | glyph |", "|---|---|---|---|---|---|---|---|"]
+        for pname in sorted(palettes):
+            st = c["palettes"].get(pname)
+            if not st:
+                continue
+            casing = st.get("casing_rgb", "")
+            if casing and st.get("casing_pt"):
+                casing += f" {st['casing_pt']}"
+            lines.append(
+                f"| {pname} | {st.get('status', '')} | {st.get('ink_rgb') or st.get('hex', '')} | {st.get('fill_rgb', '')} "
+                f"| {st.get('width_pt', '')} | {st.get('dash', '')} | {casing} | {st.get('glyph', '')} |"
+            )
+        styled = [p for p, s in c["palettes"].items() if (s.get("ink_rgb") or s.get("hex"))]
+        lines += [
+            "",
+            "Draw it (one call per class, casing under the line). `width=` is device pixels here,",
+            "so the paper value arrives as `$(px_pt <pt>)` with `DPI` set at the top of the script",
+            "(`px = pt x DPI / 72`), and `layer=` has to be a number:",
+            "",
+            "```bash",
+        ]
+        geom = c.get("geom") or "line"
+        for pname in sorted(styled)[:3]:
+            st = c["palettes"][pname]
+            ink = st.get("ink_rgb") or st.get("hex")
+            width = st.get("width_pt") or "2"
+            lines.append(f"# {pname}: ink {ink}, {width} pt")
+            if st.get("casing_rgb"):
+                lines.append(
+                    f"d.vect map=$SPEC layer=$L type={geom} where=\"cls = '{c['cls']}'\" "
+                    f"color={st['casing_rgb']} width=$(px_pt {st.get('casing_pt') or '3'})   # casing"
+                )
+            lines.append(
+                f"d.vect map=$SPEC layer=$L type={geom} where=\"cls = '{c['cls']}'\" color={ink} "
+                f"width=$(px_pt {width})" + (f" fill_color={st['fill_rgb']}" if st.get("fill_rgb") else "")
+            )
+        lines += ["```"]
+        if any((c["palettes"].get(p) or {}).get("dash") for p in styled):
+            lines += ["", "> The standard prescribes a dash pattern; this GRASS has no dash option for d.vect."]
+        lines.append("")
+    if len(hits) > _MAPSTYLE_LIMIT:
+        lines.append(f"... {len(hits) - _MAPSTYLE_LIMIT} more matching classes (narrow the code)")
+    return "\n".join(lines)
+
+
+def _mapstyle_standard(name: str, standards: dict[str, dict]) -> str:
+    key = name.strip().lower()
+    hits = [s for code, s in standards.items() if code.lower() == key]
+    if not hits:
+        hits = [
+            s
+            for code, s in sorted(standards.items())
+            if all(
+                tok in f"{code} {s.get('title', '')} {s.get('issuer', '')} {s.get('jurisdiction', '')}".lower()
+                for tok in key.split()
+            )
+        ]
+    if not hits:
+        return (
+            f"No standard matching {name!r} among {len(standards)} surveyed. "
+            "Codes look like FR-IGN-0004, DE-BKG-0001, CA-NRCAN-0001; try grass_mapstyle(query='...')."
+        )
+    lines = [f"# {len(hits)} standards matching {name!r}", ""]
+    for s in hits[:_MAPSTYLE_LIMIT]:
+        bits = [f"- **{s['code']}** - {s.get('title', '')}"]
+        meta = [b for b in (s.get("issuer"), s.get("type"), s.get("year")) if b]
+        if meta:
+            bits.append(f"  - {' | '.join(meta)}")
+        if s.get("status"):
+            bits.append(f"  - status: {s['status']}")
+        if s.get("n_colours") not in (None, "", "0"):
+            bits.append(f"  - {s['n_colours']} inks specified")
+        if s.get("draw"):
+            bits.append(f"  - draws: {s['draw'][:200]}")
+        for url in (s.get("urls") or [])[:3]:
+            bits.append(f"  - {url}")
+        if s.get("dossier"):
+            bits.append(f"  - dossier: {s['dossier']}")
+        if s.get("accessed"):
+            bits.append(f"  - accessed: {s['accessed']}")
+        lines += bits + [""]
+    return "\n".join(lines)
+
+
+def _mapstyle_find(query: str, palettes: dict[str, dict], classes: list[dict], standards: dict[str, dict]) -> str:
+    toks = query.lower().split()
+    lines = [f"# Cartography hits for {query!r}", ""]
+    pal = [
+        (k, p)
+        for k, p in sorted(palettes.items())
+        if all(t in f"{k} {p.get('title', '')} {p.get('standard', '')} {p.get('ink_model', '')}".lower() for t in toks)
+    ]
+    cls = [
+        c
+        for c in classes
+        if all(
+            t in f"{c['cls']} {c.get('name_en', '')} {c.get('name_fr', '')} {c.get('group', '')} {c.get('qty_rule', '')}".lower()
+            for t in toks
+        )
+    ]
+    std = [
+        s
+        for code, s in sorted(standards.items())
+        if all(
+            t in f"{code} {s.get('title', '')} {s.get('issuer', '')} {s.get('jurisdiction', '')} {s.get('type', '')}".lower()
+            for t in toks
+        )
+    ]
+    if pal:
+        lines += ["**Palettes**:", ""] + [f"- `{k}` - {p.get('title', '')} ({p.get('standard', '')})" for k, p in pal[:10]] + [""]
+    if cls:
+        lines += (
+            ["**Classes**:", ""]
+            + [f"- `{c['cls']}` ({c.get('geom', '')}) - {c.get('name_en') or c.get('name_fr', '')}" for c in cls[:15]]
+            + [""]
+        )
+    if std:
+        lines += (
+            ["**Standards**:", ""]
+            + [f"- `{s['code']}` - {s.get('title', '')} _({s.get('issuer_short') or s.get('issuer', '')})_" for s in std[:15]]
+            + [""]
+        )
+    if not (pal or cls or std):
+        fallback = search(query, section="cartography", limit=6)
+        return f"No cartography registry entry matching {query!r}.\n\n{fallback}"
+    return "\n".join(lines)
+
+
 def topics(section: str = "") -> str:
-    """Index of curated pages (languages, architecture, recipes, modules overview)."""
-    wanted = [section] if section else ["languages", "architecture", "recipes", "modules", "api", "addons"]
+    """Index of curated pages (languages, architecture, recipes, cartography, modules overview)."""
+    wanted = [section] if section else ["languages", "architecture", "recipes", "cartography", "modules", "api", "addons"]
     lines = ["# Corpus sections", ""]
     for sec in wanted:
         pages = corpus.pages(sec)

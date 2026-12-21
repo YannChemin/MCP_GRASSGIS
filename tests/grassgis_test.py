@@ -81,10 +81,28 @@ def test_corpus_search_and_reading():
 
 
 def test_curated_sections_have_index_pages():
-    for section in ("languages", "architecture", "recipes"):
+    for section in ("languages", "architecture", "recipes", "cartography"):
         pages = corpus.pages(section)
         assert pages, f"corpus/{section} is empty"
         assert any(p.endswith("README.md") or p.endswith("index.md") for p in pages), f"corpus/{section} needs an index page"
+
+
+def test_cartography_is_served():
+    """The map-style registry answers, and the practice pages resolve by bare name."""
+    reg = registry.cartography()
+    assert reg, "run: grassgis build cartography"
+    assert len(reg["palettes"]) >= 11 and len(reg["classes"]) >= 149 and len(reg["standards"]) >= 300
+    card = api.mapstyle(palette="ign_classique")
+    assert "assets/render/render_ign_classique.sh" in card, "the palette card must point at runnable assets"
+    cls = api.mapstyle(cls="road.motorway")
+    assert "road.motorway" in cls
+    assert api.mapstyle().count("|") > 20, "the overview lists every palette as a table row"
+    for page in ("grass-styling", "colour-tables", "type-labels", "legends-layout"):
+        text = api.topic(page)
+        assert text.startswith(f"<!-- corpus/cartography/{page}.md -->"), f"{page} must resolve bare"
+        assert len(text) > 1500, f"{page} looks truncated or empty"
+    check = reg.get("render_check") or {}
+    assert not check.get("unknown"), f"render scripts use options this build lacks: {check.get('unknown')}"
 
 
 def test_env_info():

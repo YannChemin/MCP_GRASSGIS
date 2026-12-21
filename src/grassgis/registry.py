@@ -20,6 +20,7 @@ FILES = {
     "addons": "addons.json",
     "api_python": "api_python.json",
     "api_c": "api_c.json",
+    "cartography": "cartography.json",
 }
 
 
@@ -62,3 +63,8 @@ def api_python() -> dict[str, dict]:
 def api_c() -> dict[str, dict]:
     """function name -> {sig, brief, header, origin}."""
     return load("api_c")
+
+
+def cartography() -> dict:
+    """Compiled map styles: palettes, class matrix, standards index, glyphs, checks."""
+    return load("cartography")

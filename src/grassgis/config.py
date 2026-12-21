@@ -19,7 +19,7 @@ DATA = Path(os.environ.get("GRASSGIS_DATA", Path(__file__).resolve().parent / "d
 CACHE = Path(os.environ.get("GRASSGIS_CACHE", Path.home() / ".cache" / "grassgis"))
 
 #: Sub-folders of the corpus, in the order an agent should read them.
-SECTIONS = ("languages", "architecture", "api", "recipes", "addons", "modules", "manuals")
+SECTIONS = ("languages", "architecture", "api", "recipes", "cartography", "addons", "modules", "manuals")
 
 #: Roots scanned by scripts/harvest_addons.py, for provenance answers.
 DEV_ROOT = Path(os.environ.get("GRASSGIS_DEV_ROOT", Path.home() / "dev"))

@@ -14,20 +14,20 @@ of these entries document standards that publish no machine-readable colour.
 - **AT-BEV-0003** - Produktdefinition ÖK50-UTM (*Product definition — Österreichische Karte 1:50 000-UTM*) [0 inks]
   - https://www.bev.gv.at/Services/Produkte/Landkarten/OEK50-UTM.html
 
-## Arab Republic of Egypt. Binding on the national topographic series produced by ESA itself, and by extension on every other producer: the front matter reproduces **Presidential Decision No. 298 of 1984** ("on the execution of civil survey works and their supervision"), as amended, whose Article 1 obliges government bodies, local authorities and public-sector and public-business-sector agencies to obtain ESA's approval **before drawing any cadastral or topographic map by terrestrial, photogrammetric, remote-sensing or space techniques**, except surveys carried out for exploration and geological works; the same article forbids importing or executing surveying, photogrammetric, remote-sensing or space equipment except through ESA, and makes non-compliant work punishable under Article 3 of the decision. Annex 1 also records a *Recommendation on Geographical Names* (توصية بشأن الأسماء الجغرافية) that the cabinet is to issue to unify names, that it applies to all agencies, and that **a fee is levied on any map that does not use the recommended name** — the most explicit toponymic-authority clause found anywhere in this dossier. (1)
+## Arab Republic of Egypt. Binding on the national… (1)
 
 - **EG-ESA-0001** - المواصفات الفنية لأعمال المساحة والخرائط — الجزء الثاني: الخرائط الطبوغرافية (Technical Specifications for Surveying and Mapping Works, Part Two: Topographic Maps) — Egyptian Survey Authority, 1st edition, Cairo 2020 _(الهيئة المصرية العامة للمساحة — **Egyptian Survey Authority | national technical specification for map | **1st edition (الإصدار الأول), 2020**; legal-dep)_ [4 inks]
   - https://esa.gov.eg/files/02_Topographic_Maps.pdf`
   - https://www.esa.gov.eg/files/02_Topographic_Maps.pdf
   - draws: read it as a *text* code and an *image* code at once. (a) `pdftotext -layout` gives the full Arabic text layer (bidi-rev
 
-## Argentina (continental territory, Islas Malvinas and Argentine Antarctica) (1)
+## Argentina (continental territory, Islas Malvinas… (1)
 
 - **AR-IGN-0001** - Manual de Signos Cartográficos — República Argentina _(Ministerio de Defensa, Instituto Geográfico Nacional | normative agency spec | 2010 (PDF created 2010-03-03; 192 pp., authored )_ [0 inks]
   - https://www.ign.gob.ar/archivos/cartografia/manual_de_signos_cartograficos_2010.pdf
   - draws: yes — an Argentine plate: the 3763-x-y-z hierarchical sheet tree, the seven Gauss-Krüger fajas as a meridian strip, the 
 
-## Australia (Commonwealth national base mapping; states and territories maintain their own larger-scale series outside this document) (1)
+## Australia (Commonwealth national base mapping; s… (1)
 
 - **AU-GA-0001** - Geoscience Australia Topographic Data and Map Specifications, Version 6 — NTDB and NTMS (1:100 000 / 1:250 000) and General Reference Maps _(Geoscience Australia | national technical specification (agency | Version 6, released 2012-01-20 ("Last updated: J)_ [2 inks]
   - https://www.anzlic.gov.au/ICSM`
@@ -50,7 +50,7 @@ of these entries document standards that publish no machine-readable colour.
   - https://cartografica.ufpr.br/wp-content/uploads/2013/09/Nocoes-Basicas-Cartografia.pdf
   - draws: yes — the "six masters" diagram of the Brazilian topographic sheet: three scribe-coats (blue/black/sepia) and three cut-
 
-## Brazil (as applied to the CIM / IWB 1:1M series; the underlying rules are the international 1:1M conventions) (1)
+## Brazil (as applied to the CIM / IWB 1:1M series;… (1)
 
 - **BR-IBGE-0001** - Manual de normas, especificações e procedimentos técnicos para a Carta Internacional do Mundo ao Milionésimo — CIM 1:1 000 000 (Manuais Técnicos em Geociências nº 2) _(IBGE | normative agency spec (national implemen | Rio de Janeiro, 1993, 53 scanned+OCR pages; the )_ [2 inks]
   - https://biblioteca.ibge.gov.br/index.php/biblioteca-catalogo?view=detalhes&id=281597
@@ -220,26 +220,26 @@ of these entries document standards that publish no machine-readable colour.
 - **EU-UK-0007** - OS MasterMap Real World Object Catalogue [0 inks]
   - https://www.ordnancesurvey.co.uk/documents/os-mastermap-real-world-object-catalogue.pdf
 
-## EU + EEA member countries (EEA32 / EEA38 groupings), and every ETC reporting to the Agency (1)
+## EU + EEA member countries (EEA32 / EEA38 groupin… (1)
 
 - **EU-EEA-0001** - Guide for EEA map layout — EEA operational guidelines, version 8 (September 2023) _(European Environment Agency | agency styling specification (internal o | **version 8, 1 September 2023**, 21 pp. History )_ [1 inks]
   - http://web.archive.org/web/20240808172649id_/https://sdi.eea.europa.eu/catalogue/srv/api/records/de01b75e-0a6f-40c9-9f67-994f9477254b/attachments/GISguide_v8_EEA_Layout_for_map_production-SEP2023.pdf
   - https://sdi.eea.europa.eu/catalogue/srv/api/records/de01b75e-0a6f-40c9-9f67-994f9477254b/attachments/GISguide_v8_EEA_Layout_for_map_production-SEP2023.pdf?approved=true
   - draws: yes — **the densest EU styling specimen available**. Plate "EEA map layout, version 8": an A4 170-mm map frame drawn to 
 
-## EU economic territory + EFTA and candidate countries (non-official "NUTS-like" layer agreed bilaterally between Eurostat and the respective statistical agencies) (1)
+## EU economic territory + EFTA and candidate count… (1)
 
 - **EU-GISCO-0001** - Eurostat/GISCO statistical units reference geodata (NUTS, COAS, URAU, communes, LAU) — with the EU's only published *default map style*: fill `#D3D3D3`, stroke `#707070` _(European Commission, **Eurostat / GISCO** | reference-data product specification + a | GISCO distribution **v2**; NUTS vintages **2003,)_ [7 inks]
   - https://gisco-services.ec.europa.eu/distribution/v2/nuts/
   - draws: yes — plate "The EU's default map is grey": the 299-region NUTS-2 base drawn straight from the official SVG at its publi
 
-## EU/EEA agency-wide (the manual the EEA map-layout guide itself points to for thematic colours) (1)
+## EU/EEA agency-wide (the manual the EEA map-layou… (1)
 
 - **EU-EEA-0002** - EEA Corporate identity guidelines (the "EEA corporate design manual") — colour palette for data visualisation _(European Environment Agency, Kongens Nytorv 6, 1050 Copenhag | corporate style guide, but with a normat | cover **"EEA Corporate identity guidelines — Upd)_ [14 inks]
   - https://www.eea.europa.eu/en/analysis/publications/eea-corporate-design-manual
   - draws: yes — plate "EEA palette, §4": the eight 7-step categorical ramps as swatch strips, the six 15-step diverging ramps, and
 
-## Europe — the EGM extent is "limited to Europe and French, Spanish and Portuguese outermost regions" (the OME portal lists EU + AL, AD, FO, GE, GL, IS, XK, LI, MK, MD, MC, ME, NO, PM, SM, RS, CH, UA, VA) (1)
+## Europe — the EGM extent is "limited to Europe an… (1)
 
 - **EU-EGM-0001** - EuroGlobalMap release 2026 — Specification and Data Catalogue (pan-European 1:1 000 000 topographic database) _(**EuroGeographics aisbl** | product specification + data catalogue ( | **Version 2026, dated 2026-01-21**, 89 pp., file)_ [1 inks]
   - https://ome-download-data.s3.eu-west-1.amazonaws.com/euro-global-map/documents/EGM_2026_DataSpecification.pdf
@@ -265,27 +265,27 @@ of these entries document standards that publish no machine-readable colour.
   - https://web.archive.org/web/2024id_/https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32010R1089
   - draws: yes — a projection/diagram plate: Europe in ETRS89-LAEA with the 52°N 10°E pole of equivalence and the false origin at (
 
-## European Union (27 Member States), binding indirectly through the Network Services Implementing Rule (1)
+## European Union (27 Member States), binding indir… (1)
 
 - **EU-INS-0001** - Technical Guidance for the implementation of INSPIRE View Services (v3.3.0) _(European Commission, Joint Research Centre | guidance/manual implementing a normative | v3.3.0, published in the INSPIRE-MIF technical-g)_ [0 inks]
   - https://inspire-mif.github.io/technical-guidelines/services/view-wms/ViewServices.html
   - draws: yes — Plate "INSPIRE fallback portrayal": the three SE marks exactly as worded (grey 6 px square point; 1 px black curve
 
-## European Union (transposed by all Member States; the report layer covers agglomerations >100 000 inhabitants, major rail/road, large airports) (1)
+## European Union (transposed by all Member States;… (1)
 
 - **EU-ENV-0001** - Environmental Noise Directive 2002/49/EC — harmonised noise *bands* for strategic noise maps, no harmonised colours _(European Parliament and the Council | directive (law) + national implementatio | 2002, consolidated through 2021/1226; OJ L 189, )_ [11 inks]
   - https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32002L0049
   - https://web.archive.org/web/2024id_/…CELEX:32002L0049`
   - draws: yes — plate "What EU law fixes and what it leaves blank": the seven harmonised Lden bands as an uncoloured legend (label
 
-## European Union Member States (transmission obligation) + EEA/EFTA and candidate countries (voluntary, "EEA relevance"); the grid's stated purpose is *pan-European* comparability (1)
+## European Union Member States (transmission oblig… (1)
 
 - **EU-STAT-0001** - The EU statistical reference grid — Grid_ETRS89-LAEA1000 imposed by law (Reg (EU) 2018/1799), INSPIRE GGS v3.0.1 and the EEA/GISCO grid products _(European Commission | implementing regulation (law) + INSPIRE  | INSPIRE GGS guidelines **v3.0.1, reference date )_ [0 inks]
   - https://eur-lex.europa.eu/eli/reg_impl/2018/1799/oj
   - https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32018R1799
   - draws: yes — plate "One grid, two names for its cells": the ETRS89-LAEA azimuthal grid drawn from its false origin (FE 4 321 00
 
-## European Union — binding on Member States' network services (1)
+## European Union — binding on Member States' netwo… (1)
 
 - **EU-INS-0002** - Commission Regulation (EC) No 976/2009 — INSPIRE Network Services implementing rule (Annex III, View Services) _(Commission of the European Communities | law/regulation (implementing rule under  | 2009, OJ L 274, 20.10.2009, p. 9 ff.)_ [0 inks]
   - https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R0976
@@ -310,7 +310,7 @@ of these entries document standards that publish no machine-readable colour.
   - https://www.legifrance.gouv.fr/codes/id/LEGIARTI000043818705/
   - draws: the four-class clay legend as a colour specimen; contrast ratios.
 
-## Federal Democratic Republic of Ethiopia (and, for the standards business, its member states). (1)
+## Federal Democratic Republic of Ethiopia (and, fo… (1)
 
 - **ET-ESA-0001** - Gap entry: Ethiopian Cartographic Agency mapping specifications — agency and its standards exist, nothing machine-readable could be retrieved _(the **Ethiopian Space Science and Geospatial Institute | **not verified** — no standard document  | unknown.)_ [0 inks]
   - https://www.ema.gov.et/`
@@ -323,7 +323,7 @@ of these entries document standards that publish no machine-readable colour.
   - https://www.nasrda.gov.ng/**
   - draws: n/a.
 
-## Federal — the Resolution applies "على الأنشطة والأعمال التي تمارسها الجهات المعنية والأشخاص في **كافة أنحاء الدولة، بما في ذلك المناطق الحرة**" (article 2: everywhere in the State, **including the free zones**); the Policy binds all "government entities engaged in the production, collection, management, storage, use and dissemination of geospatial data"; FGIC is "the official source for issuing maps showing **international and administrative borders**", and federal entities are *obliged* to obtain geospatial information from the national platform it creates (art. 22.2) (1)
+## Federal — the Resolution applies "على الأنشطة وا… (1)
 
 - **AE-FGIC-0001** - United Arab Emirates — the FGIC *National Geospatial Information Policy* and Cabinet Resolution No. 130 of 2025, with the published bilingual symbology of the National Official 1:500 000 General Map _(**المركز الاتحادي للمعلومات الجغرافية — Federal Center for G | policy + binding cabinet regulation (24  | Policy 2024–2025; Resolution 2025; the published)_ [40 inks]
   - https://fgic.gov.ae/about/documents/cabinet-regulation
@@ -377,7 +377,7 @@ of these entries document standards that publish no machine-readable colour.
   - https://cartes.gouv.fr
   - draws: the typeface cascade as a specimen sheet, one row per class.
 
-## France (marine, and the legal hydrographic zero per FR-LEG-0001) (1)
+## France (marine, and the legal hydrographic zero… (1)
 
 - **FR-SHOM-0001** - SHOM charting standards and national transposition of IHO S-1 / INT-1 _(Service hydrographique et océanographique de la marine | normative (international regulation, nat)_ [0 inks]
   - https://www.shom.fr/
@@ -390,7 +390,7 @@ of these entries document standards that publish no machine-readable colour.
   - https://anr.fr/Projet-ANR-12-CORD-0025
   - draws: no specimen of its own — but it is the reason this report's chapter 6 treats a palette as a constrained optimisation, an
 
-## France (sectoral, but the register is the machine-readable national list in practice) (1)
+## France (sectoral, but the register is the machin… (1)
 
 - **FR-SANDRE-0001** - Sandre nomenclature 22 « Projection des coordonnées » _(Sandre / Service d'administration nationale des données et r | normative code list (machine readable))_ [0 inks]
   - https://mdm.sandre.eaufrance.fr/id/nomenclature/22/html
@@ -579,34 +579,34 @@ of these entries document standards that publish no machine-readable colour.
   - https://progetto-carg.isprambiente.it/documentazione/lineeguida/download/libreriasimboli/Simboli%20CARG.zip
   - https://progetto-carg.isprambiente.it/documentazione/lineeguida/download/quaderno/Allegato_5-Integrazione_nuovi_simboli-Dicembre_2026.pdf
 
-## India — the metric topographic series (1:25 000, 1:50 000, 1:250 000), i.e. the standard *Open Series Map* / *Defence Series Map* sheets (1)
+## India — the metric topographic series (1:25 000,… (1)
 
 - **IN-SURVEY-0001** - Conventional Signs for Topographical Maps on Metric System, Second Edition (1990) — the one-sheet symbol authority still used on Indian topo sheets _(Survey of India, the National Mapping Agency, Department of  | **single published symbol chart** ("the  | **Second Edition**, dated **1990** in the sheet )_ [3 inks]
   - https://surveyofindia.gov.in/files/conventional_1.pdf
   - https://surveyofindia.gov.in/pages/miscellaneous-maps
   - draws: yes — two plates. (1) a **reduction diagram**: the 1990 sheet drawn as a rectangle at its artwork size with a nested rec
 
-## India — the reproduction of every departmental map (topo, geographical, thematic, extra-departmental) at the agency's own press (1)
+## India — the reproduction of every departmental m… (1)
 
 - **IN-SURVEY-0004** - Handbook of Topography, Chapter X — *Map Reproduction* (9th edition, revised to October 2009): which plate each feature class is printed on, the Colour Trol hue chart, and a paper specification for topo stock _(Survey of India — "Published by order of Surveyor General of | production manual, 182 pages, in seven s | **Ninth Edition, "Revised and corrected up to Oc)_ [2 inks]
   - https://surveyofindia.gov.in/documents/soichapter-v.pdf
   - https://surveyofindia.gov.in/documents/soichapter-x.pdf
   - draws: yes — two plates. (1) the **plate stack of an Indian topo sheet**: seven labelled plates (Black outline, Red grid/roads/
 
-## India's **small-scale (geographical) published map series** — the wall, atlas, aeronautical and world maps of the National Mapping Agency, as distinct from the topo sheets of Chapter VI (1)
+## India's **small-scale (geographical) published m… (1)
 
 - **IN-SURVEY-0003** - Handbook of Topography, Chapter XI — *Geographical Maps* (2014): named artist inks, boundary ribands in mm and 1/60″, road classes at 1.2 / 0.9 / 0.45 / 0.25 mm and the hypsometric ruling table _(Survey of India, "Published by order of Surveyor General of  | departmental manual, 109 pages: Section  | 2014 revision (the preface explains why: "Conven)_ [0 inks]
   - https://surveyofindia.gov.in/documents/soichapter-xi.pdf
   - draws: yes — two plates. (1) the **hypsometric ruling matrix**: four ink columns (brown, orange, yellow, green, blue) against t
 
-## India; the chapter governs the standard topo sheets (1:25 000, 1:50 000, 1:250 000) of both the unrestricted **OSM (Open Series Map)** and the restricted **DSM (Defence Series Map)** products (1)
+## India; the chapter governs the standard topo she… (1)
 
 - **IN-SURVEY-0002** - Handbook of Topography, Chapter VI — *Topographical Maps* (Revised March 2002): the six-ink allocation, the riband ladder, the border specimen and the MicroStation DGDB annexure _(Survey of India — "PREPARED AT MODERN CARTOGRAPHIC CENTRE, S | departmental drafting manual, 104 pages, | revised **March 2002** (this is the edition host)_ [0 inks]
   - https://surveyofindia.gov.in/documents/soichapter-i.pdf
   - https://surveyofindia.gov.in/documents/soichapter-v.pdf
   - draws: yes — three plates. (1) the **six-ink allocation matrix**: one row per ink (black, red, blue line, blue tint, green, yel
 
-## Indonesia, as the *published base map of the national geospatial infrastructure* (the reference layer that ministries, agencies and local governments are expected to drape their own data on) (1)
+## Indonesia, as the *published base map of the nat… (1)
 
 - **ID-BIG-0003** - The live national map: the RBI *Rupabumi Indonesia* basemap service on `geoservices.big.go.id` (ArcGIS REST MapServer, 890 layers in eight scale families, plus a WMS 1.3.0 that will draw in SVG but will not describe itself) — measured inks, measured widths, and no standard behind any of it _(**Badan Informasi Geospasial | **not a standard at all** — a running ma | the service description says 2019; the document )_ [50 inks]
   - https://geoservices.big.go.id/rbi/rest/services/BASEMAP/Rupabumi_Indonesia/MapServer?f=json
@@ -639,13 +639,13 @@ of these entries document standards that publish no machine-readable colour.
   - https://maps.gsi.go.jp/development/ichiran.html
   - draws: yes — a four-panel comparison of `std` / `pale` / `blank` / 色別標高図 tiles over the same sheet area, sampled at one zoom le
 
-## Japan (binding on all *public surveys*, not only GSI's own) (1)
+## Japan (binding on all *public surveys*, not only… (1)
 
 - **JP-GSI-0004** - 公共測量標準図式 — Standard Symbolization for Public Surveys (Appendix 7 to the Regulations for Survey Work) _(GSI, on the basis of art. 107 of 作業規程の準則 | normative agency spec + machine-readable | current consolidated edition, PDF last-modified )_ [0 inks]
   - https://www.gsi.go.jp/common/000258741.pdf
   - draws: no for colour (there is none) — but yes for the *classification*: a treemap/heat matrix of the 495 codes by layer and by
 
-## Kingdom of Saudi Arabia — "valid throughout the Kingdom"; applies to every KSA topographic / orthophoto map sheet GEOSA publishes (national map series and project cartography), and to any producer whose sheet is to carry the GEOSA legend and surround (1)
+## Kingdom of Saudi Arabia — "valid throughout the… (1)
 
 - **SA-GEOSA-0001** - GEOSA *Technical Guidelines for Cartography*, V1.0 — the Kingdom of Saudi Arabia's ISO 19131 data-product specification for its national topographic map series, colour tokens and all _(**الهيئة العامة للمساحة والمعلومات الجيومكانية — General Aut | technical guideline written to the two-p | V1.0, 2025 (the drafting trail inside the file's)_ [21 inks]
   - https://geosa.gov.sa/en/controlAndcompliance/Pages/Standards.aspx
@@ -685,14 +685,14 @@ of these entries document standards that publish no machine-readable colour.
   - https://www.ancfcc.gov.ma/nos-m%C3%A9tiers/cartographie/produits/
   - draws: no — nothing readable to draw. Valuable as evidence for the report's section on unpublished national graphic charters
 
-## New Zealand (NZTopo50 covers the mainland plus 6 Chatham Islands sheets; a separate `Ant50`/`Topo500` tagging in the dictionary extends the same class model to the Antarctic and 1:500 000 products) (1)
+## New Zealand (NZTopo50 covers the mainland plus 6… (1)
 
 - **NZ-LINZ-0001** - NZTopo50 / NZTopo250 printed map series and the *NZ Topo – New Zealand Topographic Data Dictionary* (with its per-class "representation specification" plates) _(Toitū Te Whenua Land Information New Zealand | normative agency product + machine-reada | Data Dictionary **version 5.2** (its change sche)_ [7 inks]
   - https://docs.topo.linz.govt.nz/data-dictionary/
   - https://docs.topo.linz.govt.nz/data-dictionary/reprspecs/track_cl.gif
   - draws: yes — three plates. (1) the **sheet and overlap system**: an A1 portrait frame, 451 sheets as a field of cells, with the
 
-## New Zealand (the `nztopo50` map series; `qgis-editor/` and `master-project/topo-editor-tiff50.qgs` cover the same national dataset at the editing end) (1)
+## New Zealand (the `nztopo50` map series; `qgis-ed… (1)
 
 - **NZ-LINZ-0002** - `linz/topographic-qgis` — the NZTopo50 map style: QGIS project, 82 QML layer styles, 73 SVG symbols, licensed palette, Nimbus Sans LINZ and the A1 sheet layout _(Toitū Te Whenua Land Information New Zealand | **executable national map style** — a QG | default branch `master`, head pushed **2026-12-1)_ [50 inks]
   - https://github.com/linz/topographic-qgis
@@ -776,7 +776,7 @@ of these entries document standards that publish no machine-readable colour.
 - **PT-DGT-0002** - *Norma Técnica sobre o modelo de dados e sistematização da informação gráfica dos PDM* — Portugal's planning-map catalogue, the one standard in this dossier whose symbology is explicitly advisory [12 inks]
   - https://www.dgterritorio.gov.pt/sites/default/files/publicacoes/Modelodados_PDM_18022021_Vol1_e_Vol2.pdf
 
-## People's Democratic Republic of Algeria — the constitutionally ordinary producer of the national base map. **Not** the cadastral authority: the registry/topographic-works bodies (`cntn.gov.dz`, `cnrc.gov.dz`, `cnig.gov.dz`, `onl.dz`) gave no DNS answer during this session, so Algerian *cadastral* display rules remain unverified (see Gaps). (1)
+## People's Democratic Republic of Algeria — the co… (1)
 
 - **DZ-INCT-0001** - INCT series specifications — *Carte topographique* series definition and the 2003 "fiches techniques" of the Institut National de Cartographie et de Télédétection (colour-separation counts, sheet systems, contour intervals and a published topographic-database coverage schema) _(**Institut National de Cartographie et de Télédétection | **published national mapping-agency seri | fiches techniques of **2 July 2003** (1:1 000 00)_ [6 inks]
   - http://www.inct.mdn.dz/source/act-ctopographique.php
@@ -794,28 +794,28 @@ of these entries document standards that publish no machine-readable colour.
 - **IQ-BSC-0001** - Gap entry: Iraqi national mapping and cartographic standards (GASI / formerly the State Commission for Cartography; ASRT) — no host of the Iraqi geospatial authorities answers, and none was ever archived _(the **General Authority for Survey and Geospatial Informatio | **not verified**. | unknown.)_ [1 inks]
   - draws: n/a.
 
-## Republic of Kenya. Binds **"every surveyor"**, not only the state: the regulations apply to all surveys made under the Act and, through Part XI, to every **deed plan** used in the land registry. A **licensed surveyor** may not charge outside the Eighth Schedule on pain of a fine ≤ 5,000 shillings or five months' imprisonment (r. 35(2)); the Director may refuse to authenticate any plan he judges "carelessly and untidily" drawn (r. 98). (1)
+## Republic of Kenya. Binds **"every surveyor"**, n… (1)
 
 - **KE-SURVEY-0001** - The Survey Regulations, 1994 — subsidiary legislation under section 45 of the Survey Act (Cap. 299), Legal Notice No. 168 of 1994 as amended; consolidated reprint "Rev. 2010", Part X (Plans) and Part XI (Deed Plans) _(the **Government of Kenya**, made by the Minister for Lands  | subsidiary legislation — a survey *and p | made and commenced **27 May 1994** (Kenya Gazett)_ [0 inks]
   - http://faolex.fao.org/docs/pdf/ken106547.pdf
   - http://faolex.fao.org/docs/pdf/ken198133.pdf
   - draws: the whole display code is in the text layer (`pdftotext -layout`, 44 pp.); transcribed with verbatim quotations into **`
 
-## Republic of South Africa — "status is **mandatory**" for CD: NGI and for all outsourced production; the Directorate is mandated by the **Land Survey Act, Act 8 of 1997** to provide mapping covering the whole Republic (the sheet index explicitly extends to the Prince Edward Islands) (1)
+## Republic of South Africa — "status is **mandator… (1)
 
 - **ZA-NGI-0001** - Standard for the 1:50 000 Topographical Map Series — QLAS.SD.10_50000, Version 4 (Chief Directorate: National Geo-spatial Information) _(Chief Directorate: National Geo-spatial Information | normative cartographic production standa | v4, versioned and approved 10-02-2023; supersede)_ [2 inks]
   - https://ngi.dlrrd.gov.za/index.php/technical-information/standards-menu?download=7%3Astandard-for-the-1-50-000-topographical-map-series
   - https://web.archive.org/web/20260816050038id_/https://ngi.dlrrd.gov.za/index.php/technical-information/standards-menu?download=7%3Astandard-for-the-1-50-000-topographical-map-series
   - draws: yes — three plates. (1) the **margin diagram** with the split legend, the declination block at lower left, the SACS stat
 
-## Republic of South Africa — **mandatory** for CD: NGI and for "all outsourced printing" of the national map series and imagery (1)
+## Republic of South Africa — **mandatory** for CD:… (1)
 
 - **ZA-NGI-0002** - Standard for the Printing of Imagery and Maps — QLAS.SD.6_PRINT, Version 4 (28 February 2024), with the CD: NGI colour code tables _(Chief Directorate: National Geo-spatial Information | process standard with normative colour t | v4, dated 2024-02-28 (file stamp "QLAS.SD.6_PRIN)_ [0 inks]
   - https://ngi.dlrrd.gov.za/index.php/technical-information/standards-menu?download=73%3Astandard-for-the-printing-of-imagery-and-maps
   - https://web.archive.org/web/20260816044359id_/https://ngi.dlrrd.gov.za/index.php/technical-information/standards-menu?download=73%3Astandard-for-the-printing-of-imagery-and-maps
   - draws: yes — the **hypsometric ramp and colour-id plate**: the 1:250 000 tint ladder 13-26 drawn as printed swatches with their
 
-## Republic of South Africa — the provincial/general-reference map series of the national mapping authority, drawn for each of the nine provinces (1)
+## Republic of South Africa — the provincial/genera… (1)
 
 - **ZA-NGI-0003** - Standard for the South African Provincial Map Series — QLAS.SD.20_PROV, Version 3 (24 March 2023), 34-colour RGB pallet and up to four languages per sheet _(Chief Directorate: National Geo-spatial Information | cartographic production standard, 26 pp. | v3, version date **24 March 2023**; status: curr)_ [0 inks]
   - https://ngi.dlrrd.gov.za/index.php/technical-information/standards-menu?download=56%3Astandard-for-the-south-african-provincial-map-series
@@ -828,14 +828,14 @@ of these entries document standards that publish no machine-readable colour.
   - https://www.snit.nat.tn/
   - draws: n/a.
 
-## Republic of Turkey — binding on "Bakanlıklar, kamu kurum ve kuruluşlar ile belediyeler" (ministries, public institutions and municipalities), which must register completed maps and map information with TKGM and obtain a project registration number (MADDE 102), and on licensed private survey offices (LİHKAB) working for them (1)
+## Republic of Turkey — binding on "Bakanlıklar, ka… (1)
 
 - **TR-TKGM-0001** - Büyük Ölçekli Harita ve Harita Bilgileri Üretim Yönetmeliği — Regulation on the Production of Large-Scale Maps and Map Information (Official Gazette 26 June 2018, No 30460 Mükerrer, Presidential Decision 2018/11962) _(Çevre ve Şehircilik Bakanlığı / Tapu ve Kadastro Genel Müdür | technical production regulation (yönetme | 26-06-2018, in force from publication; it replac)_ [0 inks]
   - https://www.resmigazete.gov.tr/eskiler/2018-06-26/20180626M1-13.pdf
   - https://www.tkgm.gov.tr/media-library/3c67aee53b17412e9a98241bbef6068b.pdf
   - draws: yes — three plates. (1) the **sheet furniture diagram** at 70 × 90 cm with every margin dimension (100 mm grid, 5 mm tic
 
-## Republic of Turkey — binding on every TKGM Kadastros (cadastral) directorate, control engineer and contracted licensed surveyor performing cadastral survey work under Law 3402; it is the operational instruction that sits under the 2018 large-scale mapping regulation (TR-TKGM-0001) and its predecessors (1)
+## Republic of Turkey — binding on every TKGM Kadas… (1)
 
 - **TR-TKGM-0002** - Kadastro Harita Üretimi ve Kontrolü Genelgesi — Circular on the Production and Control of Cadastral Maps (TKGM Genelge 2010/11) _(T.C. Tapu ve Kadastro Genel Müdürlüğü | administrative-technical circular; 12 co | 2010 (Genelge 2010/11); status: still published )_ [0 inks]
   - https://www.tkgm.gov.tr/media-library/573b79b0df564cf595fb9ce184a31455.pdf
@@ -847,28 +847,28 @@ of these entries document standards that publish no machine-readable colour.
   - https://www.lantmateriet.se/globalassets/om-lantmateriet/var-samverkan-med-andra/hmk/handbocker/hmk-kartografi_2025.pdf
   - https://www.lantmateriet.se/sv/geodata/hmk---handbok-i-mat--och-kartfragor/
 
-## Singapore — cadastral survey practice, executed not by the agency but by **private Registered Surveyors** licensed by the Land Surveyors Board under the Boundaries and Survey Maps Act (Cap. 25) and the Boundaries and Survey Maps (Conduct of Cadastral Surveys) Rules, submitting Certified Plans (CP), Strata Certified Plans (CPST) and Registrar of Title plans (RT) to SLA (1)
+## Singapore — cadastral survey practice, executed… (1)
 
 - **SG-SLA-0001** - CS Directive on Cadastral Survey Practices, Version 5.0 (September 2018) — millimetre typometry, 0.25/0.30 mm line weights, a strictly black legend, and the Chief Surveyor's Symbol Sheet _(Singapore Land Authority — "SINGAPORE LAND AUTHORITY / CHIEF | chief surveyor's directive — 95 pages, s | **Version 5.0, September 2018**. Its revision hi)_ [0 inks]
   - http://www.sla.gov.sg/
   - https://isomer-user-content.by.gov.sg/73/46fbaad6-c98c-4403-95b8-02dcbc68073c/CS%20Directive%20V5_0.pdf
   - draws: yes — two plates. (1) a **dimensioned Singapore Certified Plan**: the four permitted sheet formats (A1, A2, A3, B3 strat
 
-## Singapore — the public base map used by government agencies and by private apps, and the de-facto national web cartography (the only "national map style" Singapore currently puts on the internet) (1)
+## Singapore — the public base map used by governme… (1)
 
 - **SG-SLA-0003** - OneMap basemap styles (`maps/json/raster/mbstyle/{Default,Original,Grey,GreyLite,Night,LandLot}.json`) — Singapore's national web map publishes a machine-readable style that contains no colour, so its palette had to be recovered from the PNG tiles _(Singapore Land Authority | **style file (machine-readable), but onl | no edition is published on the endpoint; retriev)_ [63 inks]
   - https://data.gov.sg/dataset/one-map-map-tiles
   - https://www.onemap.gov.sg/docs/maps/index.html
   - draws: yes — one plate, "**the theme matrix**": a 9 × 6 swatch grid (class × theme) filled with the measured hexes, each chip l
 
-## Singapore — topographic survey and mapping delivered to government clients by Registered Surveyors, and the SLA's own 3D/topographic production (1)
+## Singapore — topographic survey and mapping deliv… (1)
 
 - **SG-SLA-0002** - Standard and Specifications for 3D Topographic Surveying (Mapping) in Singapore, Version 1.0 (November 2013) — the national topographic standard that prescribes no colour at all: millimetre-of-paper accuracy, a 13-character layer grammar, and 108 pasted symbol bitmaps _(Singapore Land Authority | normative agency specification (survey a | Version 1.0, November 2013 — 81 pages, A4 landsc)_ [17 inks]
   - https://info.corenet.gov.sg/docs/default-source/bim-guides/essential/standard_and_specifications_for_3d_topographic_mapping_in_singapore_vers.pdf
   - https://isomer-user-content.by.gov.sg/73/7f909d26-b131-4d10-b481-16205102792f/Standard_and_Specifications_for_3D_Topographic_Mapping_in_Singapore_Version1_Nov_2013.pdf
   - draws: yes — one plate, drawn as an argument. **Singapore's graphic vacuum, to scale.** Left: the layer-name ruler, `A - _ W A 
 
-## Singapore, construction industry — the graphic convention for CAD *submissions to approving authorities*; reached by topographic mapping because SLA's 3D topographic standard cites it (SG-SLA-0002) (1)
+## Singapore, construction industry — the graphic c… (1)
 
 - **SG-ES-0001** - CP 83-5:2001(2026)+A1:2026 — *Code of practice for construction computer-aided design (CAD) – Part 5: Colour and linetype*, with CP 83-2 CAD Symbols: Singapore's only published colour values, and they are there to be checked on a screen, not printed _(**Enterprise Singapore** | national standard (Singapore Standard; t | designation year **2001** for Part 5; Part 2 fir)_ [0 inks]
   - https://assets.egazette.gov.sg/2026/Government%20Gazette/Notices%20under%20other%20Acts/1364.pdf
@@ -886,14 +886,14 @@ of these entries document standards that publish no machine-readable colour.
   - https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000023484
   - draws: yes — three plates. (1) the **sheet-system diagram**: one 15′ 1:50 000 cell subdivided into 100 sheets of 1′30″ (numbere
 
-## State of Israel — binding on every **מודד מוסמך** (licensed surveyor) producing a **תצ"ר** (תכנית לצורכי רישום, plan for land-registration purposes), a **תת"ר/תת"ג** (תשריט לתיעוד גבולות, boundary-documentation sketch plan), a **תמ"ר** (3-D registration plan, added by the 2020 amendment), topographic maps, orthophotos and marine charts, and on the "מודד מבקר" (examining surveyor) who checks them before the Director's signature (1)
+## State of Israel — binding on every **מודד מוסמך*… (1)
 
 - **IL-SOI-0001** - תקנות המדידות (מדידות ומיפוי), התשע"ו-2016 — Survey (Measurement and Mapping) Regulations 5776-2016, Israel, with the 2020 three-dimensional amendment _(**מדינת ישראל, משרת הבינוי והשיכון** | subsidiary legislation (תקנות) with anne | 2016, in force from 15 July 2016 (יום התחילה), r)_ [0 inks]
   - https://olaw.org.il/takanot/takanot-7671.pdf
   - https://www.gov.il/blobFolder/generalpage/links-to-files-of-legislation-and-regulations-of-the-israel-mapping-center/he/takanot8565_2020.pdf
   - draws: yes — four panels. (1) A **תצ"ר margin diagram** built from תקנה 77: coordinate-grid frame, numbered control points, env
 
-## Thailand — the cadastral sheet (ระวางแผนที่) that every title deed (โฉนดที่ดิน) is drawn on. It is **not** the topographic map: see `## Gaps and dead ends`, Thailand's base map has no public graphic standard at all, and this regulation is the closest reachable instrument. (1)
+## Thailand — the cadastral sheet (ระวางแผนที่) tha… (1)
 
 - **TH-DOL-0001** - ระเบียบกรมที่ดิน ว่าด้วยการสร้างและการใช้ระวางแผนที่ พ.ศ. ๒๕๔๗ — Department of Lands regulation on the creation and use of map-sheets, BE 2547 (2004): Thailand's only downloadable graphic prescription, and it is cadastral — five colour clauses, a UTM annex, and four sheet specimens _(กรมที่ดิน | law/regulation (departmental regulation, | BE 2547 (2004), still the DoL base-sheet rule. I)_ [9 inks]
   - https://www.dol.go.th/media/813280638332440576/migration/2025/10/Fzt1eM84b7JRDcZEwNmQXK5P.pdf`
@@ -1162,7 +1162,7 @@ of these entries document standards that publish no machine-readable colour.
   - https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/DNC_PPP.pdf
   - draws: fig-us-bgn-rules (top-level naming rules as a decision tree)
 
-## USSR → Russian Federation (and de jure Ukraine/CIS, see UA-DNAG-0001) (1)
+## USSR → Russian Federation (and de jure Ukraine/C… (1)
 
 - **RU-GUGK-0001** - Условные знаки для топографических планов масштабов 1:5000, 1:2000, 1:1000, 1:500 — Main Administration of Geodesy and Cartography under the Council of Ministers of the USSR, approved 25 November 1986 (Moscow: Недра, 1989) _(ГУГК при Совете Министров СССР | normative agency spec ("Обязательны для  | approved 25-11-1986; printed edition Moscow, «Не)_ [0 inks]
   - https://geo-fond.ru/docs/uz-top.pdf
@@ -1186,46 +1186,46 @@ of these entries document standards that publish no machine-readable colour.
   - https://library.wmo.int/idurl/4/66297
   - draws: yes — original plate of the meteor taxonomy (four meteor classes + cloud genera) as a legend, and a cloud-symbol table
 
-## every "ส่วนราชการ" (state agency) whose duties fall under ข้อ ๑๐ — making the boundary map of land reserved or protected by law or by Cabinet resolution, issuing letters of account for public land, issuing permits to use, occupy or gain benefit from State land for a fixed term, or anything in like nature (๑–๔). That is the whole Thai state-land estate: forest parks, national parks, cooperative land, land-reform areas, treasury property and public ways. (1)
+## every "ส่วนราชการ" (state agency) whose duties f… (1)
 
 - **TH-PMO-0001** - ระเบียบสำนักนายกรัฐมนตรี ว่าด้วยมาตรฐานระวางแผนที่และแผนที่รูปแปลงที่ดินในที่ดินของรัฐ พ.ศ. ๒๕๕๐ — Prime Minister's Office regulation on the standard for map-sheets and parcel maps of State land, BE 2550 (2007): one Thai law that makes one sheet graphic bind twelve civilian agencies *and* the Army's map agency — and prescribes not a single colour _(สำนักนายกรัฐมนตรี | law/regulation (inter-ministerial regula | BE 2550 (2007), published in ราชกิจจานุเบกษา เล่)_ [0 inks]
   - https://ratchakitcha.soc.go.th/documents/205951.pdf`
   - draws: no — there is nothing graphic to draw, and that absence is the finding. (The draw for Thailand is carried by TH-DOL-0001
 
-## every recipient of EU money in the Member States and in third countries — i.e. the most widely *drawn* EU graphic in existence, including on co-financed maps, posters and panels (1)
+## every recipient of EU money in the Member States… (1)
 
 - **EU-VIS-0001** - The use of the EU emblem in the context of EU programmes 2021-2027 — Operational guidelines for recipients of EU funding (European Commission) _(European Commission | graphic-standard / visual-identity manua | **March 2021** (for the 2021-2027 programming pe)_ [8 inks]
   - https://commission.europa.eu/document/download/3192a0ef-6bda-4e1a-81ca-65ade2ffad73_en?filename=eu-emblem-rules_en.pdf
   - https://commission.europa.eu/system/files/2023-03/Graphic-charter_NOV_2017_web.pdf
   - draws: yes — a small but very recognisable plate: the EU emblem constructed to the standard (12 five-pointed stars on a circle 
 
-## nearly **800 Functional Urban Areas (FUAs)** with > 50 000 inhabitants in EU + EFTA + Western Balkans + United Kingdom + Turkey (2006 edition: > 300 cities > 100 000 inh.); FUA delimitation is set by **Reg (EC) 1059/2003 as amended (EU) 2016/2043** via DG REGIO (1)
+## nearly **800 Functional Urban Areas (FUAs)** wit… (1)
 
 - **EU-COP-0001** - Copernicus Urban Atlas — LU/LC Mapping Guide v6.3 (the EU's very-high-resolution urban cartographic specification) _(European Commission / DG REGIO | production mapping guide — *de facto* EU | **v6.3** (2018 reference-year production cycle; )_ [1 inks]
   - https://land.copernicus.eu/en/technical-library/urban_atlas_2012_2018_mapping_guide/@@download/file
   - draws: yes — plate "Twenty-seven numbers, no palette": the UA class hierarchy as a stepped code ladder (`1` → `1.1` → `1.1.2.1`
 
-## pan-European (EU-15 + EFTA + the then 13 candidate countries as the "Commission's area of interest") (1)
+## pan-European (EU-15 + EFTA + the then 13 candida… (1)
 
 - **EU-JRC-0001** - Map Projections for Europe — EUR 20120 EN, European Commission Joint Research Centre _(European Commission, Joint Research Centre | workshop proceedings + technical report  | cover date **2001, "EUR 20120 EN"**; PDF produce)_ [0 inks]
   - https://mapref.org/LinkedDocuments/MapProjectionsForEurope-EUR-20120.pdf
   - draws: yes — plate "Which projection for Europe": a 3-panel comparison (ETRS-LAEA with its 52 N/10 E centre and the FE/FN offse
 
-## the European Union as an institution, and every body reproducing the emblem — i.e. the graphic of EU-VIS-0001 in its machine-readable form (1)
+## the European Union as an institution, and every… (1)
 
 - **EU-VIS-0002** - The official EU emblem artwork — `Flag_2colors.eps`, the master vector file the Commission still serves, with its two separable colour plates and its own drawing of the twelve-star geometry _(European Commission | **master artwork as style file** (Encaps | `%%Title: (Flag_2colors.eps)`, `%%Creator: Adobe)_ [29 inks]
   - https://europa.eu/european-union/about-eu/symbols/flag_en`
   - https://european-union.europa.eu/document/download/27f61559-7036-4d86-aa2d-cc110c823fc9_en?filename=flag_yellow_eps.zip`.
   - draws: yes — plate "One emblem, three specs": the flag re-drawn from the EPS paths (field + 12 stars, coordinates in hand) thre
 
-## the Republic of Indonesia; the *peta rupa bumi* — the national topographic base map (RBI) that every other Indonesian map inherits from (1)
+## the Republic of Indonesia; the *peta rupa bumi*… (1)
 
 - **ID-BIG-0001** - SNI 6502.2:2010, SNI 6502.3:2010, SNI 6502.4:2010 — *Spesifikasi penyajian peta rupa bumi* (Specification for the presentation of the topographic base map of Indonesia), Parts 2/3/4 for 1:25 000, 1:50 000 and 1:250 000: a national standard that prints a CMYK percentage **and** an RGB triple beside every symbol — and the RGB is derived from the CMYK by one arithmetic formula _(**Badan Standardisasi Nasional | **national standard, in three parts**, w | **2010**, all three parts issued together. Each )_ [2 inks]
   - https://big.go.id/assets/download/sni/SNI/18.%20SNI%206502.2-2010%20Spesifikasi%20penyajian%20peta%20rupa%20bumi%2025.000.pdf
   - https://big.go.id/assets/download/sni/SNI/19.%20SNI%206502.3-2010%20Spesifikasi%20penyajian%20peta%20rupa%20bumi%2050.000.pdf
   - draws: yes — three plates, all built from `data/styles/e3/id/id-big-sni6502-ink-summary.csv` and the identity CSV. (1) **"The i
 
-## the whole village territory of Indonesia; the *Peta Desa* — the basic-thematic village map produced under the village-law programme by ministries, agencies and local governments. The instrument is BIG's own regulation, and its Pendahuluan reserves to BIG the monitoring, evaluation and *pembinaan* (guidance) of the work, with the results to be "diintegrasikan dengan jaringan informasi geospasial nasional" (1)
+## the whole village territory of Indonesia; the *P… (1)
 
 - **ID-BIG-0002** - Peraturan Kepala BIG No. 3 Tahun 2016 — *Spesifikasi Teknis Penyajian Peta Desa* (technical specification for the presentation of village maps, three attachments: imagery, infrastructure, land cover): Indonesia's only graphic standard that names fonts, sizes in points and RGB values — written in Word, with a paper size that does not fit its own sheet _(**Kepala Badan Informasi Geospasial | technical specification annexed to an ag | **2016**, first (and only) edition. PDF provenan)_ [9 inks]
   - https://bappeda.bandaacehkota.go.id/wp-content/uploads/2021/02/PerKaBIG_2016_3_Spesifikasi_Teknis_Penyajian_Peta_Desa.pdf

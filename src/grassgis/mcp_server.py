@@ -20,7 +20,8 @@ from . import __version__, api
 INSTRUCTIONS = """\
 GRASS GIS (8.x) knowledge and toolbox: modules and manuals, Python and C APIs,
 languages, low-level architecture, local addons (including unpublished ones on
-this machine) and workflow recipes. Read-only: nothing is run or changed.
+this machine), workflow recipes and cartographic style standards. Read-only:
+nothing is run or changed.
 
 Use this order, cheapest first:
 1. grass_modules(query...) - find a module by what it does.
@@ -32,10 +33,14 @@ Use this order, cheapest first:
    C API functions with header and source location.
 5. grass_topic(name)/grass_topics() - curated notes: languages per API,
    architecture (raster/vector/temporal engines, module system, build system),
-   recipe workflows.
-6. grass_search(query) - full-text over every corpus page (manuals, addons,
+   recipe workflows, and cartography practice (grass-styling, colour-tables,
+   type-labels, legends-layout).
+6. grass_mapstyle(palette=|cls=|standard=|query=) - published map styles: the ink,
+   fill, width, casing and glyph one class takes in each compiled palette, the
+   standard behind it, and d.vect/r.colors calls that run on this build.
+7. grass_search(query) - full-text over every corpus page (manuals, addons,
    notes); use section="manuals" for manual pages only.
-7. grass_env() - what is installed where.
+8. grass_env() - what is installed where.
 Prefer module names and flags verified by grass_manual before writing code.
 """
 
@@ -143,6 +148,26 @@ def grass_topic(
 ) -> str:
     """Read one curated corpus page (language guide, architecture note, recipe)."""
     return api.topic(name)
+
+
+@server.tool(annotations=READ_ONLY)
+def grass_mapstyle(
+    query: Annotated[
+        str, Field(description="Free text over styles, classes and standards: 'IGN hazard', 'forest', 'NF EN'.")
+    ] = "",
+    palette: Annotated[
+        str, Field(description="Compiled style name (ign_classique, ppr_hazard, usgs_tm, ...) or a standard code.")
+    ] = "",
+    cls: Annotated[
+        str,
+        Field(
+            description="Class code from the scheme (road.motorway, hydro.area): its ink, fill, width, casing and glyph in every palette that styles it."
+        ),
+    ] = "",
+    standard: Annotated[str, Field(description="Standard code or words of its title (IGN, NF EN ISO, USDA, CLC).")] = "",
+) -> str:
+    """Cartographic styles: palettes, per-class inks, standards, ready-to-run GRASS rendering."""
+    return api.mapstyle(query=query, palette=palette, cls=cls, standard=standard)
 
 
 @server.tool(annotations=READ_ONLY)

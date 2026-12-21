@@ -1,4 +1,21 @@
 #!/usr/bin/env bash
+# ingest note: 155 paper-unit value(s) wrapped in px_pt()/px_cm(): this d.vect takes device pixels, so run the script with DPI=<the resolution you render at> (default 150)
+
+# ingest note: 164 themed layer=<name> value(s) turned into layer=$L_<name> (default 1): this d.vect parses a layer name as 0 and refuses it
+
+# ingest note: 2 size=0.01.. turned into size=0 (this d.vect hides the glyph at 0)
+
+# ingest note: 40 type=boundary+centroid turned into type=area: 'boundary+centroid' is not one of this d.vect's types and aborts, while type=area fills with fill_color and outlines with color
+
+# ingest note: icon= glyph dirs mapstyle_fr_ign25 linked into $GISBASE/etc/symbol at the top of this script: this d.vect only accepts symbols it finds there, GIS_DATA_PATH does not help
+
+# ingest note: 40 alpha= option(s) removed (5 were sub-opaque) - d.vect in this build has no transparency; lighten the ink toward paper instead
+
+# ingest note: 122 icon_area=0/icon_line=0 removed - in this d.vect those are legend symbol names, and 0 aborts the call; use -s to keep a layer out of the legend
+
+# ingest note: 2 comment(s) corrected: this d.vect does have a label halo (label_bgcolor=, label_bcolor= - verified, label_bcolor draws an outline around the glyphs) and d.text -b is bold, not a background
+
+# ingest note: render_fr_ign25.legend written with 180 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
 # =====================================================================
 # Carte IGN 1:25 000 Type 2010 — séparation en six encres
 # standard FR-IGN-0001 (reconstructed: six ink families of the printed sheet, anchored on the inks measured in FR-IGN-0004)
@@ -11,7 +28,7 @@
 # shape of GRASS's styling model, and the reason d.legend.vect exists.
 #
 # Rules of this file, all of them engine facts:
-#   * colour is R:G:B or a colour-table name, never hex;
+#   * colour is R:G:B, #RRGGBB or a colour-table name (hex accepted: checked on 8.6);
 #   * there is no line offset, so a cased road is the same geometry twice,
 #     wide and light first, narrow and dark on top. The IGN style file builds
 #     its roads exactly this way ("filet exterieur" then "filet interieur"),
@@ -26,175 +43,233 @@
 # v.in.ogr of data/specimen/specimen.gpkg, see templates/grass/README.md)
 # =====================================================================
 set -euo pipefail
-SPEC=${SPEC:-specimen}
-export GIS_DATA_PATH="${GIS_DATA_PATH:-$(cd "$(dirname "$0")" && pwd)/symbol:$GISBASE/etc/symbol}"
 
-d.vect map=$SPEC layer=hydro where="cls = 'hydro.area'" type=boundary+centroid fill_color=170:213:233 color=63:134:190 width=0.4 alpha=100
-d.vect map=$SPEC layer=cover where="cls = 'cover.marsh'" type=boundary+centroid fill_color=170:213:233 color=63:134:190 width=0.3 alpha=100   # pattern `marsh`: no fill pattern in GRASS
-d.vect map=$SPEC layer=cover where="cls = 'cover.tidal'" type=boundary+centroid fill_color=170:213:233 color=63:134:190 width=0.3 alpha=100   # pattern `tidal`: no fill pattern in GRASS
-d.vect map=$SPEC layer=stream where="cls = 'stream.river'" color=63:134:190 width=1.0
-d.vect map=$SPEC layer=stream where="cls = 'stream.canal'" color=170:213:233 width=2.2   # pass 1: casing
-d.vect map=$SPEC layer=stream where="cls = 'stream.canal'" color=63:134:190 width=1.2
-d.vect map=$SPEC layer=relief where="cls = 'relief.spot'" icon=mapstyle_fr_ign25/spot_height icon_size=0.21 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=cover where="cls = 'cover.wood.broadleaf'" type=boundary+centroid fill_color=223:232:213 color=40:123:0 width=0.4 alpha=100
-d.vect map=$SPEC layer=cover where="cls = 'cover.wood.conifer'" type=boundary+centroid fill_color=223:232:213 color=40:123:0 width=0.4 alpha=100
-d.vect map=$SPEC layer=cover where="cls = 'cover.wood.mixed'" type=boundary+centroid fill_color=223:232:213 color=40:123:0 width=0.4 alpha=100
-d.vect map=$SPEC layer=cover where="cls = 'cover.wood.open'" type=boundary+centroid fill_color=223:232:213 color=40:123:0 width=0.4 alpha=100
-d.vect map=$SPEC layer=cover where="cls = 'cover.heath'" type=boundary+centroid fill_color=223:232:213 color=none width=0 alpha=100   # pattern `heath`: no fill pattern in GRASS
-d.vect map=$SPEC layer=cover where="cls = 'cover.vine'" type=boundary+centroid fill_color=217:200:169 color=138:107:63 width=0.4 alpha=100
-d.vect map=$SPEC layer=cover where="cls = 'cover.orchard'" type=boundary+centroid fill_color=223:232:213 color=40:123:0 width=0.4 alpha=100
-d.vect map=$SPEC layer=cover where="cls = 'cover.grass'" type=boundary+centroid fill_color=223:232:213 color=none width=0 alpha=100
-d.vect map=$SPEC layer=cover where="cls = 'cover.crop'" type=boundary+centroid fill_color=255:255:255 color=138:107:63 width=0.3 alpha=100
-d.vect map=$SPEC layer=cover where="cls = 'cover.sand'" type=boundary+centroid fill_color=217:200:169 color=217:200:169 width=0.3 alpha=100   # pattern `sand`: no fill pattern in GRASS
-d.vect map=$SPEC layer=cover where="cls = 'cover.scree'" type=boundary+centroid fill_color=217:200:169 color=217:200:169 width=0.3 alpha=100   # pattern `scree`: no fill pattern in GRASS
-d.vect map=$SPEC layer=cover where="cls = 'cover.rock'" type=boundary+centroid fill_color=217:200:169 color=217:200:169 width=0.3 alpha=100   # pattern `rock`: no fill pattern in GRASS
-d.vect map=$SPEC layer=cover where="cls = 'cover.glacier'" type=boundary+centroid fill_color=255:255:255 color=63:134:190 width=0.4 alpha=100   # pattern `crevasse`: no fill pattern in GRASS
-d.vect map=$SPEC layer=cover where="cls = 'cover.wet'" type=boundary+centroid fill_color=170:213:233 color=170:213:233 width=0.3 alpha=100   # pattern `marsh`: no fill pattern in GRASS
-d.vect map=$SPEC layer=clc where="cls = 'clc'" type=boundary+centroid fill_color=223:232:213 color=223:232:213 width=0.3 alpha=100   # not named by the standard: filled from the themed block
-d.vect map=$SPEC layer=cover where="cls = 'cover.tree.remarkable'" icon=mapstyle_fr_ign25/tree icon_size=0.28 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=hazard where="cls = 'hazard.flood'" type=boundary+centroid fill_color=170:213:233 color=none width=0 alpha=55
-d.vect map=$SPEC layer=ppr where="cls = 'ppr.zone'" type=boundary+centroid fill_color=255:194:203 color=222:70:14 width=0.8 alpha=75
-d.vect map=$SPEC layer=hazard where="cls = 'hazard.clay'" type=boundary+centroid fill_color=243:198:109 color=none width=0 alpha=60
-d.vect map=$SPEC layer=hazard where="cls = 'hazard.slide'" type=boundary+centroid fill_color=243:198:109 color=222:70:14 width=0.6 alpha=60
-d.vect map=$SPEC layer=hazard where="cls = 'hazard.submersion'" type=boundary+centroid fill_color=170:213:233 color=none width=0 alpha=55
-d.vect map=$SPEC layer=hazard where="cls = 'hazard.erosion'" color=222:70:14 width=0.9  # linestyle: GRASS offers 4 dash styles, the recipe's dash is nearest
-d.vect map=$SPEC layer=relief where="cls = 'relief.sandpit'" type=boundary+centroid fill_color=217:200:169 color=138:107:63 width=0.5 alpha=100   # pattern `scree`: no fill pattern in GRASS
-d.vect map=$SPEC layer=relief where="cls = 'relief.embankment'" color=138:107:63 width=0.8   # ticks `talus`: place points along the line and draw the .sym there
-d.vect map=$SPEC layer=relief where="cls = 'relief.cut'" color=138:107:63 width=0.8   # ticks `talus_down`: place points along the line and draw the .sym there
-d.vect map=$SPEC layer=relief where="cls = 'relief.retaining'" color=20:20:20 width=1.0   # ticks `retaining`: place points along the line and draw the .sym there
-d.vect map=$SPEC layer=relief where="cls = 'relief.contour'" color=217:200:169 width=0.8
-d.vect map=$SPEC layer=relief where="cls = 'relief.contour.normal'" color=217:200:169 width=0.4
-d.vect map=$SPEC layer=relief where="cls = 'relief.contour.intermediate'" color=217:200:169 width=0.3  # linestyle: GRASS offers 4 dash styles, the recipe's dash is nearest
-d.vect map=$SPEC layer=relief where="cls = 'relief.contour.depression'" color=217:200:169 width=0.5
-d.vect map=$SPEC layer=relief where="cls = 'relief.crag'" color=138:107:63 width=1.1   # ticks `crag`: place points along the line and draw the .sym there
-d.vect map=$SPEC layer=relief where="cls = 'relief.cliff'" color=138:107:63 width=1.0   # ticks `crag`: place points along the line and draw the .sym there
-d.vect map=$SPEC layer=relief where="cls = 'relief.crevasse'" color=63:134:190 width=0.5
-d.vect map=$SPEC layer=relief where="cls = 'relief.block'" icon=mapstyle_fr_ign25/boulder icon_size=0.21 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=relief where="cls = 'relief.hole'" icon=mapstyle_fr_ign25/sinkhole icon_size=0.24 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=pub where="cls = 'pub.mark.geodetic'" icon=mapstyle_fr_ign25/triangulation icon_size=0.28 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=place where="cls = 'place.city'" type=boundary+centroid fill_color=255:194:203 color=none width=0 alpha=100
-d.vect map=$SPEC layer=place where="cls = 'place.town'" type=boundary+centroid fill_color=255:194:203 color=none width=0 alpha=100
-d.vect map=$SPEC layer=place where="cls = 'place.village'" type=boundary+centroid fill_color=255:194:203 color=none width=0 alpha=100
-d.vect map=$SPEC layer=place where="cls = 'place.hamlet'" type=boundary+centroid fill_color=255:194:203 color=none width=0 alpha=100
-d.vect map=$SPEC layer=admin where="cls = 'admin.area.industrial'" type=boundary+centroid fill_color=255:194:203 color=140:140:140 width=0.4 alpha=100
-d.vect map=$SPEC layer=admin where="cls = 'admin.area.commercial'" type=boundary+centroid fill_color=255:194:203 color=140:140:140 width=0.4 alpha=100
-d.vect map=$SPEC layer=admin where="cls = 'admin.area.residential'" type=boundary+centroid fill_color=255:194:203 color=140:140:140 width=0.4 alpha=100
-d.vect map=$SPEC layer=admin where="cls = 'admin.area.sports'" type=boundary+centroid fill_color=223:232:213 color=40:123:0 width=0.5 alpha=100
-d.vect map=$SPEC layer=admin where="cls = 'admin.area.cemetery'" type=boundary+centroid fill_color=140:140:140 color=20:20:20 width=0.5 alpha=100   # pattern `cemetery`: no fill pattern in GRASS
-d.vect map=$SPEC layer=admin where="cls = 'admin.area.park'" type=boundary+centroid fill_color=223:232:213 color=none width=0 alpha=100
-d.vect map=$SPEC layer=structure where="cls = 'structure.building'" type=boundary+centroid fill_color=20:20:20 color=20:20:20 width=0.3 alpha=100
-d.vect map=$SPEC layer=structure where="cls = 'structure.greenhouse'" type=boundary+centroid fill_color=255:255:255 color=40:123:0 width=0.4 alpha=100
-d.vect map=$SPEC layer=structure where="cls = 'structure.ruins'" type=boundary+centroid fill_color=20:20:20 color=20:20:20 width=0.5 alpha=100   # pattern `ruin`: no fill pattern in GRASS
-d.vect map=$SPEC layer=structure where="cls = 'structure.dam'" icon=mapstyle_fr_ign25/dam icon_size=0.28 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=area where="cls = 'area.military'" type=boundary+centroid fill_color=255:194:203 color=222:70:14 width=1.0 alpha=100
-d.vect map=$SPEC layer=area where="cls = 'area.firing'" type=boundary+centroid fill_color=255:194:203 color=222:70:14 width=1.0 alpha=100
-d.vect map=$SPEC layer=boundary where="cls = 'boundary.state'" color=126:119:184 width=1.6  # linestyle: GRASS offers 4 dash styles, the recipe's dash is nearest
-d.vect map=$SPEC layer=boundary where="cls = 'boundary.department'" color=126:119:184 width=1.1  # linestyle: GRASS offers 4 dash styles, the recipe's dash is nearest
-d.vect map=$SPEC layer=boundary where="cls = 'boundary.region'" color=126:119:184 width=1.4  # linestyle: GRASS offers 4 dash styles, the recipe's dash is nearest
-d.vect map=$SPEC layer=boundary where="cls = 'boundary.arrondissement'" color=126:119:184 width=0.9  # linestyle: GRASS offers 4 dash styles, the recipe's dash is nearest
-d.vect map=$SPEC layer=boundary where="cls = 'boundary.canton'" color=126:119:184 width=0.8  # linestyle: GRASS offers 4 dash styles, the recipe's dash is nearest
-d.vect map=$SPEC layer=boundary where="cls = 'boundary.commune'" color=126:119:184 width=0.8  # linestyle: GRASS offers 4 dash styles, the recipe's dash is nearest
-d.vect map=$SPEC layer=parcellaire where="cls = 'parcellaire.parcel'" color=126:119:184 width=0.35
-d.vect map=$SPEC layer=parcellaire where="cls = 'parcellaire.section'" color=40:123:0 width=1.2
-d.vect map=$SPEC layer=area where="cls = 'area.forest'" color=40:123:0 width=1.2  # linestyle: GRASS offers 4 dash styles, the recipe's dash is nearest
-d.vect map=$SPEC layer=area where="cls = 'area.park'" color=40:123:0 width=1.5
-d.vect map=$SPEC layer=area where="cls = 'area.reserve'" color=255:194:203 width=1.5  # linestyle: GRASS offers 4 dash styles, the recipe's dash is nearest
-d.vect map=$SPEC layer=area where="cls = 'area.regulated'" color=222:70:14 width=1.2  # linestyle: GRASS offers 4 dash styles, the recipe's dash is nearest
-d.vect map=$SPEC layer=line where="cls = 'line.power'" color=20:20:20 width=0.6  # linestyle: GRASS offers 4 dash styles, the recipe's dash is nearest   # ticks `pylon`: place points along the line and draw the .sym there
-d.vect map=$SPEC layer=line where="cls = 'line.pipeline'" color=20:20:20 width=0.8  # linestyle: GRASS offers 4 dash styles, the recipe's dash is nearest
-d.vect map=$SPEC layer=structure where="cls = 'structure.pylone'" icon=mapstyle_fr_ign25/pylon icon_size=0.31 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=structure where="cls = 'structure.weir'" icon=mapstyle_fr_ign25/dam icon_size=0.28 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=admin where="cls = 'admin.area.airport'" type=boundary+centroid fill_color=255:194:203 color=126:119:184 width=0.5 alpha=100
-d.vect map=$SPEC layer=rail where="cls = 'rail.double'" color=20:20:20 width=1.3   # ticks `rail_tie`: place points along the line and draw the .sym there
-d.vect map=$SPEC layer=rail where="cls = 'rail.narrow'" color=20:20:20 width=0.8   # ticks `rail_tie`: place points along the line and draw the .sym there
-d.vect map=$SPEC layer=rail where="cls = 'rail.disused'" color=140:140:140 width=0.9  # linestyle: GRASS offers 4 dash styles, the recipe's dash is nearest
-d.vect map=$SPEC layer=cable where="cls = 'cable.car'" color=20:20:20 width=0.8   # ticks `cable_support`: place points along the line and draw the .sym there
-d.vect map=$SPEC layer=route where="cls = 'route.ferry'" color=63:134:190 width=0.8  # linestyle: GRASS offers 4 dash styles, the recipe's dash is nearest
-d.vect map=$SPEC layer=structure where="cls = 'structure.pier'" icon=mapstyle_fr_ign25/pier icon_size=0.28 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=pub where="cls = 'pub.aerodrome'" icon=mapstyle_fr_ign25/aerodrome icon_size=0.38 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=structure where="cls = 'structure.tunnel'" type=point label_column=name labl_size=6.0 labl_color=20:20:20 labl_font=DejaVuSans size=0.01   # no haloes in d.vect labels: use d.text with -b or a second pass
-d.vect map=$SPEC layer=road where="cls = 'road.motorway'" color=20:20:20 width=4.0   # pass 1: casing
-d.vect map=$SPEC layer=road where="cls = 'road.motorway'" color=222:70:14 width=2.6
-d.vect map=$SPEC layer=road where="cls = 'road.dual'" color=20:20:20 width=3.1   # pass 1: casing
-d.vect map=$SPEC layer=road where="cls = 'road.dual'" color=222:70:14 width=2.0
-d.vect map=$SPEC layer=road where="cls = 'road.main'" color=20:20:20 width=2.6   # pass 1: casing
-d.vect map=$SPEC layer=road where="cls = 'road.main'" color=243:198:109 width=1.7
-d.vect map=$SPEC layer=road where="cls = 'road.regional'" color=20:20:20 width=2.0   # pass 1: casing
-d.vect map=$SPEC layer=road where="cls = 'road.regional'" color=243:198:109 width=1.3
-d.vect map=$SPEC layer=road where="cls = 'road.local'" color=20:20:20 width=1.7   # pass 1: casing
-d.vect map=$SPEC layer=road where="cls = 'road.local'" color=255:255:255 width=1.0
-d.vect map=$SPEC layer=road where="cls = 'road.other'" color=140:140:140 width=1.2   # pass 1: casing
-d.vect map=$SPEC layer=road where="cls = 'road.other'" color=255:255:255 width=0.7
-d.vect map=$SPEC layer=road where="cls = 'road.track'" color=255:255:255 width=0.6   # pass 1: casing
-d.vect map=$SPEC layer=road where="cls = 'road.track'" color=140:140:140 width=0.7  # linestyle: GRASS offers 4 dash styles, the recipe's dash is nearest
-d.vect map=$SPEC layer=road where="cls = 'road.path'" color=255:255:255 width=0.6   # pass 1: casing
-d.vect map=$SPEC layer=road where="cls = 'road.path'" color=20:20:20 width=0.5  # linestyle: GRASS offers 4 dash styles, the recipe's dash is nearest
-d.vect map=$SPEC layer=road where="cls = 'road.cycle'" color=255:255:255 width=0.6   # pass 1: casing
-d.vect map=$SPEC layer=road where="cls = 'road.cycle'" color=40:123:0 width=1.0  # linestyle: GRASS offers 4 dash styles, the recipe's dash is nearest
-d.vect map=$SPEC layer=road where="cls = 'road.stairs'" color=255:255:255 width=0.6   # pass 1: casing
-d.vect map=$SPEC layer=road where="cls = 'road.stairs'" color=20:20:20 width=1.4  # linestyle: GRASS offers 4 dash styles, the recipe's dash is nearest
-d.vect map=$SPEC layer=line where="cls = 'line.fence'" color=255:255:255 width=0.6   # pass 1: casing
-d.vect map=$SPEC layer=line where="cls = 'line.fence'" color=20:20:20 width=0.5   # ticks `fence_tick`: place points along the line and draw the .sym there
-d.vect map=$SPEC layer=line where="cls = 'line.wall'" color=255:255:255 width=0.6   # pass 1: casing
-d.vect map=$SPEC layer=line where="cls = 'line.wall'" color=20:20:20 width=0.9   # ticks `wall_tick`: place points along the line and draw the .sym there
-d.vect map=$SPEC layer=line where="cls = 'line.hedge'" color=255:255:255 width=0.6   # pass 1: casing
-d.vect map=$SPEC layer=line where="cls = 'line.hedge'" color=40:123:0 width=0.7  # linestyle: GRASS offers 4 dash styles, the recipe's dash is nearest
-d.vect map=$SPEC layer=line where="cls = 'line.layon'" color=255:255:255 width=0.6   # pass 1: casing
-d.vect map=$SPEC layer=line where="cls = 'line.layon'" color=40:123:0 width=0.5  # linestyle: GRASS offers 4 dash styles, the recipe's dash is nearest
-d.vect map=$SPEC layer=structure where="cls = 'structure.bridge'" icon=mapstyle_fr_ign25/bridge icon_size=0.31 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=structure where="cls = 'structure.ford'" icon=mapstyle_fr_ign25/ford icon_size=0.28 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=structure where="cls = 'structure.lock'" icon=mapstyle_fr_ign25/lock icon_size=0.28 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=structure where="cls = 'structure.toll'" icon=mapstyle_fr_ign25/toll icon_size=0.24 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=structure where="cls = 'structure.barrier'" icon=mapstyle_fr_ign25/barrier icon_size=0.24 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=structure where="cls = 'structure.levelcross'" icon=mapstyle_fr_ign25/levelcross icon_size=0.28 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=pub where="cls = 'pub.church'" icon=mapstyle_fr_ign25/church icon_size=0.35 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=pub where="cls = 'pub.chapel'" icon=mapstyle_fr_ign25/chapel icon_size=0.28 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=pub where="cls = 'pub.moslem'" icon=mapstyle_fr_ign25/mosque icon_size=0.31 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=pub where="cls = 'pub.jewish'" icon=mapstyle_fr_ign25/synagogue icon_size=0.31 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=pub where="cls = 'pub.cemetery'" icon=mapstyle_fr_ign25/cemetery icon_size=0.28 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=pub where="cls = 'pub.townhall'" icon=mapstyle_fr_ign25/townhall icon_size=0.31 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=pub where="cls = 'pub.school'" icon=mapstyle_fr_ign25/school icon_size=0.28 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=pub where="cls = 'pub.hospital'" icon=mapstyle_fr_ign25/hospital icon_size=0.31 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=pub where="cls = 'pub.pharmacy'" icon=mapstyle_fr_ign25/pharmacy icon_size=0.28 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=pub where="cls = 'pub.doctor'" icon=mapstyle_fr_ign25/doctor icon_size=0.28 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=pub where="cls = 'pub.police'" icon=mapstyle_fr_ign25/police icon_size=0.28 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=pub where="cls = 'pub.post'" icon=mapstyle_fr_ign25/post icon_size=0.28 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=pub where="cls = 'pub.fuel'" icon=mapstyle_fr_ign25/fuel icon_size=0.28 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=pub where="cls = 'pub.parking'" icon=mapstyle_fr_ign25/parking icon_size=0.28 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=pub where="cls = 'pub.station'" icon=mapstyle_fr_ign25/station icon_size=0.31 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=pub where="cls = 'pub.cablecar'" icon=mapstyle_fr_ign25/cablecar icon_size=0.31 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=pub where="cls = 'pub.industry'" icon=mapstyle_fr_ign25/industry icon_size=0.28 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=pub where="cls = 'pub.silo'" icon=mapstyle_fr_ign25/silo icon_size=0.28 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=pub where="cls = 'pub.mast'" icon=mapstyle_fr_ign25/mast icon_size=0.31 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=pub where="cls = 'pub.windturbine'" icon=mapstyle_fr_ign25/windturbine icon_size=0.35 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=pub where="cls = 'pub.windmill'" icon=mapstyle_fr_ign25/windmill icon_size=0.28 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=pub where="cls = 'pub.tower'" icon=mapstyle_fr_ign25/tower icon_size=0.31 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=pub where="cls = 'pub.fort'" icon=mapstyle_fr_ign25/castle icon_size=0.35 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=pub where="cls = 'pub.blockhouse'" icon=mapstyle_fr_ign25/bunker icon_size=0.24 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=pub where="cls = 'pub.ruins'" icon=mapstyle_fr_ign25/ruins icon_size=0.28 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=pub where="cls = 'pub.archaeologic'" icon=mapstyle_fr_ign25/monument icon_size=0.28 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=pub where="cls = 'pub.menhir'" icon=mapstyle_fr_ign25/menhir icon_size=0.24 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=pub where="cls = 'pub.information'" icon=mapstyle_fr_ign25/information icon_size=0.31 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=pub where="cls = 'pub.viewpoint'" icon=mapstyle_fr_ign25/viewpoint icon_size=0.28 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=pub where="cls = 'pub.picnic'" icon=mapstyle_fr_ign25/picnic icon_size=0.31 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=pub where="cls = 'pub.camping'" icon=mapstyle_fr_ign25/camping icon_size=0.31 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=pub where="cls = 'pub.hostel'" icon=mapstyle_fr_ign25/hostel icon_size=0.31 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=pub where="cls = 'pub.hut'" icon=mapstyle_fr_ign25/hut icon_size=0.28 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=pub where="cls = 'pub.shelter'" icon=mapstyle_fr_ign25/shelter icon_size=0.28 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=pub where="cls = 'pub.sports'" icon=mapstyle_fr_ign25/sports icon_size=0.31 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=pub where="cls = 'pub.pool'" icon=mapstyle_fr_ign25/pool icon_size=0.31 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=pub where="cls = 'pub.golf'" icon=mapstyle_fr_ign25/golf icon_size=0.31 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=pub where="cls = 'pub.hiking'" icon=mapstyle_fr_ign25/hiking icon_size=0.28 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=pub where="cls = 'pub.climbing'" icon=mapstyle_fr_ign25/climbing icon_size=0.28 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=pub where="cls = 'pub.port'" icon=mapstyle_fr_ign25/port icon_size=0.28 icon_area=0 icon_line=0   # not named by the standard: filled from the themed block
-d.vect map=$SPEC layer=pub where="cls = 'pub.layby'" icon=mapstyle_fr_ign25/picnic icon_size=0.28 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=pub where="cls = 'pub.radioalt'" icon=mapstyle_fr_ign25/radio_alt icon_size=0.28 icon_area=0 icon_line=0   # not named by the standard: filled from the themed block
-d.vect map=$SPEC layer=pub where="cls = 'pub.lighthouse'" icon=mapstyle_fr_ign25/lighthouse icon_size=0.35 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=pub where="cls = 'pub.beacon'" icon=mapstyle_fr_ign25/beacon icon_size=0.28 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=pub where="cls = 'pub.light'" icon=mapstyle_fr_ign25/light icon_size=0.28 icon_area=0 icon_line=0
-d.vect map=$SPEC layer=label where="cls = 'label'" type=point label_column=name labl_size=6.0 labl_color=20:20:20 labl_font=DejaVuSans size=0.01   # no haloes in d.vect labels: use d.text with -b or a second pass   # not named by the standard: filled from the themed block
+# --- paper units -> device pixels (added by scripts/build_cartography.py) --------------------
+# This GRASS's d.vect takes width=, label_size= and d.legend fontsize= as *device* units: width
+# and label_size are TYPE_INTEGER pixels and the cairo driver clamps the line width to >=1 px,
+# while the standards state pt at print scale. Symbol size= is also device pixels (verified: the
+# same size draws the same pixel width in 600, 1200 and 2400 px frames; size=0 hides the symbol),
+# and the report's glyph sizes are cm. Set DPI to the resolution you render at (GRASS_RENDER_FILE
+# or d.mon width/height), then every number below converts itself: DPI=300 bash <this file>.
+DPI=${DPI:-150}
+px_pt() { awk -v v="$1" -v d="$DPI" 'BEGIN{w=v/72*d; printf "%d", (w<1 && w>0) ? 1 : int(w+0.5)}'; }
+px_cm() { awk -v v="$1" -v d="$DPI" 'BEGIN{w=v/2.54*d; printf "%d", (w<1 && w>0) ? 1 : int(w+0.5)}'; }
+
+# --- themed layer names -> category layer numbers --------------------------------------------
+# d.vect's layer= is numeric in this build: layer=hydro aborts with
+# "ERROR: Option <layer> must be > 0". The report's specimen separated themes into named layers;
+# here every theme defaults to layer 1 (one category layer, classes separated by the where=
+# filter, which is what actually selects the sign). Set L_<theme>=<n> to match a specimen that
+# really does number its themes.
+L_admin=${L_admin:-1}   # 164 themed call(s) in this file
+L_area=${L_area:-1}
+L_boundary=${L_boundary:-1}
+L_cable=${L_cable:-1}
+L_clc=${L_clc:-1}
+L_cover=${L_cover:-1}
+L_hazard=${L_hazard:-1}
+L_hydro=${L_hydro:-1}
+L_label=${L_label:-1}
+L_line=${L_line:-1}
+L_parcellaire=${L_parcellaire:-1}
+L_place=${L_place:-1}
+L_ppr=${L_ppr:-1}
+L_pub=${L_pub:-1}
+L_rail=${L_rail:-1}
+L_relief=${L_relief:-1}
+L_road=${L_road:-1}
+L_route=${L_route:-1}
+L_stream=${L_stream:-1}
+L_structure=${L_structure:-1}
+
+GLYPHS=${GLYPHS:-"$(cd "$(dirname "$0")/../symbols" && pwd)"}  # ingest: where the shipped glyphs live
+
+# --- glyph directories this build can actually see -------------------------------------------
+# d.vect builds the value list for icon= (and icon_area=/icon_line=) by scanning $GISBASE/etc/symbol
+# once, at parse time (icon_files() in display/d.vect/main.c), so a symbol shipped in any other
+# folder is refused with "Value <mapstyle_x/glyph> out of range for parameter <icon>" - pointing
+# GIS_DATA_PATH at it does not help (verified on 8.6). Link the palette's glyph directories into the
+# install (idempotent; this build's etc/symbol is user-writable). Undo with:
+#   rm $GISBASE/etc/symbol/mapstyle_fr_ign25
+for _d in mapstyle_fr_ign25; do
+    if [ ! -d "$GLYPHS/$_d" ]; then
+        echo "warn: no glyph directory $GLYPHS/$_d" >&2
+    elif [ -e "$GISBASE/etc/symbol/$_d" ] && [ ! -L "$GISBASE/etc/symbol/$_d" ]; then
+        echo "warn: $GISBASE/etc/symbol/$_d exists and is not a link - leaving it alone" >&2
+    else
+        ln -sfn "$GLYPHS/$_d" "$GISBASE/etc/symbol/$_d" ||
+            echo "warn: cannot link $_d into $GISBASE/etc/symbol - those classes draw nothing" >&2
+    fi
+done
+SPEC=${SPEC:-specimen}
+# (ingest: GIS_DATA_PATH dropped - this d.vect resolves icon= only under $GISBASE/etc/symbol)
+
+d.vect map=$SPEC layer=$L_hydro where="cls = 'hydro.area'" type=area fill_color=170:213:233 color=63:134:190 width=$(px_pt 0.4)
+d.vect map=$SPEC layer=$L_cover where="cls = 'cover.marsh'" type=area fill_color=170:213:233 color=63:134:190 width=$(px_pt 0.3)   # pattern `marsh`: no fill pattern in GRASS
+d.vect map=$SPEC layer=$L_cover where="cls = 'cover.tidal'" type=area fill_color=170:213:233 color=63:134:190 width=$(px_pt 0.3)   # pattern `tidal`: no fill pattern in GRASS
+d.vect map=$SPEC layer=$L_stream where="cls = 'stream.river'" color=63:134:190 width=$(px_pt 1.0)
+d.vect map=$SPEC layer=$L_stream where="cls = 'stream.canal'" color=170:213:233 width=$(px_pt 2.2)   # pass 1: casing
+d.vect map=$SPEC layer=$L_stream where="cls = 'stream.canal'" color=63:134:190 width=$(px_pt 1.2)
+d.vect map=$SPEC layer=$L_relief where="cls = 'relief.spot'" icon=mapstyle_fr_ign25/spot_height size=$(px_cm 0.21)
+d.vect map=$SPEC layer=$L_cover where="cls = 'cover.wood.broadleaf'" type=area fill_color=223:232:213 color=40:123:0 width=$(px_pt 0.4)
+d.vect map=$SPEC layer=$L_cover where="cls = 'cover.wood.conifer'" type=area fill_color=223:232:213 color=40:123:0 width=$(px_pt 0.4)
+d.vect map=$SPEC layer=$L_cover where="cls = 'cover.wood.mixed'" type=area fill_color=223:232:213 color=40:123:0 width=$(px_pt 0.4)
+d.vect map=$SPEC layer=$L_cover where="cls = 'cover.wood.open'" type=area fill_color=223:232:213 color=40:123:0 width=$(px_pt 0.4)
+d.vect map=$SPEC layer=$L_cover where="cls = 'cover.heath'" type=area fill_color=223:232:213 color=none width=0   # pattern `heath`: no fill pattern in GRASS
+d.vect map=$SPEC layer=$L_cover where="cls = 'cover.vine'" type=area fill_color=217:200:169 color=138:107:63 width=$(px_pt 0.4)
+d.vect map=$SPEC layer=$L_cover where="cls = 'cover.orchard'" type=area fill_color=223:232:213 color=40:123:0 width=$(px_pt 0.4)
+d.vect map=$SPEC layer=$L_cover where="cls = 'cover.grass'" type=area fill_color=223:232:213 color=none width=0
+d.vect map=$SPEC layer=$L_cover where="cls = 'cover.crop'" type=area fill_color=255:255:255 color=138:107:63 width=$(px_pt 0.3)
+d.vect map=$SPEC layer=$L_cover where="cls = 'cover.sand'" type=area fill_color=217:200:169 color=217:200:169 width=$(px_pt 0.3)   # pattern `sand`: no fill pattern in GRASS
+d.vect map=$SPEC layer=$L_cover where="cls = 'cover.scree'" type=area fill_color=217:200:169 color=217:200:169 width=$(px_pt 0.3)   # pattern `scree`: no fill pattern in GRASS
+d.vect map=$SPEC layer=$L_cover where="cls = 'cover.rock'" type=area fill_color=217:200:169 color=217:200:169 width=$(px_pt 0.3)   # pattern `rock`: no fill pattern in GRASS
+d.vect map=$SPEC layer=$L_cover where="cls = 'cover.glacier'" type=area fill_color=255:255:255 color=63:134:190 width=$(px_pt 0.4)   # pattern `crevasse`: no fill pattern in GRASS
+d.vect map=$SPEC layer=$L_cover where="cls = 'cover.wet'" type=area fill_color=170:213:233 color=170:213:233 width=$(px_pt 0.3)   # pattern `marsh`: no fill pattern in GRASS
+d.vect map=$SPEC layer=$L_clc where="cls = 'clc'" type=area fill_color=223:232:213 color=223:232:213 width=$(px_pt 0.3)   # not named by the standard: filled from the themed block
+d.vect map=$SPEC layer=$L_cover where="cls = 'cover.tree.remarkable'" icon=mapstyle_fr_ign25/tree size=$(px_cm 0.28)
+d.vect map=$SPEC layer=$L_hazard where="cls = 'hazard.flood'" type=area fill_color=170:213:233 color=none width=0
+d.vect map=$SPEC layer=$L_ppr where="cls = 'ppr.zone'" type=area fill_color=255:194:203 color=222:70:14 width=$(px_pt 0.8)
+d.vect map=$SPEC layer=$L_hazard where="cls = 'hazard.clay'" type=area fill_color=243:198:109 color=none width=0
+d.vect map=$SPEC layer=$L_hazard where="cls = 'hazard.slide'" type=area fill_color=243:198:109 color=222:70:14 width=$(px_pt 0.6)
+d.vect map=$SPEC layer=$L_hazard where="cls = 'hazard.submersion'" type=area fill_color=170:213:233 color=none width=0
+d.vect map=$SPEC layer=$L_hazard where="cls = 'hazard.erosion'" color=222:70:14 width=$(px_pt 0.9)  # linestyle: GRASS offers 4 dash styles, the recipe's dash is nearest
+d.vect map=$SPEC layer=$L_relief where="cls = 'relief.sandpit'" type=area fill_color=217:200:169 color=138:107:63 width=$(px_pt 0.5)   # pattern `scree`: no fill pattern in GRASS
+d.vect map=$SPEC layer=$L_relief where="cls = 'relief.embankment'" color=138:107:63 width=$(px_pt 0.8)   # ticks `talus`: place points along the line and draw the .sym there
+d.vect map=$SPEC layer=$L_relief where="cls = 'relief.cut'" color=138:107:63 width=$(px_pt 0.8)   # ticks `talus_down`: place points along the line and draw the .sym there
+d.vect map=$SPEC layer=$L_relief where="cls = 'relief.retaining'" color=20:20:20 width=$(px_pt 1.0)   # ticks `retaining`: place points along the line and draw the .sym there
+d.vect map=$SPEC layer=$L_relief where="cls = 'relief.contour'" color=217:200:169 width=$(px_pt 0.8)
+d.vect map=$SPEC layer=$L_relief where="cls = 'relief.contour.normal'" color=217:200:169 width=$(px_pt 0.4)
+d.vect map=$SPEC layer=$L_relief where="cls = 'relief.contour.intermediate'" color=217:200:169 width=$(px_pt 0.3)  # linestyle: GRASS offers 4 dash styles, the recipe's dash is nearest
+d.vect map=$SPEC layer=$L_relief where="cls = 'relief.contour.depression'" color=217:200:169 width=$(px_pt 0.5)
+d.vect map=$SPEC layer=$L_relief where="cls = 'relief.crag'" color=138:107:63 width=$(px_pt 1.1)   # ticks `crag`: place points along the line and draw the .sym there
+d.vect map=$SPEC layer=$L_relief where="cls = 'relief.cliff'" color=138:107:63 width=$(px_pt 1.0)   # ticks `crag`: place points along the line and draw the .sym there
+d.vect map=$SPEC layer=$L_relief where="cls = 'relief.crevasse'" color=63:134:190 width=$(px_pt 0.5)
+d.vect map=$SPEC layer=$L_relief where="cls = 'relief.block'" icon=mapstyle_fr_ign25/boulder size=$(px_cm 0.21)
+d.vect map=$SPEC layer=$L_relief where="cls = 'relief.hole'" icon=mapstyle_fr_ign25/sinkhole size=$(px_cm 0.24)
+d.vect map=$SPEC layer=$L_pub where="cls = 'pub.mark.geodetic'" icon=mapstyle_fr_ign25/triangulation size=$(px_cm 0.28)
+d.vect map=$SPEC layer=$L_place where="cls = 'place.city'" type=area fill_color=255:194:203 color=none width=0
+d.vect map=$SPEC layer=$L_place where="cls = 'place.town'" type=area fill_color=255:194:203 color=none width=0
+d.vect map=$SPEC layer=$L_place where="cls = 'place.village'" type=area fill_color=255:194:203 color=none width=0
+d.vect map=$SPEC layer=$L_place where="cls = 'place.hamlet'" type=area fill_color=255:194:203 color=none width=0
+d.vect map=$SPEC layer=$L_admin where="cls = 'admin.area.industrial'" type=area fill_color=255:194:203 color=140:140:140 width=$(px_pt 0.4)
+d.vect map=$SPEC layer=$L_admin where="cls = 'admin.area.commercial'" type=area fill_color=255:194:203 color=140:140:140 width=$(px_pt 0.4)
+d.vect map=$SPEC layer=$L_admin where="cls = 'admin.area.residential'" type=area fill_color=255:194:203 color=140:140:140 width=$(px_pt 0.4)
+d.vect map=$SPEC layer=$L_admin where="cls = 'admin.area.sports'" type=area fill_color=223:232:213 color=40:123:0 width=$(px_pt 0.5)
+d.vect map=$SPEC layer=$L_admin where="cls = 'admin.area.cemetery'" type=area fill_color=140:140:140 color=20:20:20 width=$(px_pt 0.5)   # pattern `cemetery`: no fill pattern in GRASS
+d.vect map=$SPEC layer=$L_admin where="cls = 'admin.area.park'" type=area fill_color=223:232:213 color=none width=0
+d.vect map=$SPEC layer=$L_structure where="cls = 'structure.building'" type=area fill_color=20:20:20 color=20:20:20 width=$(px_pt 0.3)
+d.vect map=$SPEC layer=$L_structure where="cls = 'structure.greenhouse'" type=area fill_color=255:255:255 color=40:123:0 width=$(px_pt 0.4)
+d.vect map=$SPEC layer=$L_structure where="cls = 'structure.ruins'" type=area fill_color=20:20:20 color=20:20:20 width=$(px_pt 0.5)   # pattern `ruin`: no fill pattern in GRASS
+d.vect map=$SPEC layer=$L_structure where="cls = 'structure.dam'" icon=mapstyle_fr_ign25/dam size=$(px_cm 0.28)
+d.vect map=$SPEC layer=$L_area where="cls = 'area.military'" type=area fill_color=255:194:203 color=222:70:14 width=$(px_pt 1.0)
+d.vect map=$SPEC layer=$L_area where="cls = 'area.firing'" type=area fill_color=255:194:203 color=222:70:14 width=$(px_pt 1.0)
+d.vect map=$SPEC layer=$L_boundary where="cls = 'boundary.state'" color=126:119:184 width=$(px_pt 1.6)  # linestyle: GRASS offers 4 dash styles, the recipe's dash is nearest
+d.vect map=$SPEC layer=$L_boundary where="cls = 'boundary.department'" color=126:119:184 width=$(px_pt 1.1)  # linestyle: GRASS offers 4 dash styles, the recipe's dash is nearest
+d.vect map=$SPEC layer=$L_boundary where="cls = 'boundary.region'" color=126:119:184 width=$(px_pt 1.4)  # linestyle: GRASS offers 4 dash styles, the recipe's dash is nearest
+d.vect map=$SPEC layer=$L_boundary where="cls = 'boundary.arrondissement'" color=126:119:184 width=$(px_pt 0.9)  # linestyle: GRASS offers 4 dash styles, the recipe's dash is nearest
+d.vect map=$SPEC layer=$L_boundary where="cls = 'boundary.canton'" color=126:119:184 width=$(px_pt 0.8)  # linestyle: GRASS offers 4 dash styles, the recipe's dash is nearest
+d.vect map=$SPEC layer=$L_boundary where="cls = 'boundary.commune'" color=126:119:184 width=$(px_pt 0.8)  # linestyle: GRASS offers 4 dash styles, the recipe's dash is nearest
+d.vect map=$SPEC layer=$L_parcellaire where="cls = 'parcellaire.parcel'" color=126:119:184 width=$(px_pt 0.35)
+d.vect map=$SPEC layer=$L_parcellaire where="cls = 'parcellaire.section'" color=40:123:0 width=$(px_pt 1.2)
+d.vect map=$SPEC layer=$L_area where="cls = 'area.forest'" color=40:123:0 width=$(px_pt 1.2)  # linestyle: GRASS offers 4 dash styles, the recipe's dash is nearest
+d.vect map=$SPEC layer=$L_area where="cls = 'area.park'" color=40:123:0 width=$(px_pt 1.5)
+d.vect map=$SPEC layer=$L_area where="cls = 'area.reserve'" color=255:194:203 width=$(px_pt 1.5)  # linestyle: GRASS offers 4 dash styles, the recipe's dash is nearest
+d.vect map=$SPEC layer=$L_area where="cls = 'area.regulated'" color=222:70:14 width=$(px_pt 1.2)  # linestyle: GRASS offers 4 dash styles, the recipe's dash is nearest
+d.vect map=$SPEC layer=$L_line where="cls = 'line.power'" color=20:20:20 width=$(px_pt 0.6)  # linestyle: GRASS offers 4 dash styles, the recipe's dash is nearest   # ticks `pylon`: place points along the line and draw the .sym there
+d.vect map=$SPEC layer=$L_line where="cls = 'line.pipeline'" color=20:20:20 width=$(px_pt 0.8)  # linestyle: GRASS offers 4 dash styles, the recipe's dash is nearest
+d.vect map=$SPEC layer=$L_structure where="cls = 'structure.pylone'" icon=mapstyle_fr_ign25/pylon size=$(px_cm 0.31)
+d.vect map=$SPEC layer=$L_structure where="cls = 'structure.weir'" icon=mapstyle_fr_ign25/dam size=$(px_cm 0.28)
+d.vect map=$SPEC layer=$L_admin where="cls = 'admin.area.airport'" type=area fill_color=255:194:203 color=126:119:184 width=$(px_pt 0.5)
+d.vect map=$SPEC layer=$L_rail where="cls = 'rail.double'" color=20:20:20 width=$(px_pt 1.3)   # ticks `rail_tie`: place points along the line and draw the .sym there
+d.vect map=$SPEC layer=$L_rail where="cls = 'rail.narrow'" color=20:20:20 width=$(px_pt 0.8)   # ticks `rail_tie`: place points along the line and draw the .sym there
+d.vect map=$SPEC layer=$L_rail where="cls = 'rail.disused'" color=140:140:140 width=$(px_pt 0.9)  # linestyle: GRASS offers 4 dash styles, the recipe's dash is nearest
+d.vect map=$SPEC layer=$L_cable where="cls = 'cable.car'" color=20:20:20 width=$(px_pt 0.8)   # ticks `cable_support`: place points along the line and draw the .sym there
+d.vect map=$SPEC layer=$L_route where="cls = 'route.ferry'" color=63:134:190 width=$(px_pt 0.8)  # linestyle: GRASS offers 4 dash styles, the recipe's dash is nearest
+d.vect map=$SPEC layer=$L_structure where="cls = 'structure.pier'" icon=mapstyle_fr_ign25/pier size=$(px_cm 0.28)
+d.vect map=$SPEC layer=$L_pub where="cls = 'pub.aerodrome'" icon=mapstyle_fr_ign25/aerodrome size=$(px_cm 0.38)
+d.vect map=$SPEC layer=$L_structure where="cls = 'structure.tunnel'" type=point attribute_column=name label_size=$(px_pt 6.0) label_color=20:20:20 font=DejaVuSans size=0   # halo: label_bgcolor= and label_bcolor= do work in this d.vect (d.text -b is bold, not a halo)
+d.vect map=$SPEC layer=$L_road where="cls = 'road.motorway'" color=20:20:20 width=$(px_pt 4.0)   # pass 1: casing
+d.vect map=$SPEC layer=$L_road where="cls = 'road.motorway'" color=222:70:14 width=$(px_pt 2.6)
+d.vect map=$SPEC layer=$L_road where="cls = 'road.dual'" color=20:20:20 width=$(px_pt 3.1)   # pass 1: casing
+d.vect map=$SPEC layer=$L_road where="cls = 'road.dual'" color=222:70:14 width=$(px_pt 2.0)
+d.vect map=$SPEC layer=$L_road where="cls = 'road.main'" color=20:20:20 width=$(px_pt 2.6)   # pass 1: casing
+d.vect map=$SPEC layer=$L_road where="cls = 'road.main'" color=243:198:109 width=$(px_pt 1.7)
+d.vect map=$SPEC layer=$L_road where="cls = 'road.regional'" color=20:20:20 width=$(px_pt 2.0)   # pass 1: casing
+d.vect map=$SPEC layer=$L_road where="cls = 'road.regional'" color=243:198:109 width=$(px_pt 1.3)
+d.vect map=$SPEC layer=$L_road where="cls = 'road.local'" color=20:20:20 width=$(px_pt 1.7)   # pass 1: casing
+d.vect map=$SPEC layer=$L_road where="cls = 'road.local'" color=255:255:255 width=$(px_pt 1.0)
+d.vect map=$SPEC layer=$L_road where="cls = 'road.other'" color=140:140:140 width=$(px_pt 1.2)   # pass 1: casing
+d.vect map=$SPEC layer=$L_road where="cls = 'road.other'" color=255:255:255 width=$(px_pt 0.7)
+d.vect map=$SPEC layer=$L_road where="cls = 'road.track'" color=255:255:255 width=$(px_pt 0.6)   # pass 1: casing
+d.vect map=$SPEC layer=$L_road where="cls = 'road.track'" color=140:140:140 width=$(px_pt 0.7)  # linestyle: GRASS offers 4 dash styles, the recipe's dash is nearest
+d.vect map=$SPEC layer=$L_road where="cls = 'road.path'" color=255:255:255 width=$(px_pt 0.6)   # pass 1: casing
+d.vect map=$SPEC layer=$L_road where="cls = 'road.path'" color=20:20:20 width=$(px_pt 0.5)  # linestyle: GRASS offers 4 dash styles, the recipe's dash is nearest
+d.vect map=$SPEC layer=$L_road where="cls = 'road.cycle'" color=255:255:255 width=$(px_pt 0.6)   # pass 1: casing
+d.vect map=$SPEC layer=$L_road where="cls = 'road.cycle'" color=40:123:0 width=$(px_pt 1.0)  # linestyle: GRASS offers 4 dash styles, the recipe's dash is nearest
+d.vect map=$SPEC layer=$L_road where="cls = 'road.stairs'" color=255:255:255 width=$(px_pt 0.6)   # pass 1: casing
+d.vect map=$SPEC layer=$L_road where="cls = 'road.stairs'" color=20:20:20 width=$(px_pt 1.4)  # linestyle: GRASS offers 4 dash styles, the recipe's dash is nearest
+d.vect map=$SPEC layer=$L_line where="cls = 'line.fence'" color=255:255:255 width=$(px_pt 0.6)   # pass 1: casing
+d.vect map=$SPEC layer=$L_line where="cls = 'line.fence'" color=20:20:20 width=$(px_pt 0.5)   # ticks `fence_tick`: place points along the line and draw the .sym there
+d.vect map=$SPEC layer=$L_line where="cls = 'line.wall'" color=255:255:255 width=$(px_pt 0.6)   # pass 1: casing
+d.vect map=$SPEC layer=$L_line where="cls = 'line.wall'" color=20:20:20 width=$(px_pt 0.9)   # ticks `wall_tick`: place points along the line and draw the .sym there
+d.vect map=$SPEC layer=$L_line where="cls = 'line.hedge'" color=255:255:255 width=$(px_pt 0.6)   # pass 1: casing
+d.vect map=$SPEC layer=$L_line where="cls = 'line.hedge'" color=40:123:0 width=$(px_pt 0.7)  # linestyle: GRASS offers 4 dash styles, the recipe's dash is nearest
+d.vect map=$SPEC layer=$L_line where="cls = 'line.layon'" color=255:255:255 width=$(px_pt 0.6)   # pass 1: casing
+d.vect map=$SPEC layer=$L_line where="cls = 'line.layon'" color=40:123:0 width=$(px_pt 0.5)  # linestyle: GRASS offers 4 dash styles, the recipe's dash is nearest
+d.vect map=$SPEC layer=$L_structure where="cls = 'structure.bridge'" icon=mapstyle_fr_ign25/bridge size=$(px_cm 0.31)
+d.vect map=$SPEC layer=$L_structure where="cls = 'structure.ford'" icon=mapstyle_fr_ign25/ford size=$(px_cm 0.28)
+d.vect map=$SPEC layer=$L_structure where="cls = 'structure.lock'" icon=mapstyle_fr_ign25/lock size=$(px_cm 0.28)
+d.vect map=$SPEC layer=$L_structure where="cls = 'structure.toll'" icon=mapstyle_fr_ign25/toll size=$(px_cm 0.24)
+d.vect map=$SPEC layer=$L_structure where="cls = 'structure.barrier'" icon=mapstyle_fr_ign25/barrier size=$(px_cm 0.24)
+d.vect map=$SPEC layer=$L_structure where="cls = 'structure.levelcross'" icon=mapstyle_fr_ign25/levelcross size=$(px_cm 0.28)
+d.vect map=$SPEC layer=$L_pub where="cls = 'pub.church'" icon=mapstyle_fr_ign25/church size=$(px_cm 0.35)
+d.vect map=$SPEC layer=$L_pub where="cls = 'pub.chapel'" icon=mapstyle_fr_ign25/chapel size=$(px_cm 0.28)
+d.vect map=$SPEC layer=$L_pub where="cls = 'pub.moslem'" icon=mapstyle_fr_ign25/mosque size=$(px_cm 0.31)
+d.vect map=$SPEC layer=$L_pub where="cls = 'pub.jewish'" icon=mapstyle_fr_ign25/synagogue size=$(px_cm 0.31)
+d.vect map=$SPEC layer=$L_pub where="cls = 'pub.cemetery'" icon=mapstyle_fr_ign25/cemetery size=$(px_cm 0.28)
+d.vect map=$SPEC layer=$L_pub where="cls = 'pub.townhall'" icon=mapstyle_fr_ign25/townhall size=$(px_cm 0.31)
+d.vect map=$SPEC layer=$L_pub where="cls = 'pub.school'" icon=mapstyle_fr_ign25/school size=$(px_cm 0.28)
+d.vect map=$SPEC layer=$L_pub where="cls = 'pub.hospital'" icon=mapstyle_fr_ign25/hospital size=$(px_cm 0.31)
+d.vect map=$SPEC layer=$L_pub where="cls = 'pub.pharmacy'" icon=mapstyle_fr_ign25/pharmacy size=$(px_cm 0.28)
+d.vect map=$SPEC layer=$L_pub where="cls = 'pub.doctor'" icon=mapstyle_fr_ign25/doctor size=$(px_cm 0.28)
+d.vect map=$SPEC layer=$L_pub where="cls = 'pub.police'" icon=mapstyle_fr_ign25/police size=$(px_cm 0.28)
+d.vect map=$SPEC layer=$L_pub where="cls = 'pub.post'" icon=mapstyle_fr_ign25/post size=$(px_cm 0.28)
+d.vect map=$SPEC layer=$L_pub where="cls = 'pub.fuel'" icon=mapstyle_fr_ign25/fuel size=$(px_cm 0.28)
+d.vect map=$SPEC layer=$L_pub where="cls = 'pub.parking'" icon=mapstyle_fr_ign25/parking size=$(px_cm 0.28)
+d.vect map=$SPEC layer=$L_pub where="cls = 'pub.station'" icon=mapstyle_fr_ign25/station size=$(px_cm 0.31)
+d.vect map=$SPEC layer=$L_pub where="cls = 'pub.cablecar'" icon=mapstyle_fr_ign25/cablecar size=$(px_cm 0.31)
+d.vect map=$SPEC layer=$L_pub where="cls = 'pub.industry'" icon=mapstyle_fr_ign25/industry size=$(px_cm 0.28)
+d.vect map=$SPEC layer=$L_pub where="cls = 'pub.silo'" icon=mapstyle_fr_ign25/silo size=$(px_cm 0.28)
+d.vect map=$SPEC layer=$L_pub where="cls = 'pub.mast'" icon=mapstyle_fr_ign25/mast size=$(px_cm 0.31)
+d.vect map=$SPEC layer=$L_pub where="cls = 'pub.windturbine'" icon=mapstyle_fr_ign25/windturbine size=$(px_cm 0.35)
+d.vect map=$SPEC layer=$L_pub where="cls = 'pub.windmill'" icon=mapstyle_fr_ign25/windmill size=$(px_cm 0.28)
+d.vect map=$SPEC layer=$L_pub where="cls = 'pub.tower'" icon=mapstyle_fr_ign25/tower size=$(px_cm 0.31)
+d.vect map=$SPEC layer=$L_pub where="cls = 'pub.fort'" icon=mapstyle_fr_ign25/castle size=$(px_cm 0.35)
+d.vect map=$SPEC layer=$L_pub where="cls = 'pub.blockhouse'" icon=mapstyle_fr_ign25/bunker size=$(px_cm 0.24)
+d.vect map=$SPEC layer=$L_pub where="cls = 'pub.ruins'" icon=mapstyle_fr_ign25/ruins size=$(px_cm 0.28)
+d.vect map=$SPEC layer=$L_pub where="cls = 'pub.archaeologic'" icon=mapstyle_fr_ign25/monument size=$(px_cm 0.28)
+d.vect map=$SPEC layer=$L_pub where="cls = 'pub.menhir'" icon=mapstyle_fr_ign25/menhir size=$(px_cm 0.24)
+d.vect map=$SPEC layer=$L_pub where="cls = 'pub.information'" icon=mapstyle_fr_ign25/information size=$(px_cm 0.31)
+d.vect map=$SPEC layer=$L_pub where="cls = 'pub.viewpoint'" icon=mapstyle_fr_ign25/viewpoint size=$(px_cm 0.28)
+d.vect map=$SPEC layer=$L_pub where="cls = 'pub.picnic'" icon=mapstyle_fr_ign25/picnic size=$(px_cm 0.31)
+d.vect map=$SPEC layer=$L_pub where="cls = 'pub.camping'" icon=mapstyle_fr_ign25/camping size=$(px_cm 0.31)
+d.vect map=$SPEC layer=$L_pub where="cls = 'pub.hostel'" icon=mapstyle_fr_ign25/hostel size=$(px_cm 0.31)
+d.vect map=$SPEC layer=$L_pub where="cls = 'pub.hut'" icon=mapstyle_fr_ign25/hut size=$(px_cm 0.28)
+d.vect map=$SPEC layer=$L_pub where="cls = 'pub.shelter'" icon=mapstyle_fr_ign25/shelter size=$(px_cm 0.28)
+d.vect map=$SPEC layer=$L_pub where="cls = 'pub.sports'" icon=mapstyle_fr_ign25/sports size=$(px_cm 0.31)
+d.vect map=$SPEC layer=$L_pub where="cls = 'pub.pool'" icon=mapstyle_fr_ign25/pool size=$(px_cm 0.31)
+d.vect map=$SPEC layer=$L_pub where="cls = 'pub.golf'" icon=mapstyle_fr_ign25/golf size=$(px_cm 0.31)
+d.vect map=$SPEC layer=$L_pub where="cls = 'pub.hiking'" icon=mapstyle_fr_ign25/hiking size=$(px_cm 0.28)
+d.vect map=$SPEC layer=$L_pub where="cls = 'pub.climbing'" icon=mapstyle_fr_ign25/climbing size=$(px_cm 0.28)
+d.vect map=$SPEC layer=$L_pub where="cls = 'pub.port'" icon=mapstyle_fr_ign25/port size=$(px_cm 0.28)   # not named by the standard: filled from the themed block
+d.vect map=$SPEC layer=$L_pub where="cls = 'pub.layby'" icon=mapstyle_fr_ign25/picnic size=$(px_cm 0.28)
+d.vect map=$SPEC layer=$L_pub where="cls = 'pub.radioalt'" icon=mapstyle_fr_ign25/radio_alt size=$(px_cm 0.28)   # not named by the standard: filled from the themed block
+d.vect map=$SPEC layer=$L_pub where="cls = 'pub.lighthouse'" icon=mapstyle_fr_ign25/lighthouse size=$(px_cm 0.35)
+d.vect map=$SPEC layer=$L_pub where="cls = 'pub.beacon'" icon=mapstyle_fr_ign25/beacon size=$(px_cm 0.28)
+d.vect map=$SPEC layer=$L_pub where="cls = 'pub.light'" icon=mapstyle_fr_ign25/light size=$(px_cm 0.28)
+d.vect map=$SPEC layer=$L_label where="cls = 'label'" type=point attribute_column=name label_size=$(px_pt 6.0) label_color=20:20:20 font=DejaVuSans size=0   # halo: label_bgcolor= and label_bcolor= do work in this d.vect (d.text -b is bold, not a halo)   # not named by the standard: filled from the themed block
 
 # The legend: the one GRASS primitive that renders a standard directly,
 # because it reads the symbols and names it was given, in the order given.
-d.legend.vect -b at=2,25 title="Carte IGN 1:25 000 Type 2010 — séparation en six encres" font=DejaVuSans fontsize=8
+d.legend.vect -b at=2,25 title="Carte IGN 1:25 000 Type 2010 — séparation en six encres" font=DejaVuSans fontsize=$(px_pt 8) input="$(dirname "$0")/render_fr_ign25.legend"
 

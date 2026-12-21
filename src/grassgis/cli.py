@@ -51,6 +51,12 @@ def main(argv: list[str] | None = None) -> int:
     s = sub.add_parser("topic", help="read one corpus page")
     s.add_argument("name")
 
+    s = sub.add_parser("mapstyle", help="compiled map styles: palettes, class inks, standards")
+    s.add_argument("query", nargs="?", default="")
+    s.add_argument("--palette", default="", help="compiled style name or standard code")
+    s.add_argument("--cls", default="", dest="cls", help="class code, e.g. road.motorway")
+    s.add_argument("--standard", default="", help="standard code or words from its title")
+
     sub.add_parser("env", help="installations and corpus provenance")
 
     s = sub.add_parser("build", help="rebuild the corpus from the scripts/ generators")
@@ -58,7 +64,7 @@ def main(argv: list[str] | None = None) -> int:
         "what",
         nargs="?",
         default="all",
-        choices=["all", "manuals", "modules", "api", "addons"],
+        choices=["all", "manuals", "modules", "api", "addons", "cartography"],
         help="which generator to run (default: all)",
     )
 
@@ -90,6 +96,8 @@ def main(argv: list[str] | None = None) -> int:
         print(api.topics(section=args.section))
     elif args.cmd == "topic":
         print(api.topic(args.name))
+    elif args.cmd == "mapstyle":
+        print(api.mapstyle(args.query, palette=args.palette, cls=args.cls, standard=args.standard))
     elif args.cmd == "env":
         print(api.env_info())
     elif args.cmd == "reindex":
@@ -131,6 +139,10 @@ def _build(what: str) -> int:
         rc |= run(["python3", os.path.join(scripts, "index_c_api.py")])
     if what in ("all", "addons"):
         rc |= run(["python3", os.path.join(scripts, "harvest_addons.py")])
+    if what in ("all", "cartography"):
+        # the map-style report lives outside this repo (and outside GRASS): the generator skips
+        # quietly, rc 0, when the folder is not there, so this is safe in `all` on any machine
+        rc |= run(["python3", os.path.join(scripts, "build_cartography.py")])
     if what in ("all", "manuals"):
         rc |= run(["sh", os.path.join(scripts, "build_manuals.sh")])
     from . import registry

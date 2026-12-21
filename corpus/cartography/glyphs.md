@@ -1,21 +1,37 @@
 # Point, line and area glyphs as GRASS symbols
 
 GRASS has no SVG support: a point sign is a text symbol file read by `d.vect icon=`, with the
-grammar `VERSION/BOX/COLOR/FCOLOR/POLYGON/RING/LINE/ARC/POINT` (`POINT`/`LINE` primitives only,
-no text and no runtime colour - the ink is baked in the file). These glyphs were drawn from the
-public description of each sign, one file per palette variant so the ink matches that standard.
+grammar `lib/symbol/read.c` parses - `VERSION 1.0`, `BOX x y x2 y2` (which sets the scale), then
+`STRING`/`POLYGON` parts holding `COLOR r g b`/`FCOLOR` and the elements `RING`, `LINE` and `ARC`.
+There is no text primitive and no runtime colour: the ink is baked into the file. These glyphs
+were drawn from the public description of each sign, one file per palette variant so the ink
+matches that standard, and they ship already converted onto that grammar (as the report wrote
+them - `COLOR r:g:b`, coordinates loose inside `RING` - the reader refused every one of them).
 
-Install (GRASS looks in these two places only):
+Installing them (verified on this build): `icon=` is a **closed option**, validated against the
+list `d.vect`'s `icon_files()` builds by scanning one directory:
 
 ```
-$GISBASE/etc/symbol/<group>/<name>     # system-wide, needs root
-<mapset>/symbol/<group>/<name>         # per mapset: the right place for these
+$GISBASE/etc/symbol/<group>/<name>     # the only place icon= will accept a name from
+<mapset>/symbol/<group>/<name>         # S_read() would find it, but the option parser has
+                                       # already refused the value by then
 ```
+
+So the per-mapset copy that works for other symbol readers is refused here
+(`Value <mapstyle_x/glyph> out of range for parameter <icon>`), and `GIS_DATA_PATH` does not
+help either. The generated render scripts link their glyph directory into `$GISBASE/etc/symbol`
+(user-writable on this machine) at the top of the script:
 
 ```bash
-mkdir -p "$MAPSET/symbol" && cp -r corpus/cartography/assets/symbols/mapstyle_ign_classique "$MAPSET/symbol/mapstyle"
-d.vect map=pois icon=mapstyle/church size=2000        # size is in map units
+ln -sfn "$PWD/corpus/cartography/assets/symbols/mapstyle_ign_classique" "$GISBASE/etc/symbol/mapstyle"
+d.vect map=pois icon=mapstyle/church size=20       # size in device pixels
 ```
+
+`size` is a double (default 5, and a scale factor when `size_column=` is used) in **device
+pixels**: measured identical on-frame size at 600, 1200 and 2400 px wide frames, and `size=0`
+hides the glyph (1 ink pixel vs 33). The report's own scripts carry paper-mm numbers
+(0.21-0.28) for signs, which are not those pixels, so the scripts convert with `px_cm`/`px_pt`
+at a stated `DPI`. `cartography/grass-styling` has the grammar's failure modes.
 
 To convert an SVG icon of your own instead: `~/dev/svg2grass.symbol` (`svg2grasssymbol`, pure
 Python, no dependencies).

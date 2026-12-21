@@ -22,12 +22,12 @@ the whole GRASS GIS (8.x) stack:
 - **recipes**: runnable workflows (import, satellite imagery, map algebra,
   hydrology, temporal, batching, performance...) and a curated index of online
   recipe sources;
-- **cartography**: the machine-readable core of official map-making standards
-  (IGN PLAN.IGN and 1:25 000, ATKIS-SK25, NTS 1:50 000, USGS Topo, Corine Land
-  Cover, PPR hazard...) - 11 compiled palettes as `r.colors` rules and `d.vect`
-  render scripts, a 149-class entity vocabulary, 79 point-sign glyphs drawn as
-  GRASS symbol files (one per palette variant, 948 files) and an index of 307
-  surveyed standards with their sources.
+- **cartography**: how official bodies prescribe the look of a map, in GRASS-usable
+  form - 11 compiled styles (IGN PLAN.IGN and 1:25 000, ATKIS-SK25, NTS 1:50 000, USGS
+  Topo, Corine Land Cover, PPR hazard...) as `r.colors` rules and `d.vect` render
+  scripts that run on this build, a 149-class entity vocabulary, 79 point signs as 948
+  GRASS symbol files, an index of 307 surveyed standards, and four practice pages
+  (styling, colour tables, labels, legends) verified against this GRASS.
 
 Everything is local and read-only: the server serves files and registries that
 `scripts/` generators produced from the installed GRASS (`/usr/local/grass86`)
@@ -63,7 +63,8 @@ Manual registration (any MCP client, stdio transport):
 | `grass_addons(query?, local_only?, limit?)` | addon projects harvested from `~/dev` |
 | `grass_addon(name)` | one addon: provenance, interface, source map, local docs |
 | `grass_api(symbol)` | Python or C API symbol with signature/doc and source location |
-| `grass_topics(section?)` / `grass_topic(name)` | curated pages: languages, architecture, recipes |
+| `grass_topics(section?)` / `grass_topic(name)` | curated pages: languages, architecture, recipes, cartography |
+| `grass_mapstyle(query?, palette?, cls?, standard?)` | compiled map styles: per-class ink/width/glyph, the standard behind a palette, runnable `d.vect`/`r.colors` assets |
 | `grass_env()` | what is installed where, corpus provenance |
 
 Prompts: `solve_task_in_grass(task)`, `write_addon(language)`.
@@ -76,17 +77,19 @@ Prompts: `solve_task_in_grass(task)`, `write_addon(language)`.
 .venv/bin/grassgis addons --local-only
 .venv/bin/grassgis api Rast_open_old
 .venv/bin/grassgis topic python-scripting
+.venv/bin/grassgis mapstyle --palette ign_classique
 .venv/bin/grassgis search "zonal statistics" --section manuals
 ```
 
 ## Corpus layout and rebuild
 
 See `corpus/INDEX.md`. Pages are either hand-written (languages, architecture,
-recipes) or generated (`scripts/`): the generators can be re-run at any time,
-for example after a GRASS upgrade or when new addons land in `~/dev`:
+recipes, the four `cartography/` practice pages) or generated (`scripts/`): the
+generators can be re-run at any time, for example after a GRASS upgrade or when
+new addons land in `~/dev`:
 
 ```sh
-.venv/bin/grassgis build all       # or: manuals | modules | api | addons
+.venv/bin/grassgis build all       # or: manuals | modules | api | addons | cartography
 ```
 
 | generator | source | output |
@@ -98,9 +101,12 @@ for example after a GRASS upgrade or when new addons land in `~/dev`:
 | `scripts/harvest_addons.py` | `~/dev`, `~/dev/grass-addons*`, addon install dirs | `data/addons.json`, `corpus/addons/` |
 | `scripts/build_cartography.py` | the map-styles/standards report (`$GRASSGIS_MAP_STYLES`) | `data/cartography.json`, `corpus/cartography/` |
 
-`build all` runs the first five; `build_cartography.py` is run by hand until
-`corpus/cartography/` is wired into the tools (it needs the report folder and
-degrades quietly when that folder is absent).
+`build all` runs all six. `build_cartography.py` needs the report folder
+(`$GRASSGIS_MAP_STYLES`, default `~/Documents/LaTex/Report/20261220_...`) and
+degrades quietly - rc 0, nothing overwritten - when it is absent, so it is safe
+in `all` on a machine without the report. It also *runs GRASS* briefly: it applies
+every shipped `.rules` file to a scratch raster and refuses to claim a palette
+works without that verdict.
 
 ## Development
 
