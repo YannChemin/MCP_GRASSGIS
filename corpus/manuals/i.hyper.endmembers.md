@@ -47,7 +47,7 @@ Every 0.0-1.0 test in this module — **max_invalid_fraction** above, and the id
 
 ### Sampling instead of the whole region (sample_size)
 
-By default the module loads every pixel of the computational region. It does that with *r3.to.rast*, one 2D raster per band, which reads the whole scene once per band. Measured on the C2RD Pourrieres drone mosaic (8471x7284x408): a single band slice takes 10-15 s, and loading the cube through all 408 of them took 1 h 24 min — at a 0.3 m region, already decimated tenfold, because at the native 0.03 m grid the loaded cube would be 61.7 M pixels x 408 bands, about 100 GB as float32.
+By default the module loads every pixel of the computational region. It does that with *r3.to.rast*, one 2D raster per band, which reads the whole scene once per band. Measured on the expeSiteAlpha Pourrieres drone mosaic (8471x7284x408): a single band slice takes 10-15 s, and loading the cube through all 408 of them took 1 h 24 min — at a 0.3 m region, already decimated tenfold, because at the native 0.03 m grid the loaded cube would be 61.7 M pixels x 408 bands, about 100 GB as float32.
 
 **sample_size**=*n* instead reads *n* randomly chosen whole spectra with *r3.what*, which fetches only the voxels asked for, with no per-band pass over the scene and memory of only *n* x bands x 4 bytes. On the same cube, 50000 sampled spectra at native 0.03 m took 367 s, against the 1 h 24 min that loading the same cube took at a tenth of that resolution, and the whole run — sampling, N-FINDR for 20 endmembers and 20 identification queries — took 6 min 12 s. The sampled cells are drawn without replacement from the region's own cell grid and depend on **random_seed**, so a run is reproducible; coordinates and spectra of the selected endmembers are identical to what the whole-region path reports for the same pixel.
 
@@ -365,13 +365,13 @@ This run also demonstrates why **max_invalid_fraction**'s strict default (0) mat
 
 ### Example 6: sample a large drone cube instead of loading it
 
-The C2RD Pourrieres mosaic is 8471x7284x408 at 0.03 m; the whole-region path measured 1 h 24 min of band extraction even at a decimated 0.3 m region, and would need about 100 GB of memory at the native one. Sampling 50000 whole spectra reads the same cube at full resolution in 367 s:
+The expeSiteAlpha Pourrieres mosaic is 8471x7284x408 at 0.03 m; the whole-region path measured 1 h 24 min of band extraction even at a decimated 0.3 m region, and would need about 100 GB of memory at the native one. Sampling 50000 whole spectra reads the same cube at full resolution in 367 s:
 
 <div class="code">
 
     g.region raster_3d=mosaic_final
-    i.hyper.endmembers input=mosaic_final output=c2rd_endmembers \
-        output_file=c2rd_endmembers.csv n_endmembers=20 \
+    i.hyper.endmembers input=mosaic_final output=expeSiteAlpha_endmembers \
+        output_file=expeSiteAlpha_endmembers.csv n_endmembers=20 \
         extraction_method=NFINDR sample_size=50000 random_seed=42 \
         max_invalid_fraction=0.005 reflectance_scale=10000 \
         spec_server=http://127.0.0.1:8977 spec_top_n=5 -i -b
@@ -399,7 +399,7 @@ Spatial variability from *i.variance.opencl* cross-checks the result, fed straig
 
     i.variance.opencl input_3d=mosaic_final method=sam_mean size=5 \
         output=mosaic_sam5
-    i.hyper.endmembers input=mosaic_final output=c2rd_endmembers \
+    i.hyper.endmembers input=mosaic_final output=expeSiteAlpha_endmembers \
         n_endmembers=20 sample_size=50000 random_seed=42 \
         reflectance_scale=10000 homogeneity=mosaic_sam5
 

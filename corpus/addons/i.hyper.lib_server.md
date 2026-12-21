@@ -93,7 +93,7 @@ This is why each family needs its own matrices rather than sharing one set. A qu
 
 A wavelength axis is rarely contiguous: drone and airborne products routinely drop both water-vapour windows, and field spectrometer records often have the same regions removed as noise. Resampling such an axis with one interpolation over its full span draws a straight line across each gap and so claims support the instrument never measured.
 
-Both the query and the library are projected gap by gap, so "overlap" counts bands that were really measured on both sides. Measured on one C2RD drone spectrum (HySpex VS620, 408 bands, 411.4-2449.7 nm, gaps at 1329.0-1482.6 nm and 1784.5-1984.0 nm) against a 251 753-spectrum index, bridging fabricates 36 of the 203 in-range grid points, 17.7 %, inflates every angle in the top 10 by 2.0-2.6 degrees, and reorders 3 of them.
+Both the query and the library are projected gap by gap, so "overlap" counts bands that were really measured on both sides. Measured on one expeSiteAlpha drone spectrum (HySpex VS620, 408 bands, 411.4-2449.7 nm, gaps at 1329.0-1482.6 nm and 1784.5-1984.0 nm) against a 251 753-spectrum index, bridging fabricates 36 of the 203 in-range grid points, 17.7 %, inflates every angle in the top 10 by 2.0-2.6 degrees, and reorders 3 of them.
 
 A candidate sharing too few bands with the query is **rejected rather than scored**: an angle measured over a handful of bands is not a measurement. Two thresholds apply and the stricter decides. **min_overlap** is a fraction of what the query itself covers, so on its own it loosens exactly where the query is gappiest and the guarantee is needed most; **min_overlap_bands** is an absolute floor in grid points.
 
@@ -283,7 +283,7 @@ and so claims support the instrument never measured.
 
 Both the query and the library are projected gap by gap, so "overlap"
 counts bands that were really measured on both sides. Measured on one
-C2RD drone spectrum (HySpex VS620, 408 bands, 411.4-2449.7 nm, gaps at
+expeSiteAlpha drone spectrum (HySpex VS620, 408 bands, 411.4-2449.7 nm, gaps at
 1329.0-1482.6 nm and 1784.5-1984.0 nm) against a 251 753-spectrum index,
 bridging fabricates 36 of the 203 in-range grid points, 17.7 %, inflates
 every angle in the top 10 by 2.0-2.6 degrees, and reorders 3 of them.
