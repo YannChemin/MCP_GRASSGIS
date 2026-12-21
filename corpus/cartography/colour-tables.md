@@ -110,6 +110,102 @@ def contrast(a, b):              # 1.0 (identical) .. 21.0 (black on white)
     return (la + 0.05) / (lb + 0.05)
 ```
 
+## What the surveyed standards actually do about legibility
+
+The counts that come back with `grass_mapstyle(palette=…)` are measured **against white
+paper** (that is why several maxima are exactly 21.00 — black on white — and `fr_ign25` tops
+out at 18.24): `distinct_inks` counts each distinct colour value used by the style (ink,
+fill and hypsometric band), and `inks_below_3:1` counts those with a WCAG ratio under 3:1.
+Re-counting from the shipped class tables with the formula above lands within a few values
+of the surveyed numbers once inks, fills and the hypsometric ramp are all included, so the
+definition is "every colour the style can put on paper", not "every class".
+
+| palette | distinct inks | coverage % | bands | contrast range | inks < 3:1 |
+|---|---|---|---|---|---|
+| `atkis_sk25` | 24 | 66.4 | 0 | 1.01-21.00 | 18 |
+| `ca_nts50` | 13 | 97.3 | 0 | 1.09-21.00 | 9 |
+| `eu_clc` | 20 | 15.4 | 0 | 1.04-21.00 | 15 |
+| `fr_ign25` | 13 | 97.3 | 0 | 1.01-18.24 | 6 |
+| `ign_attenue` | 51 | 81.9 | 8 | 1.05-21.00 | 48 |
+| `ign_classique` | 50 | 81.9 | 8 | 1.08-21.00 | 28 |
+| `ign_gris` | 44 | 81.9 | 8 | 1.06-21.00 | 29 |
+| `ign_planign` | 53 | 81.9 | 8 | 1.11-21.00 | 36 |
+| `ign_transparent` | 50 | 81.9 | 8 | 1.11-21.00 | 34 |
+| `ppr_hazard` | 9 | 18.8 | 0 | 1.26-15.53 | 5 |
+| `us_usgs_tm` | 13 | 97.3 | 0 | 1.12-17.04 | 7 |
+
+Read that column as what it is: **a topographic style is mostly pale fills**, and the low
+ratios are the *ground* the map stands on, not a defect. The same numbers regrouped by theme
+(`group` in the class table, all 11 compiled styles pooled, distinct values only) say more:
+
+| theme | distinct inks | median hue (range) | median value | median contrast | share < 3:1 |
+|---|---|---|---|---|---|
+| `transport` | 78 | 0 (0-356) | 0.78 | 2.15 | 60 % |
+| `services` | 54 | 0 (0-348) | 0.79 | 2.53 | 56 % |
+| `vegetation` | 47 | 54 (0-300) | 0.96 | 1.25 | 89 % |
+| `settlement` | 43 | 0 (0-340) | 0.87 | 1.49 | 74 % |
+| `boundaries` | 32 | 17 (0-352) | 0.80 | 2.67 | 56 % |
+| `hydrography` | 27 | 180 (0-240) | 0.86 | 2.21 | 59 % |
+| `relief` | 27 | 0 (0-207) | 0.63 | 3.71 | 41 % |
+| `energy` | 11 | 0 (0-266) | 0.62 | 3.91 | 27 % |
+| `risk` | 10 | 42 (0-339) | 0.88 | 3.29 | 50 % |
+| `marks` | 9 | 0 (0-339) | 0.65 | 4.21 | 33 % |
+| `toponymy` | 4 | 0 | 0.09 | **17.91** | **0 %** |
+
+The conventions the textbooks describe are visible in the numbers, and each one has a cost
+in this GRASS:
+
+* **water is blue and pale**: hydrography inks `0:145:255`, `46:125:191`, `63:134:190` with
+  fills `128:217:255`, `168:203:228` — median hue 180, 59 % under 3:1. Nothing to do, but
+  blue-on-white is the worst pair for a projector: that is a venue problem, not a style one.
+* **vegetation is green and the palest of all** (median value 0.96, 89 % under 3:1): woods
+  are meant to recede. Expect them to fail any screen-contrast test and do not "fix" the
+  standard to pass it.
+* **relief is brown/beige and dark enough to read**: the compiled relief fills are
+  `242:242:240 → 232:220:192 → 217:200:169 → 128:77:25`, i.e. a tint ramp ending in brown,
+  with the highest median contrast of the area themes. In GRASS the ramp goes in
+  `r.colors rules=` (`assets/colors/*_hypsometry.rules`, 8 bands for the five IGN styles) and
+  the shading on top with `d.shade` — see `cartography/output-composition`.
+* **settlement and transport are greys and reds**: dark greys `20:20:20`, `26:26:26`,
+  `102:102:102` for built mass, greys `200:200:200…227:227:227` for road casings, red
+  `255:0:51` for motorways. Grey families are where styles get *genuinely* close to each
+  other: counting pairs of distinct inks whose channels all differ by less than 30/255,
+  `ign_attenue` has **120 of 630** such pairs and `ign_gris` **118 of 406**, while
+  `atkis_sk25` has 0 of 136 and `fr_ign25` 0 of 55. A quiet IGN style separates classes by
+  5 grey levels, which is a printer decision, not a screen decision: on a monitor, darken
+  the inks you actually need to distinguish (and say so — it is then no longer the standard).
+* **lettering is near-black**: `toponymy` is `0:0:0`, `20:20:20`, `26:26:26`, `28:28:28` in
+  every style that styles it — the only theme where nothing falls under 3:1. Keep
+  `label_color=` at that value and put the effort into the halo instead
+  (`label_bcolor=`, measured to draw a real outline: see `cartography/type-labels`).
+* **italic water names, casings under lines, size by hierarchy** are all *extra calls* here,
+  never extra options: an oblique look means naming an oblique fontcap face
+  (`font=DejaVuSans-Oblique`), a casing is the same feature drawn twice with a wider
+  `width=` first, and a three-tier lettering hierarchy is three `d.vect` passes with three
+  `label_size=` values (`cartography/type-labels` has the pattern).
+* **translucent styles** (`ign_transparent`, and the 440 `alpha=` values the ingest had to
+  drop) cannot be expressed at all for vectors: the shipped tables carry an ink lightened
+  toward paper instead, which composites correctly against white paper and *not* against a
+  satellite image underneath.
+
+To list the classes that are thin against paper in one shipped style:
+
+```bash
+.venv/bin/python - <<'EOF'
+import csv
+def lum(c):
+    f=[v/255 for v in c]; f=[v/12.92 if v<=0.03928 else ((v+0.055)/1.055)**2.4 for v in f]
+    return .2126*f[0]+.7152*f[1]+.0722*f[2]
+def cr(a): return (1.05)/(min(lum(a),1)+0.05) if lum(a)<=1 else 21.0
+def rgb(s):
+    return tuple(int(s[i:i+2],16) for i in (1,3,5)) if s.startswith("#") else tuple(int(x) for x in s.split(":")[:3])
+p="corpus/cartography/assets/colors/ign_classique_class.csv"
+rows=[(r["cls"],r["geom"],rgb(r["ink_rgb"])) for r in csv.DictReader(open(p)) if r["ink_rgb"]]
+for cls,geom,c in sorted(rows, key=lambda t: cr(t[2]))[:12]:
+    print("%-28s %-8s %-15s %.2f:1" % (cls, geom, ":".join(map(str,c)), cr(c)))
+EOF
+```
+
 ## Check it yourself
 
 ```bash

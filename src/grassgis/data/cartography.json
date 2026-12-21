@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21 15:19:35",
+ "generated": "2026-12-21 17:40:00",
  "source_report": "/home/yann/Documents/LaTex/Report/20261220_PERSO_Map_Styles_Standards_Display",
  "counts": {
   "palettes": 11,
@@ -22358,22 +22358,22 @@
    "glyph_dir_links": 11,
    "legend_rows": 1959,
    "comments_corrected": 8,
-   "glyph_files_repaired": 948,
+   "glyph_files_repaired": 0,
    "glyph_shapes": {
     "files": 948,
-    "changed": 948,
-    "colours": 1980,
-    "lines": 1116,
-    "stray_colours": 1896
+    "changed": 0,
+    "colours": 0,
+    "lines": 0,
+    "stray_colours": 0
    }
   }
  },
  "synced": {
   "colors": 6,
-  "symbols": 948,
+  "symbols": 0,
   "scheme": 0,
   "render": 11,
-  "glyphs_repaired": 948,
+  "glyphs_repaired": 0,
   "hypsometry_converted": 36,
   "render_options_fixed": 1143,
   "alpha_dropped": 440,

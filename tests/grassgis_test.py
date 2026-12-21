@@ -97,9 +97,19 @@ def test_cartography_is_served():
     cls = api.mapstyle(cls="road.motorway")
     assert "road.motorway" in cls
     assert api.mapstyle().count("|") > 20, "the overview lists every palette as a table row"
-    for page in ("grass-styling", "colour-tables", "type-labels", "legends-layout"):
+    for page, needles in (
+        ("grass-styling", ("munmap",)),
+        ("colour-tables", ("color_rules.c",)),
+        ("type-labels", ("label_bcolor",)),
+        ("legends-layout", ("SIGSEGV",)),
+        # the three facts the fifth page exists for: the stacking gate, why a monitor
+        # escapes it, and the only mechanism that places a panel headless
+        ("output-composition", ('strcmp(p, "TRUE")', "read_env_file", "GRASS_RENDER_FRAME")),
+    ):
         text = api.topic(page)
         assert text.startswith(f"<!-- corpus/cartography/{page}.md -->"), f"{page} must resolve bare"
+        for needle in needles:
+            assert needle in text, f"{page} lost the fact that made it worth writing: {needle}"
         assert len(text) > 1500, f"{page} looks truncated or empty"
     check = reg.get("render_check") or {}
     assert not check.get("unknown"), f"render scripts use options this build lacks: {check.get('unknown')}"

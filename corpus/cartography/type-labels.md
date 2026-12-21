@@ -122,16 +122,68 @@ So a plate usually mixes both: `label_size=$(px_pt 6)` for feature names that mu
 with print resolution, `d.text size=1.6` for furniture that must scale with the sheet.
 `d.legend`/`d.legend.vect` sizes are their own story — see `cartography/legends-layout`.
 
-## Fonts
+## Fonts: fontcap names, and the silent fallback to `romans`
 
-`font=` wants the name fontconfig knows, not a file name (`font=DejaVuSans` works on this
-machine; `font=DejaVu Sans` with a space is quoting-sensitive in a shell script, which is
-why every shipped call uses the unspaced name). `path=` on `d.text`, `d.legend` and
-`d.barscale` takes an actual `.ttf` when the name does not resolve. To see what is there:
+`font=` is **not** a fontconfig family name and not a file name: it is a name from the GRASS
+font configuration file, `$GISBASE/etc/fontcap` (or the file named by `GRASS_FONT_CAP`,
+`lib/driver/parse_ftcap.c:80-88`). One line per font, `|`-separated
+(`name|long name|type|path|face index|encoding|`), and `type` is `0` for GRASS stroke fonts
+(the `.hmp` files in `$GISBASE/fonts`) and `1` for FreeType files. This build has **3 369**
+names, 23 of them matching `dejavu`, because `g.mkfontcap` scanned
+`/usr/lib/X11/fonts`, `/usr/share/X11/fonts`, `/usr/share/fonts` and `$GISBASE/fonts` and
+wrote `DejaVuSans|DejaVu Sans|1|/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf|0|utf-8|`.
+Note the name has no space, while the fontconfig family is `DejaVu Sans`: that is why every
+shipped call says `font=DejaVuSans`.
+
+**The default font is `romans`, a stroke font, and a name that does not resolve is replaced
+by it without a word.** Measured on one `d.text size=6` string in a 300×120 device (`size=` is
+a percentage of the frame height, so the same call in a taller frame draws taller letters):
+
+| `font=` | ink px | bbox |
+|---|---|---|
+| `DejaVuSans` | 223 | x 93-145, y 109-116 |
+| `Helvetica` (absent here) | 298 | x 93-153, y 108-117 |
+| `NotAFont` | 298 | identical to the row above |
+| `romans` | 298 | identical |
+| no `font=` at all | 298 | identical |
+
+No error, no warning, rc 0 — a standard that prescribes a 6 pt grotesque quietly becomes a
+stroke font with different metrics. `d.font font=NotAFont` is the only case that complains
+(`Font name <NotAFont> is invalid. Check font name or consider running 'g.mkfontcap'`),
+because `d.font` checks the name and the display modules do not. So: pass `font=` on every
+text call, and check the output instead of the exit code.
+
+```bash
+d.fontlist | head                       # the 3 369 names (d.font -l is the same)
+d.font -v | grep -i '^DejaVu'           # name|long name|type|path|index|encoding|
+echo "$GISBASE/etc/fontcap"             # the file all of this comes from (root-owned here)
+g.mkfontcap -s extradirs=/path/to/fonts # regenerate to stdout, adding a directory
+export GRASS_FONT=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf   # name OR a font file
+```
+
+`g.mkfontcap` without `-s` writes `$GISBASE/etc/fontcap`, so on a system install it needs
+write access to `$GISBASE/etc` (here that file is root-owned). The non-root route is
+`GRASS_FONT_CAP=$HOME/.grass-fontcap`, which `g.mkfontcap` writes and the drivers read —
+`parse_fontcap()` falls back to `$GISBASE/etc/fontcap` with a warning if the file named by
+`GRASS_FONT_CAP` cannot be opened. `GRASS_FONT` (a fontcap name **or** a full path to a
+FreeType file, `lib/init/variables.html`) is read by the driver before the module draws, so
+it is the way to give a whole script one face without touching every call;
+`GRASS_ENCODING` sets the charset for strokable fonts.
+
+An entry whose font file no longer exists is dropped while parsing
+(`font_exists()` = `access(path, R_OK)`), so installing fonts later and not re-running
+`g.mkfontcap` — or the reverse — shows up as a name that "should" exist. `d.text`,
+`d.legend`, `d.barscale` and `d.northarrow` also take `path=` (a `.ttf` file) with
+`charset=`; the parser does not check it: a nonexistent `path=` returns rc 0 with no
+message, so look at the pixels. For what is installed system-wide:
 
 ```bash
 fc-list | grep -i dejavu | head
 ```
+
+And remember the two text systems size letters differently
+(`d.vect label_size=` in device pixels, `d.text size=` in percent of frame height): a font
+swap changes the ink of one without changing the other.
 
 ## Check it yourself
 

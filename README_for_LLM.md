@@ -95,7 +95,7 @@ MCP_GRASSGIS/
 - `corpus.py` builds one SQLite FTS5 database (`~/.cache/grassgis/corpus.db`)
   over all `corpus/**/*.md` (about 2 300 pages) keyed by a fingerprint of
   path+length; rebuild is automatic when the tree changes.
-- `registry.py` loads the four `data/*.json` once and caches them
+- `registry.py` loads the five `data/*.json` once and caches them
   (`registry.reload()` after a rebuild).
 - `modules.json` came from `--interface-description` XML (task.dtd): the
   parser tolerates modules that only carry `<description>` (no `<label>`);
@@ -187,13 +187,53 @@ MCP_GRASSGIS/
   `RING` holds `LINE` elements - as generated they did not load at all), and one
   9-field `.legend` file per style passed to `d.legend.vect input=`. All 18
   `.rules` files load in `r.colors`. Each script's header counts its own rewrites.
-- Wrote the four practice pages (`cartography/{grass-styling,colour-tables,
-  type-labels,legends-layout}.md`) plus a `cartography/README.md` index, all
-  measured on this build: the `r.colors` rule grammar (and the three-number line
-  that is accepted but wrong), pinned bands vs measured interpolation, `d.vect`
+- Wrote the five practice pages (`cartography/{grass-styling,colour-tables,
+  type-labels,legends-layout,output-composition}.md`) plus a `cartography/README.md`
+  index, all measured on this build: the `r.colors` rule grammar (and the three-number
+  line that is accepted but wrong), pinned bands vs measured interpolation, `d.vect`
   label pixels vs `d.text` percentages, the label halo that does exist, and the
   `d.legend.vect` legend file - including that a comment, a blank line or a short
   row segfaults it (`draw.c` indexes `tokens[7]` with no count check).
+- Verified the output and font side the same way, which is what the fifth page is
+  built from: the cairo driver takes its format from the `GRASS_RENDER_FILE`
+  extension (`.pdf`/`.ps`/`.svg` are vector surfaces; page size in points equals
+  `GRASS_RENDER_WIDTH`/`_HEIGHT`, measured `1190x842 pts (A3)`); on those surfaces
+  geometry stays vector (144 SVG `<path>`s) but **every glyph becomes a ~72 ppi
+  bitmap** (one 11-glyph label = 11 bitmaps + 11 soft masks, 33 with `-b`;
+  `pdftotext` empty).
+- **The layer-stacking rule, which no page said and every script needs**: both raster
+  drivers read the previous content back only when `GRASS_RENDER_FILE_READ` is exactly
+  `TRUE` (`do_read = p && strcmp(p, "TRUE") == 0`, `lib/cairodriver/graph.c:180-181`,
+  `lib/pngdriver/graph_set.c:118-119`), and a vector surface forces `do_read = 0`
+  (`graph.c:184-187`), so a plate is a raster surface, always. Measured with
+  `render_ign_classique.sh` on a 147-class specimen: 18 810 ink px without the
+  variable, 634 014 with it, and 98 500 straight to `.pdf` (only `d.legend.vect`, the
+  last call, survives) - all three with rc 0 and no stderr. `d.mon` works headless
+  because `d.mon start` writes `GRASS_RENDER_FILE_READ=TRUE` into the monitor's `env`
+  file (`display/d.mon/start.c:188-242`) and `render_cmd.py:read_env_file()` loads it
+  over the caller's environment (a shell `GRASS_RENDER_FILE_READ=FALSE` is ignored);
+  `d.mon -u --overwrite` is the only way to keep drawing onto an existing file, since
+  plain `--overwrite` erases it to white at start (measured: 196 -> 188 colours with
+  `-u`, 196 -> 1 without); `d.mon start=html output=X` puts a 72-byte HTML image map in
+  `X`, not an image; `d.out.file` writes nothing at all (it only appends
+  its own command line, without a newline, to the monitor's `cmd` queue);
+  `d.frame`'s geometry is stored for the wxGUI and **never applied headless** - the
+  working mechanism in both modes is `GRASS_RENDER_FRAME=t,b,l,r` (rows/columns from
+  the top-left of the image, measured clipping and letterboxing).
+- Default font is the `romans` stroke font and an unresolvable `font=` falls back to it
+  **silently** (identical ink box to `font=romans`, rc 0; `font=` is a fontcap name, not
+  a fontconfig family); `r.blend -c` is broken **by the local `~/dev/r.composite`
+  addon** installed over core `r.composite` (its new default writes `out.r/.g/.b`, never the
+  single `out` map that `r.blend.py:112-134` then stamps); `d.shade brighten=` is measurable (mean luminance
+  31.9/38.0/47.3 at 0/20/50). The preamble `build_cartography.py` writes into every
+  render script now states all of this, and so does `corpus/cartography/palettes.md`.
+- Added the legibility section to `colour-tables.md`: the surveyed per-style contrast
+  counts, plus per-theme ink statistics measured over the 11 compiled styles (water
+  median hue 180 and 59 % of its inks under 3:1 against paper, vegetation palest at
+  89 %, lettering the only theme where nothing falls under 3:1), the near-duplicate
+  ink counts that show what the grey IGN styles separate by 5 levels, and what each
+  convention costs in this GRASS (halo, casing pass, oblique face, one call per
+  size band, lightened ink instead of alpha).
 
 ## 7. Open work
 

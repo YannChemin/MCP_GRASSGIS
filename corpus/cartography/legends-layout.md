@@ -132,17 +132,21 @@ For a **banded** table, `-s`/`-d`/`-l` are the wrong direction: they turn hard b
 ramp or rescale the values, which is exactly what a hypsometric standard forbids
 (`cartography/colour-tables`). A banded legend usually wants `use=` plus `-t`.
 
-Other display furniture on this build, for a multi-panel sheet: `d.frame` (sub-frames),
-`d.grid` (graticules), `d.mon start=cairo|png|ps|html` with `width`/`height`/`resolution`/
-`output` for a file-rendering monitor, `d.out.file format=png|jpg|bmp|gif|tif`, `d.redraw`,
-`d.colortable` (the ink collar), and relief via `d.shade` with `r.relief` (`altitude`,
-`azimuth`, `scale`) or `r.blend percent`. All present here; none of them is used by the
-shipped scripts, which render one plate per script with `GRASS_RENDER_IMMEDIATE`.
+Other display furniture, now measured in `cartography/output-composition`: `d.grid`
+(graticules, `direction=n-s|e-w|both`), `d.colortable` (the ink collar, which fills the whole
+canvas unless put in a `GRASS_RENDER_FRAME` band), `d.mon start=cairo|png|ps|html` with
+`width`/`height`/`resolution`/`output` (and `-u --overwrite` to continue an existing file),
+`d.redraw`, `d.frame` (records rectangles for the wxGUI only — headless its geometry is not
+applied), `d.out.file` (writes nothing on this build), and relief via `r.relief` +
+`d.shade brighten=` or `r.blend percent` (whose `-c` is broken here by the local
+`r.composite` addon). None of them is used by the shipped scripts, which render one plate per
+script with `GRASS_RENDER_IMMEDIATE` + `GRASS_RENDER_FILE_READ=TRUE`.
 
 ## A plate, end to end
 
 ```bash
 export GRASS_RENDER_IMMEDIATE=png GRASS_RENDER_WIDTH=1500 GRASS_RENDER_HEIGHT=1200 DPI=150
+export GRASS_RENDER_FILE=plate.png GRASS_RENDER_FILE_READ=TRUE
 d.erase -f
 d.vect map=spec layer=$L_relief type=area fill_color=234:220:193 color=none   # body of the map
 d.vect map=spec layer=$L_road  type=line color=26:26:26 width=$(px_pt 1.1)
@@ -156,7 +160,9 @@ d.text -b size=1.4 align=ll at=2,2 color=60:60:60 text="style ign_classique - 14
 
 Every `d.*` line is a separate process: order is z-order, and with
 `GRASS_RENDER_IMMEDIATE` set, point `GRASS_RENDER_FILE` at the same file for every call of
-one plate.
+one plate **and set `GRASS_RENDER_FILE_READ=TRUE`** — otherwise each call re-creates that file
+from nothing and the plate ends up as its last `d.text`. See `cartography/output-composition`
+for the measurements and for why this also rules out rendering the plate straight to `.pdf`.
 
 ## Check it yourself
 

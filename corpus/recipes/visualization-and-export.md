@@ -26,26 +26,43 @@ d.barscale style=classic at=70,8 length=10000 units=kilometers
 d.text text="Gran Chaco AOI" color=white at=2,95 size=4
 ```
 
-The cairo driver picks format from the file extension: `.png .bmp .ppm .pdf .ps .svg`
-(vector output where possible). Default driver is cairo when compiled in.
+The cairo driver picks format from the file extension: `.png .bmp .ppm` are the same image in
+three containers, `.pdf .ps .svg` keep geometry vector — but every glyph still becomes a
+~72 ppi bitmap and the page size in points equals the pixel size (so `WIDTH=842 HEIGHT=595` is
+an A4 landscape page). Default driver is cairo when compiled in. A multi-layer plate must be
+composed on a raster surface: on a vector surface each `d.*` call replaces the file.
 
 ## The d.mon monitor form (interactive or file output)
 
 ```bash
 d.mon start=cairo output=/out/map.png width=1600 height=1600 bgcolor=white
 d.rast map=elevation
-d.vect map=streams type=line color=aqua
-d.mon stop=cairo
-
-# PNG driver variant; -u/-update semantics and state:
-d.mon start=png output=/out/map.png
-d.rast map=elevation
-d.mon -l                 # list running monitors
-d.mon stop=png
+d.vect map=streams type=line color=aqua   # stacks on the raster: the monitor's env file
+d.mon -c                                  #    sets GRASS_RENDER_FILE_READ=TRUE for you
+d.mon stop=cairo                          # file was written by each draw, not by stop
 ```
 
-Compose layouts cheaply with `d.frame` (named frames + per-frame `d.rast`) before
-reaching for Inkscape.
+A monitor keeps its settings in `MONITORS/<name>/env` and its command list in
+`MONITORS/<name>/cmd`; `d.mon -g` prints both paths, `-c` lists the queue, `d.redraw` replays
+it onto the same file (the way to repaint after a `g.region` change).
+
+To continue a file that already exists, `--overwrite` alone is the wrong move — it erases the
+file to white at `d.mon start`. Use `-u --overwrite` (verified: a 196-colour plate stayed a
+188-colour plate after the next layer; without `-u` it came back as 1 colour):
+
+```bash
+d.mon start=cairo output=/out/map.png width=1600 height=1600 -u --overwrite
+d.vect map=streams type=line color=aqua
+d.mon stop=cairo
+```
+
+`d.mon start=html output=X` writes a 72-byte HTML image map to `X`, not an image.
+
+For sub-panels, place them yourself with `GRASS_RENDER_FRAME=t,b,l,r` (device pixels,
+counted from the top and left of the image) around each draw call — that works with or
+without a monitor. `d.frame` only records named rectangles for the wxGUI: headless, its
+geometry is never applied (verified: a frame at `at=0,18,55,98` still drew the legend at its
+default corner). `cartography/output-composition` has the measurements.
 
 ## The d.* chain worth automating
 
@@ -129,9 +146,10 @@ native map as the source of truth.
   `at=bottom,top,left,right`; for `d.text`/`d.barscale` `at=x,y` is top-left in
   percent (`-p` pixel mode available). Mixing the two conventions is how legends
   land in the sea.
-- **Fonts**: `d.text font=` needs fontconfig-visible names and `path=`/`charset=`
-  behave differently across PNG vs cairo drivers; cairo is the predictable one.
-  Render text into PDF/SVG through cairo, not the PNG driver.
+- **Fonts**: `d.text font=` wants a **fontcap name** (`$GISBASE/etc/fontcap`, listed by
+  `d.fontlist`), not a fontconfig family — `DejaVuSans`, not `DejaVu Sans`. A name that does
+  not resolve is drawn in the default `romans` stroke font **silently** (rc 0, no message);
+  only `d.font` checks the name. See `cartography/type-labels`.
 - **Alpha/transparency**: PNG driver requires `-t`-style NULL handling per module
   (`r.out.png -t`); cairo `GRASS_RENDER_TRANSPARENT=TRUE` only for bitmap formats.
   White-background PDFs in reports: leave transparency off.

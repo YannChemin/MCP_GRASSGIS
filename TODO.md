@@ -51,8 +51,8 @@ assets run on this GRASS.
 ## 2. GRASS styling practice pages
 
 Written and measured: `corpus/cartography/{grass-styling,colour-tables,
-type-labels,legends-layout}.md` plus the `cartography/README.md` index. The
-facts that were guesses are now either measured or gone:
+type-labels,legends-layout,output-composition}.md` plus the `cartography/README.md`
+index. The facts that were guesses are now either measured or gone:
 
 - [x] `grass-styling.md` - the `d.vect` call list as the style; `type=` table
   including `type=area` filling *and* outlining, and
@@ -89,19 +89,48 @@ facts that were guesses are now either measured or gone:
   about this build (`glyphs.md`: `icon=` resolves in `$GISBASE/etc/symbol` only,
   symbol `size=` is device pixels).
 
-Still worth writing (each needs its own verification pass, none is claimed
-anywhere today):
+- [x] Fifth page `corpus/cartography/output-composition.md`, every claim run on this
+  build: immediate mode vs a monitor (`GRASS_RENDER_IMMEDIATE` beats `MONITOR`,
+  `r_raster.c:86-131`; without either, every `d.*` dies), the full `GRASS_RENDER_*`
+  list read out of the source, the cairo extension-to-surface table (`.pdf`/`.ps`
+  `.svg` are vector; page size in points = `GRASS_RENDER_WIDTH`/`_HEIGHT`, measured
+  `1190x842 pts (A3)`), what stays vector (144 SVG `<path>`s, PS `lineto`) vs what
+  does not (an 11-glyph label = 11 bitmaps + 11 soft masks, 33 with `-b`;
+  `pdftotext` empty), and **the stacking rule**: both raster drivers need
+  `GRASS_RENDER_FILE_READ` exactly `TRUE` to read the previous content back
+  (`graph.c:180-181`, `graph_set.c:118-119`) while a vector surface forces it off
+  (`graph.c:184-187`) - measured with `render_ign_classique.sh` on a 147-class
+  specimen (18 810 ink px without it, 634 014 with it, 98 500 straight to `.pdf` =
+  the last `d.legend.vect` only, all with rc 0); why `d.mon` works anyway (its `env`
+  file carries `FILE_READ=TRUE`, `start.c:188-242`, loaded over the caller's env by
+  `render_cmd.py:read_env_file()`); `d.out.file` writing nothing in 3 headless
+  variants (its source only queues the command, no trailing newline; `format=` has no
+  PDF); `d.frame` storing geometry that **nothing applies headless** while
+  `GRASS_RENDER_FRAME=t,b,l,r` does place panels in both modes (measured clipping,
+  letterboxing and a two-panel plate); `d.grid` values and flags, `d.colortable`
+  filling the canvas unless put in a frame, `r.relief`+`d.shade brighten=` (mean
+  luminance 31.9/38.0/47.3), `r.blend` and `-c` broken by the local `r.composite`
+  addon (three maps instead of one), and the ps-driver path
+  through ghostscript (whose page comes from `GRASS_RENDER_PS_PAPER`, not the pixels).
+- [x] Font plumbing, in `type-labels.md`: `font=` is a **fontcap name**
+  (`$GISBASE/etc/fontcap` or `$GRASS_FONT_CAP`, 3 369 entries here, format
+  `name|long|type|path|index|encoding`, entries with a missing file dropped at
+  parse by `font_exists`), the default font is the `romans` stroke font, and an
+  unresolvable `font=` **silently** draws in `romans` (measured: identical ink and
+  bbox to `font=romans`, rc 0, no message) - only `d.font` checks the name.
+  `GRASS_FONT` (name or a full `.ttf` path), `GRASS_ENCODING`,
+  `g.mkfontcap -s extradirs=` and the root-owned default target are covered too.
+- [x] Legibility section in `colour-tables.md`: the surveyed contrast counts with
+  their exact definition (against white paper, every colour the style can put on
+  paper), per-theme ink statistics measured over the 11 compiled styles (water
+  median hue 180 and 59 % under 3:1, vegetation palest at 89 %, relief the darkest
+  area theme at 3.71 median, lettering the only theme with nothing under 3:1), the
+  near-duplicate ink counts (`ign_attenue` 120 of 630 pairs within 30/255 vs
+  `atkis_sk25` 0 of 136), and what each convention costs in GRASS (halo, casing
+  pass, oblique fontcap face, one call per size band, lightened ink for alpha).
 
-- [ ] A fifth page for output and composition: `d.mon start=cairo|png|ps|html`
-  with `width/height/resolution/output`, `d.out.file format=`, `d.frame`
-  sub-frames for multi-panel sheets, `d.grid`, `d.redraw`, `d.colortable -n`,
-  `d.shade`+`r.relief` and `r.blend percent` for relief (all present on this
-  build - `--help` checked - but untested for behaviour).
-- [ ] Font plumbing: `d.font`, `d.fontlist`, `g.mkfontcap extradirs=`,
-  `GRASS_FONT`, and what happens when `font=` does not resolve.
-- [ ] The survey's legibility rules as a page section (ink-vs-paper 3:1 counts
-  per palette are measured already; the "brown for relief / blue italic for
-  water" conventions and what they cost are only sketched in `type-labels.md`).
+Open in this section now: nothing structural. `d.grid -g/-w` (geographic grids)
+and the `wx0-7` monitors were only checked to exist and start, not measured.
 
 ## 3. Addon harvest coverage: the Planetary toolbox is missing (V)
 

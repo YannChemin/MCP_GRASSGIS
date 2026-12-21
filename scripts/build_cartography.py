@@ -253,8 +253,11 @@ def build_palettes_md(palettes: dict[str, dict], render_check: dict | None = Non
         "r.colors map=landcover rules=$GRASSGIS/corpus/cartography/assets/colors/ign_classique.rules",
         "",
         "# 2. vectors: GRASS styles a whole map per d.vect call, so one call per class,",
-        "#    filtered on the class column - exactly what the generated render scripts do:",
-        "SPEC=commune_style bash $GRASSGIS/corpus/cartography/assets/render/render_ign_classique.sh",
+        "#    filtered on the class column - exactly what the generated render scripts do.",
+        "#    GRASS_RENDER_FILE_READ=TRUE is what makes the calls stack into one plate:",
+        "export GRASS_RENDER_IMMEDIATE=cairo GRASS_RENDER_FILE=plate.png \\",
+        "       GRASS_RENDER_WIDTH=3508 GRASS_RENDER_HEIGHT=2480 GRASS_RENDER_FILE_READ=TRUE",
+        "SPEC=commune_style DPI=300 bash $GRASSGIS/corpus/cartography/assets/render/render_ign_classique.sh",
         "",
         "# 3. relief: the hypsometric ramp of the standard itself, pinned band by band",
         "r.colors map=dem rules=$GRASSGIS/corpus/cartography/assets/colors/ign_classique_hypsometry.rules",
@@ -534,6 +537,24 @@ RENDER_FIXES = (
 )
 TYPE_VALUE_RE = re.compile(r"type=boundary\+centroid")
 PX_PREAMBLE_TPL = """
+# --- how to render this file (added by scripts/build_cartography.py) -------------------------
+# Point these at a raster device before running, or only the LAST call of this file survives:
+#   export GRASS_RENDER_IMMEDIATE=cairo GRASS_RENDER_FILE=plate.png \\
+#          GRASS_RENDER_WIDTH=3508 GRASS_RENDER_HEIGHT=2480      # A4 landscape at 300 dpi
+#   export GRASS_RENDER_FILE_READ=TRUE                           # stack onto what is already there
+#   DPI=300 bash <this file>
+# GRASS_RENDER_FILE_READ must be exactly TRUE: lib/cairodriver/graph.c:180-181 and
+# lib/pngdriver/graph_set.c:118-119 both do `do_read = p && strcmp(p, "TRUE") == 0`, so unset or
+# any other value means "start from a blank page" for every single call. Measured on a 400x400
+# cairo surface (d.rast of a coloured ramp, then d.vect type=line width=10 color=0:0:0): unset
+# leaves 1 colour in the file (only the 57 600 px of lines); TRUE keeps the raster's 196 colours
+# and adds the lines on top (188 distinct colours left after overdraw, 5 374 B).
+# It cannot be made to work on a vector surface at all: cairodriver/graph.c:185 forces
+# do_read = 0 for .pdf/.ps/.svg, so compose the plate as a raster and wrap it if a PDF is asked
+# for: python3 -c "from PIL import Image; Image.open('plate.png').save('plate.pdf', resolution=300.0)"
+# (the page comes out at px * 72 / resolution points: 400 px at 96 -> 300 x 300 pts, and
+# 1754x1240 px at 150 -> 842 x 595.2 pts, i.e. A4 landscape).
+#
 # --- paper units -> device pixels (added by scripts/build_cartography.py) --------------------
 # This GRASS's d.vect takes width=, label_size= and d.legend fontsize= as *device* units: width
 # and label_size are TYPE_INTEGER pixels and the cairo driver clamps the line width to >=1 px,

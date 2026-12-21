@@ -26,8 +26,9 @@ the whole GRASS GIS (8.x) stack:
   form - 11 compiled styles (IGN PLAN.IGN and 1:25 000, ATKIS-SK25, NTS 1:50 000, USGS
   Topo, Corine Land Cover, PPR hazard...) as `r.colors` rules and `d.vect` render
   scripts that run on this build, a 149-class entity vocabulary, 79 point signs as 948
-  GRASS symbol files, an index of 307 surveyed standards, and four practice pages
-  (styling, colour tables, labels, legends) verified against this GRASS.
+  GRASS symbol files, an index of 307 surveyed standards, and five practice pages
+  (styling, colour tables, labels, legends, output and composition) verified against
+  this GRASS.
 
 Everything is local and read-only: the server serves files and registries that
 `scripts/` generators produced from the installed GRASS (`/usr/local/grass86`)
@@ -84,7 +85,7 @@ Prompts: `solve_task_in_grass(task)`, `write_addon(language)`.
 ## Corpus layout and rebuild
 
 See `corpus/INDEX.md`. Pages are either hand-written (languages, architecture,
-recipes, the four `cartography/` practice pages) or generated (`scripts/`): the
+recipes, the five `cartography/` practice pages) or generated (`scripts/`): the
 generators can be re-run at any time, for example after a GRASS upgrade or when
 new addons land in `~/dev`:
 

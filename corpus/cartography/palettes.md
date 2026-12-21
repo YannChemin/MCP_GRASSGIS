@@ -28,8 +28,11 @@ ICC profile is a translation, and says so.
 r.colors map=landcover rules=$GRASSGIS/corpus/cartography/assets/colors/ign_classique.rules
 
 # 2. vectors: GRASS styles a whole map per d.vect call, so one call per class,
-#    filtered on the class column - exactly what the generated render scripts do:
-SPEC=commune_style bash $GRASSGIS/corpus/cartography/assets/render/render_ign_classique.sh
+#    filtered on the class column - exactly what the generated render scripts do.
+#    GRASS_RENDER_FILE_READ=TRUE is what makes the calls stack into one plate:
+export GRASS_RENDER_IMMEDIATE=cairo GRASS_RENDER_FILE=plate.png \
+       GRASS_RENDER_WIDTH=3508 GRASS_RENDER_HEIGHT=2480 GRASS_RENDER_FILE_READ=TRUE
+SPEC=commune_style DPI=300 bash $GRASSGIS/corpus/cartography/assets/render/render_ign_classique.sh
 
 # 3. relief: the hypsometric ramp of the standard itself, pinned band by band
 r.colors map=dem rules=$GRASSGIS/corpus/cartography/assets/colors/ign_classique_hypsometry.rules
@@ -302,7 +305,7 @@ because the report's GRASS backend was written against a different GRASS build:
   of this `d.vect`'s types, while `type=area` fills with `fill_color` and outlines with `color`
   (`color=none` leaves it unstroked; `type=boundary,centroid` strokes and draws centroid symbols);
 - 440 `alpha=` removed - this `d.vect` has no transparency option;
-- 948 glyph file(s) rewritten onto the grammar lib/symbol/read.c parses
+- 0 glyph file(s) rewritten onto the grammar lib/symbol/read.c parses
   (`COLOR r g b`, not `COLOR r:g:b`; a `RING` holds `LINE` elements, so a bare coordinate
   list has to be wrapped) - as generated, those glyphs did not load at all;
 - 1959 legend rows written into one `.legend` file per style and passed to

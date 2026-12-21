@@ -34,7 +34,7 @@ Use this order, cheapest first:
 5. grass_topic(name)/grass_topics() - curated notes: languages per API,
    architecture (raster/vector/temporal engines, module system, build system),
    recipe workflows, and cartography practice (grass-styling, colour-tables,
-   type-labels, legends-layout).
+   type-labels, legends-layout, output-composition).
 6. grass_mapstyle(palette=|cls=|standard=|query=) - published map styles: the ink,
    fill, width, casing and glyph one class takes in each compiled palette, the
    standard behind it, and d.vect/r.colors calls that run on this build.

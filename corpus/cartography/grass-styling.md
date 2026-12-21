@@ -152,6 +152,7 @@ the row `d.vect` appends, and `0` aborts the call.
 ```bash
 grass --tmp-project XY --exec bash -c '
   export GRASS_RENDER_IMMEDIATE=png GRASS_RENDER_WIDTH=900 GRASS_RENDER_HEIGHT=700 DPI=150
+  export GRASS_RENDER_FILE_READ=TRUE     # without this only the LAST d.* call is in the file
   v.mkgrid --overwrite map=spec grid=3,3 type=area
   v.db.addcolumn map=spec columns="cls varchar(60)"
   v.db.update map=spec column=cls value="hydro.area" where="cat=1"
@@ -161,7 +162,9 @@ grass --tmp-project XY --exec bash -c '
 
 Set `GRASS_RENDER_FILE` **per call** (a named `layer=` or a session with no monitor aborts
 early in `--tmp-project`), and never export `GRASS_LEGEND_FILE` (see
-`cartography/legends-layout`).
+`cartography/legends-layout`). `GRASS_RENDER_FILE_READ=TRUE` is not optional: measured on the
+same script with a 147-class specimen, 18 810 ink px without it and 634 014 with it, both
+runs silent (`cartography/output-composition`).
 
 ## Check it yourself
 

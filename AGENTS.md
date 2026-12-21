@@ -13,7 +13,7 @@ remote-sensing scientist; write for that level.
   `scripts/`. Change the generator, then rebuild; never hand-edit generated
   pages. Hand-written: `corpus/languages/`, `corpus/architecture/`,
   `corpus/recipes/`, `corpus/cartography/{README,grass-styling,colour-tables,
-  type-labels,legends-layout}.md`, `corpus/INDEX.md`.
+  type-labels,legends-layout,output-composition}.md`, `corpus/INDEX.md`.
 - For GRASS internals, prefer the local sources over the web: `~/dev/grass`
   (core source), `~/dev/grass-addons`, and the many local addon repos in
   `~/dev`. XERJ indexes them (`xerj def "Rast_open_old" --prefix dev-grass`);
