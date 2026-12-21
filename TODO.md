@@ -190,7 +190,122 @@ addons, so `~/dev/Planetary` (68 module Makefiles with `PGM`) and
     are namespaced `mapstyle_*`), but a `trap` cleanup - or a copy into a
     `GLYPHS=`-specified directory the user owns - would be tidier.
 
-## 6. User side
+## 6. Bugs and inconsistencies in this GRASS (upstream)
+
+Everything here was **measured on `/usr/local/grass86` (8.6.0dev)** and is
+written up with its evidence in the practice page named in brackets. None has
+been checked against the GRASS issue tracker yet: search first, then file. Items
+are grouped by what they cost you - silent wrong output and crashes first.
+
+### Silent wrong output (the dangerous ones)
+
+- [ ] **Layers do not stack on a vector surface, and nothing says so.**
+  `init_file()` forces `do_read = do_map = 0` for `.pdf`/`.ps`/`.svg`
+  (`lib/cairodriver/graph.c:184-187`), so `GRASS_RENDER_FILE_READ=TRUE` is
+  silently ignored and a 156-call plate keeps only its last call: 24 410 ink px
+  and 257 colours of a legend on empty paper, rc 0, no message. Warn when the
+  variable is set and dropped. [output-composition]
+- [ ] **`GRASS_RENDER_FILE_READ` must be exactly `TRUE`** - `true`, `1`, `yes`
+  mean "start from a blank page" (`strcmp(p, "TRUE")`, `cairodriver/graph.c:181`
+  and `pngdriver/graph_set.c:118`). Accept the usual truthy spellings or warn
+  on an unrecognised one. [output-composition]
+- [ ] **`r.colors` accepts a three-number rule line and paints the wrong
+  colour**: `0 100 255:0:0` is taken as value 0 with colour `100:255:0`, the
+  trailing field ignored (`lib/raster/color_rules.c:64-70`); only a field that
+  is not a valid colour is refused. Any class table in "min max colour" form is
+  silently mis-painted. Reject the extra field. [colour-tables]
+- [ ] **An unresolvable `font=` falls back to `romans` silently** - identical ink
+  to `font=romans`, rc 0, no message (and `font=` is a fontcap name, not a
+  fontconfig family). Warn once. [type-labels]
+
+### Crashes
+
+- [ ] **`d.legend.vect` segfaults on a legend row with fewer fields than
+  expected**: `draw.c:89-90` does `type_str = G_store(tokens[7])` with no count
+  check, so a comment, a blank line or a short row is `SIGSEGV` (all three
+  modes measured). Check `G_number_of_tokens()` first. [legends-layout]
+- [ ] **A `COLOR` line outside a `STRING`/`POLYGON` part crashes the symbol
+  reader** (`munmap_chunk(): invalid pointer`, measured), while a coordinate
+  loose in a `RING` and a `COLOR` value written `r:g:b` are merely refused -
+  one grammar slip is fatal when the rest are diagnostics.
+  (`lib/symbol/read.c:304-440`) [grass-styling]
+- [ ] **`r.blend -c` breaks whenever `r.composite` is replaced**: it stamps the
+  single `output=` map it expects (`scripts/r.blend/r.blend.py:112-134`) and a
+  drop-in `~/dev/r.composite` here writes `out.r/.g/.b` instead, so
+  `r.blend -c` dies with `ERROR: Raster map <blc> not found in current mapset`
+  + `CalledModuleError`, leaving the three band maps behind. Check the output
+  exists / name the map it wants. (The local addon is tracked separately in
+  §7.) [output-composition]
+
+### Output path and page geometry
+
+- [ ] **The ps driver emits no `setpagedevice`**, so ghostscript pages the sheet
+  from its own default (612×792 pt) unless `-sPAPERSIZE=a4 -dFIXEDMEDIA` is
+  passed, while `GRASS_RENDER_PS_PAPER=a4` only moves the driver's BoundingBox
+  (`36 1467 560 770`) instead of the page. [output-composition]
+- [ ] **`IMMEDIATE=ps` writes PostScript whatever the name says**: `x.pdf` comes
+  out as `%!PS`, unlike cairo where the extension is the format switch. Refuse
+  or warn on a mismatch. [output-composition]
+- [ ] **All text on a vector surface is a ~72 ppi bitmap** - 11 glyphs = 11
+  images + 11 soft masks (33 with `-b`), `pdftotext` empty, and a legend-only
+  PDF still carries 316 image XObjects. Use cairo's text path. [output-composition]
+- [ ] **`d.out.file` writes nothing and corrupts the replay log**: its source
+  only appends its own command line to the monitor's `cmd` file, **without a
+  trailing newline** (`scripts/d.out.file/d.out.file.py:42-57`), so headless
+  there is no file at all and the queue's last two lines fuse. Its `format=`
+  list is `png,jpg,bmp,gif,tif` - no `pdf`/`ps`/`svg` (which cairo can write) and
+  three formats no driver here writes. [output-composition]
+
+### Value lists and option semantics
+
+- [ ] **`icon=` only accepts symbols installed under `$GISBASE/etc/symbol`**:
+  `icon_files()` (`display/d.vect/main.c:523-550`) builds the closed option list
+  from that one directory, while the reader `S_read()` would resolve a mapset or
+  `GIS_DATA_PATH` file through `G_find_file()`. Result: `Value <x/g> out of range
+  for parameter <icon>` and a symlink into the install as the only workaround.
+  Build the value list from the same search path the reader uses. [grass-styling]
+- [ ] **`d.vect type=auto` is refused** (`Legal range:
+  point,line,boundary,centroid,area,face`) though the *omitted* default is
+  `point,line,area,face` - so `boundary` and `centroid` are silently skipped by
+  a call that names no `type=`, and the legacy `type=boundary+centroid` is
+  refused as well (440 calls rewritten during ingest). Accept `auto`, and state
+  the default in the manual. [grass-styling]
+- [ ] **`icon_area=0`/`icon_line=0` abort the call** (`Value <0> out of range for
+  parameter <icon_area>`) though those options take a *symbol name*, so `0`
+  reads as "no symbol"; the intent "keep this layer out of the legend" needs the
+  `-s` flag instead (the `atkis_sk25` sheet alone carried 122 such calls, all
+  rewritten during ingest). Accept a
+  sentinel value like `none`. [grass-styling]
+- [ ] **`d.frame` records geometry that nothing headless applies** - only the
+  wxGUI reads the frame list (`scripts/d.frame/d.frame.py`), and a headless
+  frame at `at=0,18,55,98` still draws its layer at the default corner while
+  `GRASS_RENDER_FRAME=t,b,l,r` does place it. Either apply the frames headless or
+  document the option as GUI-only. [output-composition]
+- [ ] **`d.mon start=html output=X` writes an image map to `X`, not an image**
+  (72 bytes of `<MAP NAME="map"><AREA …>`, `lib/htmldriver/graph_set.c:79-95`)
+  while the `output=` help only says "Ignored for 'wx' monitors". Name the
+  driver HTMLMAP in the help, or write the image too. [output-composition]
+- [ ] **`d.mon -u` is the only way to continue an existing file and `--overwrite`
+  silently erases it to white** (`display/d.mon/start.c:47-56`), and `d.erase` in
+  a queue additionally truncates the `cmd` log (so what a redraw would restore is
+  half of it). Promote `-u` into the obvious place, or make `--overwrite` stop
+  erasing content it is not being asked about. [output-composition]
+
+### Checked and *not* bugs (do not re-file)
+
+- [x] `r.mapcalc` with `x()`/`y()`: `400 + 300*sin(x()/120.0) +
+  250*cos(y()/150.0)` produced an all-NULL map twice during the writing of the
+  fifth page — but that does **not** reproduce: fresh run gives n=400, min
+  650.15, max 658.51. The empty map was the scratch session's region, not the
+  expression. `e()` and `n()` are a `Parse error`, `x`/`y` bare are `Invalid map
+  <x>` — both correct. The trap is real and documented (check `r.info -r` and
+  `r.univar -g` on any suspiciously flat layer) but there is no upstream bug.
+  [output-composition]
+- [x] `g.list mapset=CURRENT` — the earlier note "returns nothing" was wrong: it
+  is `ERROR: Mapset <CURRENT> does not exist`. Mapset names are literal and the
+  current one is taken by default; nothing to fix.
+
+## 7. User side
 
 - [ ] **`~/dev/r.composite` shadows core `r.composite` and breaks `r.blend -c`.**
   `/usr/local/grass86/bin/r.composite` is that addon, and its default now writes

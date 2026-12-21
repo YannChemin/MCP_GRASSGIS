@@ -447,9 +447,11 @@ true-colour FCELL maps* if this addon is installed.
    `GRASS_RENDER_IMMEDIATE=ps GRASS_RENDER_FILE=x.pdf` is really PostScript.
 8. If a layer comes out flat, the map may be empty rather than the style being wrong: a band
    with no data renders as one uniform fill with rc 0. `r.info -r` (min/max) and
-   `r.univar -g` settle it. This catches `r.mapcalc` expressions that quietly produce all
-   NULL — a smooth `sin(x())`+`cos(y())` terrain did exactly that twice during the writing of
-   this page, and every number measured on it looked plausible but wrong.
+   `r.univar -g` settle it — and so does `n=` in `r.univar`: 0 of 400 cells is an empty map,
+   not a flat one. (A first round of numbers on this page was measured on a map that had come
+   out empty this way, and every one of them looked plausible. Note that `x()`/`y()` are not
+   the cause: re-checked on this build, `sx = 400 + 300*sin(x()/120.0) + 250*cos(y()/150.0)`
+   gives n=400, min 650.15, max 658.51. `e()`/`n()` however are a `Parse error`.)
 9. If symbols stop drawing, look at the shared install, not at your script. `icon=` resolves
    only in `$GISBASE/etc/symbol`, so a style sheet links its glyph directories there at start
    and any other run that removes them mid-flight silently drops every symbol from both
