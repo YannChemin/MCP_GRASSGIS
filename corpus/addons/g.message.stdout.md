@@ -1,8 +1,8 @@
 # g.message.stdout
 
-> **Provenance**: grass-addons mirror (online: github.com/OSGeo/grass-addons) - `/home/yann/dev/grass-addons/src/general/g.message.stdout`
+> **Provenance**: community: nested folder (local repo (not necessarily online)) - `/home/yann/dev/community/mundialis/g.message.stdout`
 > **Language**: make, python, shell. Entry point: `g.message.stdout.py`.
-> **Status**: local source; also in grass-addons (online).
+> **Status**: local source; not necessarily published online.
 
 This module writes a message to stdout.
 

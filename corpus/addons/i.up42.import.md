@@ -1,8 +1,8 @@
 # i.up42.import
 
-> **Provenance**: grass-addons mirror (online: github.com/OSGeo/grass-addons) - `/home/yann/dev/grass-addons/src/imagery/i.up42.import`
+> **Provenance**: community: nested folder (local repo (not necessarily online)) - `/home/yann/dev/community/mundialis/i.up42.import`
 > **Language**: make, python. Entry point: `i.up42.import.py`.
-> **Status**: local source; also in grass-addons (online).
+> **Status**: local source; not necessarily published online.
 
 Imports Pléiades data using the Python SDK from UP42.
 

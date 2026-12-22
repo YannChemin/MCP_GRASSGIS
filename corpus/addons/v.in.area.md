@@ -1,8 +1,8 @@
 # v.in.area
 
-> **Provenance**: grass-addons mirror (online: github.com/OSGeo/grass-addons) - `/home/yann/dev/grass-addons/src/vector/v.in.area`
+> **Provenance**: community: nested folder (local repo (not necessarily online)) - `/home/yann/dev/community/mundialis/v.in.area`
 > **Language**: make, python, shell. Entry point: `v.in.area.py`.
-> **Status**: local source; also in grass-addons (online).
+> **Status**: local source; not necessarily published online.
 
 Checks if the input vector map (geometry type is points or polygons) is partly located inside a given area.
 

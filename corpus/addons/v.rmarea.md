@@ -1,8 +1,8 @@
 # v.rmarea
 
-> **Provenance**: grass-addons mirror (online: github.com/OSGeo/grass-addons) - `/home/yann/dev/grass-addons/src/vector/v.rmarea`
+> **Provenance**: community: nested folder (local repo (not necessarily online)) - `/home/yann/dev/community/mundialis/v.rmarea`
 > **Language**: c, make. Entry point: `main.c`.
-> **Status**: local source; also in grass-addons (online).
+> **Status**: local source; not necessarily published online.
 
 Name of output map where errors are written
 

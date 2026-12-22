@@ -1,8 +1,8 @@
 # g.region.area
 
-> **Provenance**: grass-addons mirror (online: github.com/OSGeo/grass-addons) - `/home/yann/dev/grass-addons/src/general/g.region.area`
+> **Provenance**: community: nested folder (local repo (not necessarily online)) - `/home/yann/dev/community/mundialis/g.region.area`
 > **Language**: make, python, shell. Entry point: `g.region.area.py`.
-> **Status**: local source; also in grass-addons (online).
+> **Status**: local source; not necessarily published online.
 
 Computes the current region extent or the size of the map in square meters and compares it with the user defined maximum.
 

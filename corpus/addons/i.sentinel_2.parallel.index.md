@@ -1,8 +1,8 @@
 # i.sentinel_2.parallel.index
 
-> **Provenance**: grass-addons mirror (online: github.com/OSGeo/grass-addons) - `/home/yann/dev/grass-addons/src/imagery/i.sentinel_2`
-> **Language**: make, python. Entry point: `i.sentinel_2.parallel.index/i.sentinel_2.parallel.index.py`.
-> **Status**: local source; also in grass-addons (online).
+> **Provenance**: community: nested folder (local repo (not necessarily online)) - `/home/yann/dev/community/mundialis/i.sentinel_2/i.sentinel_2.parallel.index`
+> **Language**: make, python. Entry point: `i.sentinel_2.parallel.index.py`.
+> **Status**: local source; not necessarily published online.
 
 Calculates different indices and texture measures in parallel.
 
@@ -22,8 +22,38 @@ Options:
 
 ## Source map
 
-- `i.sentinel_2.autotraining/i.sentinel_2.autotraining.py`: `cleanup@154`, `test_percentage@169`, `get_percentile@178`, `get_or_string@194`, `main@199`
-- `i.sentinel_2.ndvidiff/i.sentinel_2.ndvidiff.py`: `cleanup@174`, `main@189`
-- `i.sentinel_2.parallel.index/i.sentinel_2.parallel.index.py`: `cleanup@94`, `main@103`
-- `i.sentinel_2.sen2cor/i.sentinel_2.sen2cor.py`: `cleanup@111`, `main@139`
+- `i.sentinel_2.parallel.index.py`: `cleanup@94`, `main@103`
+
+## Documentation found in the project
+
+<!-- source: i.sentinel_2.parallel.index.html -->
+
+## DESCRIPTION
+
+*i.sentinel_2.parallel.index* calculates different indices in parallel.
+
+## SEE ALSO
+
+*[i.sentinel](i.sentinel.html) module set [i.sentinel_2](https://github.com/mundialis/i.sentinel_2/blob/main/i.sentinel_2.html) module set for Sentinel-2*
+
+## AUTHOR
+
+Guido Riembauer, [mundialis GmbH & Co. KG](https://www.mundialis.de/), Germany
+
+<!-- source: i.sentinel_2.parallel.index.md -->
+
+## DESCRIPTION
+
+*i.sentinel_2.parallel.index* calculates different indices in parallel.
+
+## SEE ALSO
+
+*[i.sentinel](i.sentinel.md) module set
+[i.sentinel_2](https://github.com/mundialis/i.sentinel_2/blob/main/i.sentinel_2.html)
+module set for Sentinel-2*
+
+## AUTHOR
+
+Guido Riembauer, [mundialis GmbH & Co. KG](https://www.mundialis.de/),
+Germany
 

@@ -1,8 +1,8 @@
 # r.change.stats
 
-> **Provenance**: grass-addons mirror (online: github.com/OSGeo/grass-addons) - `/home/yann/dev/grass-addons/src/raster/r.change.stats`
+> **Provenance**: community: nested folder (local repo (not necessarily online)) - `/home/yann/dev/community/mundialis/r.change.stats`
 > **Language**: make, python, shell. Entry point: `r.change.stats.py`.
-> **Status**: local source; also in grass-addons (online).
+> **Status**: local source; not necessarily published online.
 
 Computes the pixelwise change from two input classifications. Optionally outputs spatial statistics of class changes calculated with r.stats.
 

@@ -1,8 +1,8 @@
 # v.disaggregate.population
 
-> **Provenance**: grass-addons mirror (online: github.com/OSGeo/grass-addons) - `/home/yann/dev/grass-addons/src/vector/v.disaggregate.population`
+> **Provenance**: community: nested folder (local repo (not necessarily online)) - `/home/yann/dev/community/mundialis/v.disaggregate.population`
 > **Language**: make, python. Entry point: `v.disaggregate.population.py`.
-> **Status**: local source; also in grass-addons (online).
+> **Status**: local source; not necessarily published online.
 
 Disaggregates population based on vector admin areas, vector urban areas and a high resolution population raster data.
 

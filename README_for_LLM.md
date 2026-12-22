@@ -75,7 +75,7 @@ MCP_GRASSGIS/
 │   ├── check_render_runtime.sh  runs every render script in a GRASS session and measures plates
 │   ├── dump_python_api.py    grass.* introspection -> data/api_python.json
 │   ├── index_c_api.py        include/grass/*.h + ~/dev/grass -> data/api_c.json
-│   └── harvest_addons.py     ~/dev + grass-addons* + addon dirs -> data/addons.json
+│   └── harvest_addons.py     ~/dev (top-level + nested PGM folders, GRASSGIS_ADDON_ROOTS) + grass-addons* -> data/addons.json
 ├── src/grassgis/
 │   ├── config.py           corpus/data/cache paths, installation discovery
 │   ├── corpus.py           FTS5 index over corpus/ (cached in ~/.cache/grassgis)

@@ -1,8 +1,8 @@
 # v.divide.training_validation
 
-> **Provenance**: grass-addons mirror (online: github.com/OSGeo/grass-addons) - `/home/yann/dev/grass-addons/src/vector/v.divide.training_validation`
+> **Provenance**: community: nested folder (local repo (not necessarily online)) - `/home/yann/dev/community/mundialis/v.divide.training_validation`
 > **Language**: make, python, shell. Entry point: `v.divide.training_validation.py`.
-> **Status**: local source; also in grass-addons (online).
+> **Status**: local source; not necessarily published online.
 
 divides data into training and validation data.
 

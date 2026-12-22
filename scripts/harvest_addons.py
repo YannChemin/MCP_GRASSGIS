@@ -9,7 +9,13 @@ Scans, in order:
 2. ``$HOME/dev/grass-addons/src`` - the OSGeo grass-addons mirror (online);
 3. ``$HOME/dev/grass-addons-emit-radiance`` and ``$HOME/dev/grass-addons-*``
    siblings;
-4. the installed addon folders (``/usr/lib/grass/addons``, ``$GISBASE/addons``).
+4. the installed addon folders (``/usr/lib/grass/addons``, ``$GISBASE/addons``);
+5. **nested addon folders** inside any repo on ``$HOME/dev`` (and inside any root in
+   ``$GRASSGIS_ADDON_ROOTS``, ``os.pathsep``-separated): a folder whose Makefile carries
+   a ``PGM = <module.name>`` line is that module's addon folder however deep it sits
+   (``Planetary/planetary/p.caminfo``, ``grassAddonsIHyperDev/src/vector/v.civil``),
+   up to 4 path parts below its repo root. The GRASS source tree (``$HOME/dev/grass``)
+   and the ``grass-addons*`` mirrors are left to the rules above.
 
 A folder qualifies when it contains a GRASS module: a script carrying g.parser
 directives (``# %module`` / legacy ``#%Module``) or a C source calling
@@ -68,16 +74,29 @@ SKIP_DIR_NAMES = {
     "dist",
 }
 SKIP_DIR_PREFIXES = (".venv", "venv", ".tox", ".virtualenv")
+# the GRASS source trees on this machine: core modules, covered by corpus/manuals instead
+SKIP_TOP_LEVEL = {"grass", "grass_latest_branch"}
+CORE_TREE_MARKERS = (("lib", "gis"), ("raster",), ("display",), ("include",))
+# a module folder may sit this many path parts below its repo root
+# (grassAddonsIHyperDev/src/vector/v.civil is 3, Planetary/planetary/p.caminfo is 2)
+NEST_MAX_PARTS = 4
+
+
+def _skip_name(name: str) -> bool:
+    """Vendored, generated or version-control directories: never module sources."""
+    return name in SKIP_DIR_NAMES or name.startswith(SKIP_DIR_PREFIXES) or name.endswith(".egg-info")
+
+
+def _is_grass_source_tree(root: Path) -> bool:
+    """A GRASS core checkout (any name, any build system): its PGM Makefiles are core modules."""
+    return all((root / Path(*parts)).is_dir() for parts in CORE_TREE_MARKERS)
 
 
 def iter_files(root: Path):
     """Files under ``root``, pruning vendored/build/venv trees instead of walking them."""
 
-    def skip(name: str) -> bool:
-        return name in SKIP_DIR_NAMES or name.startswith(SKIP_DIR_PREFIXES) or name.endswith(".egg-info")
-
     for dirpath, dirnames, filenames in os.walk(root, onerror=lambda e: None):
-        dirnames[:] = sorted(d for d in dirnames if not skip(d))
+        dirnames[:] = sorted(d for d in dirnames if not _skip_name(d))
         for name in sorted(filenames):
             yield Path(dirpath) / name
 
@@ -106,6 +125,43 @@ def dev_addon_dirs() -> list[tuple[Path, str]]:
         for p in sorted(DEV.iterdir()):
             if p.is_dir() and MODULE_NAME.match(p.name) and is_addon_dir(p):
                 add(p, "local repo (not necessarily online)")
+
+    # 1b. nested addon folders: a repo may hold whole module trees deeper down, named
+    # by the PGM line of the folder's Makefile (Planetary's 68 p.* modules,
+    # grassAddonsIHyperDev's src/<family>/<module>, ...). The repo roots the rules below
+    # already own are skipped, as is anything deeper than NEST_MAX_PARTS.
+    roots = [
+        (p, f"{p.name}: nested folder (local repo (not necessarily online))", False)
+        for p in sorted(DEV.iterdir())
+        if p.is_dir()
+        and p.name not in SKIP_TOP_LEVEL
+        and not p.name.startswith("grass-addons")
+        and not p.name.startswith("backup")
+        and not _is_grass_source_tree(p)
+    ]
+    roots += [
+        (
+            Path(e).expanduser(),
+            f"{Path(e).expanduser().name} via GRASSGIS_ADDON_ROOTS (local repo (not necessarily online))",
+            True,
+        )
+        for e in os.environ.get("GRASSGIS_ADDON_ROOTS", "").split(os.pathsep)
+        if e
+    ]
+    for root, origin, allow_root in roots:
+        if not root.is_dir():
+            continue
+        for dirpath, dirnames, filenames in os.walk(root, onerror=lambda e: None):
+            here = Path(dirpath)
+            depth = len(here.relative_to(root).parts)
+            dirnames[:] = sorted(d for d in dirnames if not _skip_name(d)) if depth < NEST_MAX_PARTS else []
+            if depth == 0 and not allow_root:
+                continue
+            if "Makefile" not in filenames:
+                continue
+            pgm = pgm_from_makefile(here)
+            if pgm and MODULE_NAME.match(pgm) and is_addon_dir(here):
+                add(here, origin)
 
     # 2./3. grass-addons mirrors
     for mirror in sorted(DEV.glob("grass-addons*")):

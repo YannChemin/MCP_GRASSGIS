@@ -1,8 +1,8 @@
 # g.extension.github
 
-> **Provenance**: grass-addons mirror (online: github.com/OSGeo/grass-addons) - `/home/yann/dev/grass-addons/src/general/g.extension.github`
+> **Provenance**: community: nested folder (local repo (not necessarily online)) - `/home/yann/dev/community/mundialis/g.extension.github`
 > **Language**: make, python, shell. Entry point: `g.extension.github.py`.
-> **Status**: local source; also in grass-addons (online).
+> **Status**: local source; not necessarily published online.
 
 Downloads and installs extensions from GRASS Addons repository using g.extension
 

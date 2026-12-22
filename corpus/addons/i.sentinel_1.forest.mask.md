@@ -1,8 +1,8 @@
 # i.sentinel_1.forest.mask
 
-> **Provenance**: grass-addons mirror (online: github.com/OSGeo/grass-addons) - `/home/yann/dev/grass-addons/src/imagery/i.sentinel_1`
-> **Language**: make, python. Entry point: `i.sentinel_1.forest.mask/i.sentinel_1.forest.mask.py`.
-> **Status**: local source; also in grass-addons (online).
+> **Provenance**: community: nested folder (local repo (not necessarily online)) - `/home/yann/dev/community/mundialis/i.sentinel_1/i.sentinel_1.forest.mask`
+> **Language**: make, python. Entry point: `i.sentinel_1.forest.mask.py`.
+> **Status**: local source; not necessarily published online.
 
 Creates Sentinel-1 monthly mosaic based forest mask
 
@@ -26,10 +26,55 @@ Options:
 
 ## Source map
 
-- `i.sentinel_1.change/i.sentinel_1.change.py`: `cleanup@78`, `main@86`
-- `i.sentinel_1.download_asf/i.sentinel_1.download_asf.py`: `cleanup@150`, `main@164`
-- `i.sentinel_1.forest.mask/i.sentinel_1.forest.mask.py`: `cleanup@116`, `calc_vv_vh_ratio_and_rvi@125`, `create_forest_segments@180`, `smooth_forest_mask@247`, `main@292`
-- `i.sentinel_1.import/SnappyFunctions.py`: `AutoDetectUtmZone@33`, `SceneExtent@50`, `GeoJson2WKT@72`, `ApplyOrbitFile@81`, `ThermalNoiseRemoval@93`, `RCalibration@105`, `TerrainCorrection@128`, `ImSubset@180`, `ApplyBandMath@199`, `CreateLayerStack@212`, `SpeckleFilter@223`, `TerrainFlattening@243`, `BorderNoiseRemoval@263`
-- `i.sentinel_1.import/i.sentinel_1.import.py`: `cleanup@116`, `main@129`
-- `i.sentinel_1.mosaic/i.sentinel_1.mosaic.py`: `cleanup@127`, `freeRAM@153`, `test_memory@180`, `transform_coord@190`, `move_pointa_towards_pointb@198`, `shrink_footprint@206`, `main@352`
+- `i.sentinel_1.forest.mask.py`: `cleanup@116`, `calc_vv_vh_ratio_and_rvi@125`, `create_forest_segments@180`, `smooth_forest_mask@247`, `main@292`
+
+## Documentation found in the project
+
+<!-- source: i.sentinel_1.forest.mask.html -->
+
+## DESCRIPTION
+
+*i.sentinel_1.forest.mask* creates a forest mask using a combination of image segmentation and a rule-based classificaton. Therefore [Sentinel-1 monthly mosaics](https://dataspace.copernicus.eu/news/2024-7-23-sentinel-1-monthly-mosaics-added-copernicus-data-space-ecosystem) should be used as input SAR images, which can be downloaded in the [Copernicus Browser](https://browser.dataspace.copernicus.eu). For classifying segments as forest VH backscatter, the VV/VH ratio and the Radar Vegetation Index is used. Due to local vegetation conditions and the SAR acquisition time the resulting forest mask can be incomplete. Check and may modify used thresholds!
+
+## EXAMPLES
+
+### Create Forest Mask
+
+<div class="code">
+
+    i.sentinel_1.forest.mask aoi=aoi_ireland sar_img_vv=vv_ireland sar_img_vh=vh_ireland forest_mask=forest_ireland
+
+</div>
+
+## AUTHORS
+
+Johannes Halbauer, [mundialis GmbH & Co. KG](https://www.mundialis.de/)
+
+<!-- source: i.sentinel_1.forest.mask.md -->
+
+## DESCRIPTION
+
+*i.sentinel_1.forest.mask* creates a forest mask using a combination of
+image segmentation and a rule-based classificaton. Therefore [Sentinel-1
+monthly
+mosaics](https://dataspace.copernicus.eu/news/2024-7-23-sentinel-1-monthly-mosaics-added-copernicus-data-space-ecosystem)
+should be used as input SAR images, which can be downloaded in the
+[Copernicus Browser](https://browser.dataspace.copernicus.eu). For
+classifying segments as forest VH backscatter, the VV/VH ratio and the
+Radar Vegetation Index is used. Due to local vegetation conditions and
+the SAR acquisition time the resulting forest mask can be incomplete.
+Check and may modify used thresholds!
+
+## EXAMPLES
+
+### Create Forest Mask
+
+```sh
+i.sentinel_1.forest.mask aoi=aoi_ireland sar_img_vv=vv_ireland sar_img_vh=vh_ireland forest_mask=forest_ireland
+```
+
+## AUTHORS
+
+Johannes Halbauer, [mundialis GmbH & Co.
+KG](https://www.mundialis.de/)
 

@@ -1,8 +1,8 @@
 # r.import.worker
 
-> **Provenance**: grass-addons mirror (online: github.com/OSGeo/grass-addons) - `/home/yann/dev/grass-addons/src/raster/r.import.worker`
+> **Provenance**: community: nested folder (local repo (not necessarily online)) - `/home/yann/dev/community/mundialis/r.import.worker`
 > **Language**: make, python. Entry point: `r.import.worker.py`.
-> **Status**: local source; also in grass-addons (online).
+> **Status**: local source; not necessarily published online.
 
 Runs r.import as a worker in different mapsets.
 

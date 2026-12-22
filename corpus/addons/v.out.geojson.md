@@ -1,8 +1,8 @@
 # v.out.geojson
 
-> **Provenance**: grass-addons mirror (online: github.com/OSGeo/grass-addons) - `/home/yann/dev/grass-addons/src/vector/v.out.geojson`
+> **Provenance**: community: nested folder (local repo (not necessarily online)) - `/home/yann/dev/community/mundialis/v.out.geojson`
 > **Language**: make, python, shell. Entry point: `v.out.geojson.py`.
-> **Status**: local source; also in grass-addons (online).
+> **Status**: local source; not necessarily published online.
 
 Exports vector map to GeoJSON format into projection with given EPSG code.
 

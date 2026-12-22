@@ -1,8 +1,8 @@
 # r.accumulate.lessmem
 
-> **Provenance**: grass-addons mirror (online: github.com/OSGeo/grass-addons) - `/home/yann/dev/grass-addons/src/raster/r.accumulate.lessmem`
+> **Provenance**: community: nested folder (local repo (not necessarily online)) - `/home/yann/dev/community/HuidaeCho/r.accumulate.lessmem`
 > **Language**: c, make. Entry point: `main.c`.
-> **Status**: local source; also in grass-addons (online).
+> **Status**: local source; not necessarily published online.
 
 Name of input direction map
 

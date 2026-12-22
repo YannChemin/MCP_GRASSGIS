@@ -1,8 +1,8 @@
 # r.import.gong_lc
 
-> **Provenance**: grass-addons mirror (online: github.com/OSGeo/grass-addons) - `/home/yann/dev/grass-addons/src/raster/r.import.gong_lc`
+> **Provenance**: community: nested folder (local repo (not necessarily online)) - `/home/yann/dev/community/mundialis/r.import.gong_lc`
 > **Language**: make, python, shell. Entry point: `r.import.gong_lc.py`.
-> **Status**: local source; also in grass-addons (online).
+> **Status**: local source; not necessarily published online.
 
 Downloads and imports Gong et al. global land cover raster map.
 

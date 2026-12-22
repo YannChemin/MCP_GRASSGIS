@@ -1,8 +1,8 @@
 # t.in.eoarchive
 
-> **Provenance**: grass-addons mirror (online: github.com/OSGeo/grass-addons) - `/home/yann/dev/grass-addons/src/temporal/t.in.eoarchive`
+> **Provenance**: community: nested folder (local repo (not necessarily online)) - `/home/yann/dev/community/mundialis/t.in.eoarchive`
 > **Language**: make, python. Entry point: `t.in.eoarchive.py`.
-> **Status**: local source; also in grass-addons (online).
+> **Status**: local source; not necessarily published online.
 
 Imports an EO collection from an archive as STRDS
 

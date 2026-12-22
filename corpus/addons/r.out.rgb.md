@@ -1,8 +1,8 @@
 # r.out.rgb
 
-> **Provenance**: grass-addons mirror (online: github.com/OSGeo/grass-addons) - `/home/yann/dev/grass-addons/src/raster/r.out.rgb`
+> **Provenance**: community: nested folder (local repo (not necessarily online)) - `/home/yann/dev/community/mundialis/r.out.rgb`
 > **Language**: make, python. Entry point: `r.out.rgb.py`.
-> **Status**: local source; also in grass-addons (online).
+> **Status**: local source; not necessarily published online.
 
 Exports a RGB raster scene as multilayer GeoTiff and returns a SLD for the RGB composite.
 

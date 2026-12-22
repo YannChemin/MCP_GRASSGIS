@@ -1,8 +1,8 @@
 # i.s2_id.download
 
-> **Provenance**: grass-addons mirror (online: github.com/OSGeo/grass-addons) - `/home/yann/dev/grass-addons/src/imagery/i.s2_id.download`
+> **Provenance**: community: nested folder (local repo (not necessarily online)) - `/home/yann/dev/community/mundialis/i.s2_id.download`
 > **Language**: make, python. Entry point: `i.s2_id.download.py`.
-> **Status**: local source; also in grass-addons (online).
+> **Status**: local source; not necessarily published online.
 
 Download S2scene from Copernicus Data Space by given scene ID.
 

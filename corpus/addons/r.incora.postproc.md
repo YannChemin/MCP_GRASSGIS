@@ -1,8 +1,8 @@
 # r.incora.postproc
 
-> **Provenance**: grass-addons mirror (online: github.com/OSGeo/grass-addons) - `/home/yann/dev/grass-addons/src/raster/r.incora`
-> **Language**: make, python. Entry point: `r.incora.postproc/r.incora.postproc.py`.
-> **Status**: local source; also in grass-addons (online).
+> **Provenance**: community: nested folder (local repo (not necessarily online)) - `/home/yann/dev/community/mundialis/r.incora/r.incora.postproc`
+> **Language**: make, python. Entry point: `r.incora.postproc.py`.
+> **Status**: local source; not necessarily published online.
 
 Postprocesses classification maps containing a mixed pixels class.
 
@@ -21,7 +21,53 @@ Options:
 
 ## Source map
 
-- `r.incora.change/r.incora.change.py`: `cleanup@137`, `main@149`
-- `r.incora.postproc/r.incora.postproc.py`: `cleanup@69`, `main@77`
-- `v.incora.training_data/v.incora.training_data.py`: `cleanup@134`, `get_percentile@154`, `main@168`
+- `r.incora.postproc.py`: `cleanup@69`, `main@77`
+
+## Documentation found in the project
+
+<!-- source: r.incora.postproc.html -->
+
+## DESCRIPTION
+
+*r.incora.postproc* uses post processing to deal with mixed pixels identified in v.incora.training_data. Mixed pixels (class 70) are removed from the map. The gaps are then filled using [r.grow.distance](r.grow.distance).
+
+## EXAMPLE
+
+<div class="code">
+
+    r.incora.postproc classification=classification_map output=classification_map_postproc
+
+</div>
+
+## SEE ALSO
+
+*[v.incora.training_data](v.incora.training_data), [r.grow.distance](r.grow.distance)*
+
+## AUTHORS
+
+Guido Riembauer, [mundialis](https://www.mundialis.de/)
+
+<!-- source: r.incora.postproc.md -->
+
+## DESCRIPTION
+
+*r.incora.postproc* uses post processing to deal with mixed pixels
+identified in v.incora.training_data. Mixed pixels (class 70) are
+removed from the map. The gaps are then filled using
+[r.grow.distance](r.grow.distance).
+
+## EXAMPLE
+
+```sh
+r.incora.postproc classification=classification_map output=classification_map_postproc
+```
+
+## SEE ALSO
+
+*[v.incora.training_data](v.incora.training_data),
+[r.grow.distance](r.grow.distance)*
+
+## AUTHORS
+
+Guido Riembauer, [mundialis](https://www.mundialis.de/)
 

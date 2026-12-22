@@ -1,8 +1,8 @@
 # r.water.validate
 
-> **Provenance**: grass-addons mirror (online: github.com/OSGeo/grass-addons) - `/home/yann/dev/grass-addons/src/temporal/t.sentinel_1.water`
-> **Language**: make, python. Entry point: `r.water.validate/r.water.validate.py`.
-> **Status**: local source; also in grass-addons (online).
+> **Provenance**: community: nested folder (local repo (not necessarily online)) - `/home/yann/dev/community/mundialis/t.sentinel_1.water/r.water.validate`
+> **Language**: make, python. Entry point: `r.water.validate.py`.
+> **Status**: local source; not necessarily published online.
 
 Compares estimated watermap with raster reference.
 
@@ -17,8 +17,45 @@ Options:
 
 ## Source map
 
-- `i.sentinel_1.water.worker/i.sentinel_1.water.worker.py`: `main@98`
-- `i.sentinel_1.water/i.sentinel_1.water.py`: `cleanup@139`, `raster2numpy@161`, `bimodalcheck@179`, `tiled_autothreshold@212`, `adapted_regiongrowing@314`, `main@410`
-- `r.water.validate/r.water.validate.py`: `cleanup@57`, `main@70`
-- `t.sentinel_1.watermasks/t.sentinel_1.watermasks.py`: `cleanup@104`, `test_nprocs_memory@112`, `freeRAM@131`, `main@158`
+- `r.water.validate.py`: `cleanup@57`, `main@70`
+
+## Documentation found in the project
+
+<!-- source: r.water.validate.html -->
+
+## DESCRIPTION
+
+*r.water.validate* compares the estimated watermap with a raster map reference.
+
+## NOTES
+
+## SEE ALSO
+
+*[Overview of t.sentinel_1.water toolset](t.sentinel_1.water.html)*
+
+*[i.sentinel_1.import](i.sentinel_1.import.html) (addon), [i.segment](https://grass.osgeo.org/grass-stable/manuals/i.segment.html)*
+
+## AUTHOR
+
+Guido Riembauer, [mundialis](https://www.mundialis.de/), Germany
+
+<!-- source: r.water.validate.md -->
+
+## DESCRIPTION
+
+*r.water.validate* compares the estimated watermap with a raster map
+reference.
+
+## NOTES
+
+## SEE ALSO
+
+*[Overview of t.sentinel_1.water toolset](t.sentinel_1.water.md)*
+
+*[i.sentinel_1.import](i.sentinel_1.import.md) (addon),
+[i.segment](https://grass.osgeo.org/grass-stable/manuals/i.segment.html)*
+
+## AUTHOR
+
+Guido Riembauer, [mundialis](https://www.mundialis.de/), Germany
 

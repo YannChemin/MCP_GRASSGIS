@@ -1,6 +1,6 @@
 # Addon overview (local harvest)
 
-765 addon modules harvested from `/home/yann/dev` and installed folders; 126 of them are **local-only** (no grass-addons mirror on this machine, so treat their docs as the authoritative source).
+891 addon modules harvested from `/home/yann/dev` and installed folders; 378 of them are **local-only** (no grass-addons mirror on this machine, so treat their docs as the authoritative source).
 Details per module: `corpus/addons/<name>.md`; registry: `src/grassgis/data/addons.json`.
 
 ## family biomasfor
@@ -18,7 +18,8 @@ Details per module: `corpus/addons/<name>.md`; registry: `src/grassgis/data/addo
 - **d.mon2** [in grass-addons] - Starts a graphics display monitor which can be controlled from the command line.
 - **d.osint** [local-only] - Query and display OSINT geographic observations from the local OSINTDB GeoPackage.
 - **d.osm** [local-only] - Fetch OSM features (military installations, checkpoints, power infrastructure, communications towers) from Overpass for 
-- **d.region.grid** [in grass-addons] - Plots a grid defined by the computational region or by a raster map.
+- **d.rast.multi** [local-only] - Name of raster map(s) to be displayed
+- **d.region.grid** [in grass-addons] - Drapes a color raster over an shaded relief or aspect map.
 - **d.vect.thematic2** [in grass-addons] - Displays thematic map created from vector features and numeric attributes.
 
 ## family db
@@ -34,16 +35,18 @@ Details per module: `corpus/addons/<name>.md`; registry: `src/grassgis/data/addo
 - **g.compare.md5** [in grass-addons] - Checks if two GRASS GIS maps are identical.
 - **g.copyall** [in grass-addons] - Copies all or a filtered subset of files of selected type from another mapset to the current working mapset.
 - **g.download.location** [in grass-addons] - Get GRASS Location from an URL or file path
-- **g.extension.github** [in grass-addons] - Downloads and installs extensions from GRASS Addons repository using g.extension
+- **g.extension.github** [local-only] - Downloads and installs extensions from GRASS Addons repository using g.extension
 - **g.gui.cswbrowser** [in grass-addons] - Graphical CSW metadata browser.
+- **g.gui.landing** [local-only] - Planetary landing-site evaluation wizard (wxPython).
 - **g.gui.metadata** [in grass-addons] - Graphical ISO/INSPIRE metadata editor.
 - **g.gui.mwprecip** [in grass-addons] - The module for processing row data of microwave links to precipitation.
 - **g.isis3mt** [in grass-addons] - Generates an ISIS3 map template file according to the current GRASS GIS coordinate reference system.
-- **g.message.stdout** [in grass-addons] - This module writes a message to stdout.
+- **g.message.stdout** [local-only] - This module writes a message to stdout.
 - **g.proj.all** [in grass-addons] - Reprojects raster and vector maps from given location and mapset to current mapset.
 - **g.proj.identify** [in grass-addons] - Autoidentifies EPSG code from WKT CRS definition.
 - **g.projpicker** [in grass-addons] - Queries projection information spatially.
-- **g.region.area** [in grass-addons] - Computes the current region extent or the size of the map in square meters and compares it with the user defined maximum
+- **g.region.area** [local-only] - Computes the current region extent or the size of the map in square meters and compares it with the user defined maximum
+- **g.region.bbox** [local-only] - Sets the region from a bounding box and CRS for that bbox.
 - **g.rename.many** [in grass-addons] - Renames multiple maps in the current mapset.
 
 ## family hd
@@ -77,6 +80,7 @@ Details per module: `corpus/addons/<name>.md`; registry: `src/grassgis/data/addo
 - **i.atcorr2** [local-only] - Atmospheric correction using libsixsv Python bindings (6SV2.1 LUT-based)
 - **i.basemap** [local-only] - Import basemaps from various web map services
 - **i.coregistration.opencl** [local-only] - Subgroup of reference holding the three maps to match
+- **i.create.stac** [local-only] - Creates a STAC item with all parsed bands
 - **i.cutlines** [in grass-addons] - Creates semantically meaningful tile borders
 - **i.cva** [in grass-addons] - Performs Change Vector Analysis (CVA) in two dimensions.
 - **i.delineate.opencl** [local-only] - Name for optional output raster map of field categories, at the
@@ -108,7 +112,7 @@ Details per module: `corpus/addons/<name>.md`; registry: `src/grassgis/data/addo
 - **i.hyper.cropname** [local-only] - Classify hyperspectral imagery and name agricultural crop types
 - **i.hyper.endmembers** [local-only] - Extract spectral endmembers from a hyperspectral 3D raster (PPI, N-FINDR, FIPPI, ATGP) and optionally map their abundanc
 - **i.hyper.explore** [in grass-addons] - Visualize spectra from hyperspectral 3D raster maps.
-- **i.hyper.export** [in grass-addons] - Export 3D hyperspectral raster map as multi-band GeoTIFF, HDF5, Zarr, or native .ihyper gzip archive.
+- **i.hyper.export** [in grass-addons] - Export 3D hyperspectral 3D raster map (for now, only available compressed multi-band GeoTIFF)
 - **i.hyper.geology** [local-only] - Geological rock family classification, weathering grade and alteration type mapping from hyperspectral imagery
 - **i.hyper.import** [in grass-addons] - Hyperspectral imagery import.
 - **i.hyper.indices** [local-only] - Calculates spectral indices from hyperspectral/multispectral imagery
@@ -172,7 +176,9 @@ Details per module: `corpus/addons/<name>.md`; registry: `src/grassgis/data/addo
 - **i.nightlights.intercalibration** [in grass-addons] - Performs inter-satellite calibration on DMSP-OLS Nighttime Lights Time Series
 - **i.ocean** [local-only] - Drives the colour gradient; also used as ocean
 - **i.omnicloudmask** [in grass-addons] - Predict cloud and cloud-shadow classes with OmniCloudMask from GRASS rasters or a multiband GeoTIFF.
+- **i.ortho.corona** [local-only] - Runs steps for i.ortho.photo for KH-4A/B Corona and KH-9 Hexagon scenes
 - **i.ortho.corr** [in grass-addons] - Corrects orthophoto taking part of the adjacent orthophotos using a camera angle map.
+- **i.ortho.position** [local-only] - Estimate sensor position from scene center and angles
 - **i.points.auto** [in grass-addons] - Generate ground control points for image group to be rectified.
 - **i.pr.blob** [in grass-addons] - Module to search for blobs.
 - **i.pr.classify** [in grass-addons] - Module to classify raster map based on model defined in i.pr.*
@@ -187,11 +193,11 @@ Details per module: `corpus/addons/<name>.md`; registry: `src/grassgis/data/addo
 - **i.pr.training** [in grass-addons] - Module to generate the training samples for use in i.pr.* modules.
 - **i.pr.uxb** [in grass-addons] - Module for detection of unexploded bombs.
 - **i.pysptools.unmix** [in grass-addons] - Extract endmembers from imagery group and perform spectral unmixing using pysptools
-- **i.rescale.rgb** [in grass-addons] - Rescales raster values for optimized RGB visualization.
+- **i.rescale.rgb** [local-only] - Rescales raster values for optimized RGB visualization.
 - **i.rh** [in grass-addons] - Name of the output layer
 - **i.rotate** [in grass-addons] - Rotates the image around the centre of the computational window
-- **i.s2_id.download** [in grass-addons] - Download S2scene from Copernicus Data Space by given scene ID.
-- **i.s2_id.filter** [in grass-addons] - Filter S2 scenes by time range, AOI, tile ID and cloud cover.
+- **i.s2_id.download** [local-only] - Download S2scene from Copernicus Data Space by given scene ID.
+- **i.s2_id.filter** [local-only] - Filter S2 scenes by time range, AOI, tile ID and cloud cover.
 - **i.sam.opencl** [local-only] - Original PyTorch checkpoint, e.g. sam_vit_h_4b8939.pth (vit_h,
 - **i.sam2** [in grass-addons] - Integrates SAMGeo model with text prompt for segmentation in GRASS GIS.
 - **i.sam2.opencl** [local-only] - Original PyTorch checkpoint, e.g. sam2.1_hiera_large.pt (Hiera
@@ -209,24 +215,24 @@ Details per module: `corpus/addons/<name>.md`; registry: `src/grassgis/data/addo
 - **i.sentinel.coverage** [in grass-addons] - Checks the area coverage of Sentinel-1 or Sentinel-2 scenes selected by filters.
 - **i.sentinel.download** [in grass-addons] - Downloads Sentinel satellite data from Copernicus Open Access Hub, USGS Earth Explorer, or Google Cloud Storage.
 - **i.sentinel.import** [in grass-addons] - Imports Sentinel satellite data downloaded from Copernicus Open Access Hub using i.sentinel.download.
-- **i.sentinel.import.worker** [in grass-addons] - Imports Sentinel-2 data into a new mapset, and optionally resamples bands to 10m.
+- **i.sentinel.import.worker** [local-only] - Imports Sentinel-2 data into a new mapset, and optionally resamples bands to 10m.
 - **i.sentinel.mask** [in grass-addons] - Creates clouds and shadows masks for Sentinel-2 images.
-- **i.sentinel.mask.worker** [in grass-addons] - Runs i.sentinel.mask as a worker in different mapsets usually called by t.sentinel.mask.
+- **i.sentinel.mask.worker** [local-only] - Runs i.sentinel.mask as a worker in different mapsets usually called by t.sentinel.mask.
 - **i.sentinel.parallel.download** [in grass-addons] - Downloads Sentinel-2 images in parallel using i.sentinel.download.
 - **i.sentinel.preproc** [in grass-addons] - Imports and performs atmospheric correction of Sentinel-2 images.
 - **i.sentinel1.preproc** [local-only] - Calibrates Sentinel-1 GRD to sigma0, beta0 or gamma0, removes thermal noise and geocodes it to the current GRASS region.
 - **i.sentinel3.import** [in grass-addons] - Import and pre-process Sentinel-3 data from the Copernicus program
-- **i.sentinel_1.change** [in grass-addons] - Extracts changes from Sentinel-1 Scenes from two dates.
-- **i.sentinel_1.download_asf** [in grass-addons] - Searches and downloads SAR data from the Alaska Satellite Facility.
-- **i.sentinel_1.forest.mask** [in grass-addons] - Creates Sentinel-1 monthly mosaic based forest mask
-- **i.sentinel_1.import** [in grass-addons] - Uses snappy (SNAP ESA) to preprocess and import Sentinel 1 GRD data.
-- **i.sentinel_1.mosaic** [in grass-addons] - Searches for Sentinel-1 scenes based on current region, downloads, preprocesses, imports and patches.
-- **i.sentinel_1.water** [in grass-addons] - Automatic thresholding and region growing to detect water areas in S1 GRD scenes.
-- **i.sentinel_1.water.worker** [in grass-addons] - i.sentinel_1.water.worker is a worker addon for the parallel processing of i.sentinel_1.water.
-- **i.sentinel_2.autotraining** [in grass-addons] - Automatically generates training data from input bands and indices a reference classification and treecover map. Creates
-- **i.sentinel_2.ndvidiff** [in grass-addons] - Calculates NDVI difference maps from Sentinel-2 data.
-- **i.sentinel_2.parallel.index** [in grass-addons] - Calculates different indices and texture measures in parallel.
-- **i.sentinel_2.sen2cor** [in grass-addons] - Runs atmospheric correction on a single Sentinel-2 L1C scene using sen2cor.
+- **i.sentinel_1.change** [local-only] - Extracts changes from Sentinel-1 Scenes from two dates.
+- **i.sentinel_1.download_asf** [local-only] - Searches and downloads SAR data from the Alaska Satellite Facility.
+- **i.sentinel_1.forest.mask** [local-only] - Creates Sentinel-1 monthly mosaic based forest mask
+- **i.sentinel_1.import** [local-only] - Uses snappy (SNAP ESA) to preprocess and import Sentinel 1 GRD data.
+- **i.sentinel_1.mosaic** [local-only] - Searches for Sentinel-1 scenes based on current region, downloads, preprocesses, imports and patches.
+- **i.sentinel_1.water** [local-only] - Automatic thresholding and region growing to detect water areas in S1 GRD scenes.
+- **i.sentinel_1.water.worker** [local-only] - i.sentinel_1.water.worker is a worker addon for the parallel processing of i.sentinel_1.water.
+- **i.sentinel_2.autotraining** [local-only] - Automatically generates training data from input bands and indices a reference classification and treecover map. Creates
+- **i.sentinel_2.ndvidiff** [local-only] - Calculates NDVI difference maps from Sentinel-2 data.
+- **i.sentinel_2.parallel.index** [local-only] - Calculates different indices and texture measures in parallel.
+- **i.sentinel_2.sen2cor** [local-only] - Runs atmospheric correction on a single Sentinel-2 L1C scene using sen2cor.
 - **i.signature.copy** [in grass-addons] - Copies signature file from a group/subgroup to another group/subgroup.
 - **i.signature.list** [in grass-addons] - Lists signature file of a group/subgroup.
 - **i.silhouette.opencl** [local-only] - Detections: points with score, template and angle
@@ -234,7 +240,7 @@ Details per module: `corpus/addons/<name>.md`; registry: `src/grassgis/data/addo
 - **i.spec.unmix** [in grass-addons] - Matrix file containing spectral signatures
 - **i.superpixels.slic** [in grass-addons] - Name of two or more input raster maps or imagery group
 - **i.theilsen** [in grass-addons] - Name of Mann-Kendall test map
-- **i.up42.import** [in grass-addons] - Imports Pléiades data using the Python SDK from UP42.
+- **i.up42.import** [local-only] - Imports Pléiades data using the Python SDK from UP42.
 - **i.variance** [in grass-addons] - Analyses variation of variance with variation of resolution
 - **i.variance.opencl** [local-only] - Base name for output maps
 - **i.vessel.velocity** [local-only] - Estimates vessel speed and heading from the inter-band displacement of a multispectral push-broom image (Sentinel-2 MSI 
@@ -251,21 +257,93 @@ Details per module: `corpus/addons/<name>.md`; registry: `src/grassgis/data/addo
 - **m.csv.clean** [in grass-addons] - Creates CSV files which are ready to used in GRASS GIS
 - **m.csw.update** [in grass-addons] - Update catalogue service for the web connections resources candidates.
 - **m.gcp.filter** [in grass-addons] - Filter Ground Control Points (GCPs).
-- **m.neural_network.apply** [in grass-addons] - Applies a neural network for semantic segmentation.
-- **m.neural_network.postprocessing.patch** [in grass-addons] - Patches tiles resulting from neural network inference.
-- **m.neural_network.postprocessing.snapref** [in grass-addons] - Merges classification vector with reference data.
-- **m.neural_network.postprocessing.vectorize** [in grass-addons] - Vectorizes classification raster output and clean up results.
-- **m.neural_network.preparedata_part1** [in grass-addons] - Prepare data for creating a neuronal network or applying a neuronal network
-- **m.neural_network.preparedata_part1.worker_export** [in grass-addons] - Worker module for m.neural_network.preparedata_part1 to export data.
-- **m.neural_network.preparedata_part2** [in grass-addons] - Prepares tiled imagery and labelled data for training and application in a Neural Network (NN).
-- **m.neural_network.preparedata_part2.worker_label** [in grass-addons] - Worker module for m.neural_network.preparedata_part2 to check and rasterize label data
-- **m.neural_network.test** [in grass-addons] - Tests a U-Net for a binary tree/ no-tree classification and provides statistical validation parameters.
-- **m.neural_network.tindex** [in grass-addons] - Create tile index for data preparation as first step for the process of creating a neural network
-- **m.neural_network.train** [in grass-addons] - Trains a neural network for semantic segmentation including the steps for initial training and finetuning.
-- **m.neural_network.worker_nullcells** [in grass-addons] - Worker module for m.neural_network.preparedata_part1 to check null cells.
+- **m.import.rvr** [local-only] - Import data for the processing of buildings analysis, green roofs detection, trees analysis and/or neural network.
+- **m.neural_network.apply** [local-only] - Applies a neural network for semantic segmentation.
+- **m.neural_network.postprocessing.patch** [local-only] - Patches tiles resulting from neural network inference.
+- **m.neural_network.postprocessing.snapref** [local-only] - Merges classification vector with reference data.
+- **m.neural_network.postprocessing.vectorize** [local-only] - Vectorizes classification raster output and clean up results.
+- **m.neural_network.preparedata_part1** [local-only] - Prepare data for creating a neuronal network or applying a neuronal network
+- **m.neural_network.preparedata_part1.worker_export** [local-only] - Worker module for m.neural_network.preparedata_part1 to export data.
+- **m.neural_network.preparedata_part2** [local-only] - Prepares tiled imagery and labelled data for training and application in a Neural Network (NN).
+- **m.neural_network.preparedata_part2.worker_label** [local-only] - Worker module for m.neural_network.preparedata_part2 to check and rasterize label data
+- **m.neural_network.test** [local-only] - Tests a U-Net for a binary tree/ no-tree classification and provides statistical validation parameters.
+- **m.neural_network.tindex** [local-only] - Create tile index for data preparation as first step for the process of creating a neural network
+- **m.neural_network.train** [local-only] - Trains a neural network for semantic segmentation including the steps for initial training and finetuning.
+- **m.neural_network.worker_nullcells** [local-only] - Worker module for m.neural_network.preparedata_part1 to check null cells.
 - **m.printws** [in grass-addons] - Opens a workspace file and creates a map sheet according to its visible contents.
 - **m.prism.download** [in grass-addons] - Downloads data from the PRISM Climate Group.
 - **m.tnm.download** [in grass-addons] - Downloads data for specified polygon codes from The National Map (TNM).
+
+## family p
+
+- **p.albedo** [local-only] - Scales a photometrically corrected planetary raster to
+- **p.atcorr** [local-only] - Per-pixel, body-aware atmospheric correction: retrieves an atmospheric state from diagnostic bands in the cube itself, t
+- **p.atcorr.hapke** [local-only] - Phase angle backplane [deg]
+- **p.automos** [local-only] - Composites a comma-separated list of planetary rasters
+- **p.bandnorm** [local-only] - Divides each band of a multi-band planetary raster cube
+- **p.cam2map** [local-only] - Output map-projected raster
+- **p.caminfo** [local-only] - For a raw camera image with kernels attached via
+- **p.change** [local-only] - Per-pixel temporal change between two rasters (difference, ratio, NDVI-style, log-ratio).
+- **p.coregister** [local-only] - Output registered raster (shifted slave)
+- **p.crater** [local-only] - Input vector of crater rim polygons
+- **p.crater.draw** [local-only] - Input panchromatic image raster. Required
+- **p.crater.freq** [local-only] - Reads crater diameters from a CSV file (default) OR from a
+- **p.cubenorm** [local-only] - Divides each column (or row with -r flag) by its
+- **p.dem.prep** [local-only] - Processes a planetary elevation or radius map:
+- **p.desmear** [local-only] - Removes the smear signal accumulated during frame-transfer
+- **p.dstripe** [local-only] - Corrects column (or row, with -r flag) stripe noise
+- **p.horizon.gpu** [local-only] - Input DEM raster (metres)
+- **p.iirs.correct** [local-only] - Thermal emission correction for Chandrayaan-2 IIRS Level-2 radiance (Verma et al. 2022).
+- **p.illumination.shadow** [local-only] - Shadow frequency and extreme lighting masks for any planetary body.
+- **p.illumination.sunfraction** [local-only] - Time-averaged solar illumination fraction and PSR mask for any planetary body.
+- **p.in.ancillary** [local-only] - Import ancillary planetary data layers for landing-site analysis.
+- **p.in.archive** [local-only] - Fetch and import planetary data from real remote archives: USGS Astropedia, NASA PDS, PDS Geosciences Node (CRISM, M3), 
+- **p.in.astropedia** [local-only] - Fetch and import PDS4 planetary data from USGS Astropedia or NASA PDS.
+- **p.in.dem** [local-only] - Import and prepare a planetary DEM (single tile or mosaic).
+- **p.in.isis** [local-only] - Reads an ISIS3 .cub file using GDAL's built-in ISIS3 driver.
+- **p.in.lroc.nac** [local-only] - Fetch and import LROC NAC DTMs from the ASU LROC archive, filtered by bbox or name.
+- **p.in.pds** [local-only] - Import a PDS3/PDS4/ISIS3 planetary file into a GRASS raster map.
+- **p.in.pds3** [local-only] - Reads a PDS3 IMAGE, QUBE or SPECTRAL_QUBE product and writes
+- **p.in.pds4** [local-only] - Reads a PDS4 XML label and its referenced binary data file
+- **p.in.rings** [local-only] - Project a raw camera image to ring-plane coordinates using SPICE. Two output modes: radlong (N/S=ring_radius[km], E/W=ri
+- **p.in.spice** [local-only] - Download and manage NAIF SPICE kernels and build a meta-kernel for the planetary suite.
+- **p.landing** [local-only] - End-to-end planetary landing-site evaluation pipeline.
+- **p.location.create** [local-only] - 
+- **p.matter.bands** [local-only] - Detect planetary matter (minerals, ices, gases, organics, liquids) by absorption-band depth from a body-aware spectral d
+- **p.mcdm.score** [local-only] - Two-phase MCDM suitability scoring for planetary landing sites.
+- **p.mcdm.weight** [local-only] - AHP weight elicitation from a pairwise comparison matrix.
+- **p.mineral.indices** [local-only] - 
+- **p.out.isis** [local-only] - Writes a GRASS raster to an ISIS3 .cub file using GDAL's
+- **p.out.pds4** [local-only] - Export a GRASS raster map to a PDS4 GeoTIFF + companion XML label.
+- **p.phocube** [local-only] - Input planetary raster map
+- **p.photoclinometry** [local-only] - Starting elevation field. Only low-frequency shape is needed;
+- **p.photomet** [local-only] - Normalises a planetary raster to standard photometric
+- **p.photrim** [local-only] - Phase angle backplane [deg] (optional)
+- **p.rank** [local-only] - Rank candidate landing sites and quantify weight-sensitivity uncertainty.
+- **p.rank.cross** [local-only] - Cross-region ranking of landing-site candidates from multiple p.rank reports.
+- **p.rings.project** [local-only] - Applies or inverts the RingCylindrical projection for
+- **p.rings.stats** [local-only] - Output azimuthal-mean raster (optional, fills each row with azimuthal mean)
+- **p.shadow.planet** [local-only] - Input height-above-reference DEM
+- **p.slope.planet** [local-only] - Output aspect raster [degrees, N=0, E=90]
+- **p.spec.class** [local-only] - Two modes: 'kmeans' performs unsupervised k-means++ clustering
+- **p.spec.library** [local-only] - 
+- **p.spec.pca** [local-only] - Computes PCA via cyclic Jacobi eigendecomposition of the pixel
+- **p.specpix** [local-only] - Maps pixel DN values into ISIS3/PDS special pixel classes:
+- **p.spectral.planet** [local-only] - Applies spectral-domain operations (high-pass subtraction,
+- **p.spice.config** [local-only] - Set or show the per-mapset SPICE configuration (meta-kernel, target body, body-fixed frame, observer).
+- **p.spice.find** [local-only] - Find and download NAIF SPICE kernels for a spacecraft and time window.
+- **p.spice.subpoint** [local-only] - Sub-solar / sub-observer point of a body at a UTC epoch via SPICE.
+- **p.spiceinit** [local-only] - Raster map to attach SPICE kernels to
+- **p.stereo** [local-only] - Stereo DEM production from two overlapping planetary images via NASA ASP stereo + point2dem.
+- **p.sunmask** [local-only] - Name for output shadow mask raster
+- **p.target.info** [local-only] - Reports radii, GM, rotation period, NAIF body-fixed
+- **p.terrain.ellipse** [local-only] - Sliding-window landing-ellipse suitability scan (slope metrics + AHP rating).
+- **p.terrain.hazard** [local-only] - Composite terrain hazard map for planetary landing sites.
+- **p.terrain.roughness** [local-only] - Sliding-window roughness metrics for planetary landing (RMS, CV, Moran's I).
+- **p.terrain.slope** [local-only] - Multi-scale slope hazard maps for planetary landing.
+- **p.visibility.earth** [local-only] - Earth/relay visibility fraction over a full planetary cycle.
+- **p.visibility.los** [local-only] - Horizon masking angle map and LOS to base/relay stations.
+- **p.visibility.orbiter** [local-only] - Orbiter LOS contact fraction for a circular relay orbit.
 
 ## family plume_artifact_check
 
@@ -278,11 +356,17 @@ Details per module: `corpus/addons/<name>.md`; registry: `src/grassgis/data/addo
 ## family r
 
 - **r.accumulate** [in grass-addons] - Name of input direction map
-- **r.accumulate.lessmem** [in grass-addons] - Name of input direction map
+- **r.accumulate-iterative** [local-only] - Name of input direction map
+- **r.accumulate.lessmem** [local-only] - Name of input direction map
 - **r.agent.aco** [in grass-addons] - Agents wander around on the terrain, marking paths to new locations.
 - **r.agent.rand** [in grass-addons] - Agents wander around on the terrain, marking paths to new locations.
 - **r.area** [in grass-addons] - Name of output raster with categories
 - **r.area.createweight** [in grass-addons] - Create a dasymetric weighting layer with Random Forest
+- **r.avaflow** [local-only] - The mass flow simulation tool
+- **r.avaflow.background** [local-only] - The mass flow simulation tool
+- **r.avaflow.main** [local-only] - Parameter file 1
+- **r.avaflow.mult** [local-only] - The mass flow simulation tool: multi-core processing
+- **r.avaflow.paraview** [local-only] - The mass flow simulation tool
 - **r.barplot** [in grass-addons] - Draws a barplot or piechart of a statistic per category of a zonal raster.
 - **r.basin** [in grass-addons] - Morphometric characterization of river basins
 - **r.bearing.distance** [in grass-addons] - Find the bearing and/or straight-line distance
@@ -292,14 +376,14 @@ Details per module: `corpus/addons/<name>.md`; registry: `src/grassgis/data/addo
 - **r.buildvrt.gdal** [in grass-addons] - Build GDAL Virtual Rasters (VRT) over GRASS GIS raster maps
 - **r.catchment** [in grass-addons] - Creates a raster buffer of specified area around vector points using cost distances using r.walk.
 - **r.category.trim** [in grass-addons] - Export categories and corresponding colors as QGIS color file or csv file. Non-existing categories and their color defin
-- **r.cell.area** [in grass-addons] - Calculates the area of each raster cell for the computational region
+- **r.cell.area** [in grass-addons] - Calculate cell sizes within the computational region
 - **r.centroids** [in grass-addons] - Creates vector map of centroids from raster of "clumps".
 - **r.change.info** [in grass-addons] - Name for output raster map(s)
-- **r.change.stats** [in grass-addons] - Computes the pixelwise change from two input classifications. Optionally outputs spatial statistics of class changes cal
+- **r.change.stats** [local-only] - Computes the pixelwise change from two input classifications. Optionally outputs spatial statistics of class changes cal
 - **r.clip** [in grass-addons] - Extracts portion of the input raster map which is in the current computational region
 - **r.colors.contrastbrightness** [in grass-addons] - Raster map to change the contrast of.
 - **r.colors.cubehelix** [in grass-addons] - Create or apply a cubehelix color table to a GRASS raster map
-- **r.colors.lc** [in grass-addons] - Sets the colors for a land cover classification.
+- **r.colors.lc** [local-only] - Sets the colors for a land cover classification.
 - **r.colors.matplotlib** [in grass-addons] - Convert or apply a Matplotlib color table to a GRASS raster map
 - **r.colors.out_sld** [in grass-addons] - Exports the color table associated with a raster map layer in SLD format.
 - **r.colors.qml** [in grass-addons] - Applies GRASS raster colors and category labels from a QGIS .qml style file. Supports paletted and singleband pseudocolo
@@ -324,73 +408,78 @@ Details per module: `corpus/addons/<name>.md`; registry: `src/grassgis/data/addo
 - **r.dem.nk** [in grass-addons] - Output co-registered SfM DSM
 - **r.dem.screen** [in grass-addons] - Regional screening: fuse topographic and spectral change
 - **r.dem.stats** [in grass-addons] - Compute terrain surface metrics used as DoD predictors
-- **r.dem.wcs.worker** [in grass-addons] - Imports single Digital Elevation Models (DEMs) via WCS
+- **r.dem.wcs.worker** [local-only] - Imports single Digital Elevation Models (DEMs) via WCS
 - **r.denoise** [in grass-addons] - r.denoise - denoise topographic data
 - **r.divergence** [in grass-addons] - Computes divergence of a vector field defined by magnitude and direction
 - **r.diversity** [in grass-addons] - Calculate diversity indices based on a moving window using r.li packages
-- **r.dop.import** [in grass-addons] - Downloads and imports DOPs for specified federal state and AOI
-- **r.dop.import.bb.be** [in grass-addons] - Downloads DOPs for Brandenburg/Berlin and AOI.
-- **r.dop.import.bw** [in grass-addons] - Downloads DOPs for Baden-Württemberg and AOI.
-- **r.dop.import.by** [in grass-addons] - Downloads DOPs for Bayern and AOI.
-- **r.dop.import.hb** [in grass-addons] - Downloads DOPs for Bremen, Bremerhaven and AOI.
-- **r.dop.import.he** [in grass-addons] - Downloads DOPs for Hessen and aoi.
-- **r.dop.import.hh** [in grass-addons] - Downloads DOPs for Hamburg and aoi.
-- **r.dop.import.mv** [in grass-addons] - Downloads DOPs for Mecklenburg-Vorpommern and AOI.
-- **r.dop.import.ni** [in grass-addons] - Downloads DOPs for Niedersachsen and AOI.
-- **r.dop.import.nw** [in grass-addons] - Downloads DOPs for Nordrhein-Westfalen and AOI.
-- **r.dop.import.rp** [in grass-addons] - Downloads DOPs for Rhineland-Palatine and AOI.
-- **r.dop.import.sl** [in grass-addons] - Downloads DOPs for Saarland and AOI.
-- **r.dop.import.sn** [in grass-addons] - Downloads DOPs for Sachsen and aoi.
-- **r.dop.import.st** [in grass-addons] - Downloads DOPs for Sachsen-Anhalt and AOI.
-- **r.dop.import.th** [in grass-addons] - Downloads DOPs for Thüringen and AOI.
-- **r.dop.import.worker** [in grass-addons] - Downloads and imports single Digital Orthophotos (DOPs) in Schleswig-Holstein
-- **r.dop.import.worker.bb.be** [in grass-addons] - Downloads and imports single Digital Orthophotos (DOPs) in Brandenburg
-- **r.dop.import.worker.bw** [in grass-addons] - Downloads and imports single Digital Orthophotos (DOPs) in Baden-Württemberg
-- **r.dop.import.worker.by** [in grass-addons] - Downloads and imports single Digital Orthophotos (DOPs) in Bayern
-- **r.dop.import.worker.hb** [in grass-addons] - Downloads and imports single Digital Orthophotos (DOPs) in Bremen and Bremerhaven
-- **r.dop.import.worker.he** [in grass-addons] - Downloads and imports single Digital Orthophotos (DOPs) in Hessen
-- **r.dop.import.worker.hh** [in grass-addons] - Downloads and imports single Digital Orthophotos (DOPs) in Hamburg
-- **r.dop.import.worker.mv** [in grass-addons] - Downloads and imports single Digital Orthophotos (DOPs) in Mecklenburg-Vorpommern
-- **r.dop.import.worker.ni** [in grass-addons] - Downloads and imports single Digital Orthophotos (DOPs) in Niedersachsen
-- **r.dop.import.worker.nw** [in grass-addons] - Downloads and imports single Digital Orthophotos (DOPs) in Nordrhein-Westfalen
-- **r.dop.import.worker.rp** [in grass-addons] - Downloads and imports single Digital Orthophotos (DOPs) in Rhineland-Palatine
-- **r.dop.import.worker.sl** [in grass-addons] - Downloads and imports single Digital Orthophotos (DOPs) in Saarland
-- **r.dop.import.worker.sn** [in grass-addons] - Downloads and imports single Digital Orthophotos (DOPs) in Sachsen
-- **r.dop.import.worker.st** [in grass-addons] - Downloads and imports single Digital Orthophotos (DOPs) in Sachsen-Anhalt
-- **r.dop.import.worker.th** [in grass-addons] - Downloads and imports single Digital Orthophotos (DOPs) in Thüringen
+- **r.dop.import** [local-only] - Downloads and imports DOPs for specified federal state and AOI
+- **r.dop.import.bb.be** [local-only] - Downloads DOPs for Brandenburg/Berlin and AOI.
+- **r.dop.import.bw** [local-only] - Downloads DOPs for Baden-Württemberg and AOI.
+- **r.dop.import.by** [local-only] - Downloads DOPs for Bayern and AOI.
+- **r.dop.import.hb** [local-only] - Downloads DOPs for Bremen, Bremerhaven and AOI.
+- **r.dop.import.he** [local-only] - Downloads DOPs for Hessen and aoi.
+- **r.dop.import.hh** [local-only] - Downloads DOPs for Hamburg and aoi.
+- **r.dop.import.mv** [local-only] - Downloads DOPs for Mecklenburg-Vorpommern and AOI.
+- **r.dop.import.ni** [local-only] - Downloads DOPs for Niedersachsen and AOI.
+- **r.dop.import.nw** [local-only] - Downloads DOPs for Nordrhein-Westfalen and AOI.
+- **r.dop.import.rp** [local-only] - Downloads DOPs for Rhineland-Palatine and AOI.
+- **r.dop.import.sl** [local-only] - Downloads DOPs for Saarland and AOI.
+- **r.dop.import.sn** [local-only] - Downloads DOPs for Sachsen and aoi.
+- **r.dop.import.st** [local-only] - Downloads DOPs for Sachsen-Anhalt and AOI.
+- **r.dop.import.th** [local-only] - Downloads DOPs for Thüringen and AOI.
+- **r.dop.import.worker** [local-only] - Downloads and imports single Digital Orthophotos (DOPs) in Schleswig-Holstein
+- **r.dop.import.worker.bb.be** [local-only] - Downloads and imports single Digital Orthophotos (DOPs) in Brandenburg
+- **r.dop.import.worker.bw** [local-only] - Downloads and imports single Digital Orthophotos (DOPs) in Baden-Württemberg
+- **r.dop.import.worker.by** [local-only] - Downloads and imports single Digital Orthophotos (DOPs) in Bayern
+- **r.dop.import.worker.hb** [local-only] - Downloads and imports single Digital Orthophotos (DOPs) in Bremen and Bremerhaven
+- **r.dop.import.worker.he** [local-only] - Downloads and imports single Digital Orthophotos (DOPs) in Hessen
+- **r.dop.import.worker.hh** [local-only] - Downloads and imports single Digital Orthophotos (DOPs) in Hamburg
+- **r.dop.import.worker.mv** [local-only] - Downloads and imports single Digital Orthophotos (DOPs) in Mecklenburg-Vorpommern
+- **r.dop.import.worker.ni** [local-only] - Downloads and imports single Digital Orthophotos (DOPs) in Niedersachsen
+- **r.dop.import.worker.nw** [local-only] - Downloads and imports single Digital Orthophotos (DOPs) in Nordrhein-Westfalen
+- **r.dop.import.worker.rp** [local-only] - Downloads and imports single Digital Orthophotos (DOPs) in Rhineland-Palatine
+- **r.dop.import.worker.sl** [local-only] - Downloads and imports single Digital Orthophotos (DOPs) in Saarland
+- **r.dop.import.worker.sn** [local-only] - Downloads and imports single Digital Orthophotos (DOPs) in Sachsen
+- **r.dop.import.worker.st** [local-only] - Downloads and imports single Digital Orthophotos (DOPs) in Sachsen-Anhalt
+- **r.dop.import.worker.th** [local-only] - Downloads and imports single Digital Orthophotos (DOPs) in Thüringen
 - **r.droka** [in grass-addons] - Calculates run-out distance of a falling rock mass
-- **r.dsm.import** [in grass-addons] - Downloads DSM for specified federal state and aoi.
-- **r.dsm.import.be** [in grass-addons] - Downloads DSM for Berlin and aoi.
-- **r.dsm.import.bw** [in grass-addons] - Downloads DSM for Baden-Württemberg and aoi.
-- **r.dsm.import.by** [in grass-addons] - Downloads DSM for Bayern and aoi.
-- **r.dsm.import.hb** [in grass-addons] - Downloads DSM for Bremen, Bremerhaven and aoi.
-- **r.dsm.import.he** [in grass-addons] - Downloads DSM for Hessen and aoi.
-- **r.dsm.import.ni** [in grass-addons] - Downloads DSM for Niedersachsen and aoi.
-- **r.dsm.import.sn** [in grass-addons] - Downloads DSM for Sachsen and aoi.
-- **r.dsm.import.st** [in grass-addons] - Downloads DSM for Sachsen-Anhalt
-- **r.dsm.import.th** [in grass-addons] - Downloads DSM for Thüringen and aoi.
-- **r.dtm.import** [in grass-addons] - Downloads and imports DTM for specified federal state and aoi.
-- **r.dtm.import.bb** [in grass-addons] - Downloads and imports DTM for Brandenburg and aoi.
-- **r.dtm.import.be** [in grass-addons] - Downloads and imports DTM for Berlin and aoi.
-- **r.dtm.import.bw** [in grass-addons] - Downloads DTM for Baden-Württemberg
-- **r.dtm.import.by** [in grass-addons] - Downloads DTM for Bayern and aoi.
-- **r.dtm.import.hb** [in grass-addons] - Downloads DTM for Bremen, Bremerhaven and aoi.
-- **r.dtm.import.he** [in grass-addons] - Downloads DTM for Hessen and aoi.
-- **r.dtm.import.hh** [in grass-addons] - Downloads DTM for Hamburg and aoi.
-- **r.dtm.import.mv** [in grass-addons] - Downloads DTM for Mecklenburg-Vorpommern and aoi.
-- **r.dtm.import.ni** [in grass-addons] - Downloads DTM for Niedersachsen and aoi.
-- **r.dtm.import.nw** [in grass-addons] - Downloads DTM for Nordrhein-Westfalen and aoi.
-- **r.dtm.import.rp** [in grass-addons] - Downloads DTM for Rheinland-Pfalz and aoi.
-- **r.dtm.import.sl** [in grass-addons] - Downloads DTM for Saarland and aoi.
-- **r.dtm.import.sn** [in grass-addons] - Downloads DTM for Sachsen and aoi.
-- **r.dtm.import.st** [in grass-addons] - Downloads DTM for Sachsen-Anhalt
-- **r.dtm.import.th** [in grass-addons] - Downloads DTM for Thüringen and aoi.
+- **r.dsm.import** [local-only] - Downloads DSM for specified federal state and aoi.
+- **r.dsm.import.be** [local-only] - Downloads DSM for Berlin and aoi.
+- **r.dsm.import.bw** [local-only] - Downloads DSM for Baden-Württemberg and aoi.
+- **r.dsm.import.by** [local-only] - Downloads DSM for Bayern and aoi.
+- **r.dsm.import.hb** [local-only] - Downloads DSM for Bremen, Bremerhaven and aoi.
+- **r.dsm.import.he** [local-only] - Downloads DSM for Hessen and aoi.
+- **r.dsm.import.ni** [local-only] - Downloads DSM for Niedersachsen and aoi.
+- **r.dsm.import.sn** [local-only] - Downloads DSM for Sachsen and aoi.
+- **r.dsm.import.st** [local-only] - Downloads DSM for Sachsen-Anhalt
+- **r.dsm.import.th** [local-only] - Downloads DSM for Thüringen and aoi.
+- **r.dtm.import** [local-only] - Downloads and imports DTM for specified federal state and aoi.
+- **r.dtm.import.bb** [local-only] - Downloads and imports DTM for Brandenburg and aoi.
+- **r.dtm.import.be** [local-only] - Downloads and imports DTM for Berlin and aoi.
+- **r.dtm.import.bw** [local-only] - Downloads DTM for Baden-Württemberg
+- **r.dtm.import.by** [local-only] - Downloads DTM for Bayern and aoi.
+- **r.dtm.import.hb** [local-only] - Downloads DTM for Bremen, Bremerhaven and aoi.
+- **r.dtm.import.he** [local-only] - Downloads DTM for Hessen and aoi.
+- **r.dtm.import.hh** [local-only] - Downloads DTM for Hamburg and aoi.
+- **r.dtm.import.mv** [local-only] - Downloads DTM for Mecklenburg-Vorpommern and aoi.
+- **r.dtm.import.ni** [local-only] - Downloads DTM for Niedersachsen and aoi.
+- **r.dtm.import.nw** [local-only] - Downloads DTM for Nordrhein-Westfalen and aoi.
+- **r.dtm.import.rp** [local-only] - Downloads DTM for Rheinland-Pfalz and aoi.
+- **r.dtm.import.sl** [local-only] - Downloads DTM for Saarland and aoi.
+- **r.dtm.import.sn** [local-only] - Downloads DTM for Sachsen and aoi.
+- **r.dtm.import.st** [local-only] - Downloads DTM for Sachsen-Anhalt
+- **r.dtm.import.th** [local-only] - Downloads DTM for Thüringen and aoi.
 - **r.earthworks** [in grass-addons] - Terrain modeling with cut and fill operations
 - **r.edm.eval** [in grass-addons] - Computes evaluation statistics for a given prediction layer
 - **r.estimap.recreation** [in grass-addons] - Implementation of ESTIMAP to support mapping and modelling of ecosystem services (Zulian, 2014)
 - **r.euro.ecosystem** [in grass-addons] - Sets colors and categories of European ecosystem raster data set
+- **r.example.twice** [local-only] - Multiply values in a raster map by two
 - **r.exdet** [in grass-addons] - Quantification of novel uni- and multi-variate environments
 - **r.extract** [in grass-addons] - Extracts specified categories of an integer input map.
+- **r.extract.buildings** [local-only] - Extracts buildings from nDSM, NDVI and FNK.
+- **r.extract.buildings.worker** [local-only] - Extracts buildings from nDSM, NDVI and FNK.
+- **r.extract.greenroofs** [local-only] - Extracts green roofs from nDSM, NDVI, GB-Ratio, FNK and building outlines.
+- **r.extract.greenroofs.worker** [local-only] - Worker GRASS GIS addon to extract greenroofs.
 - **r.fidimo** [in grass-addons] - Calculating fish dispersal in a river network from source populations with species specific dispersal parameters
 - **r.fill.category** [in grass-addons] - Replaces the values of pixels of a given category with values of the surrounding pixels.
 - **r.findtheriver** [in grass-addons] - Name of input upstream accumulation area raster map
@@ -409,14 +498,14 @@ Details per module: `corpus/addons/<name>.md`; registry: `src/grassgis/data/addo
 - **r.futures.pga** [in grass-addons] - Simulates landuse change using FUTure Urban-Regional Environment Simulation (FUTURES).
 - **r.futures.potential** [in grass-addons] - Module for computing development potential as input to r.futures.pga
 - **r.futures.potsurface** [in grass-addons] - Module for computing development potential surface from CSV file created by r.futures.potential and predictors
-- **r.futures.simulation** [in grass-addons] - Simulates landuse change using FUTure Urban-Regional Environment Simulation (FUTURES).
+- **r.futures.simulation** [in grass-addons] - If not specified, the raster specified in subregions parameter is
 - **r.futures.validation** [in grass-addons] - Module for land change simulation validation and accuracy assessment
 - **r.fuzzy.logic** [in grass-addons] - Resulting map
 - **r.fuzzy.set** [in grass-addons] - Membership map
 - **r.fuzzy.system** [in grass-addons] - Name of rules file
 - **r.gdd** [in grass-addons] - Input file with raster map names, one per line
-- **r.geoserver.publish** [in grass-addons] - Publishes a raster map or STRDS set through the geoserver-grass-raster-datastore.
-- **r.geoserver.style** [in grass-addons] - Publishes a map style based on GRASS GIS map and attaches it to a layer in GeoServer.
+- **r.geoserver.publish** [local-only] - Publishes a raster map or STRDS set through the geoserver-grass-raster-datastore.
+- **r.geoserver.style** [local-only] - Publishes a map style based on GRASS GIS map and attaches it to a layer in GeoServer.
 - **r.gradient** [in grass-addons] - Create a gradient map
 - **r.gravity.terrain** [in grass-addons] - A GRASS tool to calculate gravity terrain corrections
 - **r.green.biomassfor.co2** [in grass-addons] - Calculates impact and multifunctionality values
@@ -456,17 +545,19 @@ Details per module: `corpus/addons/<name>.md`; registry: `src/grassgis/data/addo
 - **r.hydrobasin** [in grass-addons] - Name of input direction raster map
 - **r.hydrodem** [in grass-addons] - Map indicating real depressions that must not be modified
 - **r.hypso** [in grass-addons] - Outputs a hypsometric and hypsographic graph.
-- **r.idsm.import** [in grass-addons] - Downloads iDSM (bDOM) for specified federal state and aoi.
-- **r.idsm.import.bb** [in grass-addons] - Downloads iDSM for Brandenburg and aoi.
-- **r.idsm.import.hh** [in grass-addons] - Downloads iDSM for Hamburg and aoi.
-- **r.idsm.import.mv** [in grass-addons] - Downloads iDSM for Mecklenburg-Vorpommern and aoi.
-- **r.idsm.import.nw** [in grass-addons] - Downloads iDSM for Nordrhein-Westfalen and aoi.
-- **r.idsm.import.rp** [in grass-addons] - Downloads iDSM for Rheinland-Pfalz and aoi.
-- **r.import.ghs** [in grass-addons] - Downloads and imports Global Human Settlement data (provided by the JRC, European Commission).
-- **r.import.gong_lc** [in grass-addons] - Downloads and imports Gong et al. global land cover raster map.
-- **r.import.probav_lc** [in grass-addons] - Downloads and imports PROBA-V land cover raster maps from https://zenodo.org/record/3939050.
-- **r.import.worker** [in grass-addons] - Runs r.import as a worker in different mapsets.
-- **r.in.ahn** [in grass-addons] - Imports dtm, dsm or chm from the AHN (Actueel Hoogtebestand Nederland (AHN), versions 2–6.
+- **r.idsm.import** [local-only] - Downloads iDSM (bDOM) for specified federal state and aoi.
+- **r.idsm.import.bb** [local-only] - Downloads iDSM for Brandenburg and aoi.
+- **r.idsm.import.hh** [local-only] - Downloads iDSM for Hamburg and aoi.
+- **r.idsm.import.mv** [local-only] - Downloads iDSM for Mecklenburg-Vorpommern and aoi.
+- **r.idsm.import.nw** [local-only] - Downloads iDSM for Nordrhein-Westfalen and aoi.
+- **r.idsm.import.rp** [local-only] - Downloads iDSM for Rheinland-Pfalz and aoi.
+- **r.import.dtm_nrw** [local-only] - Downloads and imports the NRW digital terrain model (DTM) 1m into the current mapset.
+- **r.import.ghs** [local-only] - Downloads and imports Global Human Settlement data (provided by the JRC, European Commission).
+- **r.import.gong_lc** [local-only] - Downloads and imports Gong et al. global land cover raster map.
+- **r.import.ndsm_nrw** [local-only] - Calculates nDSM from DSM and digital terrain model (DTM) data.
+- **r.import.probav_lc** [local-only] - Downloads and imports PROBA-V land cover raster maps from https://zenodo.org/record/3939050.
+- **r.import.worker** [local-only] - Runs r.import as a worker in different mapsets.
+- **r.in.ahn** [in grass-addons] - Imports dtm, dsm, chm or laz from the AHN (Actueel Hoogtebestand Nederland (AHN), versions 2–6.
 - **r.in.ahn.laz** [in grass-addons] - Downloads LAZ tiles from the AHN (Actueel Hoogtebestand Nederland (AHN), versions 2–6, and optionally processes each til
 - **r.in.dem** [local-only] - Imports a DEM covering the current region (or an explicit area) from the Copernicus GLO-30/GLO-90 global DEM (public, no
 - **r.in.ecostress** [local-only] - Downloads ECOSTRESS thermal imagery (land surface temperature, radiance, evapotranspiration and derived products) from N
@@ -479,6 +570,7 @@ Details per module: `corpus/addons/<name>.md`; registry: `src/grassgis/data/addo
 - **r.in.modis** [local-only] - Downloads and imports any MODIS product available on the Microsoft Planetary Computer STAC catalogue (surface reflectanc
 - **r.in.nasadem** [in grass-addons] - Creates a DEM from 1 arcsec NASADEM tiles.
 - **r.in.ogc.coverages** [in grass-addons] - Downloads and imports data from OGC API Coverages server.
+- **r.in.pdal.worker** [local-only] - Worker GRASS GIS addon for r.in.pdal.
 - **r.in.s1_scl** [local-only] - Downloads successive Sentinel-1 SLC images of one track for temporal coherence mapping.
 - **r.in.s1slc** [local-only] - Imports Sentinel-1 SLC (Single Look Complex) SAFE products in radar geometry.
 - **r.in.sen2gri** [local-only] - Downloads and imports Sentinel-2 GRI L1C tiles from the Copernicus Data Space Ecosystem STAC catalogue; matching tiles a
@@ -488,22 +580,26 @@ Details per module: `corpus/addons/<name>.md`; registry: `src/grassgis/data/addo
 - **r.in.usgs** [in grass-addons] - Download user-requested products through the USGS TNM API
 - **r.in.vect** [in grass-addons] - Converts an external vector layer to a raster layer using gdal.Rasterize and imports this raster layer.
 - **r.in.viirs** [local-only] - Queries, downloads and imports VIIRS Day/Night Band radiance (Suomi-NPP, NOAA-20, NOAA-21) from the NOAA Open Data Disse
-- **r.in.wcs** [in grass-addons] - Downloads and imports coverage from WCS server.
-- **r.incora.change** [in grass-addons] - Runs r.change.stats and does post processing for incora.
-- **r.incora.postproc** [in grass-addons] - Postprocesses classification maps containing a mixed pixels class.
+- **r.in.wcs** [in grass-addons] - Imports GetCoverage from a WCS server via requests.
+- **r.in.wcs.worker** [local-only] - Worker addon of r.in.wcs which imports GetCoverage from a WCS server via requests.
+- **r.incora.change** [local-only] - Runs r.change.stats and does post processing for incora.
+- **r.incora.postproc** [local-only] - Postprocesses classification maps containing a mixed pixels class.
 - **r.info.iso** [in grass-addons] - Creates metadata based on ISO standard for specified raster map.
 - **r.jpdf** [in grass-addons] - Prefix of output raster name, will be followed by bin numbers
 - **r.lake.series** [in grass-addons] - Fills lake at given point(s) to given levels.
+- **r.lakefill** [local-only] - Script for filling lakes
 - **r.landscape.evol** [in grass-addons] - Simulates the cumulative effect of erosion and deposition on a landscape over time.
 - **r.landscape.evol.old** [in grass-addons] - Simulates the cumulative effect of erosion and deposition on a landscape over time.
 - **r.learn.ml** [in grass-addons] - Supervised classification and regression of GRASS rasters using the python scikit-learn package
+- **r.learn.parallel.predict** [local-only] - Applies a classification model in parallel using r.learn.predict.
 - **r.learn.predict** [in grass-addons] - Apply a fitted scikit-learn estimator to rasters in a GRASS GIS imagery group.
+- **r.learn.predict.worker** [local-only] - Applies a classification model to a region. It is called in parallel by r.learn.parallel.predict.
 - **r.learn.train** [in grass-addons] - Supervised classification and regression of GRASS rasters using the python scikit-learn package.
 - **r.lfp** [in grass-addons] - Name of input flow direction raster map
 - **r.local.relief** [in grass-addons] - Creates a local relief model from elevation map.
 - **r.manning** [in grass-addons] - Converts land cover raster to Manning's roughness coefficient raster.
 - **r.mapcalc.tiled** [in grass-addons] - Runs r.mapcalc in parallel over tiles.
-- **r.mapcalc.worker** [in grass-addons] - Runs r.mapcalc as a worker in different mapsets.
+- **r.mapcalc.worker** [local-only] - Runs r.mapcalc as a worker in different mapsets.
 - **r.massmov** [in grass-addons] - Estimates run-out and deposition of landslide
 - **r.maxent.lambdas** [in grass-addons] - Computes raw or logistic prediction maps from MaxEnt lambdas files
 - **r.maxent.predict** [in grass-addons] - Use a Maxent model to create a suitability distribution layer
@@ -521,8 +617,8 @@ Details per module: `corpus/addons/<name>.md`; registry: `src/grassgis/data/addo
 - **r.mess** [in grass-addons] - Computes multivariate environmental similarity surface (MES)
 - **r.mregression.series** [in grass-addons] - Calculates multiple regression between time series: Y(t) = b1*X1(t) + ... + bn*Xn(t).
 - **r.mwprecip** [in grass-addons] - Module for working with microwave links
-- **r.ndsm.import** [in grass-addons] - Downloads DSM and DTM for specified federal state and aoi and creates a single file of a normalised DSM.
-- **r.ndsm.import.nw** [in grass-addons] - Downloads DSM for Nordrhein-Westfalen and aoi.
+- **r.ndsm.import** [local-only] - Downloads DSM and DTM for specified federal state and aoi and creates a single file of a normalised DSM.
+- **r.ndsm.import.nw** [local-only] - Downloads DSM for Nordrhein-Westfalen and aoi.
 - **r.neighborhoodmatrix** [in grass-addons] - Raster for which to calculate the neighboorhood matrix
 - **r.niche.similarity** [in grass-addons] - Computes niche overlap or similarity
 - **r.noaa.atlas14** [in grass-addons] - Downloads and imports NOAA Atlas 14 precipitation-frequency data from the PFDS point service or official GIS grid packag
@@ -536,7 +632,7 @@ Details per module: `corpus/addons/<name>.md`; registry: `src/grassgis/data/addo
 - **r.out.legend** [in grass-addons] - Create an image file showing the legend of a raster map
 - **r.out.maxent_swd** [in grass-addons] - Exports map data as input to MaxEnt in SWD format
 - **r.out.ntv2** [in grass-addons] - Exports NTv2 datum transformation grid
-- **r.out.rgb** [in grass-addons] - Exports a RGB raster scene as multilayer GeoTiff and returns a SLD for the RGB composite.
+- **r.out.rgb** [local-only] - Exports a RGB raster scene as multilayer GeoTiff and returns a SLD for the RGB composite.
 - **r.patch.smooth** [in grass-addons] - Module for patching rasters with smoothing along edges
 - **r.pi.corearea** [in grass-addons] - Variable edge effects and core area analysis
 - **r.pi.corr.mw** [in grass-addons] - Moving window correlation analysis.
@@ -575,17 +671,18 @@ Details per module: `corpus/addons/<name>.md`; registry: `src/grassgis/data/addo
 - **r.regression.series** [in grass-addons] - Makes each output cell value a
 - **r.resamp.tps** [in grass-addons] - Performs thin plate spline interpolation with
 - **r.richdem** [in grass-addons] - Collection of terrain-analysis modules wrapping RichDEM.
-- **r.richdem.breachdepressions** [in grass-addons] - Breach depressions in a DEM using RichDEM
+- **r.richdem.breachdepressions** [in grass-addons] - Breaches depressions using RichDEM
 - **r.richdem.dephier** [in grass-addons] - Compute the depression hierarchy of a DEM using RichDEM
-- **r.richdem.filldepressions** [in grass-addons] - Fill depressions in a DEM using RichDEM
-- **r.richdem.flowaccumulation** [in grass-addons] - Calculate flow accumulation using RichDEM
+- **r.richdem.filldepressions** [in grass-addons] - Floods depressions using RichDEM
+- **r.richdem.flowaccumulation** [in grass-addons] - Calculates flow accumulation via one of a variety of methods.
 - **r.richdem.fsm** [in grass-addons] - Apply one Fill-Spill-Merge step to redistribute surface water using RichDEM
-- **r.richdem.resolveflats** [in grass-addons] - Resolve flat areas in a DEM by imposing a local gradient using RichDEM
-- **r.richdem.terrainattribute** [in grass-addons] - Calculate terrain attributes using RichDEM
+- **r.richdem.resolveflats** [in grass-addons] - Directs flow from flat areas on depression-filled DEMs
+- **r.richdem.terrainattribute** [in grass-addons] - Calculates local terrain attributes.
 - **r.rock.stability** [in grass-addons] - A tool for preliminary rock failure susceptibility mapping.
 - **r.roughness.vector** [in grass-addons] - Calculates surface roughness in a moving-window, as the orientation of vectors normal to surface planes.
 - **r.runoff** [in grass-addons] - Computes runoff depth, volume and peak discharge for each cell using SCS Curve Number method.
 - **r.sample.category** [in grass-addons] - Create sampling points from each category in a raster map
+- **r.scaleminmax** [local-only] - Rescales a raster map to new min, max values.
 - **r.scatterplot** [in grass-addons] - Name of input raster map to define category and color
 - **r.seasons** [in grass-addons] - Input file with raster map names, one per line
 - **r.series.boxplot** [in grass-addons] - Draws the boxplot of raster values of a series of input rasters.
@@ -596,6 +693,8 @@ Details per module: `corpus/addons/<name>.md`; registry: `src/grassgis/data/addo
 - **r.shaded.pca** [in grass-addons] - The combined shades highlight terrain features which wouldn't be visible using standard shading technique.
 - **r.shalstab** [in grass-addons] - A model for shallow landslide susceptibility.
 - **r.sim.terrain** [in grass-addons] - Dynamic landscape evolution model
+- **r.sim.terrain.archived** [local-only] - Dynamic landscape evolution model
+- **r.sim.water.mp** [local-only] - Name of rainfall excess rate (rain-infilt) raster map [mm/hr]
 - **r.skyline** [in grass-addons] - Compute the skyline index and / or find the
 - **r.skyview** [in grass-addons] - Computes skyview factor visualization technique.
 - **r.slope.direction** [in grass-addons] - Calculates slope following a direction raster.
@@ -635,6 +734,13 @@ Details per module: `corpus/addons/<name>.md`; registry: `src/grassgis/data/addo
 - **r.to.vect.tiled** [in grass-addons] - Converts a raster map into vector tiles.
 - **r.tpi** [in grass-addons] - Calculates the multiscale topographic position index
 - **r.traveltime** [in grass-addons] - Map with Manning's n value for surface roughness
+- **r.trees.mlapply** [local-only] - Applies the classification model in parallel to the current region.
+- **r.trees.mlapply.worker** [local-only] - Applies the classification model.
+- **r.trees.mltrain** [local-only] - Trains a random forest model for tree detection.
+- **r.trees.peaks** [local-only] - Assigns pixels to nearest peak (tree crown).
+- **r.trees.postprocess** [local-only] - Combines tree pixels to single trees.
+- **r.trees.thresholds** [local-only] - Proposes thresholds for NDVI and NIR as these depend on the respective flight conditions.
+- **r.trees.traindata** [local-only] - Creates a preliminary tree map for random forest classification and/or post processing.
 - **r.tri** [in grass-addons] - Computes the Terrain Ruggedness Index.
 - **r.univar_main** [in grass-addons] - Calculates univariate statistics from the
 - **r.upflowlength** [in grass-addons] - Name of input flow direction raster map
@@ -645,7 +751,7 @@ Details per module: `corpus/addons/<name>.md`; registry: `src/grassgis/data/addo
 - **r.viewshed.exposure** [in grass-addons] - Computes visual exposure to defined exposure source using weighted parametrised cumulative viewshed analysis.
 - **r.vif** [in grass-addons] - To calculate the stepwise variance inflation factor.
 - **r.vol.dem** [in grass-addons] - Input DEMs (at least 2) in raster format. Bottom DEM first
-- **r.water.validate** [in grass-addons] - Compares estimated watermap with raster reference.
+- **r.water.validate** [local-only] - Compares estimated watermap with raster reference.
 - **r.wateroutlet.lessmem** [in grass-addons] - Coordinates of outlet point
 - **r.watershed.opencl** [local-only] - Name of input elevation raster map
 - **r.width.funct** [in grass-addons] - Calculates the Width Function of a watershed basin.
@@ -671,38 +777,49 @@ Details per module: `corpus/addons/<name>.md`; registry: `src/grassgis/data/addo
 - **t.crop.stage** [local-only] - Estimates per-pixel crop growth stage (A-E) from an NDVI space time raster dataset.
 - **t.crop.yield** [local-only] - Estimates crop yield at harvest, using climate-responsive light-use efficiency and Harvest Index derived from a crop tra
 - **t.drought** [local-only] - Computes gridded drought indices (SPI, SPEI) as space-time raster datasets, from precipitation/PET STRDS imported via t.
-- **t.geoserver.publish** [in grass-addons] - Exports GRASS GIS STRDS to GeoServer and styles it.
+- **t.fossgis.fortune** [local-only] - Prints fortune cookie sayings.
+- **t.geoserver.publish** [local-only] - Exports GRASS GIS STRDS to GeoServer and styles it.
 - **t.graminr** [local-only] - Runs the GraMinR grassland growth models over every grassland pixel of a region and writes one space-time raster dataset
 - **t.in.ecmwf** [local-only] - Downloads ECMWF open-data forecasts (IFS 0.25 or 0.1 degree, AIFS 0.25 degree) and imports them as space-time raster dat
-- **t.in.eoarchive** [in grass-addons] - Imports an EO collection from an archive as STRDS
+- **t.in.eoarchive** [local-only] - Imports an EO collection from an archive as STRDS
 - **t.in.era5** [local-only] - Imports ERA5-Land (falling back to plain ERA5, by default via the public ARCO-ERA5 Google Cloud archive) daily climate v
 - **t.in.hycom** [local-only] - Downloads HYCOM global ocean analyses and forecasts (currents, temperature, salinity, sea surface height) and imports th
 - **t.in.rainfall** [local-only] - Downloads rainfall (GPM IMERG, ERA5, TerraClimate) from the Microsoft Planetary Computer and imports it as space-time ra
 - **t.info.iso** [in grass-addons] - Lists information about space time datasets and maps.
 - **t.oil.drift** [local-only] - Lagrangian drift of surface oil driven by current and wind space-time raster datasets, forwards or backwards in time, on
 - **t.rast.aggregate.seasons** [in grass-addons] - Calculates seasonal data according to astronomical seasons.
+- **t.rast.bandcalc** [local-only] - Performs spatio-temporal mapcalc expressions using different bands in a given STRDS.
 - **t.rast.boxplot** [in grass-addons] - Draws the boxplot of the raster maps of a space-time raster dataset
 - **t.rast.climatologies** [in grass-addons] - Calculates climatologies from a space time raster dataset of absolute temporal type
+- **t.rast.filterbands** [local-only] - Extract selected bands from a given STRDS.
+- **t.rast.hants** [local-only] - Applies HANTS to a space time raster dataset.
 - **t.rast.import.netcdf** [in grass-addons] - Import netCDF files that adhere to the CF convention as STRDS.
 - **t.rast.kappa** [in grass-addons] - Calculate kappa parameter in a space time raster dataset
 - **t.rast.line** [in grass-addons] - Draws line plots of the raster maps in a space-time raster dataset
-- **t.rast.mosaic** [in grass-addons] - Removes clouds, try to fill raster gaps using r.series and r.series.lwr and aggregates temporally the maps of a space ti
+- **t.rast.mask** [local-only] - Mask a STRDS with another STRDS.
+- **t.rast.mosaic** [local-only] - Removes clouds, try to fill raster gaps using r.series and r.series.lwr and aggregates temporally the maps of a space ti
+- **t.rast.ndvi** [local-only] - Calculates NDVI from a given STRDS.
 - **t.rast.null** [in grass-addons] - Manages NULL-values of a given space time raster dataset.
+- **t.rast.oeapply** [local-only] - Preserve semantic labels in t.rast.mapcalc.
 - **t.rast.out.xyz** [in grass-addons] - Export space time raster dataset to a CSV file.
 - **t.rast.patch** [in grass-addons] - Patches multiple space time raster maps into a single raster map using r.patch.
+- **t.rast.renamelabels** [local-only] - Rename semantic labels in a given STRDS.
+- **t.rast.resample** [local-only] - Applies a resampling method to each map in a space time raster dataset.
 - **t.rast.stl** [in grass-addons] - STL decomposition (seasonal/trend/remainder) of time series of selected point
+- **t.rast.udf** [local-only] - Apply a user defined function (UDF) to aggregate a time series into a single output raster map temporal aggregation rast
 - **t.rast.univar.openmp** [local-only] - 
 - **t.rast.vi** [in grass-addons] - Calculate vegetation indices for temporal datasets
 - **t.rast.what.aggr** [in grass-addons] - Sample a space time raster dataset at specific vector point map returning aggregate values and write the output to stdou
 - **t.rast.whatcsv** [in grass-addons] - Sample a space time raster dataset at specific space-time point coordinates from a csv file and write the output to stdo
-- **t.sentinel.import** [in grass-addons] - Downloads and imports multiple Sentinel-2 scenes in parallel and creates a STRDS.
-- **t.sentinel.mask** [in grass-addons] - Creates a space time raster data set of cloud masks and shadow masks by running i.sentinel.mask parallelized.
-- **t.sentinel_1.watermasks** [in grass-addons] - Calculates water masks from Sentinel-1 scenes and registers them in a space time dataset.
+- **t.rast2strds** [local-only] - Creates a new strds from an existing raster and an existing strds.
+- **t.sentinel.import** [local-only] - Downloads and imports multiple Sentinel-2 scenes in parallel and creates a STRDS.
+- **t.sentinel.mask** [local-only] - Creates a space time raster data set of cloud masks and shadow masks by running i.sentinel.mask parallelized.
+- **t.sentinel_1.watermasks** [local-only] - Calculates water masks from Sentinel-1 scenes and registers them in a space time dataset.
 - **t.spei** [local-only] - Computes an EDO/EFFIS-style monthly SPEI drought-monitoring STRDS from precipitation and min/max temperature (via t.in.e
 - **t.stac.catalog** [in grass-addons] - Get STAC API Catalog metadata
 - **t.stac.collection** [in grass-addons] - Get STAC API collection metadata
 - **t.stac.item** [in grass-addons] - Downloads and imports data from a STAC API server.
-- **t.water.hazard** [in grass-addons] - Takes an input watermask STRDS generated by t.sentinel_1.watermasks and calculates flood frequency and flood depth maps 
+- **t.water.hazard** [local-only] - Takes an input watermask STRDS generated by t.sentinel_1.watermasks and calculates flood frequency and flood depth maps 
 
 ## family test
 
@@ -710,27 +827,31 @@ Details per module: `corpus/addons/<name>.md`; registry: `src/grassgis/data/addo
 
 ## family v
 
+- **v.alkis.buildings.import** [local-only] - Downloads and imports ALKIS building data (currently for Berlin, Brandenburg, Hessen, NRW, Sachsen) into GRASS DB
 - **v.area.stats** [in grass-addons] - Populates attribute values from vector features.
 - **v.area.weigh** [in grass-addons] - Rasterize vector areas using weights
 - **v.boxplot** [in grass-addons] - Draws a boxplot of values from a specified attribute column in a vector dataset, with an optional grouping based on cate
 - **v.build.pg** [in grass-addons] - Builds PostGIS topology for vector map linked via v.external.
+- **v.cd.areas** [local-only] - Calculates difference between two vector layers (e.g. buildings).
+- **v.cd.areas.worker** [local-only] - Calculates difference between two vector layers (e.g. buildings).
 - **v.centerline** [in grass-addons] - Creates a central line of a map of lines
 - **v.centerpoint** [in grass-addons] - Calculate center points
-- **v.check.federal_state** [in grass-addons] - Checks in which German federal state an area of interest is located.
+- **v.check.federal_state** [local-only] - Checks in which German federal state an area of interest is located.
 - **v.civil** [in grass-addons] - Generates a alignment for designing roads, channels, and ports in civil engineering
 - **v.class.ml** [in grass-addons] - Classification of a vector maps based on the values in attribute tables
 - **v.class.mlR** [in grass-addons] - Provides supervised support vector machine classification
 - **v.class.mlpy** [in grass-addons] - Vector supervised classification tool which uses attributes as classification parametres (order of columns matters, name
 - **v.clean.ogr** [in grass-addons] - Imports vector data into a GRASS vector map, cleans the data topologically, and exports them again using OGR library.
+- **v.colors.to.rast** [local-only] - Sets raster colors to colors from a color_column of a reference vector map.
 - **v.colors2** [in grass-addons] - Sets color rules for features in a vector map using a numeric attribute column.
 - **v.concave.hull** [in grass-addons] - Creates a concave hull around points.
 - **v.convert** [in grass-addons] - Imports older versions of GRASS vector maps.
 - **v.convert.all** [in grass-addons] - Converts all older versions of GRASS vector maps in current mapset to current format.
 - **v.db.pyupdate** [in grass-addons] - Updates a column in a vector attribute table using Python code
-- **v.disaggregate.population** [in grass-addons] - Disaggregates population based on vector admin areas, vector urban areas and a high resolution population raster data.
-- **v.divide.training_validation** [in grass-addons] - divides data into training and validation data.
+- **v.disaggregate.population** [local-only] - Disaggregates population based on vector admin areas, vector urban areas and a high resolution population raster data.
+- **v.divide.training_validation** [local-only] - divides data into training and validation data.
 - **v.ellipse** [in grass-addons] - Computes the best-fitting ellipse for given vector data.
-- **v.example** [in grass-addons] - {SHORT DESCRIPTION}.
+- **v.example** [local-only] - {SHORT DESCRIPTION}.
 - **v.explode** [in grass-addons] - "Explode" polylines, splitting them to separate lines (uses v.split + v.category)
 - **v.external.all** [in grass-addons] - Links all OGR layers available in given OGR datasource.
 - **v.faultdirections** [in grass-addons] - Creates a polar plot of fault directions
@@ -747,12 +868,13 @@ Details per module: `corpus/addons/<name>.md`; registry: `src/grassgis/data/addo
 - **v.habitat.dem** [in grass-addons] - Calculates DEM derived characteristics of habitats.
 - **v.histogram** [in grass-addons] - Draws the histogram of values in a vector attribute column
 - **v.in.ags** [in grass-addons] - Downloads features from an ArcGIS Server REST API endpoint \
-- **v.in.area** [in grass-addons] - Checks if the input vector map (geometry type is points or polygons) is partly located inside a given area.
+- **v.in.area** [local-only] - Checks if the input vector map (geometry type is points or polygons) is partly located inside a given area.
 - **v.in.coastline** [local-only] - Downloads the OpenStreetMap coastline for the computational region and optionally builds land areas.
 - **v.in.csv** [in grass-addons] - 
 - **v.in.gadm** [local-only] - Downloads GADM global administrative boundaries and imports them.
 - **v.in.gazetteer** [local-only] - Downloads named inhabited places within the current region from OpenStreetMap and classifies them by cartographic symbol
 - **v.in.gbif** [in grass-addons] - importing of GBIF species distribution data
+- **v.in.geojson** [local-only] - Imports a geojson object.
 - **v.in.geopaparazzi** [in grass-addons] - Imports data from Geopaparazzi database.
 - **v.in.gns** [in grass-addons] - Imports US-NGA GEOnet Names Server (GNS) country files into a GRASS vector points map.
 - **v.in.gps** [in grass-addons] - Import waypoints, routes, and tracks from a GPS receiver or GPS download file into a vector map.
@@ -767,7 +889,7 @@ Details per module: `corpus/addons/<name>.md`; registry: `src/grassgis/data/addo
 - **v.in.survey** [in grass-addons] - Creates multiple vector layers from just one textfile
 - **v.in.warspotting** [local-only] - Imports material losses from the WarSpotting API (ukr.warspotting.net) as points.
 - **v.in.wfs2** [in grass-addons] - Downloads and imports data from WFS server.
-- **v.incora.training_data** [in grass-addons] - Creates a vector map containing training points from a set of rules.
+- **v.incora.training_data** [local-only] - Creates a vector map containing training points from a set of rules.
 - **v.info.iso** [in grass-addons] - Creates metadata based on ISO standard for specified vector map.
 - **v.isochrones** [in grass-addons] - Creates isochrones from a road map and starting points
 - **v.krige** [in grass-addons] - Performs ordinary or block kriging for vector maps.
@@ -784,7 +906,8 @@ Details per module: `corpus/addons/<name>.md`; registry: `src/grassgis/data/addo
 - **v.net.curvedarcs** [in grass-addons] - Draws curved arcs between points (e.g. flows)
 - **v.net.salesman.opt** [in grass-addons] - Node layer (used for cities)
 - **v.nnstat** [in grass-addons] - Indicates clusters, separations or random
-- **v.out.geojson** [in grass-addons] - Exports vector map to GeoJSON format into projection with given EPSG code.
+- **v.osm.import.tag** [local-only] - Extracts all data selected by an OSM tag (through the Overpass API as inpuit source) within a specified area (geojson or
+- **v.out.geojson** [local-only] - Exports vector map to GeoJSON format into projection with given EPSG code.
 - **v.out.gps** [in grass-addons] - Exports a vector map to a GPS receiver or file format supported by GPSBabel.
 - **v.out.ply** [in grass-addons] - Exports a vector map to a PLY file.
 - **v.out.png** [in grass-addons] - Export vector map as PNG
@@ -792,9 +915,10 @@ Details per module: `corpus/addons/<name>.md`; registry: `src/grassgis/data/addo
 - **v.photo.geometry** [in grass-addons] - Derives camera pose, ground sample distance, image footprints, flight path, and overlap from a directory of aerial photo
 - **v.ply.rectify** [in grass-addons] - Imports PLY points, georeferences and exports them.
 - **v.profile.points** [in grass-addons] - Creates a profile (transect) from points
+- **v.random.strat.sampling** [local-only] - sample data
 - **v.rast.bufferstats** [in grass-addons] - 
 - **v.rast.move** [in grass-addons] - Move vertices by distance specified in a raster
-- **v.rmarea** [in grass-addons] - Name of output map where errors are written
+- **v.rmarea** [local-only] - Name of output map where errors are written
 - **v.scatterplot** [in grass-addons] - Plots the values of two columns in the attribute table of an input vector layer in a scatterplot.
 - **v.sort.points** [in grass-addons] - Sorts a vector point map according to a numeric column
 - **v.stats** [in grass-addons] - Calculates vector statistics
@@ -806,12 +930,17 @@ Details per module: `corpus/addons/<name>.md`; registry: `src/grassgis/data/addo
 - **v.surf.icw** [in grass-addons] - IDW interpolation, but distance is cost to get to any other site.
 - **v.surf.mass** [in grass-addons] - Name of attribute column with values to approximate
 - **v.surf.nnbathy** [in grass-addons] - Interpolates a raster map using the nnbathy natural neighbor interpolation program.
-- **v.surf.rst.cv** [in grass-addons] - Performs a cross-validation procedure to optimize the parameterization of v.surf.rst.
+- **v.surf.rst.cv** [in grass-addons] - Performs cross-validation proceedure to optimize the parameterization of v.surf.rst tension and smoothing paramters.
 - **v.surf.tps** [in grass-addons] - If not given, z-coordinates are used.
 - **v.tin.to.rast** [in grass-addons] - Converts (rasterize) a TIN map into a raster map
 - **v.to.rast.multi** [in grass-addons] - Create raster maps for multiple numeric attribute columns of a vector map
 - **v.tonlesap.model** [local-only] - Multi-criteria pairwise-comparison outranking model for site suitability (Tonle Sap villages)
 - **v.transects** [in grass-addons] - Creates transect lines or quadrilateral areas at regular intervals perpendicular to a polyline.
+- **v.trees.cd** [local-only] - Calculates changes between two vector layers of trees.
+- **v.trees.cd.worker** [local-only] - Calculates changes between two vector layers of trees.
+- **v.trees.param** [local-only] - Calculate various tree parameters in parallel.
+- **v.trees.param.worker** [local-only] - Calculate various tree parameters.
+- **v.trees.species** [local-only] - Classifies trees in deciduous and coniferous trees.
 - **v.vect.stats.multi** [in grass-addons] - Computes isochrones from collection point in a sewershed
 - **v.vol.idw** [in grass-addons] - Name of attribute column (data type must be numeric)
 - **v.what.rast.label** [in grass-addons] - Uploads raster values and labels to vector point layer

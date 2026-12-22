@@ -1,8 +1,8 @@
 # i.s2_id.filter
 
-> **Provenance**: grass-addons mirror (online: github.com/OSGeo/grass-addons) - `/home/yann/dev/grass-addons/src/imagery/i.s2_id.filter`
+> **Provenance**: community: nested folder (local repo (not necessarily online)) - `/home/yann/dev/community/mundialis/i.s2_id.filter`
 > **Language**: make, python. Entry point: `i.s2_id.filter.py`.
-> **Status**: local source; also in grass-addons (online).
+> **Status**: local source; not necessarily published online.
 
 Filter S2 scenes by time range, AOI, tile ID and cloud cover.
 

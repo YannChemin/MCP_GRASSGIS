@@ -1,8 +1,8 @@
 # r.import.ghs
 
-> **Provenance**: grass-addons mirror (online: github.com/OSGeo/grass-addons) - `/home/yann/dev/grass-addons/src/raster/r.import.ghs`
+> **Provenance**: community: nested folder (local repo (not necessarily online)) - `/home/yann/dev/community/mundialis/r.import.ghs`
 > **Language**: make, python, shell. Entry point: `r.import.ghs.py`.
-> **Status**: local source; also in grass-addons (online).
+> **Status**: local source; not necessarily published online.
 
 Downloads and imports Global Human Settlement data (provided by the JRC, European Commission).
 

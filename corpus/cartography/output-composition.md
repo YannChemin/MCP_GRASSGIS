@@ -234,8 +234,8 @@ File-trap density is high here, all three measured on this build:
   appeared in a control run **without** `GRASS_RENDER_TRANSPARENT` too.
 
 The opacity numbers are exact. Red area class at 1.0 over the whole frame and blue point
-class at 0.5 composited on top, 200×200 px (`/tmp/opencode/ps3_smoke.sh` in
-`grass --tmp-project XY --exec`):
+class at 0.5 composited on top, 200×200 px (`grass --tmp-project XY --exec bash
+scripts/psmap_smoke.sh` from the checkout):
 
 | file | colours (px) |
 |---|---|

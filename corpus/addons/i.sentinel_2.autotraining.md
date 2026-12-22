@@ -1,8 +1,8 @@
 # i.sentinel_2.autotraining
 
-> **Provenance**: grass-addons mirror (online: github.com/OSGeo/grass-addons) - `/home/yann/dev/grass-addons/src/imagery/i.sentinel_2`
-> **Language**: make, python. Entry point: `i.sentinel_2.autotraining/i.sentinel_2.autotraining.py`.
-> **Status**: local source; also in grass-addons (online).
+> **Provenance**: community: nested folder (local repo (not necessarily online)) - `/home/yann/dev/community/mundialis/i.sentinel_2/i.sentinel_2.autotraining`
+> **Language**: make, python. Entry point: `i.sentinel_2.autotraining.py`.
+> **Status**: local source; not necessarily published online.
 
 Automatically generates training data from input bands and indices a reference classification and treecover map. Creates classes water, low vegetation, forest, bare soil and built-up.
 
@@ -29,8 +29,62 @@ Options:
 
 ## Source map
 
-- `i.sentinel_2.autotraining/i.sentinel_2.autotraining.py`: `cleanup@154`, `test_percentage@169`, `get_percentile@178`, `get_or_string@194`, `main@199`
-- `i.sentinel_2.ndvidiff/i.sentinel_2.ndvidiff.py`: `cleanup@174`, `main@189`
-- `i.sentinel_2.parallel.index/i.sentinel_2.parallel.index.py`: `cleanup@94`, `main@103`
-- `i.sentinel_2.sen2cor/i.sentinel_2.sen2cor.py`: `cleanup@111`, `main@139`
+- `i.sentinel_2.autotraining.py`: `cleanup@154`, `test_percentage@169`, `get_percentile@178`, `get_or_string@194`, `main@199`
+
+## Documentation found in the project
+
+<!-- source: i.sentinel_2.autotraining.html -->
+
+## DESCRIPTION
+
+*i.sentinel_2.autotraining* is a GRASS addon that automatically creates raster and vector training/validation data for further classification. It covers the classes water, low vegetation, forest, bare soil and built-up.
+
+## EXAMPLE
+
+<div class="code">
+
+    i.sentinel_2.autotraining ndvi=ndvi ndwi=ndwi ndbi=ndbi bsi=bsi \
+      ref_classification=PROBAV_classification_Borneo \
+      ref_treecover_fraction=PROBA_V_100m_treecoverfraction \
+      percentage_threshold=0.1 npoints=1000 output_vector=test_autotraining_vector \
+      output_raster=test_autotraining_raster
+
+</div>
+
+## SEE ALSO
+
+*[r.mapcalc](https://grass.osgeo.org/grass-stable/manuals/r.mapcalc.html), [r.patch](https://grass.osgeo.org/grass-stable/manuals/r.patch.html), [r.sample.category](https://grass.osgeo.org/grass-stable/manuals/addons/r.sample.category.html)*
+
+## AUTHOR
+
+Guido Riembauer, [mundialis GmbH & Co. KG](https://www.mundialis.de/)
+
+<!-- source: i.sentinel_2.autotraining.md -->
+
+## DESCRIPTION
+
+*i.sentinel_2.autotraining* is a GRASS addon that automatically creates
+raster and vector training/validation data for further classification.
+It covers the classes water, low vegetation, forest, bare soil and
+built-up.
+
+## EXAMPLE
+
+```sh
+i.sentinel_2.autotraining ndvi=ndvi ndwi=ndwi ndbi=ndbi bsi=bsi \
+  ref_classification=PROBAV_classification_Borneo \
+  ref_treecover_fraction=PROBA_V_100m_treecoverfraction \
+  percentage_threshold=0.1 npoints=1000 output_vector=test_autotraining_vector \
+  output_raster=test_autotraining_raster
+```
+
+## SEE ALSO
+
+*[r.mapcalc](https://grass.osgeo.org/grass-stable/manuals/r.mapcalc.html),
+[r.patch](https://grass.osgeo.org/grass-stable/manuals/r.patch.html),
+[r.sample.category](https://grass.osgeo.org/grass-stable/manuals/addons/r.sample.category.html)*
+
+## AUTHOR
+
+Guido Riembauer, [mundialis GmbH & Co. KG](https://www.mundialis.de/)
 

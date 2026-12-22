@@ -1,8 +1,8 @@
 # t.sentinel.mask
 
-> **Provenance**: grass-addons mirror (online: github.com/OSGeo/grass-addons) - `/home/yann/dev/grass-addons/src/temporal/t.sentinel`
-> **Language**: make, python. Entry point: `t.sentinel.mask/t.sentinel.mask.py`.
-> **Status**: local source; also in grass-addons (online).
+> **Provenance**: community: nested folder (local repo (not necessarily online)) - `/home/yann/dev/community/mundialis/t.sentinel/t.sentinel.mask`
+> **Language**: make, python. Entry point: `t.sentinel.mask.py`.
+> **Status**: local source; not necessarily published online.
 
 Creates a space time raster data set of cloud masks and shadow masks by running i.sentinel.mask parallelized.
 
@@ -23,8 +23,52 @@ Options:
 
 ## Source map
 
-- `i.sentinel.import.worker/i.sentinel.import.worker.py`: `cleanup@153`, `freeRAM@168`, `main@195`
-- `i.sentinel.mask.worker/i.sentinel.mask.worker.py`: `main@186`
-- `t.sentinel.import/t.sentinel.import.py`: `cleanup@250`, `test_nprocs_memory@267`, `freeRAM@291`, `main@318`
-- `t.sentinel.mask/t.sentinel.mask.py`: `cleanup@122`, `test_nprocs@137`, `main@149`
+- `t.sentinel.mask.py`: `cleanup@122`, `test_nprocs@137`, `main@149`
+
+## Documentation found in the project
+
+<!-- source: t.sentinel.mask.html -->
+
+## DESCRIPTION
+
+*t.sentinel.mask* is a GRASS GIS addon Python script to create a space time raster data set of cloud masks and shadow masks by running *i.sentinel.mask* parallelized.
+
+## EXAMPLE
+
+<div class="code">
+
+    t.sentinel.clouds input=s2 output=s2clouds nprocs=12
+
+</div>
+
+## SEE ALSO
+
+*[i.sentinel.mask](i.sentinel.mask.html), [t.create](t.create.html), [t.register](t.register.html)*
+
+## AUTHOR
+
+Anika Weinmann, [mundialis](https://www.mundialis.de/), Germany
+
+<!-- source: t.sentinel.mask.md -->
+
+## DESCRIPTION
+
+*t.sentinel.mask* is a GRASS GIS addon Python script to create a space
+time raster data set of cloud masks and shadow masks by running
+*i.sentinel.mask* parallelized.
+
+## EXAMPLE
+
+```sh
+t.sentinel.clouds input=s2 output=s2clouds nprocs=12
+```
+
+## SEE ALSO
+
+*[i.sentinel.mask](i.sentinel.mask.md), [t.create](t.create.md),
+[t.register](t.register.md)*
+
+## AUTHOR
+
+Anika Weinmann, [mundialis](https://www.mundialis.de/), Germany
 

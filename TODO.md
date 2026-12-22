@@ -163,19 +163,39 @@ index. The facts that were guesses are now either measured or gone:
 Open in this section now: nothing structural. `d.grid -g/-w` (geographic grids)
 and the `wx0-7` monitors were only checked to exist and start, not measured.
 
-## 3. Addon harvest coverage: the Planetary toolbox is missing (V)
+## 3. Addon harvest coverage: the Planetary toolbox is missing — done (V)
 
-`corpus/addons` has **zero `p.*` pages**. `dev_addon_dirs()` only takes
-top-level `~/dev/<module.name>` folders, `grass-addons*` mirrors and installed
-addons, so `~/dev/Planetary` (68 module Makefiles with `PGM`) and
-`~/dev/Planetary-dev` (54) are never discovered.
+`corpus/addons` had **zero `p.*` pages**: `dev_addon_dirs()` only took top-level
+`~/dev/<module.name>` folders, `grass-addons*` mirrors and installed addons, so
+`~/dev/Planetary` (68 module Makefiles with `PGM`) and `~/dev/Planetary-dev` (54)
+were never discovered.
 
-- [ ] Discover nested addon folders by their Makefile `PGM` matching a module
-    name, or take an explicit `GRASSGIS_ADDON_ROOTS` list including `Planetary`.
-- [ ] Re-harvest and confirm `p.caminfo`, `p.mineral.indices`, `p.visibility.earth`
-    and friends appear with correct provenance; count the new modules.
-- [ ] Same sweep for other repos: any folder with a `PGM` whose page is missing
-    (the `i.hyper.*` family is fine - those resolve to `$(PGM).py`).
+- [x] Nested addon folder discovery (`harvest_addons.py`, `dev_addon_dirs()` rule
+    1b): any folder whose Makefile carries `PGM = <module.name>` is that module's
+    addon folder, up to 4 path parts below its repo root, plus explicit roots via
+    `GRASSGIS_ADDON_ROOTS` (`os.pathsep`-separated). Two exclusions, both measured:
+    GRASS core checkouts (`lib/gis` + `raster` + `display` + `include` signature —
+    `grass` *and* `grass_latest_branch` are core trees here) and `grass-addons*`
+    mirrors (rules 2/3 own those; a deep scan would give their modules the wrong
+    "local-only" label). Depth-0 module folders of a repo stay with rule 1, and
+    `backup*` trees are ignored.
+- [x] Re-harvest: **891 modules** in `corpus/addons` (was 766, **+126 pages**),
+    378 local-only. All 68 `p.*` pages exist with exact provenance (`p.caminfo` →
+    `Planetary-dev: nested folder`, `p.visibility.earth` → `r_Landing_Planet`), the
+    interface parsed from the C `G_define_module` blocks (`p.caminfo` 4 options) and
+    the repo manpage included. A first run labelled 550 **core** modules as addons
+    (`d.vect`, `g.region`, …, plus junk `test`/`test_main`/`simpson`/`topocheck`
+    from core test folders) via `grass_latest_branch`; the core-tree signature ends
+    that, and the page prune removed all 521 stale pages.
+- [x] The same sweep covers the other repos: `grassAddonsIHyperDev` (565 variants —
+    `v.civil`, `v.gsflow.*`, `i.hyper.*`), `community/` GitHub-org addon mirrors
+    (334 variants — mundialis, baharmon, OSGeo …), `r_Landing_Planet` (22),
+    `i.hypro` (2). The `i.hyper.*` top-level repos were fine already (`module_name`
+    resolves `$(PGM).py`); their `grassAddonsIHyperDev` siblings were not.
+
+Open here: nothing structural. The registry keeps every variant path; a page file
+shows the variant that won the write (last in harvest order) while `addons.json`
+keeps them all — worth a "variants" line on the page someday.
 
 ## 4. Backlog carried from README_for_LLM.md section 7
 

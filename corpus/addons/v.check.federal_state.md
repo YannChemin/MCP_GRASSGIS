@@ -1,8 +1,8 @@
 # v.check.federal_state
 
-> **Provenance**: grass-addons mirror (online: github.com/OSGeo/grass-addons) - `/home/yann/dev/grass-addons/src/vector/v.check.federal_state`
+> **Provenance**: community: nested folder (local repo (not necessarily online)) - `/home/yann/dev/community/mundialis/v.check.federal_state`
 > **Language**: make, python. Entry point: `v.check.federal_state.py`.
-> **Status**: local source; also in grass-addons (online).
+> **Status**: local source; not necessarily published online.
 
 Checks in which German federal state an area of interest is located.
 

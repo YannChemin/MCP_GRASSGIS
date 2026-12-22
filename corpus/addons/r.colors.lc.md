@@ -1,8 +1,8 @@
 # r.colors.lc
 
-> **Provenance**: grass-addons mirror (online: github.com/OSGeo/grass-addons) - `/home/yann/dev/grass-addons/src/raster/r.colors.lc`
+> **Provenance**: community: nested folder (local repo (not necessarily online)) - `/home/yann/dev/community/mundialis/r.colors.lc`
 > **Language**: make, python. Entry point: `r.colors.lc.py`.
-> **Status**: local source; also in grass-addons (online).
+> **Status**: local source; not necessarily published online.
 
 Sets the colors for a land cover classification.
 

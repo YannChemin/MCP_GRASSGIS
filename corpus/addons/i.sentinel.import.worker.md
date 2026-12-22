@@ -1,8 +1,8 @@
 # i.sentinel.import.worker
 
-> **Provenance**: grass-addons mirror (online: github.com/OSGeo/grass-addons) - `/home/yann/dev/grass-addons/src/temporal/t.sentinel`
-> **Language**: make, python. Entry point: `i.sentinel.import.worker/i.sentinel.import.worker.py`.
-> **Status**: local source; also in grass-addons (online).
+> **Provenance**: community: nested folder (local repo (not necessarily online)) - `/home/yann/dev/community/mundialis/t.sentinel/i.sentinel.import.worker`
+> **Language**: make, python. Entry point: `i.sentinel.import.worker.py`.
+> **Status**: local source; not necessarily published online.
 
 Imports Sentinel-2 data into a new mapset, and optionally resamples bands to 10m.
 
@@ -31,8 +31,37 @@ Options:
 
 ## Source map
 
-- `i.sentinel.import.worker/i.sentinel.import.worker.py`: `cleanup@153`, `freeRAM@168`, `main@195`
-- `i.sentinel.mask.worker/i.sentinel.mask.worker.py`: `main@186`
-- `t.sentinel.import/t.sentinel.import.py`: `cleanup@250`, `test_nprocs_memory@267`, `freeRAM@291`, `main@318`
-- `t.sentinel.mask/t.sentinel.mask.py`: `cleanup@122`, `test_nprocs@137`, `main@149`
+- `i.sentinel.import.worker.py`: `cleanup@153`, `freeRAM@168`, `main@195`
+
+## Documentation found in the project
+
+<!-- source: i.sentinel.import.worker.html -->
+
+## DESCRIPTION
+
+*i.sentinel.import.worker* Imports Sentinel-2 data in a new mapset, and optionally resamples to 10m.
+
+## SEE ALSO
+
+*[i.sentinel](i.sentinel.html) module set*
+
+## AUTHOR
+
+Guido Riembauer and Anika Weinmann, [mundialis](https://www.mundialis.de/), Germany
+
+<!-- source: i.sentinel.import.worker.md -->
+
+## DESCRIPTION
+
+*i.sentinel.import.worker* Imports Sentinel-2 data in a new mapset, and
+optionally resamples to 10m.
+
+## SEE ALSO
+
+*[i.sentinel](i.sentinel.md) module set*
+
+## AUTHOR
+
+Guido Riembauer and Anika Weinmann,
+[mundialis](https://www.mundialis.de/), Germany
 

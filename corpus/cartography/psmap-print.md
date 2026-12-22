@@ -148,10 +148,11 @@ Check the page (`pdfinfo`, byte count), not the file's magic number.
 
 ## Measured: the smoke sheet
 
-One scratch `grass --tmp-project XY` session (`bash /tmp/opencode/ps3_smoke.sh` inside
-`grass --tmp-project XY --exec`): `v.mkgrid` 5×5 areas, `r.contour` lines, `v.random`
-20 points; instruction file exactly as the blocks above, `pattern` `$GISBASE/…/diag_down.eps
-pwidth 0.5`, `vlines … hcolor red hwidth 1 offset 0.5`, `vpoints … symbol
+One scratch `grass --tmp-project XY` session (`grass --tmp-project XY --exec bash
+scripts/psmap_smoke.sh` from the MCP_GRASSGIS checkout): `v.mkgrid` 5×5 areas,
+`r.contour` lines, `v.random` 20 points; instruction file exactly as the blocks above,
+`pattern` `$GISBASE/…/diag_down.eps pwidth 0.5`,
+`vlines … hcolor red hwidth 1 offset 0.5`, `vpoints … symbol
 mapstyle_ign_classique/aerodrome size 8`, `vlegend fontsize 10`, then `ps2pdf`:
 
 | step | result |

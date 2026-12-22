@@ -1,8 +1,8 @@
 # v.incora.training_data
 
-> **Provenance**: grass-addons mirror (online: github.com/OSGeo/grass-addons) - `/home/yann/dev/grass-addons/src/raster/r.incora`
-> **Language**: make, python. Entry point: `v.incora.training_data/v.incora.training_data.py`.
-> **Status**: local source; also in grass-addons (online).
+> **Provenance**: community: nested folder (local repo (not necessarily online)) - `/home/yann/dev/community/mundialis/r.incora/v.incora.training_data`
+> **Language**: make, python. Entry point: `v.incora.training_data.py`.
+> **Status**: local source; not necessarily published online.
 
 Creates a vector map containing training points from a set of rules.
 
@@ -31,7 +31,78 @@ Options:
 
 ## Source map
 
-- `r.incora.change/r.incora.change.py`: `cleanup@137`, `main@149`
-- `r.incora.postproc/r.incora.postproc.py`: `cleanup@69`, `main@77`
-- `v.incora.training_data/v.incora.training_data.py`: `cleanup@134`, `get_percentile@154`, `main@168`
+- `v.incora.training_data.py`: `cleanup@134`, `get_percentile@154`, `main@168`
+
+## Documentation found in the project
+
+<!-- source: v.incora.training_data.html -->
+
+## DESCRIPTION
+
+*v.incora.training_data* creates a vector map containing training points from a set of rules. Output classes (incora) are:
+
+- 10 (forest)
+- 20 (low veg)
+- 30 (water)
+- 40 (builtup)
+- 50 (bare soil)
+- 60 (agriculture)
+
+## EXAMPLE
+
+<div class="code">
+
+    v.incora.training_data imperviousness=HRL_Imperviousness_null \
+    landcover=S2GLC_Europe_2017_v1.2 ndvi_max=maja_2019_NDVI_maximum_Mar_May_Jul_Sep \
+    ndvi_min=maja_2019_NDVI_minimum_Mar_May_Jul_Sep \
+    ndvi_range=maja_2019_NDVI_range_Mar_May_Jul_Sep \
+    ndwi=July19_NDWI ndbi=July19_NDBI asm=July19_asm_ASM \
+    buildings=NRW_OSM_buildings_rast_10m roads=NRW_OSM_roads_rast_10m \
+    npoints=10000 output=incora_training_auto_2019
+
+</div>
+
+## SEE ALSO
+
+*[r.sample.category](r.sample.category), [r.buffer](r.buffer), [r.mapcalc](r.mapcalc), [r.mask](r.mask), [r.quantile](r.quantile)*
+
+## AUTHORS
+
+Guido Riembauer, [mundialis](https://www.mundialis.de/) Anika Weinmann, [mundialis](https://www.mundialis.de/)
+
+<!-- source: v.incora.training_data.md -->
+
+## DESCRIPTION
+
+*v.incora.training_data* creates a vector map containing training points
+from a set of rules. Output classes (incora) are:
+
+- 10 (forest)
+- 20 (low veg)
+- 30 (water)
+- 40 (builtup)
+- 50 (bare soil)
+- 60 (agriculture)
+
+## EXAMPLE
+
+```sh
+v.incora.training_data imperviousness=HRL_Imperviousness_null \
+landcover=S2GLC_Europe_2017_v1.2 ndvi_max=maja_2019_NDVI_maximum_Mar_May_Jul_Sep \
+ndvi_min=maja_2019_NDVI_minimum_Mar_May_Jul_Sep \
+ndvi_range=maja_2019_NDVI_range_Mar_May_Jul_Sep \
+ndwi=July19_NDWI ndbi=July19_NDBI asm=July19_asm_ASM \
+buildings=NRW_OSM_buildings_rast_10m roads=NRW_OSM_roads_rast_10m \
+npoints=10000 output=incora_training_auto_2019
+```
+
+## SEE ALSO
+
+*[r.sample.category](r.sample.category), [r.buffer](r.buffer),
+[r.mapcalc](r.mapcalc), [r.mask](r.mask), [r.quantile](r.quantile)*
+
+## AUTHORS
+
+Guido Riembauer, [mundialis](https://www.mundialis.de/) Anika Weinmann,
+[mundialis](https://www.mundialis.de/)
 
