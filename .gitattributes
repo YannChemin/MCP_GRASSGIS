@@ -1,0 +1,8 @@
+# Generated trees (see AGENTS.md: regenerate via scripts/, never hand-edit).
+# Keeping them linguist-generated leaves GitHub diffs of the hand-written corpus
+# readable: the manual and addon pages alone are ~46 MB of wholesale rewrites.
+corpus/manuals/** linguist-generated
+corpus/addons/** linguist-generated
+corpus/api/** linguist-generated
+corpus/modules/** linguist-generated
+src/grassgis/data/*.json linguist-generated
