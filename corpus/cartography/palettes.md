@@ -311,7 +311,7 @@ because the report's GRASS backend was written against a different GRASS build:
 - 1959 legend rows written into one `.legend` file per style and passed to
   `d.legend.vect input=` - without a legend file that module stops with
   `No legend file defined`, and `d.vect` appends to `$GRASS_LEGEND_FILE` on every run;
-- 11 glyph director(ies) linked into `$GISBASE/etc/symbol` by the scripts
+- 11 glyph director(ies) linked into `$GISBASE/etc/symbol` by the scripts (and unlinked on exit)
   themselves - `d.vect` builds its `icon=` value list by scanning that one directory,
   so a symbol shipped anywhere else is refused at parse time;
 - 1342 `icon_area=0`/`icon_line=0` removed - those are legend symbol

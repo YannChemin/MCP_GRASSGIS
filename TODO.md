@@ -218,16 +218,28 @@ keeps them all — worth a "variants" line on the page someday.
 
 - [x] `pyproject.toml` `description` aligned with the one-liner in
   `mcp_server.py` and `README.md`.
-- [ ] Pre-existing `ruff check` findings in `src/grassgis/api.py` (import order)
+- [x] Pre-existing `ruff check` findings in `src/grassgis/api.py` (import order)
     and `src/grassgis/clients.py` (`subprocess.run` without `check` x4,
-    unused unpacked variable). The repo gate is `ruff format`.
-- [ ] `.gitattributes` marking `corpus/manuals/**`, `corpus/addons/**` and
+    unused unpacked variable). The repo gate is `ruff format`. **All 23 findings
+    cleared, `ruff check` clean**: `check=False` made explicit on the 7 tolerant
+    `subprocess.run` calls (return codes already inspected), ISC004 implicit
+    concatenations parenthesised, PIE810 `startswith`/`endswith` merged to a
+    tuple, the unused import/unpacked variable gone, and the two deliberate
+    catch-alls (`clients.py` per-client config so one broken file cannot stop the
+    others; `dump_python_api.py` importing arbitrary module code) kept and marked
+    `noqa: BLE001` with the rationale.
+- [x] `.gitattributes` marking `corpus/manuals/**`, `corpus/addons/**` and
     `src/grassgis/data/*.json` as `linguist-generated`, so GitHub diffs of a
-    50 MB generated tree stay readable.
-- [ ] The render scripts link glyph dirs into `$GISBASE/etc/symbol` and leave
-    the symlinks behind. Harmless here (that tree is user-writable and the names
-    are namespaced `mapstyle_*`), but a `trap` cleanup - or a copy into a
-    `GLYPHS=`-specified directory the user owns - would be tidier.
+    50 MB generated tree stay readable. Also `corpus/api/**` and
+    `corpus/modules/**` (same rationale: the three named trees are 55 MB).
+- [x] The render scripts link glyph dirs into `$GISBASE/etc/symbol` and leave
+    the symlinks behind. Now a `trap _mapstyle_unlink EXIT` in the preamble
+    (`SYMBOL_LINK_TPL` in `build_cartography.py`, 11 relays regenerated) removes
+    **its own** links again on exit — only when they still point at that run's
+    `GLYPHS=` — so concurrent sheets keep theirs and the install accumulates
+    nothing. Measured: `render_ign_classique` drops its link on exit and the plate
+    is unchanged at the quoted 46 426 B / 624 427 ink / 556 colours. The 10
+    pre-trap leftovers in `$GISBASE/etc/symbol` were removed by hand afterwards.
 
 ## 6. Bugs and inconsistencies in this GRASS (upstream)
 

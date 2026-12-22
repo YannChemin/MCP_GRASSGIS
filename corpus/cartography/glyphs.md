@@ -20,7 +20,8 @@ $GISBASE/etc/symbol/<group>/<name>     # the only place icon= will accept a name
 So the per-mapset copy that works for other symbol readers is refused here
 (`Value <mapstyle_x/glyph> out of range for parameter <icon>`), and `GIS_DATA_PATH` does not
 help either. The generated render scripts link their glyph directory into `$GISBASE/etc/symbol`
-(user-writable on this machine) at the top of the script:
+(user-writable on this machine) at the top of the script, and unlink their own links again on
+exit (`trap`) so nothing accumulates in the shared install:
 
 ```bash
 ln -sfn "$PWD/corpus/cartography/assets/symbols/mapstyle_ign_classique" "$GISBASE/etc/symbol/mapstyle"

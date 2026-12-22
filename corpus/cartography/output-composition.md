@@ -498,7 +498,8 @@ true-colour FCELL maps* if this addon is installed.
    gives n=400, min 650.15, max 658.51. `e()`/`n()` however are a `Parse error`.)
 9. If symbols stop drawing, look at the shared install, not at your script. `icon=` resolves
    only in `$GISBASE/etc/symbol`, so a style sheet links its glyph directories there at start
-   and any other run that removes them mid-flight silently drops every symbol from both
+   and unlinks its own again at exit (`trap`). Anything that removes the links mid-sheet (an
+   older script without the trap, a cleanup, a reinstall) silently drops every symbol
    (`cartography/grass-styling`). The colour count of the plate catches it: a sheet that draws
    556 colours came back with 64 after its glyph links were deleted under it.
 10. A class at 50 % opacity cannot be drawn by any `d.*` call: alpha is per-render, and the

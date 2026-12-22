@@ -363,7 +363,7 @@ def build_palettes_md(palettes: dict[str, dict], render_check: dict | None = Non
                 f"- {ingest.get('legend_rows', 0)} legend rows written into one `.legend` file per style and passed to",
                 "  `d.legend.vect input=` - without a legend file that module stops with",
                 "  `No legend file defined`, and `d.vect` appends to `$GRASS_LEGEND_FILE` on every run;",
-                f"- {ingest.get('glyph_dir_links', 0)} glyph director(ies) linked into `$GISBASE/etc/symbol` by the scripts",
+                f"- {ingest.get('glyph_dir_links', 0)} glyph director(ies) linked into `$GISBASE/etc/symbol` by the scripts (and unlinked on exit)",
                 "  themselves - `d.vect` builds its `icon=` value list by scanning that one directory,",
                 "  so a symbol shipped anywhere else is refused at parse time;",
                 f"- {ingest.get('legend_symbol_dropped', 0)} `icon_area=0`/`icon_line=0` removed - those are legend symbol",
@@ -480,7 +480,8 @@ def build_glyphs_md(glyphs: dict) -> str:
         "So the per-mapset copy that works for other symbol readers is refused here",
         "(`Value <mapstyle_x/glyph> out of range for parameter <icon>`), and `GIS_DATA_PATH` does not",
         "help either. The generated render scripts link their glyph directory into `$GISBASE/etc/symbol`",
-        "(user-writable on this machine) at the top of the script:",
+        "(user-writable on this machine) at the top of the script, and unlink their own links again on",
+        "exit (`trap`) so nothing accumulates in the shared install:",
         "",
         "```bash",
         'ln -sfn "$PWD/corpus/cartography/assets/symbols/mapstyle_ign_classique" "$GISBASE/etc/symbol/mapstyle"',
@@ -683,8 +684,19 @@ SYMBOL_LINK_TPL = """
 # once, at parse time (icon_files() in display/d.vect/main.c), so a symbol shipped in any other
 # folder is refused with "Value <mapstyle_x/glyph> out of range for parameter <icon>" - pointing
 # GIS_DATA_PATH at it does not help (verified on 8.6). Link the palette's glyph directories into the
-# install (idempotent; this build's etc/symbol is user-writable). Undo with:
-#   rm {links}
+# install (idempotent; this build's etc/symbol is user-writable) and remove this run's own links
+# again on exit: a leftover link is shared global state, and any run (or g.extension) deleting it
+# mid-sheet silently drops every symbol from the plate (measured: 556 -> 64 colours). The trap only
+# touches links that still point at this $GLYPHS, so concurrent sheets keep theirs. Undo by hand
+# with: rm {links}
+_mapstyle_unlink() {{
+    for _d in {dirs}; do
+        if [ -L "$GISBASE/etc/symbol/$_d" ] && [ "$(readlink "$GISBASE/etc/symbol/$_d")" = "$GLYPHS/$_d" ]; then
+            rm -f "$GISBASE/etc/symbol/$_d"
+        fi
+    done
+}}
+trap _mapstyle_unlink EXIT
 for _d in {dirs}; do
     if [ ! -d "$GLYPHS/$_d" ]; then
         echo "warn: no glyph directory $GLYPHS/$_d" >&2

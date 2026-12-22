@@ -113,9 +113,12 @@ on `GIS_DATA_PATH`, is rejected before anything is read —
 `vpoints symbol=` has exactly that free resolution and draws these glyphs —
 `cartography/psmap-print`.) The shipped
 scripts therefore link their glyph directory into `$GISBASE/etc/symbol` in a small
-preamble (11 links, one per style) and remove nothing afterwards; that directory is
-user-writable on this machine. Those links are **shared global state**: a second run that
-deletes them (a cleanup, a reinstall, `g.extension`) silently drops every symbol from the run
+preamble (11 links, one per style) and unlink their own links again at the end of the
+script (`trap`, only links still pointing at its own `GLYPHS=`), so the install
+accumulates nothing; that directory is user-writable
+on this machine. The links are still **shared global state while a run lasts**: anything that
+deletes them mid-sheet (an older script without the trap, a cleanup, a reinstall,
+`g.extension`) silently drops every symbol from the run
 still in progress — measured as a plate of 556 colours becoming one of 64 with no new error
 message. Count the plate's colours, do not read the exit code.
 
