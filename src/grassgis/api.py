@@ -13,7 +13,6 @@ import re
 from . import config, corpus, registry
 from .util import abstract_of, truncate
 
-
 # --------------------------------------------------------------------------- #
 
 
@@ -265,13 +264,17 @@ def api_lookup(symbol: str, limit: int = 15) -> str:
 _MAPSTYLE_LIMIT = 20
 
 _STYLE_LIMITS = (
-    "**dashes**: this GRASS has no `dash`/`dashpattern` option anywhere - draw the class in its own"
-    " colour, or cut a dashed symbol if the distinction is load-bearing;",
+    (
+        "**dashes**: this GRASS has no `dash`/`dashpattern` option anywhere - draw the class in its own"
+        " colour, or cut a dashed symbol if the distinction is load-bearing;"
+    ),
     "**casings**: no line offset - draw the same geometry twice, wide+light first, narrow+dark on top;",
     "**fill patterns/hatching**: no fill patterns - keep the tint and name the engraving in the legend;",
     "**vector transparency**: `d.vect` has no alpha - lighten the ink toward paper instead;",
-    "**units**: `width=` and `label_size=` are device pixels while standards state pt at print scale"
-    " (`px = pt x DPI / 72`) - see `cartography/grass-styling.md`.",
+    (
+        "**units**: `width=` and `label_size=` are device pixels while standards state pt at print scale"
+        " (`px = pt x DPI / 72`) - see `cartography/grass-styling.md`."
+    ),
 )
 
 
@@ -347,17 +350,23 @@ def _mapstyle_palette(name: str, palettes: dict[str, dict]) -> str:
     lines += [f"- **standard**: `{hit.get('standard', '')}` - **origin**: {hit.get('origin', '')}"]
     lines += [f"- **ink model**: {hit.get('ink_model', '')}"]
     lines += [
-        f"- **classes**: {hit.get('classes_named', '?')} named / {hit.get('classes_styled', '?')} styled of "
-        f"{hit.get('classes_total', '?')} ({hit.get('coverage_pct', '?')}%), {hit.get('substitutions', '?')} substituted"
+        (
+            f"- **classes**: {hit.get('classes_named', '?')} named / {hit.get('classes_styled', '?')} styled of "
+            f"{hit.get('classes_total', '?')} ({hit.get('coverage_pct', '?')}%), {hit.get('substitutions', '?')} substituted"
+        )
     ]
     lines += [
-        f"- **contrast to paper**: min {hit.get('min_contrast', '?')}:1, max {hit.get('max_contrast', '?')}:1, "
-        f"{hit.get('inks_below_3:1', '?')} inks below 3:1"
+        (
+            f"- **contrast to paper**: min {hit.get('min_contrast', '?')}:1, max {hit.get('max_contrast', '?')}:1, "
+            f"{hit.get('inks_below_3:1', '?')} inks below 3:1"
+        )
     ]
     if hit.get("hypsometric_bands") not in (None, "", "0"):
         lines += [
-            f"- **hypsometry**: {hit['hypsometric_bands']} bands, lowest at {hit.get('lowest_hypsometric_band_m', '?')} m "
-            "(below that the standard paints nothing, and so do these rules)"
+            (
+                f"- **hypsometry**: {hit['hypsometric_bands']} bands, lowest at {hit.get('lowest_hypsometric_band_m', '?')} m "
+                "(below that the standard paints nothing, and so do these rules)"
+            )
         ]
     if (hit.get("source") or "").startswith("http"):
         lines += [f"- **source**: {hit['source']}"]

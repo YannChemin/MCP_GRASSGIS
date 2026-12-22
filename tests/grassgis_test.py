@@ -84,7 +84,7 @@ def test_curated_sections_have_index_pages():
     for section in ("languages", "architecture", "recipes", "cartography"):
         pages = corpus.pages(section)
         assert pages, f"corpus/{section} is empty"
-        assert any(p.endswith("README.md") or p.endswith("index.md") for p in pages), f"corpus/{section} needs an index page"
+        assert any(p.endswith(("README.md", "index.md")) for p in pages), f"corpus/{section} needs an index page"
 
 
 def test_cartography_is_served():

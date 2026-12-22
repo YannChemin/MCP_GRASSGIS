@@ -110,7 +110,7 @@ def collect(dotted: str) -> dict:
     """Public symbols of one module, keyed by symbol name."""
     try:
         mod = importlib.import_module(dotted)
-    except Exception as exc:  # a missing module must not stop the dump
+    except Exception as exc:  # noqa: BLE001 - a missing module must not stop the dump (importing runs arbitrary module code)
         return {"__error__": f"{type(exc).__name__}: {exc}"}
     out: dict[str, dict] = {}
     for name, obj in vars(mod).items():

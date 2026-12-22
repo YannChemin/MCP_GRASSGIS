@@ -31,7 +31,7 @@ def abstract_of(md: str, limit: int = 200) -> str:
     """First paragraph-ish line of a corpus page after its title."""
     for line in md.splitlines()[1:]:
         s = line.strip()
-        if not s or s.startswith("#") or s.startswith(">") or s.startswith("```"):
+        if not s or s.startswith(("#", ">", "```")):
             continue
         return s[:limit]
     return ""

@@ -846,7 +846,7 @@ def grassify_render(path: Path, class_names: dict[str, str] | None = None) -> di
                 return match.group(0)
             return f'{code} input="$(dirname "$0")/{legend.name}"{sep}{note}'
 
-        text = re.sub(r"^d\.legend\.vect .*$", _add_input, text, flags=re.M)
+        text = re.sub(r"^d\.legend\.vect .*$", _add_input, text, flags=re.MULTILINE)
         notes.append(
             f"{legend.name} written with {len(rows)} legend row(s) and passed to d.legend.vect input=:"
             " without a legend file that module stops with 'No legend file defined'. The file holds only"

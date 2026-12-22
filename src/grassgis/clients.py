@@ -167,7 +167,7 @@ def _member(obj: _Span, key: str):
 
 def _insert_member(text: str, obj: _Span, key: str, value) -> str:
     if obj.members:
-        last_key, last_kstart, last = obj.members[-1]
+        _, last_kstart, last = obj.members[-1]
         ind = _indent_of(text, last_kstart)
         p = _JsoncParser(text)
         p.i = last.end
@@ -397,23 +397,29 @@ def _backup(path: Path) -> Path:
 
 def _claude_cli(name: str, cmd: str, remove: bool, dry_run: bool, env: dict | None = None) -> tuple[str, str]:
     exe = shutil.which("claude")
-    get = subprocess.run([exe, "mcp", "get", name], capture_output=True, text=True, timeout=60)
+    get = subprocess.run([exe, "mcp", "get", name], capture_output=True, text=True, timeout=60, check=False)
     present = get.returncode == 0
     if remove:
         if not present:
             return "absent", ""
         if not dry_run:
-            subprocess.run([exe, "mcp", "remove", "--scope", "user", name], capture_output=True, text=True, timeout=60)
+            subprocess.run(
+                [exe, "mcp", "remove", "--scope", "user", name], capture_output=True, text=True, timeout=60, check=False
+            )
         return "removed", ""
     if present and cmd in get.stdout and all(k in get.stdout for k in (env or {})):
         return "unchanged", ""
     if dry_run:
         return ("updated" if present else "added"), ""
     if present:
-        subprocess.run([exe, "mcp", "remove", "--scope", "user", name], capture_output=True, text=True, timeout=60)
+        subprocess.run([exe, "mcp", "remove", "--scope", "user", name], capture_output=True, text=True, timeout=60, check=False)
     env_args = [a for k, v in (env or {}).items() for a in ("-e", f"{k}={v}")]
     r = subprocess.run(
-        [exe, "mcp", "add", "--scope", "user", *env_args, name, "--", cmd], capture_output=True, text=True, timeout=60
+        [exe, "mcp", "add", "--scope", "user", *env_args, name, "--", cmd],
+        capture_output=True,
+        text=True,
+        timeout=60,
+        check=False,
     )
     if r.returncode != 0:
         return "failed", (r.stderr or r.stdout).strip()[:200]
@@ -461,7 +467,7 @@ def register(
                     c.path.parent.mkdir(parents=True, exist_ok=True)
                     c.path.write_text(new, encoding="utf-8")
             row["action"] = action
-        except Exception as exc:  # A broken client config must not stop the others.
+        except Exception as exc:  # noqa: BLE001 - a broken client config must not stop the others.
             row["action"] = "skipped"
             row["note"] = f"{type(exc).__name__}: {exc}"[:200]
         rows.append(row)

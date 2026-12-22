@@ -45,6 +45,7 @@ def grass_installations() -> list[dict]:
                 capture_output=True,
                 text=True,
                 timeout=30,
+                check=False,
             )
             # a bare `grass --config version` reports the main installation only
             if launcher.exists() or (which and Path(which).resolve().is_relative_to(prefix)):

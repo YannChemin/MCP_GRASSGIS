@@ -27,7 +27,7 @@ CREATE VIRTUAL TABLE docs USING fts5(
 
 def _files() -> list[tuple[str, str, str, str]]:
     """(path, section, title, body) for every Markdown page of the corpus."""
-    from .util import abstract_of, title_of
+    from .util import title_of
 
     rows = []
     for f in sorted(config.CORPUS.rglob("*.md")):
