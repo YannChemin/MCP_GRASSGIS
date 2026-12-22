@@ -27,14 +27,15 @@ Use this order, cheapest first:
 1. grass_modules(query...) - find a module by what it does.
 2. grass_manual(module, mode="card") - one module's interface; "usage",
    "examples", or "full" when needed.
-3. grass_addons(query)/grass_addon(name) - local addon projects under ~/dev,
-   many unpublished; their provenance and source map.
+3. grass_addons(query)/grass_addon(name) - local addon projects under ~/dev
+   (top-level repos and nested ones like the Planetary toolbox), many
+   unpublished; their provenance and source map.
 4. grass_api(symbol) - python API (grass.script, pygrass, temporal, jupyter) or
    C API functions with header and source location.
 5. grass_topic(name)/grass_topics() - curated notes: languages per API,
    architecture (raster/vector/temporal engines, module system, build system),
    recipe workflows, and cartography practice (grass-styling, colour-tables,
-   type-labels, legends-layout, output-composition).
+   type-labels, legends-layout, output-composition, psmap-print).
 6. grass_mapstyle(palette=|cls=|standard=|query=) - published map styles: the ink,
    fill, width, casing and glyph one class takes in each compiled palette, the
    standard behind it, and d.vect/r.colors calls that run on this build.
