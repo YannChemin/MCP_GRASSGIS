@@ -79,8 +79,9 @@ writes a vector file is `IMMEDIATE=cairo` + a vector extension.
 **In a PDF/PS/SVG surface, 1 device pixel = 1 PostScript point = 1/72 inch.** Measured:
 `WIDTH=1190 HEIGHT=842` → `pdfinfo` reports `1190 x 842 pts (A3)`; `WIDTH=400` →
 `400 x 400 pts`; `WIDTH=600 HEIGHT=450` → `600 x 450 pts`. Practical consequence, and the
-neat one: **at `DPI=72` the `px_pt()`/`px_cm()` helpers of the shipped scripts become the
-paper units themselves** — `width=$(px_pt 1.1)` writes a 1.1 pt rule on paper. For a raster
+neat one: **at 72 dpi a pixel width is a width in points** — with `MS_DPI=72` the shipped scripts
+write a 1.1 pt rule as `width=1`, and widths are whole numbers, so draw at a larger scale when
+hairlines matter. For a raster
 plate you pick DPI by resolution (300 dpi for print); for a vector one you pick DPI=72 and the
 page size in points (`A3 = 1190x842`, `A4 = 842x595`, `mm -> pt = mm * 72 / 25.4`).
 
@@ -106,7 +107,7 @@ page size in points (`A3 = 1190x842`, `A4 = 842x595`, `mm -> pt = mm * 72 / 25.4
 So a GRASS cairo PDF is "vector geometry, bitmap lettering". For on-screen and normal print
 that is invisible; for a plate whose labels must stay sharp at 400 % zoom, or a PDF/X
 submission that needs live text, compose the plate as a **high-resolution raster** instead
-(300-600 dpi, `DPI` in the scripts set accordingly) and wrap that image into a PDF.
+(300-600 dpi, `MS_DPI` in the shipped scripts set accordingly) and wrap that image into a PDF.
 
 ## Layers only stack when you say so — and never on a vector surface
 
@@ -126,24 +127,24 @@ color=0:0:0`:
 `FALSE` is the unset case by construction (`strcmp(p, "TRUE")`). The colour count is the
 cheapest detector there is: a stacked plate keeps the raster's palette, a truncated one is
 down to the one or two inks of its last call. This is the expensive trap of the whole page: a
-156-call render script run without the variable writes a valid file, returns 0 for every call,
+script of 200 calls run without the variable writes a valid file, returns 0 for every call,
 and contains only its last layer. `d.erase -f` is the way to *ask* for a blank page; the
 default is one anyway.
 
-The same rule, measured with a shipped style sheet: `assets/render/render_ign_classique.sh`
-(156 `d.vect`/`d.legend.vect` calls) on the specimen `scripts/check_render_runtime.sh` builds
-(625 areas carrying all 149 class codes), 900×900 px at `DPI=150` —
+The same rule, measured with a shipped script: `render_ign_classique.sh` without `MS_OUT`, so that
+it draws straight into one file, on the specimen of `scripts/check_render_runtime.sh` (one cell
+per map, 924×1056 px, 150 dpi) —
 
 | env | result | ink px | colours |
 |---|---|---|---|
-| `GRASS_RENDER_IMMEDIATE=cairo` only | 32 295 B PNG | 18 810 | 259 |
-| the same with `GRASS_RENDER_FILE_READ=TRUE` | 46 426 B PNG | **624 427** | 556 |
-| the same with `GRASS_RENDER_FILE=plate.pdf` | 266 335 B PDF, 1 page of 900×900 pts, 316 image XObjects | 24 410 | 257 |
+| `GRASS_RENDER_IMMEDIATE=cairo` only | @F_BYTES@ B PNG | @F_INK@ | @F_COL@ |
+| the same with `GRASS_RENDER_FILE_READ=TRUE` | @T_BYTES@ B PNG | **@T_INK@** | @T_COL@ |
+| the same with `GRASS_RENDER_FILE=plate.pdf` | @P_BYTES@ B PDF, 1 page of 924×1056 pts, @P_IMG@ image XObjects | @P_INK@ | @P_COL@ |
 
-All three exit 0 and print nothing on stderr. The first PNG is missing everything before the
-last call; the PDF holds only the file's final command — `d.legend.vect`, whose 147 swatches in
-177 rows account for the 257 colours the rendered page has left: a legend floating on empty
-paper, and 316 embedded images even so, because every one of its glyphs is a bitmap.
+All three exit 0 without an error. The first PNG and the PDF hold only the last call, the
+`d.labels` of one kind of name; every letter in the PDF is a bitmap. **With `MS_OUT` set the
+question does not arise**: the script sets the variable itself, for a stack of images that it
+blends at the end.
 
 On a **vector** surface no value works: `init_file()` sets `is_vector` from the extension and
 then forces `do_read = do_map = 0` (`lib/cairodriver/graph.c:184-187`), because cairo cannot
@@ -172,7 +173,6 @@ file is wrapped afterwards if a PDF was asked for. Measured end to end:
 export GRASS_RENDER_IMMEDIATE=cairo GRASS_RENDER_FILE=plate.png \
        GRASS_RENDER_WIDTH=3508 GRASS_RENDER_HEIGHT=2480 \
        GRASS_RENDER_FILE_READ=TRUE          # A4 landscape at 300 dpi: mm * dpi / 25.4
-DPI=300                                     # px_pt()/px_cm() in the shipped scripts now mean 300 dpi
 d.erase -f; d.rast map=dem; d.vect map=spec ...; d.legend.vect input=spec.legend at=2,25 -b
 python3 -c "from PIL import Image; Image.open('plate.png').save('plate.pdf', resolution=300.0)"
 pdfinfo plate.pdf | grep -i 'page size'     # page in points = px * 72 / resolution
@@ -205,8 +205,8 @@ way to build a multi-layer plate.
 ## Translucent classes: composite them yourself (`g.pnmcomp`)
 
 There is no alpha in GRASS vector drawing: `Cairo_Color()` hardcodes `1.0`
-(`lib/cairodriver/color.c:25-33`), and the shipped class matrix's `opacity` column has no
-driver to honour it. The wxGUI's answer works headless and is the only one
+(`lib/cairodriver/color.c:25-33`), so no driver honours the `opacity` column of the shipped
+class matrix. The wxGUI's answer works headless and is the only one
 (`gui/wxpython/core/render.py:655-688`, mask naming at `:105`): render each translucent
 class to its **own image + mask pair**, then blend once — alpha is per class, not per
 vertex.
@@ -496,12 +496,12 @@ true-colour FCELL maps* if this addon is installed.
    out empty this way, and every one of them looked plausible. Note that `x()`/`y()` are not
    the cause: re-checked on this build, `sx = 400 + 300*sin(x()/120.0) + 250*cos(y()/150.0)`
    gives n=400, min 650.15, max 658.51. `e()`/`n()` however are a `Parse error`.)
-9. If symbols stop drawing, look at the shared install, not at your script. `icon=` resolves
-   only in `$GISBASE/etc/symbol`, so a style sheet links its glyph directories there at start
-   and unlinks its own again at exit (`trap`). Anything that removes the links mid-sheet (an
-   older script without the trap, a cleanup, a reinstall) silently drops every symbol
-   (`cartography/grass-styling`). The colour count of the plate catches it: a sheet that draws
-   556 colours came back with 64 after its glyph links were deleted under it.
+9. If symbols stop drawing, look at where GRASS finds them, not at your script. `icon=` resolves
+   only in `$GRASS_ETCDIR/symbol`, by default the installed `$GISBASE/etc/symbol`. Point the
+   variable at the overlay of `scripts/symbol_overlay.sh` rather than linking signs into the
+   installation, where any other job can remove them during a run
+   (`cartography/grass-styling`). A missing sign is an error message and an empty place on the
+   sheet; the script goes on.
 10. A class at 50 % opacity cannot be drawn by any `d.*` call: alpha is per-render, and the
    only working route is one image + mask pair per translucent class composited with
    `g.pnmcomp` (this page, above). Costs one extra render per translucent class — and the
@@ -552,8 +552,8 @@ im=Image.open(\"/tmp/f_$f.png\").convert(\"RGB\"); print(\"$f\", sum(1 for c in 
 d.mon --help; d.out.file --help; d.frame --help; d.grid --help; d.colortable --help; d.shade --help
 ```
 
-And the whole set of shipped style sheets, at once, with the plate of each measured:
+And every shipped script at once, with the colour of each class read back from its sheet:
 
 ```bash
-grass --tmp-project XY --exec bash scripts/check_render_runtime.sh       # ~15 min, SECTIONS= to subset
+bash scripts/check_render_runtime.sh       # about @MIN@ min; SECTIONS= and ONLY= limit it
 ```

@@ -118,8 +118,8 @@ Sub-keys: `layer`, `cats`, `where`, `masked`, `type`, `width`, `color`, `fcolor`
 * `size` is a **multiplier of the symbol's designed size**, not points or pixels: the
   manual says "number of times larger than the size it is in the icon file", and the code
   feeds it straight to `symbol_save()` (`ps_vpoints.c:142-179`). Exact conversion to paper
-  mm for a given glyph is `TODO verify`. (`d.vect size=` is device pixels — px_cm/px_pt
-  conversions live at the top of every shipped sheet.)
+  mm for a given glyph is `TODO verify`. (`d.vect size=` is device pixels; the
+  shipped scripts convert points with `ms_px`.)
 * `eps <file>` inlines an EPS per point; a `$` in the path is replaced by the **category
   number** per symbol (`r_vpoints.c:192-218`) — per-feature artwork, which no `d.*` call
   can do.
@@ -167,13 +167,13 @@ The same session also proves the alpha recipe in `cartography/output-composition
 
 ## Where this sits in the two-tier output
 
-Tier 1, the fast map: the shipped `assets/render/*.sh` sheets, cairo, seconds, limited to
-tints. Tier 2, the print sheet: `ps.map` instruction file per style, `ps.map input=sheet_<pal>.psmap
+Tier 1, the fast map: the shipped `assets/render/*.sh` scripts, a cairo raster in half a minute,
+with dashes, hatches and patterns drawn from maps cut at paper size. Tier 2, the print sheet: `ps.map` instruction file per style, `ps.map input=sheet_<pal>.psmap
 output=sheet_<pal>.ps`, `ps2pdf`, true scale, patterns and casings. The class matrix
 (`assets/registry/class_matrix.csv`) already carries the values a `.psmap` needs per
 class: fill/ink RGB, `width_pt`, `dash` → `style`, `casing_rgb`/`casing_pt` → `hcolor`/`hwidth`,
-glyph → `symbol`, `opacity` → per-class `g.pnmcomp` layer (TODO: a generator parallel to
-`build_cartography.py`).
+glyph → `symbol`, `opacity` → per-class `g.pnmcomp` layer (the map-styles report has a
+generator, `scripts/make_psmap.py`; its sheets are not part of this corpus).
 
 `TODO verify` on this page: `g.gui.psmap` round-trip on a headless build; mapset-level
 `symbols/` lookup in `S_read()`; paper-unit conversion of `vpoints size`.

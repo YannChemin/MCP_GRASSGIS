@@ -66,7 +66,7 @@ scheme are no longer separable.
 ## Names with a halo: `v.label` and `d.labels`
 
 The shipped scripts do not use `d.vect` labels. `ms_label` writes a label file with `v.label`
-and draws it with `d.labels`, which takes a font **file** and sets real proportional text.
+and draws it with `d.labels`.
 Three things to know, read in `display/d.labels/do_labels.c` and measured:
 
 * **`size=` is in map units**, and the text is set at 100 dots per 72 points. For a size of

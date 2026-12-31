@@ -5,8 +5,8 @@ than most style sheets assume, and its failure mode is partly *silent*, so this 
 the grammar from the source plus what each form does on this build (GRASS 8.6.0dev,
 `/usr/local/grass86`; everything below was run in `grass --tmp-project XY`).
 
-Eighteen shipped rules files are applied to a scratch raster at build time and all pass:
-11 class tables and 7 hypsometric tables in `corpus/cartography/assets/colors/`
+Every shipped rules file, class tables and hypsometric tables alike, is applied to a scratch
+raster at build time and passes; they are in `corpus/cartography/assets/colors/`
 (`grass_mapstyle(palette=…)` prints the verdict per style).
 
 ## The grammar: one value, one colour, per line
@@ -122,17 +122,40 @@ definition is "every colour the style can put on paper", not "every class".
 
 | palette | distinct inks | coverage % | bands | contrast range | inks < 3:1 |
 |---|---|---|---|---|---|
+| `at_km50` | 23 | 41.6 | 0 | 1.05-21.00 | 15 |
 | `atkis_sk25` | 24 | 66.4 | 0 | 1.01-21.00 | 18 |
+| `be_top25` | 27 | 45.6 | 0 | 1.03-21.00 | 19 |
+| `be_top50` | 28 | 45.6 | 0 | 1.06-21.00 | 21 |
 | `ca_nts50` | 13 | 97.3 | 0 | 1.09-21.00 | 9 |
-| `eu_clc` | 20 | 15.4 | 0 | 1.04-21.00 | 15 |
+| `ch_basemap` | 32 | 32.2 | 0 | 1.09-21.00 | 19 |
+| `cz_ztm25` | 25 | 57.7 | 0 | 1.07-20.87 | 14 |
+| `es_mtn25` | 21 | 46.3 | 0 | 1.03-21.00 | 17 |
+| `eu_clc` | 27 | 18.8 | 0 | 1.04-21.00 | 20 |
+| `fi_m100` | 29 | 38.3 | 0 | 1.02-21.00 | 18 |
 | `fr_ign25` | 13 | 97.3 | 0 | 1.01-18.24 | 6 |
+| `id_sni25` | 14 | 46.3 | 0 | 1.05-21.00 | 12 |
+| `ie_disc50` | 23 | 36.9 | 11 | 1.04-20.70 | 19 |
 | `ign_attenue` | 51 | 81.9 | 8 | 1.05-21.00 | 48 |
 | `ign_classique` | 50 | 81.9 | 8 | 1.08-21.00 | 28 |
 | `ign_gris` | 44 | 81.9 | 8 | 1.06-21.00 | 29 |
 | `ign_planign` | 53 | 81.9 | 8 | 1.11-21.00 | 36 |
 | `ign_transparent` | 50 | 81.9 | 8 | 1.11-21.00 | 34 |
+| `jp_dtk25` | 17 | 45.0 | 0 | 1.01-21.00 | 11 |
+| `no_n50` | 31 | 49.0 | 0 | 1.01-21.00 | 15 |
+| `nz_topo50` | 15 | 47.7 | 0 | 1.08-21.00 | 10 |
+| `ph_pms50k` | 13 | 50.3 | 0 | 1.11-21.00 | 12 |
+| `pl_mt25` | 32 | 56.4 | 0 | 1.03-21.00 | 19 |
 | `ppr_hazard` | 9 | 18.8 | 0 | 1.26-15.53 | 5 |
+| `pt_et10k` | 7 | 47.7 | 0 | 1.30-21.00 | 3 |
+| `sg_onemap` | 11 | 13.4 | 0 | 1.06-19.82 | 8 |
+| `uk_osmm` | 33 | 30.2 | 0 | 1.07-21.00 | 22 |
 | `us_usgs_tm` | 13 | 97.3 | 0 | 1.12-17.04 | 7 |
+| `vn_qcvn88` | 16 | 20.1 | 0 | 1.07-21.00 | 11 |
+| `za_sd20_provincial` | 15 | 14.8 | 0 | 1.13-21.00 | 9 |
+| `za_sd6_1000k` | 13 | 36.9 | 12 | 1.29-21.00 | 8 |
+| `za_sd6_250k` | 14 | 41.6 | 14 | 1.24-21.00 | 9 |
+| `za_sd6_500k` | 14 | 38.9 | 9 | 1.24-21.00 | 9 |
+| `za_sd6_50k` | 17 | 59.1 | 0 | 1.29-21.00 | 10 |
 
 Read that column as what it is: **a topographic style is mostly pale fills**, and the low
 ratios are the *ground* the map stands on, not a defect. The same numbers regrouped by theme
@@ -140,17 +163,18 @@ ratios are the *ground* the map stands on, not a defect. The same numbers regrou
 
 | theme | distinct inks | median hue (range) | median value | median contrast | share < 3:1 |
 |---|---|---|---|---|---|
-| `transport` | 78 | 0 (0-356) | 0.78 | 2.15 | 60 % |
-| `services` | 54 | 0 (0-348) | 0.79 | 2.53 | 56 % |
-| `vegetation` | 47 | 54 (0-300) | 0.96 | 1.25 | 89 % |
-| `settlement` | 43 | 0 (0-340) | 0.87 | 1.49 | 74 % |
-| `boundaries` | 32 | 17 (0-352) | 0.80 | 2.67 | 56 % |
-| `hydrography` | 27 | 180 (0-240) | 0.86 | 2.21 | 59 % |
-| `relief` | 27 | 0 (0-207) | 0.63 | 3.71 | 41 % |
-| `energy` | 11 | 0 (0-266) | 0.62 | 3.91 | 27 % |
-| `risk` | 10 | 42 (0-339) | 0.88 | 3.29 | 50 % |
-| `marks` | 9 | 0 (0-339) | 0.65 | 4.21 | 33 % |
-| `toponymy` | 4 | 0 | 0.09 | **17.91** | **0 %** |
+| `vegetation` | 159 | 79 (0-300) | 0.96 | 1.29 | 87 % |
+| `transport_road` | 132 | 34 (0-359) | 0.85 | 2.49 | 58 % |
+| `settlement` | 116 | 38 (0-351) | 0.90 | 1.40 | 83 % |
+| `services` | 85 | 30 (0-348) | 0.80 | 3.53 | 44 % |
+| `hydrography` | 84 | 180 (0-240) | 0.92 | 1.67 | 70 % |
+| `boundaries` | 80 | 113 (0-352) | 0.87 | 2.67 | 61 % |
+| `relief` | 62 | 30 (0-289) | 0.75 | 3.00 | 50 % |
+| `transport_rail` | 52 | 0 (0-358) | 0.75 | 3.38 | 42 % |
+| `energy` | 30 | 0 (0-279) | 0.65 | 3.93 | 30 % |
+| `risk` | 26 | 74 (0-351) | 0.95 | 1.70 | 69 % |
+| `marks` | 19 | 0 (0-346) | 0.74 | 4.57 | 26 % |
+| `toponymy` | 4 | 0 (0-0) | 0.09 | 17.91 | 0 % |
 
 The conventions the textbooks describe are visible in the numbers, and each one has a cost
 in this GRASS:
