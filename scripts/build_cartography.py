@@ -347,8 +347,10 @@ def build_palettes_md(palettes: dict[str, dict], render_check: dict | None = Non
             done = [
                 (
                     ingest.get("legend_rows", 0),
-                    "legend rows written into one `.legend` file per style, for `d.legend.vect input=`: that module"
-                    " stops with `No legend file defined` without one",
+                    (
+                        "legend rows written into one `.legend` file per style, for `d.legend.vect input=`: that module"
+                        " stops with `No legend file defined` without one"
+                    ),
                 ),
                 (
                     ingest.get("hypsometry_bands_converted", 0),
@@ -356,8 +358,10 @@ def build_palettes_md(palettes: dict[str, dict], render_check: dict | None = Non
                 ),
                 (
                     ingest.get("glyph_files_repaired", 0),
-                    "symbol files rewritten onto the grammar `lib/symbol/read.c` parses (`COLOR r g b`, and a `RING`"
-                    " that holds `LINE` elements)",
+                    (
+                        "symbol files rewritten onto the grammar `lib/symbol/read.c` parses (`COLOR r g b`, and a `RING`"
+                        " that holds `LINE` elements)"
+                    ),
                 ),
                 (ingest.get("renamed", 0), "legacy option names replaced"),
                 (ingest.get("units_ported", 0), "paper sizes wrapped in `$(px_pt ...)` or `$(px_cm ...)`"),
