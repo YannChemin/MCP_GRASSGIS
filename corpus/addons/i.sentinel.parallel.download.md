@@ -1,7 +1,7 @@
 # i.sentinel.parallel.download
 
-> **Provenance**: grassAddonsIHyperDev: nested folder (local repo (not necessarily online)) - `/home/yann/dev/grassAddonsIHyperDev/src/imagery/i.sentinel/i.sentinel.parallel.download`
-> **Language**: make, python. Entry point: `i.sentinel.parallel.download.py`.
+> **Provenance**: grass-addons-emit-radiance (own GitHub repo) - `/home/yann/dev/grass-addons-emit-radiance/src/imagery/i.sentinel`
+> **Language**: make, python. Entry point: `i.sentinel.parallel.download/i.sentinel.parallel.download.py`.
 > **Status**: local source; not necessarily published online.
 
 Downloads Sentinel-2 images in parallel using i.sentinel.download.
@@ -25,48 +25,15 @@ Options:
 | producttype | string | no |  | S2MSI2A | Sentinel product type to filter |
 | start | string |  |  |  | Start date ('YYYY-MM-DD') |
 | end | string |  |  |  | End date ('YYYY-MM-DD') |
-| nprocs | integer | no | no | 1 | Number of used CPUs |
 | datasource |  |  |  | ESA_COAH | Data-Hub to download scenes from |
 | limit | integer | no |  |  | Maximum number of scenes to filter/download |
 
 ## Source map
 
-- `i.sentinel.parallel.download.py`: `scenename_split@134`, `main@178`
-
-## Documentation found in the project
-
-<!-- source: i.sentinel.parallel.download.html -->
-
-## DESCRIPTION
-
-*i.sentinel.parallel.download* downloads Sentinel-2 data defined by scene names in parallel using *i.sentinel.download*.  
-If no scene names are specified *i.sentinel.parallel.download* downloads data for the computational region set in the mapset; i.e, only products which footprint intersects the current computation region extent (area of interest, AOI) are selected.
-
-## SEE ALSO
-
-*[i.sentinel](i.sentinel.html) module set, [i.sentinel.download](i.sentinel.download.html)*
-
-## AUTHOR
-
-Guido Riembauer, [mundialis](https://www.mundialis.de/)
-
-<!-- source: i.sentinel.parallel.download.md -->
-
-## DESCRIPTION
-
-*i.sentinel.parallel.download* downloads Sentinel-2 data defined by
-scene names in parallel using *i.sentinel.download*.  
-If no scene names are specified *i.sentinel.parallel.download* downloads
-data for the computational region set in the mapset; i.e, only products
-which footprint intersects the current computation region extent (area
-of interest, AOI) are selected.
-
-## SEE ALSO
-
-*[i.sentinel](i.sentinel.md) module set,
-[i.sentinel.download](i.sentinel.download.md)*
-
-## AUTHOR
-
-Guido Riembauer, [mundialis](https://www.mundialis.de/)
+- `i.sentinel.coverage/i.sentinel.coverage.py`: `cleanup@117`, `scenename_split@131`, `get_size@183`, `main@209`
+- `i.sentinel.download/i.sentinel.download.py`: `create_dir@197`, `normalize_time@211`, `parse_scene_size@226`, `main@283`
+- `i.sentinel.import/i.sentinel.import.py`: `main@1028`
+- `i.sentinel.mask/i.sentinel.mask.py`: `parse_input_file@213`, `get_sun_position@237`, `get_overlap@346`, `is_decreasing@385`, `cleanup@393`, `compute_shadow_shift@400`, `create_empty_maps@468`, `main@481`
+- `i.sentinel.parallel.download/i.sentinel.parallel.download.py`: `scenename_split@126`, `main@170`
+- `i.sentinel.preproc/i.sentinel.preproc.py`: `main@177`
 

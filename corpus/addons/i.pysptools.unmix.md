@@ -1,6 +1,6 @@
 # i.pysptools.unmix
 
-> **Provenance**: grassAddonsIHyperDev: nested folder (local repo (not necessarily online)) - `/home/yann/dev/grassAddonsIHyperDev/src/imagery/i.pysptools.unmix`
+> **Provenance**: grass-addons-emit-radiance (own GitHub repo) - `/home/yann/dev/grass-addons-emit-radiance/src/imagery/i.pysptools.unmix`
 > **Language**: make, python. Entry point: `i.pysptools.unmix.py`.
 > **Status**: local source; not necessarily published online.
 

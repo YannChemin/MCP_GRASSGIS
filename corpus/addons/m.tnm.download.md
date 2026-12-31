@@ -1,8 +1,8 @@
 # m.tnm.download
 
-> **Provenance**: grassAddonsIHyperDev: nested folder (local repo (not necessarily online)) - `/home/yann/dev/grassAddonsIHyperDev/src/misc/m.tnm.download`
-> **Language**: make, python. Entry point: `m.tnm.download.py`.
-> **Status**: local source; not necessarily published online.
+> **Provenance**: grass-addons mirror (online: github.com/OSGeo/grass-addons) - `/home/yann/dev/grass-addons/src/misc`
+> **Language**: c, make, python. Entry point: `m.tnm.download/m.tnm.download.py`.
+> **Status**: local source; also in grass-addons (online).
 
 Downloads data for specified polygon codes from The National Map (TNM).
 
@@ -29,120 +29,11 @@ Options:
 
 ## Source map
 
-- `m.tnm.download.py`: `show_datasets@167`, `show_states@175`, `query_datasets@181`, `download_file@199`, `main@227`
-
-## Documentation found in the project
-
-<!-- source: m.tnm.download.html -->
-
-## DESCRIPTION
-
-*m.tnm.download* downloads data for specified polygon codes from [The National Map (TNM)](https://apps.nationalmap.gov/downloader/).
-
-## NOTES
-
-This module uses [the TNM Access REST APIs](https://apps.nationalmap.gov/tnmaccess/) to download TNM data.
-
-## EXAMPLES
-
-List supported datasets and exit:
-
-<div class="code">
-
-    # use indices, IDs, or tags to select datasets, but indices can change between
-    # sessions
-    m.tnm.download -d
-
-</div>
-
-List supported states and exit:
-
-<div class="code">
-
-    # use FIPS codes, USPS codes, or names to select states for type=state
-    m.tnm.download -s
-
-</div>
-
-Download National Elevation Dataset (NED) 1-arcsecond files for Texas:
-
-<div class="code">
-
-    # find the dataset ID
-    m.tnm.download -d | grep "NED.* 1 arc-second"
-    m.tnm.download dataset=one-arc-second-dem type=state code=TX
-
-</div>
-
-Download National Watershed Boundary Dataset (WBD) files for HUC8 01010001:
-
-<div class="code">
-
-    # find the dataset ID
-    m.tnm.download -d | grep WBD
-    m.tnm.download dataset=watershed-boundary-dataset type=huc8 code=01010001
-
-</div>
-
-## SEE ALSO
-
-*[m.cdo.download](m.cdo.download.html)*
-
-## AUTHOR
-
-[Huidae Cho](mailto:grass4u@gmail%20com), New Mexico State University
-
-<!-- source: m.tnm.download.md -->
-
-## DESCRIPTION
-
-*m.tnm.download* downloads data for specified polygon codes from [The
-National Map (TNM)](https://apps.nationalmap.gov/downloader/).
-
-## NOTES
-
-This module uses [the TNM Access REST
-APIs](https://apps.nationalmap.gov/tnmaccess/) to download TNM data.
-
-## EXAMPLES
-
-List supported datasets and exit:
-
-```sh
-# use indices, IDs, or tags to select datasets, but indices can change between
-# sessions
-m.tnm.download -d
-```
-
-List supported states and exit:
-
-```sh
-# use FIPS codes, USPS codes, or names to select states for type=state
-m.tnm.download -s
-```
-
-Download National Elevation Dataset (NED) 1-arcsecond files for Texas:
-
-```sh
-# find the dataset ID
-m.tnm.download -d | grep "NED.* 1 arc-second"
-m.tnm.download dataset=one-arc-second-dem type=state code=TX
-```
-
-Download National Watershed Boundary Dataset (WBD) files for HUC8
-01010001:
-
-```sh
-# find the dataset ID
-m.tnm.download -d | grep WBD
-m.tnm.download dataset=watershed-boundary-dataset type=huc8 code=01010001
-```
-
-## SEE ALSO
-
-*[m.cdo.download](m.cdo.download.md)*
-
-## AUTHOR
-
-[Huidae Cho](mailto:grass4u@gmail-com), New Mexico State University
+- `m.cdo.download/m.cdo.download.py`: `append_url_params@171`, `fetch_once@175`, `fetch_many@205`, `fetch_all@234`, `find_keys@263`, `print_json@277`, `print_table@295`, `main@307`
+- `m.crawl.thredds/m.crawl.thredds.py`: `get_authentication@133`, `parse_isotime@164`, `main@188`
+- `m.csv.clean/m.csv.clean.py`: `collapse_whitespace@109`, `minimize_whitespace@120`, `reformat_date@131`, `main@147`
+- `m.gcp.filter/main.c`: `update_max@53`, `diagonal@70`, `compute_transformation@76`, `filter@132`, `main@231`
+- `m.printws/m.printws.py`: `cleanthisandthat@250`, `cleanup@270`, `upsizeifnecessary@281`, `htmldecode@294`, `processlayer@302`, `processoverlay@328`, `processlayers@352`, `processoverlays@365`, `readworkspace@377`, `converttommfrom@405`, `getpagemargins@411`, `getpagedata@433`, `getpagesizes@448`, `dictodots@456`, `dictomm@465`, `getmaxframeindots@474`, `getmapUL@483`, `getmapsizes@500`, `getmapframeindots@517`, `render@552`, `getfontbypattern@573`, `decodetextmacros@604`, `decdeg2dms@612`, `main@628`
+- `m.prism.download/m.prism.download.py`: `fetch_nonyear_dirs@127`, `fetch_nonyear_dataset_list@148`, `fetch_dirs@159`, `fetch_dataset_list@181`, `show_datasets@202`, `parse_dates@209`, `retrieve_path@273`, `retrieve_data@312`, `main@341`
+- `m.tnm.download/m.tnm.download.py`: `show_datasets@166`, `show_states@174`, `query_datasets@180`, `download_file@198`, `main@226`
 

@@ -1,6 +1,6 @@
 # g.compare.md5
 
-> **Provenance**: grassAddonsIHyperDev: nested folder (local repo (not necessarily online)) - `/home/yann/dev/grassAddonsIHyperDev/src/general/g.compare.md5`
+> **Provenance**: grass-addons-emit-radiance (own GitHub repo) - `/home/yann/dev/grass-addons-emit-radiance/src/general/g.compare.md5`
 > **Language**: make, python. Entry point: `g.compare.md5.py`.
 > **Status**: local source; not necessarily published online.
 

@@ -1,6 +1,6 @@
 # i.ortho.corr
 
-> **Provenance**: grassAddonsIHyperDev: nested folder (local repo (not necessarily online)) - `/home/yann/dev/grassAddonsIHyperDev/src/imagery/i.ortho.corr`
+> **Provenance**: grass-addons-emit-radiance (own GitHub repo) - `/home/yann/dev/grass-addons-emit-radiance/src/imagery/i.ortho.corr`
 > **Language**: make, python. Entry point: `i.ortho.corr.py`.
 > **Status**: local source; not necessarily published online.
 
@@ -145,7 +145,7 @@ i.ortho.corr input=image.photo tiles=tile_images osuffix=.photo csuffix=.camera
 ## SEE ALSO
 
 *[i.ortho.photo](https://grass.osgeo.org/grass-stable/manuals/i.ortho.photo.html),
-[i.ortho.rectify](i.ortho.rectify.md)*
+[i.ortho.rectify](https://grass.osgeo.org/grass-stable/manuals/i.ortho.rectify.html)*
 
 ## AUTHOR
 

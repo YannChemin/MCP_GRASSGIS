@@ -1,6 +1,6 @@
 # g.citation
 
-> **Provenance**: grassAddonsIHyperDev: nested folder (local repo (not necessarily online)) - `/home/yann/dev/grassAddonsIHyperDev/src/general/g.citation`
+> **Provenance**: grass-addons-emit-radiance (own GitHub repo) - `/home/yann/dev/grass-addons-emit-radiance/src/general/g.citation`
 > **Language**: make, python. Entry point: `g.citation.py`.
 > **Status**: local source; not necessarily published online.
 

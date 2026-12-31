@@ -1,6 +1,6 @@
 # i.eodag
 
-> **Provenance**: grassAddonsIHyperDev: nested folder (local repo (not necessarily online)) - `/home/yann/dev/grassAddonsIHyperDev/src/imagery/i.eodag`
+> **Provenance**: grass-addons-emit-radiance (own GitHub repo) - `/home/yann/dev/grass-addons-emit-radiance/src/imagery/i.eodag`
 > **Language**: make, python. Entry point: `i.eodag.py`.
 > **Status**: local source; not necessarily published online.
 
@@ -44,7 +44,7 @@ Options:
 
 ## Source map
 
-- `i.eodag.py`: `get_aoi_box@275`, `get_aoi@327`, `search_by_ids@399`, `setup_environment_variables@439`, `normalize_time@457`, `list_products@475`, `list_products_json@516`, `remove_duplicates@525`, `dates_to_iso_format@542`, `parse_query@579`, `filter_result@659`, `sort_result@775`, `skip_existing@810`, `save_footprints@886`, `save_search_result@914`, `print_eodag_configuration@940`, `print_eodag_providers@970`, `print_eodag_products@989`, `print_eodag_queryables@1018`, `print_query@1110`, `main@1135`
+- `i.eodag.py`: `_parse_queryable_v4@293`, `_parse_queryable_v3@307`, `get_eodag_providers@416`, `get_eodag_collections@421`, `get_available_providers@428`, `get_product_property@434`, `get_aoi_box@440`, `get_aoi@492`, `search_by_ids@564`, `setup_environment_variables@608`, `normalize_time@626`, `list_products@644`, `list_products_json@695`, `remove_duplicates@707`, `dates_to_iso_format@724`, `parse_query@762`, `filter_result@842`, `sort_result@986`, `skip_existing@1024`, `save_footprints@1103`, `save_search_result@1131`, `print_eodag_configuration@1157`, `print_eodag_providers@1196`, `print_eodag_products@1211`, `print_eodag_queryables@1240`, `print_query@1280`, `get_time_offset@1305`, `get_creodias_totp_secret@1321`, `main@1339`
 
 ## Documentation found in the project
 
@@ -252,7 +252,7 @@ Following is an example for a config YAML file with Copernicus Dataspace credent
 
 #### Creodias
 
-To register to Creodias, users should create an account [here](https://portal.creodias.eu/register.php), and then use their username and password in the eodag configuration file. Users will also need TOTP, a 6-digits temporary one time password, to be able to authenticate and download scenes (product search within creodias can be done without registering). This TOTP is only valid for very short time, i.e., 30 to 60 seconds, so it shall not be set through the eodag configuration file. When *i.eodag* attempts to download a scene from creodias, users will be prompted to input the TOTP. If they prefer to discard these scenes, they should enter **"-"** instead. Note that interactive prompt does not work in the graphical user interface.
+To register to Creodias, users should create an account [here](https://portal.creodias.eu/register.php), and then use their username and password in the eodag configuration file. Users will also need TOTP, a 6-digit temporary one-time password, to be able to authenticate and download scenes (product search within creodias can be done without registering). If the TOTP secret key (seed) is specified in the eodag configuration file, *i.eodag* will automatically generate the required 6-digit code at runtime (this automated method requires the **pyotp** Python package). Otherwise, if the secret key is not provided in the configuration, users will be interactively prompted to input the TOTP code when the download starts. If they prefer to discard these scenes during the interactive prompt, they should enter **"-"** instead. Note that the interactive prompt does not work in the graphical user interface.
 
 See <a href="https://eodag.readthedocs.io/en/stable/getting_started_guide/configure.html" target="_blank">Configure EODAG</a> section for more details about configuration of the providers' credentials and other EODAG YAML config file parameters.
 
@@ -438,6 +438,7 @@ Print query summary:
 
 - [EODAG library](https://eodag.readthedocs.io/en/stable/getting_started_guide/install.html) (install with `pip install eodag`)
 - For EODAG 3.0.0 and later, some of the providers have additonal dependencies that needs to be installed, e.g. `pip install eodag[usgs]`, for more info see [installation page](https://eodag.readthedocs.io/en/stable/getting_started_guide/install.html). To install all dependencies use `pip install eodag[all]`
+- **pyotp** Python package (optional; required only for automated Creodias Multi-Factor Authentication via a secret key in the configuration file).
 
 ## SEE ALSO
 
@@ -706,15 +707,17 @@ cop_dataspace:
 
 To register to Creodias, users should
 [create an account](https://portal.creodias.eu/register.php), and then use their
-username and password in the eodag configuration file. Users will also
-need TOTP, a 6-digits temporary one time password, to be able to
-authenticate and download scenes (product search within creodias can be
-done without registering). This TOTP is only valid for very short time,
-i.e., 30 to 60 seconds, so it shall not be set through the eodag
-configuration file. When *i.eodag* attempts to download a scene from
-creodias, users will be prompted to input the TOTP. If they prefer to
-discard these scenes, they should enter **"-"** instead. Note that
-interactive prompt does not work in the graphical user interface.
+username and password in the eodag configuration file.
+Users will also need TOTP, a 6-digit temporary one-time password, to be able
+to authenticate and download scenes (product search within creodias can be done
+without registering). If the TOTP secret key (seed) is specified in the eodag
+configuration file, `i.eodag` will automatically generate the required 6-digit
+code at runtime (this automated method requires the **pyotp** Python package).
+Otherwise, if the secret key is not provided in the configuration, users will
+be interactively prompted to input the TOTP code when the download starts. If
+they prefer to discard these scenes during the interactive prompt, they should
+enter "-" instead. Note that the interactive prompt does not work in the
+graphical user interface.
 
 See [Configure
 EODAG](https://eodag.readthedocs.io/en/stable/getting_started_guide/configure.html)
@@ -884,6 +887,8 @@ i.eodag -lp provider=usgs producttype=LANDSAT_C2L2 area_relation=IsWithin clouds
     eodag[usgs]`, for more info see [installation
     page](https://eodag.readthedocs.io/en/stable/getting_started_guide/install.html).
     To install all dependencies use `pip install eodag[all]`
+- **pyotp** Python package (optional; required only for automated Creodias
+Multi-Factor Authentication via a secret key in the configuration file).
 
 ## SEE ALSO
 

@@ -1,6 +1,6 @@
 # i.eb.z0m0
 
-> **Provenance**: grassAddonsIHyperDev: nested folder (local repo (not necessarily online)) - `/home/yann/dev/grassAddonsIHyperDev/src/imagery/i.eb.z0m0`
+> **Provenance**: grass-addons-emit-radiance (own GitHub repo) - `/home/yann/dev/grass-addons-emit-radiance/src/imagery/i.eb.z0m0`
 > **Language**: c, make. Entry point: `main.c`.
 > **Status**: local source; not necessarily published online.
 
@@ -65,7 +65,7 @@ related to z0m by a factor 7. If you happen to have a vegetation height
 
 ## SEE ALSO
 
-*[i.eb.h0](i.eb.h0.md), [i.eb.h\_SEBAL95](i.eb.h_SEBAL95.md),
+*[i.eb.h0](i.eb.h0.md), [i.eb.h\_SEBAL95](i.eb.hsebal95.md),
 [i.eb.h\_iter](i.eb.h_iter.md), [i.eb.z0m](i.eb.z0m.md)*
 
 ## AUTHOR

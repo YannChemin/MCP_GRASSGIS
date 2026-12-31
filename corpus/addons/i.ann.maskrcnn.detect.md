@@ -1,7 +1,7 @@
 # i.ann.maskrcnn.detect
 
-> **Provenance**: grassAddonsIHyperDev: nested folder (local repo (not necessarily online)) - `/home/yann/dev/grassAddonsIHyperDev/src/imagery/i.ann.maskrcnn/i.ann.maskrcnn.detect`
-> **Language**: make, python. Entry point: `i.ann.maskrcnn.detect.py`.
+> **Provenance**: grass-addons-emit-radiance (own GitHub repo) - `/home/yann/dev/grass-addons-emit-radiance/src/imagery/i.ann.maskrcnn`
+> **Language**: make, python. Entry point: `i.ann.maskrcnn.detect/i.ann.maskrcnn.detect.py`.
 > **Status**: local source; not necessarily published online.
 
 Detect features in images using a Mask R-CNN model
@@ -27,151 +27,8 @@ Options:
 
 ## Source map
 
-- `i.ann.maskrcnn.detect.py`: `main@98`, `external_georeferencing@297`, `copy_georeferencing@337`, `apply_mask@352`, `parse_instances@372`
-
-## Documentation found in the project
-
-<!-- source: i.ann.maskrcnn.detect.html -->
-
-## DESCRIPTION
-
-*i.ann.maskrcnn.detect* allows the user to use a Mask R-CNN model to detect features in GRASS GIS raster maps or georeferenced files and extract them either as areas or points. The module creates a separate map for each class.
-
-## NOTES
-
-The detection may be used for raster maps imported in GRASS GIS or for external files (or using both). To use raster maps in GRASS GIS, you need to pass them in three bands following the order used during the training, e.g. if the training has been made on RGB images, use *band1=\*.red*, *band1=\*.green* and *band3=\*.blue*. To pass multiple images, put more maps into *band\** parameters, divided by ",".
-
-The detection may be used also for multiple external files. However, all files for the detection must be in one directory specified in the *images_directory* parameter. Even when using only one image, the module finds it through this parameter.
-
-When detecting, you can use new names of classes. Classes in the model are not referenced by their name, but by their order. It means that if the model was trained with classes *corn,rice* and you use *i.ann.maskrcnn.detect* with classes *zea,oryza*, zea areas will present areas detected as corn and oryza areas will present areas detected as rice.
-
-If the external file is georeferenced externally (by a worldfile or an *.aux.xml* file), please use *-e* flag.
-
-## EXAMPLES
-
-### Detect buildings and lakes and import them as areas
-
-One map imported in GRASS GIS:
-
-<div class="code">
-
-    i.ann.maskrcnn.detect band1=map1.red band2=map1.green band3=map1.blue classes=buildings,lakes model=/home/user/Documents/logs/mask_rcnn_buildings_lakes_0100.h5
-
-</div>
-
-Two maps (map1, map2) imported in GRASS GIS:
-
-<div class="code">
-
-    i.ann.maskrcnn.detect band1=map1.red,map2.red band2=map1.green,map2.green band3=map1.blue,map2.blue classes=buildings,lakes model=/home/user/Documents/logs/mask_rcnn_buildings_lakes_0100.h5
-
-</div>
-
-External files, the georeferencing is internal (GeoTIFF):
-
-<div class="code">
-
-    i.ann.maskrcnn.detect images_directory=/home/user/Documents/georeferenced_images classes=buildings,lakes model=/home/user/Documents/logs/mask_rcnn_buildings_lakes_0100.h5 images_format=tif
-
-</div>
-
-External files, the georeferencing is external:
-
-<div class="code">
-
-    i.ann.maskrcnn.detect images_directory=/home/user/Documents/georeferenced_images classes=buildings,lakes model=/home/user/Documents/logs/mask_rcnn_buildings_lakes_0100.h5 images_format=png -e
-
-</div>
-
-### Detect cottages and plattenbaus and import them as points
-
-<div class="code">
-
-    i.ann.maskrcnn.detect band1=map1.red band2=map1.green band3=map1.blue classes=buildings,lakes model=/home/user/Documents/logs/mask_rcnn_buildings_lakes_0100.h5 output_type=point
-
-</div>
-
-## SEE ALSO
-
-*[Mask R-CNN in GRASS GIS](i.ann.maskrcnn.html), [i.ann.maskrcnn.train](i.ann.maskrcnn.train.html)*
-
-## AUTHOR
-
-Ondrej Pesek
-
-<!-- source: i.ann.maskrcnn.detect.md -->
-
-## DESCRIPTION
-
-*i.ann.maskrcnn.detect* allows the user to use a Mask R-CNN model to
-detect features in GRASS GIS raster maps or georeferenced files and
-extract them either as areas or points. The module creates a separate
-map for each class.
-
-## NOTES
-
-The detection may be used for raster maps imported in GRASS GIS or for
-external files (or using both). To use raster maps in GRASS GIS, you
-need to pass them in three bands following the order used during the
-training, e.g. if the training has been made on RGB images, use
-*band1=\*.red*, *band1=\*.green* and *band3=\*.blue*. To pass multiple
-images, put more maps into *band\** parameters, divided by ",".
-
-The detection may be used also for multiple external files. However, all
-files for the detection must be in one directory specified in the
-*images\_directory* parameter. Even when using only one image, the
-module finds it through this parameter.
-
-When detecting, you can use new names of classes. Classes in the model
-are not referenced by their name, but by their order. It means that if
-the model was trained with classes *corn,rice* and you use
-*i.ann.maskrcnn.detect* with classes *zea,oryza*, zea areas will present
-areas detected as corn and oryza areas will present areas detected as
-rice.
-
-If the external file is georeferenced externally (by a worldfile or an
-*.aux.xml* file), please use *-e* flag.
-
-## EXAMPLES
-
-### Detect buildings and lakes and import them as areas
-
-One map imported in GRASS GIS:
-
-```sh
-i.ann.maskrcnn.detect band1=map1.red band2=map1.green band3=map1.blue classes=buildings,lakes model=/home/user/Documents/logs/mask_rcnn_buildings_lakes_0100.h5
-```
-
-Two maps (map1, map2) imported in GRASS GIS:
-
-```sh
-i.ann.maskrcnn.detect band1=map1.red,map2.red band2=map1.green,map2.green band3=map1.blue,map2.blue classes=buildings,lakes model=/home/user/Documents/logs/mask_rcnn_buildings_lakes_0100.h5
-```
-
-External files, the georeferencing is internal (GeoTIFF):
-
-```sh
-i.ann.maskrcnn.detect images_directory=/home/user/Documents/georeferenced_images classes=buildings,lakes model=/home/user/Documents/logs/mask_rcnn_buildings_lakes_0100.h5 images_format=tif
-```
-
-External files, the georeferencing is external:
-
-```sh
-i.ann.maskrcnn.detect images_directory=/home/user/Documents/georeferenced_images classes=buildings,lakes model=/home/user/Documents/logs/mask_rcnn_buildings_lakes_0100.h5 images_format=png -e
-```
-
-### Detect cottages and plattenbaus and import them as points
-
-```sh
-i.ann.maskrcnn.detect band1=map1.red band2=map1.green band3=map1.blue classes=buildings,lakes model=/home/user/Documents/logs/mask_rcnn_buildings_lakes_0100.h5 output_type=point
-```
-
-## SEE ALSO
-
-*[Mask R-CNN in GRASS GIS](i.ann.maskrcnn.md),
-[i.ann.maskrcnn.train](i.ann.maskrcnn.train.md)*
-
-## AUTHOR
-
-Ondrej Pesek
+- `i.ann.maskrcnn.detect/i.ann.maskrcnn.detect.py`: `main@98`, `external_georeferencing@297`, `copy_georeferencing@337`, `apply_mask@352`, `parse_instances@372`
+- `i.ann.maskrcnn.train/i.ann.maskrcnn.train.py`: `main@178`
+- `maskrcnnlib/model.py`: `log@48`, `compute_backbone_shapes@82`, `identity_block@112`, `conv_block@153`, `resnet_graph@216`, `apply_box_deltas_graph@269`, `clip_boxes_graph@293`, `log2_graph@408`, `overlaps_graph@532`, `detection_targets_graph@562`, `refine_detections_graph@768`, `rpn_graph@920`, `build_rpn_model@977`, `fpn_classifier_graph@1005`, `build_fpn_mask_graph@1073`, `smooth_l1_loss@1136`, `rpn_class_loss_graph@1146`, `rpn_bbox_loss_graph@1171`, `mrcnn_class_loss_graph@1199`, `mrcnn_bbox_loss_graph@1235`, `mrcnn_mask_loss_graph@1269`, `load_image_gt@1315`, `build_detection_targets@1434`, `build_rpn_targets@1596`, `generate_random_rois@1706`, `data_generator@1776`, `compose_image_meta@3138`, `parse_image_meta@3164`, `parse_image_meta_graph@3188`, `mold_image@3212`, `unmold_image@3220`, `trim_zeros_graph@3230`, `batch_pack_graph@3242`, `norm_boxes_graph@3252`, `denorm_boxes_graph@3269`
+- `maskrcnnlib/utils.py`: `extract_bboxes@38`, `compute_iou@64`, `compute_overlaps@85`, `compute_overlaps_masks@104`, `non_max_suppression@126`, `apply_box_deltas@163`, `box_refinement_graph@187`, `box_refinement@213`, `resize_image@437`, `resize_mask@543`, `minimize_mask@565`, `expand_mask@585`, `mold_mask@604`, `unmold_mask@608`, `generate_anchors@632`, `generate_pyramid_anchors@671`, `trim_zeros@700`, `compute_matches@710`, `compute_ap@777`, `compute_ap_range@828`, `compute_recall@869`, `batch_slice@894`, `norm_boxes@930`, `denorm_boxes@947`, `resize@964`
 

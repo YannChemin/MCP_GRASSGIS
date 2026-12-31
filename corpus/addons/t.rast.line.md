@@ -1,8 +1,8 @@
 # t.rast.line
 
-> **Provenance**: grassAddonsIHyperDev: nested folder (local repo (not necessarily online)) - `/home/yann/dev/grassAddonsIHyperDev/src/temporal/t.rast.line`
-> **Language**: make, python. Entry point: `t.rast.line.py`.
-> **Status**: local source; not necessarily published online.
+> **Provenance**: grass-addons mirror (online: github.com/OSGeo/grass-addons) - `/home/yann/dev/grass-addons/src/temporal`
+> **Language**: make, python. Entry point: `t.rast.line/t.rast.line.py`.
+> **Status**: local source; also in grass-addons (online).
 
 Draws line plots of the raster maps in a space-time raster dataset
 
@@ -25,392 +25,41 @@ Options:
 | rotate_labels | double |  |  |  | Rotate labels (degrees). |
 | y_label | string |  |  |  | Define the title on the y-axis |
 | x_value | string |  |  | mid | For maps with time intervals, choose to use the start date, end date or date in between these two (default) as x-values. |
-| fontsize | integer | no |  | 10 | Font size of labels. |
+| style | string | no |  |  | Matplotlib style sheet, see https://matplotlib.org/stable/gallery/style_sheets/style_sheets_reference.html |
+| title | string | no |  |  | The title of the plot. If left empty, no title is drawn. |
+| fontsize | integer | no |  |  | Font size of labels. |
 | date_interval | string | no |  |  | Set interval for plotting of the dates/times |
 | date_format | string | no |  |  | Set date format (see https://strftime.org/ for options). |
 | y_axis_limits | string | no |  |  | Set the min and max value of y-axis. |
-| line_width | double | no |  | 1 | The width of the line(s). |
+| line_width | double | no |  |  | The width of the line(s). Defaults to the Matplotlib default. |
 | alpha | double | no |  | 0.2 | Transparency of the error band. |
 
 ## Source map
 
-- `t.rast.line.py`: `create_temporary_name@221`, `cleanup@228`, `lazy_import_py_modules@248`, `checkmask@263`, `get_valid_color@272`, `generate_random_color@286`, `get_rast_name_dates@298`, `check_integer@317`, `get_categories@339`, `line_stats@366`, `get_raster_colors@554`, `main@584`
-
-## Documentation found in the project
-
-<!-- source: t.rast.line.html -->
-
-## DESCRIPTION
-
-*t.rast.line* draws trend lines of the average values of the input raster layers in a space-time raster dataset (strds). The trend line represents the average values of the current computational region. The user can optionally show an error bar for each trend line using the **error** option. The error bar can be based on the standard deviation (SD) or standard error (SE). The user can multiply the SD or SE to increase or decrease the width of the error band using the **n** option.
-
-If a zonal raster map is provided, using the **zones** option, trend lines are plotted for each zone (category) in the zonal raster layer. The zonal raster should be a single, static integer raster map.
-
-<div align="left" style="margin: 10px">
-
-[<img src="t_rast_line_07.png" data-border="0" alt="Trend lines for three land cover categories of the FCover for the fraction of green vegetation cover for the period 2014-2019." />](t_rast_line_07.png)  
-*Trend lines (average ± SD) for three land cover categories of the FCover for the fraction of green vegetation cover for the period 2014-2019.*
-
-</div>
-
-The function will plot all rasters in the strds. Alternatively, the user can select a subset of the raster layers using the WHERE conditions.
-
-By default, the resulting plot is displayed on a new screen. However, the user can also save the plot to a file using the **output** option. The format is determined by the extension given by the user. So, if output = outputfile.png, the plot will be saved as a \*png\* file. The user can set the output size (in inches) and resolution (dpi).
-
-There are a few plot format and layout options, including the option to plot grid lines and the legend, rotate the labels, change the font size of the labels, and change the date format.
-
-If a zonal map is provided, the lines will take the colors of the categories on that map. If the zonal map does not have a color table, the lines will be assigned random colors.
-
-The default format of the date-time labels on the x-axis depend on the temporal granularity of the data. This can be changed by the user using the **date_format** option. For a list of options, see the [Python strftime cheatsheet](https://strftime.org/).
-
-The **where** options allows allows performing different selections of maps registered in the space-time datasets. For example, with *start_time \< '2020-01-01'* the time series is limited to all maps with a start time before the given date. For more details, see [this page](https://grass.osgeo.org/grass83/manuals/temporalintro.html#modules-to-process-space-time-raster-datasets) for more details.
-
-## NOTE
-
-The user can specify the number of threads to be used with the **nprocs** parameter. However, note that parallelization does not work when the MASK is set. If speed is an issue, it is recommended to create a new zonal layer using, e.g., *r.mapcalc*, remove the MASK and use the newly created zonal layer.
-
-The t.rast.line module operates on the raster array defined by the current region settings, not the original extent and resolution of the input map. See [g.region](https://grass.osgeo.org/grass-stable/manuals/r.univar.html) to understand the impact of the region settings on the calculations.
-
-## EXAMPLE
-
-The next two examples use the North Carolina full (NC) and North Carolina Climate 2000-2012 data sets, which can be downloaded from ([this download page](https://grass.osgeo.org/download/data/#NorthCarolinaDataset)).
-
-First step is to create temporal datasets *tempmean* and *precip_sum* for the rainfall and temperature time series respectively, as described in [this tutorial](https://ncsu-geoforall-lab.github.io/grass-temporal-workshop). These will serve as input for the examples below. The *landclass_96* raster layer in the PERMANENT mapset of the NC project (location) will be used as zonal map.
-
-### Example 1
-
-Plot the tempmean time series. Note that you can speed up the process considerably by making use of the cores and threads of your computer. You can set the number of threads to be used with the **nprocs** option.
-
-<div class="code">
-
-    g.region raster=2000_01_tempmean
-    t.rast.line input=tempmean nprocs=10
-
-</div>
-
-<div align="center" style="margin: 10px">
-
-![](t_rast_line_01.png)
-
-</div>
-
-### Example 2
-
-Plot the rainfall time series. Set the color of the line to green, and choose the option to plot an error band based on the *standard deviation* using the **error** option.
-
-<div class="code">
-
-    t.rast.line input=precip_sum error=sd line_color=0:128:0:255 nprocs=10
-
-</div>
-
-<div align="center" style="margin: 10px">
-
-![](t_rast_line_02.png)
-
-</div>
-
-### Example 3
-
-Now, compare the temporal rainfall patterns in the inland Avery County and Brunswick County on the coast. Set the flag **-l** to include a legend.
-
-<div class="code">
-
-    # Create a zonal map
-    echo "11 = 1 Avery
-    19 = 2 Brunswick
-    * = NULL" > recl.txt
-
-    r.reclass input=boundary_county_500m output=comparison_counties rules=recl.txt
-
-    t.rast.line -l input=tempmean zones=comparison_counties error=sd nprocs=10
-
-</div>
-
-<div align="center" style="margin: 10px">
-
-![](t_rast_line_03.png)
-
-</div>
-
-Because the zonal map does not have a color table, the lines have a random color.
-
-### Example 4
-
-If you want the colors of the trend lines to match the color of the zonal categories, make sure to define the category colors.
-
-<div class="code">
-
-    # Define colors
-    echo "1 purple
-    2 green"> color_rules.txt
-    r.colors map=comparison_counties rules=color_rules.txt
-
-    # Create the plot
-
-    t.rast.line -l -g input=tempmean zones=comparison_counties error=sd nprocs=10
-
-</div>
-
-Whether this was the right color choice is debatable, but, the colors of the graph match those of the zones of the map. Note that with the **g** flag, vertical grid lines are drawn.
-
-<div align="center" style="margin: 10px">
-
-![](t_rast_line_04c.png)
-
-</div>
-
-### Example 5
-
-You can zoom in on a specific period using the **where** option. For example, to plot the trend line for the time period 01-01-2004 to 01-01-2010, you can use the following:
-
-<div class="code">
-
-    t.rast.line -l -g input=tempmean zones=comparison_counties error=sd nprocs=10 \
-        where="start_time > '2004-01-01  00:00:00' AND start_time < '2010-01-01'"
-
-</div>
-
-When using greater than (\>), the date alone is not enough, also also the time needs to be set explicitly. This is not needed when using smaller than (\<).
-
-<div align="center" style="margin: 10px">
-
-![](t_rast_line_05.png)
-
-</div>
-
-### Example 6
-
-If you want to create and compare two plots, it might be useful to force both to use a specific scale by using the **y_axis_limits** parameter and the same y-axis label by using the **y_label** parameter.
-
-<div class="code">
-
-    t.rast.line -l -g input=tempmean \
-        zones=comparison_counties error=sd nprocs=10 \
-        y_axis_limits=-10,40 y_label="mean temperature"
-
-</div>
-
-<div align="center" style="margin: 10px">
-
-![](t_rast_line_06.png)
-
-</div>
-
-## Acknowledgements
-
-This work was carried out within the framework of the <a href="https://savethetiger.nl/" target="_blank">Save the Tiger, Save the Grassland, Save the Water</a> project by the <a href="https://www.has.nl/en/has-research/research-groups/innovative-bio-monitoring-research-group" target="_blank">Innovative Bio-Monitoring research group</a> of the HAS University of Applied Sciences.
-
-## SEE ALSO
-
-*[r.boxplot](https://grass.osgeo.org/grass-stable/manuals/addons/t.rast.boxplot.html), [r.boxplot](https://grass.osgeo.org/grass-stable/manuals/addons/r.boxplot.html), [r.series.boxplot](https://grass.osgeo.org/grass-stable/manuals/addons/r.series.boxplot.html), [d.vect.colbp](https://grass.osgeo.org/grass-stable/manuals/addons/d.vect.colbp.html), [r.scatterplot](https://grass.osgeo.org/grass-stable/manuals/addons/r.scatterplot.html), [r.stats.zonal](https://grass.osgeo.org/grass-stable/manuals/r.stats.zonal.html),*
-
-## AUTHOR
-
-Paulo van Breugel  
-Applied Geo-information Sciences  
-[HAS green academy, University of Applied Sciences](https://www.has.nl/)
-
-<!-- source: t.rast.line.md -->
-
-## DESCRIPTION
-
-*t.rast.line* draws trend lines of the average values of the input
-raster layers in a space-time raster dataset (strds). The trend line
-represents the average values of the current computational region. The
-user can optionally show an error bar for each trend line using the
-**error** option. The error bar can be based on the standard deviation
-(SD) or standard error (SE). The user can multiply the SD or SE to
-increase or decrease the width of the error band using the **n** option.
-
-If a zonal raster map is provided, using the **zones** option, trend
-lines are plotted for each zone (category) in the zonal raster layer.
-The zonal raster should be a single, static integer raster map.
-
-[![image-alt](t_rast_line_07.png)](t_rast_line_07.png)  
-*Trend lines (average ± SD) for three land cover categories of the
-FCover for the fraction of green vegetation cover for the period
-2014-2019.*
-
-The function will plot all rasters in the strds. Alternatively, the user
-can select a subset of the raster layers using the WHERE conditions.
-
-By default, the resulting plot is displayed on a new screen. However,
-the user can also save the plot to a file using the **output** option.
-The format is determined by the extension given by the user. So, if
-output = outputfile.png, the plot will be saved as a \*png\* file. The
-user can set the output size (in inches) and resolution (dpi).
-
-There are a few plot format and layout options, including the option to
-plot grid lines and the legend, rotate the labels, change the font size
-of the labels, and change the date format.
-
-If a zonal map is provided, the lines will take the colors of the
-categories on that map. If the zonal map does not have a color table,
-the lines will be assigned random colors.
-
-The default format of the date-time labels on the x-axis depend on the
-temporal granularity of the data. This can be changed by the user using
-the **date\_format** option. For a list of options, see the [Python
-strftime cheatsheet](https://strftime.org/).
-
-The **where** options allows allows performing different selections of
-maps registered in the space-time datasets. For example, with
-*start\_time \< '2020-01-01'* the time series is limited to all maps
-with a start time before the given date. For more details, see [this
-page](https://grass.osgeo.org/grass83/manuals/temporalintro.html#modules-to-process-space-time-raster-datasets)
-for more details.
-
-## NOTE
-
-The user can specify the number of threads to be used with the
-**nprocs** parameter. However, note that parallelization does not work
-when the MASK is set. If speed is an issue, it is recommended to create
-a new zonal layer using, e.g., *r.mapcalc*, remove the MASK and use the
-newly created zonal layer.
-
-The t.rast.line module operates on the raster array defined by the
-current region settings, not the original extent and resolution of the
-input map. See
-[g.region](https://grass.osgeo.org/grass-stable/manuals/r.univar.html)
-to understand the impact of the region settings on the calculations.
-
-## EXAMPLE
-
-The next two examples use the North Carolina full (NC) and North
-Carolina Climate 2000-2012 data sets, which can be downloaded from
-([this download
-page](https://grass.osgeo.org/download/data/#NorthCarolinaDataset)).
-
-First step is to create temporal datasets *tempmean* and *precip\_sum*
-for the rainfall and temperature time series respectively, as described
-in [this
-tutorial](https://ncsu-geoforall-lab.github.io/grass-temporal-workshop).
-These will serve as input for the examples below. The *landclass\_96*
-raster layer in the PERMANENT mapset of the NC project (location) will
-be used as zonal map.
-
-### Example 1
-
-Plot the tempmean time series. Note that you can speed up the process
-considerably by making use of the cores and threads of your computer.
-You can set the number of threads to be used with the **nprocs** option.
-
-```sh
-g.region raster=2000_01_tempmean
-t.rast.line input=tempmean nprocs=10
-```
-
-![image-alt](t_rast_line_01.png)
-
-### Example 2
-
-Plot the rainfall time series. Set the color of the line to green, and
-choose the option to plot an error band based on the *standard
-deviation* using the **error** option.
-
-```sh
-t.rast.line input=precip_sum error=sd line_color=0:128:0:255 nprocs=10
-```
-
-![image-alt](t_rast_line_02.png)
-
-### Example 3
-
-Now, compare the temporal rainfall patterns in the inland Avery County
-and Brunswick County on the coast. Set the flag **-l** to include a
-legend.
-
-```sh
-# Create a zonal map
-echo "11 = 1 Avery
-19 = 2 Brunswick
-* = NULL" > recl.txt
-
-r.reclass input=boundary_county_500m output=comparison_counties rules=recl.txt
-
-t.rast.line -l input=tempmean zones=comparison_counties error=sd nprocs=10
-```
-
-![image-alt](t_rast_line_03.png)
-
-Because the zonal map does not have a color table, the lines have a
-random color.
-
-### Example 4
-
-If you want the colors of the trend lines to match the color of the
-zonal categories, make sure to define the category colors.
-
-```sh
-# Define colors
-echo "1 purple
-2 green"> color_rules.txt
-r.colors map=comparison_counties rules=color_rules.txt
-
-# Create the plot
-
-t.rast.line -l -g input=tempmean zones=comparison_counties error=sd nprocs=10
-```
-
-Whether this was the right color choice is debatable, but, the colors of
-the graph match those of the zones of the map. Note that with the **g**
-flag, vertical grid lines are drawn.
-
-![image-alt](t_rast_line_04c.png)
-
-### Example 5
-
-You can zoom in on a specific period using the **where** option. For
-example, to plot the trend line for the time period 01-01-2004 to
-01-01-2010, you can use the following:
-
-```sh
-t.rast.line -l -g input=tempmean zones=comparison_counties error=sd nprocs=10 \
-    where="start_time > '2004-01-01  00:00:00' AND start_time < '2010-01-01'"
-```
-
-When using greater than (\>), the date alone is not enough, also also
-the time needs to be set explicitly. This is not needed when using
-smaller than (\<).
-
-![image-alt](t_rast_line_05.png)
-
-### Example 6
-
-If you want to create and compare two plots, it might be useful to force
-both to use a specific scale by using the **y\_axis\_limits** parameter
-and the same y-axis label by using the **y\_label** parameter.
-
-```sh
-t.rast.line -l -g input=tempmean \
-    zones=comparison_counties error=sd nprocs=10 \
-    y_axis_limits=-10,40 y_label="mean temperature"
-```
-
-![image-alt](t_rast_line_06.png)
-
-## Acknowledgements
-
-This work was carried out within the framework of the [Save the Tiger,
-Save the Grassland, Save the Water](https://savethetiger.nl/) project by
-the [Innovative Bio-Monitoring research
-group](https://www.has.nl/en/has-research/research-groups/innovative-bio-monitoring-research-group)
-of the HAS University of Applied Sciences.
-
-## SEE ALSO
-
-*[r.boxplot](https://grass.osgeo.org/grass-stable/manuals/addons/t.rast.boxplot.html),
-[r.boxplot](https://grass.osgeo.org/grass-stable/manuals/addons/r.boxplot.html),
-[r.series.boxplot](https://grass.osgeo.org/grass-stable/manuals/addons/r.series.boxplot.html),
-[d.vect.colbp](https://grass.osgeo.org/grass-stable/manuals/addons/d.vect.colbp.html),
-[r.scatterplot](https://grass.osgeo.org/grass-stable/manuals/addons/r.scatterplot.html),
-[r.stats.zonal](https://grass.osgeo.org/grass-stable/manuals/r.stats.zonal.html),*
-
-## AUTHOR
-
-Paulo van Breugel  
-Applied Geo-information Sciences  
-[HAS green academy, University of Applied
-Sciences](https://www.has.nl/)
+- `t.rast.aggregate.seasons/t.rast.aggregate.seasons.py`: `cleanup@95`, `leap_year@111`, `main@136`
+- `t.rast.boxplot/t.rast.boxplot.py`: `lazy_import_py_modules@250`, `apply_style@265`, `create_unique_name@280`, `create_temporary_name@292`, `cleanup@304`, `strip_mapset@325`, `get_rast_name_dates@338`, `get_valid_color@370`, `get_output_options@384`, `get_bx_width@414`, `bxp_stats@459`, `compute_notch@510`, `compute_outliers@529`, `set_axis@592`, `main@685`
+- `t.rast.climatologies/t.rast.climatologies.py`: `main@95`
+- `t.rast.import.netcdf/t.rast.import.netcdf.py`: `align_windows@252`, `legalize_name_string@325`, `get_time_dimensions@330`, `check_semantic_label_support@342`, `parse_semantic_label_conf@376`, `get_metadata@417`, `transform_bounding_box@497`, `check_projection_match@545`, `get_import_type@556`, `setup_temporal_filter@582`, `apply_temporal_filter@605`, `get_cf_time@622`, `get_acdd_time@650`, `get_end_time@661`, `read_data@676`, `create_vrt@741`, `parse_netcdf@829`, `run_modules@1055`, `main@1065`
+- `t.rast.kappa/t.rast.kappa.py`: `_load_skll@90`, `_split_maps@100`, `_kappa_pixel@136`, `_kappa_skll@166`, `_kappa_grass@202`, `main@206`
+- `t.rast.line/t.rast.line.py`: `create_temporary_name@238`, `cleanup@245`, `lazy_import_py_modules@265`, `apply_style@280`, `checkmask@295`, `get_valid_color@304`, `generate_random_color@318`, `get_rast_name_dates@330`, `check_integer@349`, `get_categories@371`, `line_stats@398`, `get_raster_colors@576`, `main@606`
+- `t.rast.null/t.rast.null.py`: `main@65`
+- `t.rast.out.xyz/t.rast.out.xyz.py`: `main@51`
+- `t.rast.patch/t.rast.patch.py`: `main@78`
+- `t.rast.trend/t.rast.stl.zonal/extract.py`: `validate_category_raster@38`, `validate_vector@60`, `shrink_region_to_raster@73`, `shrink_region_to_vector@89`, `vector_category_raster@121`, `discover_categories@241`, `filter_categories@284`, `extract_zonal_series_multi@319`
+- `t.rast.trend/t.rast.stl.zonal/interactive.py`: `_rgba_string@172`, `_sen_line_segments@182`, `_format_stat_cell@228`, `_stats_sidebar_html@240`, `plot_interactive@338`
+- `t.rast.trend/t.rast.stl.zonal/plot.py`: `category_colors@36`, `raster_category_colors@64`, `draw_sen_line@105`, `plot_result@138`
+- `t.rast.trend/t.rast.stl.zonal/stats.py`: `trend_stats_rows@31`, `write_trend_stats_csv@60`, `_trend_stats_row@80`
+- `t.rast.trend/t.rast.stl.zonal/t.rast.stl.zonal.py`: `cleanup@543`, `lazy_import_py_modules@558`, `lazy_import_plotly@627`, `validate_options@648`, `resolve_category_raster@762`, `main@805`
+- `t.rast.trend/t.rast.stl/plot.py`: `grass_color_to_mpl@38`, `trend_color_family@77`, `lighten_color@104`, `draw_trend_lines@121`, `draw_trend_lines_for_dataset@239`, `plot_result@327`
+- `t.rast.trend/t.rast.stl/t.rast.stl.py`: `cleanup@615`, `lazy_import_py_modules@625`, `validate_options@693`, `main@818`
+- `t.rast.trend/trendlib/plotstyle.py`: `apply_style@35`, `parse_vlines@56`, `check_plot_numbers@102`, `parse_plot_dimensions@115`, `check_output_format@132`
+- `t.rast.trend/trendlib/series.py`: `resolve_nprocs@45`, `coords_from_option@71`, `validate_zone@87`, `make_zone_raster@97`, `zone_bbox_center@137`, `validate_raster@153`, `make_raster_zone@163`, `raster_bbox_center@201`, `sampling_location@217`, `find_column@259`, `parse_zonal_token@275`, `extract_series@294`, `percentile_column_name@386`, `extract_zonal_series@401`, `sample_strds@533`, `build_series@579`, `parse_temporal_outliers@596`, `_find_excursions@622`, `detect_temporal_outliers@704`, `remove_temporal_outliers@747`, `resolve_relative_step@786`, `validate_frequency@819`, `gap_runs@844`, `longest_gap@857`, `_step_name@867`, `regularize@876`
+- `t.rast.trend/trendlib/trend.py`: `gs_step@46`, `lazy_import_pygam@63`, `frequency_parts@83`, `infer_period@133`, `run_stl@212`, `effective_trend_window@263`, `effective_low_pass_window@290`, `clean_granularity@322`, `step_length_days@336`, `slope_unit_scale@396`, `resolve_calendar_unit@461`, `unit_label@495`, `step_label@515`, `format_slope@561`, `write_csv@585`, `trend_statistics@653`, `companion_csv_path@683`, `write_segments_csv@697`, `fit_gam@729`, `require_pymannkendall@809`, `mk_name@824`, `mann_kendall@835`, `fit_trend@868`, `write_point_vector@1022`, `validate_odd_window@1067`, `resolve_breakpoints@1091`, `build_segments@1149`, `format_segment_label@1166`, `warn_long_gap@1184`, `decompose_and_fit@1205`
+- `t.rast.vi/t.rast.vi.py`: `check_temporal_exist@189`, `check_map_numbers@199`, `main@223`
+- `t.rast.what.aggr/t.rast.what.aggr.py`: `return_value@156`, `main@190`
+- `t.rast.whatcsv/t.rast.whatcsv.py`: `main@92`
+- `t.stac/libstac/staclib.py`: `_import_tqdm@45`, `_import_pystac_mediatype@57`, `read_json_to_dict@69`, `encode_credentials@269`, `set_request_headers@274`, `estimate_download_size@311`, `generate_indentation@339`, `print_summary@344`, `print_json_to_stdout@363`, `print_list_attribute@385`, `print_attribute@395`, `print_basic_collection_info@404`, `collection_metadata@454`, `report_plain_asset_summary@495`, `region_to_wgs84_decimal_degrees_bbox@514`, `check_url_type@524`, `bbox_to_nodes@558`, `wgs84_bbox_to_boundary@573`, `safe_float_cast@617`, `polygon_centroid@625`, `_flatten_dict@649`, `create_vector_from_feature_collection@660`, `format_datetime@690`, `register_strds_from_items@700`, `fetch_items_with_pagination@724`, `create_metadata_vector@762`, `import_grass_raster@850`, `download_assets@877`
+- `t.stac/t.stac.catalog/t.stac.catalog.py`: `add_sys_path@81`, `main@91`
+- `t.stac/t.stac.collection/t.stac.collection.py`: `add_sys_path@89`, `main@99`
+- `t.stac/t.stac.item/t.stac.item.py`: `add_sys_path@279`, `collect_item_assets@289`, `main@325`
 

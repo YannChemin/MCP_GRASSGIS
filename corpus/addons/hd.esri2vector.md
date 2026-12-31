@@ -1,7 +1,7 @@
 # hd.esri2vector
 
-> **Provenance**: grassAddonsIHyperDev: nested folder (local repo (not necessarily online)) - `/home/yann/dev/grassAddonsIHyperDev/src/hadoop/hd/hd.esri2vector`
-> **Language**: make, python. Entry point: `hd.esri2vector.py`.
+> **Provenance**: grass-addons-emit-radiance (own GitHub repo) - `/home/yann/dev/grass-addons-emit-radiance/src/hadoop/hd`
+> **Language**: make, python. Entry point: `hd.esri2vector/hd.esri2vector.py`.
 > **Status**: local source; not necessarily published online.
 
 Module for conversion Esri GeoJson to GRASS vector
@@ -18,81 +18,20 @@ Options:
 
 ## Source map
 
-- `hd.esri2vector.py`: `main@46`
-
-## Documentation found in the project
-
-<!-- source: hd.esri2vector.html -->
-
-## DESCRIPTION
-
-*hd.esri2vector* module for conversion Hive table stored serialized Esri GeoJSON to GRASS vector map.
-
-## NOTES
-
-### Usage
-
-By default is exported only geometry features of map. Parameter *attribute* specify attributes which will be linked to the map. Check [hd.hdfs.out.vector](hd.hdfs.out.vector.html) for GET Hive table from Hadoop server.
-
-## EXAMPLES
-
-Conversion of Hive table stored on local computer.
-
-<div class="code">
-
-    hd.esri2vector out=europe_aggregation attributes='count int,bin_id int' path=/path/to/hive/table
-
-</div>
-
-## SEE ALSO
-
-*[hd.hdfs.in.fs](hd.hdfs.in.fs.html), [hd.hdfs.in.vector](hd.hdfs.in.vector.html), [hd.hdfs.out.vector](hd.hdfs.out.vector.html), [hd.hdfs.info](hd.hdfs.info.html), [hd.hive.execute](hd.hive.execute.html), [hd.hive.csv.table](hd.hive.csv.table.html), [hd.hive.select](hd.hive.select.html), [hd.hive.info](hd.hive.info.html), [hd.hive.json.table](hd.hive.json.table.html)*
-
-See also related [wiki page](https://grasswiki.osgeo.org/wiki/).
-
-## AUTHOR
-
-Matej Krejci, [OSGeoREL](https://geo.fsv.cvut.cz/gwiki/osgeorel) at the Czech Technical University in Prague, developed during master thesis project 2016 (mentor: Martin Landa)
-
-<!-- source: hd.esri2vector.md -->
-
-## DESCRIPTION
-
-*hd.esri2vector* module for conversion Hive table stored serialised Esri
-GeoJSON to GRASS vector map.
-
-## NOTES
-
-### Usage
-
-By default is exported only geometry features of map. Parameter
-*attribute* specify attributes which will be linked to the map. Check
-[hd.hdfs.out.vector](hd.hdfs.out.vector.md) for GET Hive table from
-Hadoop server.
-
-## EXAMPLES
-
-Conversion of Hive table stored on local computer.
-
-```sh
-hd.esri2vector out=europe_aggregation attributes='count int,bin_id int' path=/path/to/hive/table
-```
-
-## SEE ALSO
-
-*[hd.hdfs.in.fs](hd.hdfs.in.fs.md),
-[hd.hdfs.in.vector](hd.hdfs.in.vector.md),
-[hd.hdfs.out.vector](hd.hdfs.out.vector.md),
-[hd.hdfs.info](hd.hdfs.info.md), [hd.hive.execute](hd.hive.execute.md),
-[hd.hive.csv.table](hd.hive.csv.table.md),
-[hd.hive.select](hd.hive.select.md), [hd.hive.info](hd.hive.info.md),
-[hd.hive.json.table](hd.hive.json.table.md)*
-
-See also related [wiki page](https://grasswiki.osgeo.org/wiki/).
-
-## AUTHOR
-
-Matej Krejci, [OSGeoREL](https://geo.fsv.cvut.cz/gwiki/osgeorel) at the
-Czech Technical University in Prague, developed during master thesis
-project 2016 (mentor: Martin Landa)
+- `hd.db.connect/hd.db.connect.py`: `main@124`
+- `hd.esri2vector/hd.esri2vector.py`: `main@46`
+- `hd.hdfs.in.fs/hd.hdfs.in.fs.py`: `main@49`
+- `hd.hdfs.in.vector/hd.hdfs.in.vector.py`: `main@55`
+- `hd.hdfs.info/hd.hdfs.info.py`: `main@48`
+- `hd.hdfs.out.vector/hd.hdfs.out.vector.py`: `main@71`
+- `hd.hive.csv.table/hd.hive.csv.table.py`: `main@108`
+- `hd.hive.execute/hd.hive.execute.py`: `main@47`
+- `hd.hive.info/hd.hive.info.py`: `main@61`
+- `hd.hive.json.table/hd.hive.json.table.py`: `main@91`
+- `hd.hive.load/hd.hive.load.py`: `main@55`
+- `hd.hive.select/hd.hive.select.py`: `main@55`
+- `hdfsgrass/hdfs_grass_util.py`: `save_dict@6`, `read_dict@16`, `get_tmp_folder@35`
+- `hdfswrapper/security_utils.py`: `get_kerberos_principal@26`, `get_components@38`, `replace_hostname_pattern@48`, `get_localhost_name@55`, `get_fqdn@59`
+- `hdfswrapper/settings.py`: `configure_logging@44`
+- `hdfswrapper/utils.py`: `TemporaryDirectory@12`, `generate_fernet_key@25`, `string2dict@33`, `find_ST_fnc@43`
 

@@ -1,6 +1,6 @@
 # i.segment.gsoc
 
-> **Provenance**: grassAddonsIHyperDev: nested folder (local repo (not necessarily online)) - `/home/yann/dev/grassAddonsIHyperDev/src/imagery/i.segment.gsoc`
+> **Provenance**: grass-addons-emit-radiance (own GitHub repo) - `/home/yann/dev/grass-addons-emit-radiance/src/imagery/i.segment.gsoc`
 > **Language**: c, make. Entry point: `main.c`.
 > **Status**: local source; not necessarily published online.
 
@@ -159,7 +159,7 @@ Information about [classification in GRASS GIS](https://grasswiki.osgeo.org/wiki
 
 ## SEE ALSO
 
-*[i.group](https://grass.osgeo.org/grass-stable/manuals/i.group.html), [i.maxlik](https://grass.osgeo.org/grass-stable/manuals/i.maxlik.html), [r.fuzzy](r.fuzzy), [i.smap](https://grass.osgeo.org/grass-stable/manuals/i.smap.html), [r.seg](r.seg.html) (Addon)*
+*[i.group](https://grass.osgeo.org/grass-stable/manuals/i.group.html), [i.maxlik](https://grass.osgeo.org/grass-stable/manuals/i.maxlik.html), [r.fuzzy](r.fuzzy), [i.smap](https://grass.osgeo.org/grass-stable/manuals/i.smap.html), [r.smooth.seg](r.smooth.seg.html) (Addon)*
 
 ## AUTHORS
 
@@ -394,9 +394,10 @@ available on the wiki.
 
 *[i.group](https://grass.osgeo.org/grass-stable/manuals/i.group.html),
 [i.maxlik](https://grass.osgeo.org/grass-stable/manuals/i.maxlik.html),
-[r.fuzzy](r.fuzzy),
+[r.fuzzy](r.fuzzy.md),
 [i.smap](https://grass.osgeo.org/grass-stable/manuals/i.smap.html),
-[r.seg](r.seg.md) (Addon)*
+[i.segment](https://grass.osgeo.org/grass-stable/manuals/i.segment.html),
+[r.smooth.seg](r.smooth.seg.md)*
 
 ## AUTHORS
 

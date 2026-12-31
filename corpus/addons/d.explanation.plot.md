@@ -1,6 +1,6 @@
 # d.explanation.plot
 
-> **Provenance**: grassAddonsIHyperDev: nested folder (local repo (not necessarily online)) - `/home/yann/dev/grassAddonsIHyperDev/src/display/d.explanation.plot`
+> **Provenance**: grass-addons-emit-radiance (own GitHub repo) - `/home/yann/dev/grass-addons-emit-radiance/src/display/d.explanation.plot`
 > **Language**: make, python. Entry point: `d.explanation.plot.py`.
 > **Status**: local source; not necessarily published online.
 

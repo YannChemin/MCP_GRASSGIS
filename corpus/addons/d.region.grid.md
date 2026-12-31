@@ -1,10 +1,10 @@
 # d.region.grid
 
-> **Provenance**: grassAddonsIHyperDev: nested folder (local repo (not necessarily online)) - `/home/yann/dev/grassAddonsIHyperDev/src/display/d.region.grid`
+> **Provenance**: grass-addons-emit-radiance (own GitHub repo) - `/home/yann/dev/grass-addons-emit-radiance/src/display/d.region.grid`
 > **Language**: make, python. Entry point: `d.region.grid.py`.
 > **Status**: local source; not necessarily published online.
 
-Drapes a color raster over an shaded relief or aspect map.
+Plots a grid defined by the computational region or by a raster map.
 
 ## Interface (from parser directives / C definitions)
 
@@ -21,7 +21,7 @@ Options:
 
 ## Source map
 
-- `d.region.grid.py`: `main@63`
+- `d.region.grid.py`: `main@62`
 
 ## Documentation found in the project
 

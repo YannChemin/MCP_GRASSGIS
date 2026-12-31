@@ -1,6 +1,6 @@
 # i.gravity
 
-> **Provenance**: grassAddonsIHyperDev: nested folder (local repo (not necessarily online)) - `/home/yann/dev/grassAddonsIHyperDev/src/imagery/i.gravity`
+> **Provenance**: grass-addons-emit-radiance (own GitHub repo) - `/home/yann/dev/grass-addons-emit-radiance/src/imagery/i.gravity`
 > **Language**: c, make. Entry point: `main.c`.
 > **Status**: local source; not necessarily published online.
 
@@ -77,7 +77,7 @@ For more details on the algorithms see \[1\].
 
 ## SEE ALSO
 
-*[i.latlon](i.latlon.md)*
+*[r.latlong](https://grass.osgeo.org/grass-stable/manuals/r.latlong.html)*
 
 ## REFERENCES
 

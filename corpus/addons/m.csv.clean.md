@@ -1,8 +1,8 @@
 # m.csv.clean
 
-> **Provenance**: grassAddonsIHyperDev: nested folder (local repo (not necessarily online)) - `/home/yann/dev/grassAddonsIHyperDev/src/misc/m.csv.clean`
-> **Language**: make, python. Entry point: `m.csv.clean.py`.
-> **Status**: local source; not necessarily published online.
+> **Provenance**: grass-addons mirror (online: github.com/OSGeo/grass-addons) - `/home/yann/dev/grass-addons/src/misc`
+> **Language**: c, make, python. Entry point: `m.csv.clean/m.csv.clean.py`.
+> **Status**: local source; also in grass-addons (online).
 
 Creates CSV files which are ready to used in GRASS GIS
 
@@ -22,99 +22,11 @@ Options:
 
 ## Source map
 
-- `m.csv.clean.py`: `collapse_whitespace@109`, `minimize_whitespace@120`, `reformat_date@131`, `main@147`
-
-## Documentation found in the project
-
-<!-- source: m.csv.clean.html -->
-
-## DESCRIPTION
-
-*m.csv.clean* reads a CSV (Comma Separated Value) file, cleans it, and writes a new CSV file. The separator for CSV is comma (`,`) by default, but it can be set to any single character such as semicolon (`;`), pipe (`|`), or tabulator.
-
-## NOTES
-
-Originally, the name for this module was supposed to be *m.csv.polish* and the module was to be accompanied with module named *m.csv.czech* for checking the state of the CSV.
-
-## EXAMPLES
-
-### In GRASS GIS shell
-
-The following would apply all the default fixes to the the file `sampling_sites_raw.csv` and output a cleaned file `sampling_sites.csv`:
-
-<div class="code">
-
-    m.csv.clean input=sampling_sites_raw.csv output=sampling_sites.csv
-
-</div>
-
-### In any shell
-
-The module is not using any information from the current location and mapset, so it is very easy to run it with an adhoc temporary location by executing a `grass --exec` command:
-
-<div class="code">
-
-    grass --tmp-project XY --exec m.csv.clean input=sampling_sites_raw.csv output=sampling_sites.csv
-
-</div>
-
-## SEE ALSO
-
-- *[v.in.csv](v.in.csv.html)* for an addon module for importing CSV as vector points with coordinate transformation,
-- *[v.in.ascii](https://grass.osgeo.org/grass-stable/manuals/v.in.ascii.html)* for importing CSV as vector points with different approach,
-- *[v.in.ogr](https://grass.osgeo.org/grass-stable/manuals/v.in.ogr.html)* for an alternative CSV import using GDAL/OGR.
-
-## AUTHOR
-
-Vaclav Petras, [NCSU Center for Geospatial Analytics](https://cnr.ncsu.edu/geospatial)
-
-<!-- source: m.csv.clean.md -->
-
-## DESCRIPTION
-
-*m.csv.clean* reads a CSV (Comma Separated Value) file, cleans it, and
-writes a new CSV file. The separator for CSV is comma (`,`) by default,
-but it can be set to any single character such as semicolon (`;`), pipe
-(`|`), or tabulator.
-
-## NOTES
-
-Originally, the name for this module was supposed to be *m.csv.polish*
-and the module was to be accompanied with module named *m.csv.czech* for
-checking the state of the CSV.
-
-## EXAMPLES
-
-### In GRASS GIS shell
-
-The following would apply all the default fixes to the the file
-`sampling_sites_raw.csv` and output a cleaned file `sampling_sites.csv`:
-
-```sh
-m.csv.clean input=sampling_sites_raw.csv output=sampling_sites.csv
-```
-
-### In any shell
-
-The module is not using any information from the current location and
-mapset, so it is very easy to run it with an adhoc temporary location by
-executing a `grass --exec` command:
-
-```sh
-grass --tmp-project XY --exec m.csv.clean input=sampling_sites_raw.csv output=sampling_sites.csv
-```
-
-## SEE ALSO
-
-- *[v.in.csv](v.in.csv.md)* for an addon module for importing CSV as
-    vector points with coordinate transformation,
-- *[v.in.ascii](https://grass.osgeo.org/grass-stable/manuals/v.in.ascii.html)*
-    for importing CSV as vector points with different approach,
-- *[v.in.ogr](https://grass.osgeo.org/grass-stable/manuals/v.in.ogr.html)*
-    for an alternative CSV import using GDAL/OGR.
-
-## AUTHOR
-
-Vaclav Petras, [NCSU Center for Geospatial
-Analytics](https://cnr.ncsu.edu/geospatial)
+- `m.cdo.download/m.cdo.download.py`: `append_url_params@171`, `fetch_once@175`, `fetch_many@205`, `fetch_all@234`, `find_keys@263`, `print_json@277`, `print_table@295`, `main@307`
+- `m.crawl.thredds/m.crawl.thredds.py`: `get_authentication@133`, `parse_isotime@164`, `main@188`
+- `m.csv.clean/m.csv.clean.py`: `collapse_whitespace@109`, `minimize_whitespace@120`, `reformat_date@131`, `main@147`
+- `m.gcp.filter/main.c`: `update_max@53`, `diagonal@70`, `compute_transformation@76`, `filter@132`, `main@231`
+- `m.printws/m.printws.py`: `cleanthisandthat@250`, `cleanup@270`, `upsizeifnecessary@281`, `htmldecode@294`, `processlayer@302`, `processoverlay@328`, `processlayers@352`, `processoverlays@365`, `readworkspace@377`, `converttommfrom@405`, `getpagemargins@411`, `getpagedata@433`, `getpagesizes@448`, `dictodots@456`, `dictomm@465`, `getmaxframeindots@474`, `getmapUL@483`, `getmapsizes@500`, `getmapframeindots@517`, `render@552`, `getfontbypattern@573`, `decodetextmacros@604`, `decdeg2dms@612`, `main@628`
+- `m.prism.download/m.prism.download.py`: `fetch_nonyear_dirs@127`, `fetch_nonyear_dataset_list@148`, `fetch_dirs@159`, `fetch_dataset_list@181`, `show_datasets@202`, `parse_dates@209`, `retrieve_path@273`, `retrieve_data@312`, `main@341`
+- `m.tnm.download/m.tnm.download.py`: `show_datasets@166`, `show_states@174`, `query_datasets@180`, `download_file@198`, `main@226`
 

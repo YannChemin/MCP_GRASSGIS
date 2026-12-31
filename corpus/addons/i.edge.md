@@ -1,6 +1,6 @@
 # i.edge
 
-> **Provenance**: grassAddonsIHyperDev: nested folder (local repo (not necessarily online)) - `/home/yann/dev/grassAddonsIHyperDev/src/imagery/i.edge`
+> **Provenance**: grass-addons-emit-radiance (own GitHub repo) - `/home/yann/dev/grass-addons-emit-radiance/src/imagery/i.edge`
 > **Language**: c, make. Entry point: `main.c`.
 > **Status**: local source; not necessarily published online.
 

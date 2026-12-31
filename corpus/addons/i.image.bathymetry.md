@@ -1,6 +1,6 @@
 # i.image.bathymetry
 
-> **Provenance**: grassAddonsIHyperDev: nested folder (local repo (not necessarily online)) - `/home/yann/dev/grassAddonsIHyperDev/src/imagery/i.image.bathymetry`
+> **Provenance**: grass-addons-emit-radiance (own GitHub repo) - `/home/yann/dev/grass-addons-emit-radiance/src/imagery/i.image.bathymetry`
 > **Language**: make, python. Entry point: `i.image.bathymetry.py`.
 > **Status**: local source; not necessarily published online.
 

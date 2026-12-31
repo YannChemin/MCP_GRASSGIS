@@ -1,8 +1,8 @@
 # t.stac.catalog
 
-> **Provenance**: grassAddonsIHyperDev: nested folder (local repo (not necessarily online)) - `/home/yann/dev/grassAddonsIHyperDev/src/temporal/t.stac/t.stac.catalog`
-> **Language**: make, python. Entry point: `t.stac.catalog.py`.
-> **Status**: local source; not necessarily published online.
+> **Provenance**: grass-addons mirror (online: github.com/OSGeo/grass-addons) - `/home/yann/dev/grass-addons/src/temporal`
+> **Language**: make, python. Entry point: `t.stac/t.stac.catalog/t.stac.catalog.py`.
+> **Status**: local source; also in grass-addons (online).
 
 Get STAC API Catalog metadata
 
@@ -24,325 +24,30 @@ Options:
 
 ## Source map
 
-- `t.stac.catalog.py`: `add_sys_path@81`, `main@91`
-
-## Documentation found in the project
-
-<!-- source: t.stac.catalog.html -->
-
-## DESCRIPTION
-
-*t.stac.catalog* is a tool for exploring SpatioTemporal Asset Catalogs metadata from a STAC API. A list of STAC API and Catalogs can be found at <a href="https://stacindex.org/catalogs" target="_blank">https://stacindex.org/catalogs</a>. The tool is based on the PySTAC library and provides a set of modules for working with STAC APIs.
-
-## REQUIREMENTS
-
-- [PySTAC_Client (0.8.3)](https://pystac-client.readthedocs.io/en/stable/)
-
-## EXAMPLES
-
-Get the catalog metadata from a STAC API.
-
-### STAC Catalog JSON metadata
-
-``` code
-    t.stac.catalog url="https://earth-search.aws.element84.com/v1/"
-```
-
-GRASS Jupyter Notebooks can be used to visualize the catalog metadata.
-
-``` code
-from grass import gs
-catalog = gs.parse_command("t.stac.catalog", url="https://earth-search.aws.element84.com/v1/", flags="p")
-print(catalog)
-
-    # Output
-    {'conformsTo': ['https://api.stacspec.org/v1.0.0/core',
-                'https://api.stacspec.org/v1.0.0/collections',
-                'https://api.stacspec.org/v1.0.0/ogcapi-features',
-                'https://api.stacspec.org/v1.0.0/item-search',
-                'https://api.stacspec.org/v1.0.0/ogcapi-features#fields',
-                'https://api.stacspec.org/v1.0.0/ogcapi-features#sort',
-                'https://api.stacspec.org/v1.0.0/ogcapi-features#query',
-                'https://api.stacspec.org/v1.0.0/item-search#fields',
-                'https://api.stacspec.org/v1.0.0/item-search#sort',
-                'https://api.stacspec.org/v1.0.0/item-search#query',
-                'https://api.stacspec.org/v0.3.0/aggregation',
-                'http://www.opengis.net/spec/ogcapi-features-1/1.0/conf/core',
-                'http://www.opengis.net/spec/ogcapi-features-1/1.0/conf/oas30',
-                'http://www.opengis.net/spec/ogcapi-features-1/1.0/conf/geojson'],
- 'description': 'A STAC API of public datasets on AWS',
- 'id': 'earth-search-aws',
- 'stac_version': '1.0.0',
- 'title': 'Earth Search by Element 84',
- 'type': 'Catalog'}
-```
-
-### STAC Catalog plain text metadata
-
-    t.stac.catalog url=https://earth-search.aws.element84.com/v1/ format=plain -b
-
-    ---------------------------------------------------------------------------
-    Catalog: Earth Search by Element 84
-    ---------------------------------------------------------------------------
-    Client Id: earth-search-aws
-    Client Description: A STAC API of public datasets on AWS
-    Client STAC Extensions: []
-    Client catalog_type: ABSOLUTE_PUBLISHED
-    ---------------------------------------------------------------------------
-    Collections: 9
-    ---------------------------------------------------------------------------
-    Collection Id | Collection Title
-    ---------------------------------------------------------------------------
-    sentinel-2-pre-c1-l2a: Sentinel-2 Pre-Collection 1 Level-2A
-    cop-dem-glo-30: Copernicus DEM GLO-30
-    naip: NAIP: National Agriculture Imagery Program
-    cop-dem-glo-90: Copernicus DEM GLO-90
-    landsat-c2-l2: Landsat Collection 2 Level-2
-    sentinel-2-l2a: Sentinel-2 Level-2A
-    sentinel-2-l1c: Sentinel-2 Level-1C
-    sentinel-2-c1-l2a: Sentinel-2 Collection 1 Level-2A
-    sentinel-1-grd: Sentinel-1 Level-1C Ground Range Detected (GRD)
-    ---------------------------------------------------------------------------
-
-### Basic STAC catalog metadata
-
-    t.stac.catalog url=https://earth-search.aws.element84.com/v1/ format=plain
-
-    ---------------------------------------------------------------------------
-    Catalog: Earth Search by Element 84
-    ---------------------------------------------------------------------------
-    Client Id: earth-search-aws
-    Client Description: A STAC API of public datasets on AWS
-    Client STAC Extensions: []
-    Client catalog_type: ABSOLUTE_PUBLISHED
-    ---------------------------------------------------------------------------
-    Collections: 9
-    ---------------------------------------------------------------------------
-    Collection: Sentinel-2 Pre-Collection 1 Level-2A
-    ---------------------------------------------------------------------------
-    Collection Id: sentinel-2-pre-c1-l2a
-    Sentinel-2 Pre-Collection 1 Level-2A (baseline < 05.00), with data and metadata matching collection sentinel-2-c1-l2a
-    Extent: {'spatial': {'bbox': [[-180, -90, 180, 90]]}, 'temporal': {'interval': [['2015-06-27T10:25:31.456000Z', None]]}}
-    License: proprietary
-    ---------------------------------------------------------------------------
-    ---------------------------------------------------------------------------
-    Collection: Copernicus DEM GLO-30
-    ---------------------------------------------------------------------------
-    Collection Id: cop-dem-glo-30
-    The Copernicus DEM is a Digital Surface Model (DSM) which represents the surface of the Earth including buildings, infrastructure and vegetation. GLO-30 Public provides limited worldwide coverage at 30 meters because a small subset of tiles covering specific countries are not yet released to the public by the Copernicus Programme.
-    Extent: {'spatial': {'bbox': [[-180, -90, 180, 90]]}, 'temporal': {'interval': [['2021-04-22T00:00:00Z', '2021-04-22T00:00:00Z']]}}
-    License: proprietary
-    ---------------------------------------------------------------------------
-    ...
-    Extent: {'spatial': {'bbox': [[-180, -90, 180, 90]]}, 'temporal': {'interval': [['2014-10-10T00:28:21Z', None]]}}
-    License: proprietary
-    ---------------------------------------------------------------------------
-
-## AUTHENTICATION
-
-The *t.stac.catalog* tool supports authentication with the STAC API using the *GDAL's* virtual fie system */vsi/*.
-
-### Basic Authentication
-
-        t.stac.catalog url="https://earth-search.aws.element84.com/v1/" settings="user:password"
-
-### AWS
-
-<a href="https://gdal.org/user/virtual_file_systems.html#vsis3-aws-s3-files" target="_blank">AWS S3</a>
-
-### Google Cloud Storage
-
-<a href="https://gdal.org/user/virtual_file_systems.html#vsigs-google-cloud-storage-files" target="_blank">Google Cloud Storage</a>
-
-### Microsoft Azure
-
-<a href="https://gdal.org/user/virtual_file_systems.html#vsiaz-microsoft-azure-blob-files" target="_blank">Microsoft Azure</a>
-
-### HTTP
-
-<a href="https://gdal.org/user/virtual_file_systems.html#vsicurl-http-https-ftp-files-random-access" target="_blank">HTTP</a>
-
-## SEE ALSO
-
-*[t.stac.collection](https://grass.osgeo.org/grass-stable/manuals/addons/t.stac.collection.html), [t.stac.item](https://grass.osgeo.org/grass-stable/manuals/addons/t.stac.item)*
-
-[GRASS GIS Wiki: temporal data processing](https://grasswiki.osgeo.org/wiki/Temporal_data_processing)
-
-## AUTHORS
-
-Corey T. White  
-
-## Sponsors
-
-- <a href="https://openplains.com" target="_blank">OpenPlains Inc.</a>
-- <a href="https://geospatial.ncsu.edu/geoforall/" target="_blank">NCSU GeoForAll Lab</a>
-
-Center for Geospatial Analytics at North Carolina State University
-
-<!-- source: t.stac.catalog.md -->
-
-## DESCRIPTION
-
-*t.stac.catalog* is a tool for exploring SpatioTemporal Asset Catalogs
-metadata from a STAC API. A list of STAC API and Catalogs can be found
-at <https://stacindex.org/catalogs>. The tool is based on the PySTAC
-library and provides a set of modules for working with STAC APIs.
-
-## REQUIREMENTS
-
-- [PySTAC\_Client
-    (0.8.3)](https://pystac-client.readthedocs.io/en/stable/)
-
-## EXAMPLES
-
-Get the catalog metadata from a STAC API.
-
-### STAC Catalog JSON metadata
-
-```sh
-t.stac.catalog url="https://earth-search.aws.element84.com/v1/"
-```
-
-GRASS Jupyter Notebooks can be used to visualize the catalog metadata.
-
-```python
-from grass import gs
-catalog = gs.parse_command("t.stac.catalog", url="https://earth-search.aws.element84.com/v1/", flags="p")
-print(catalog)
-
-    # Output
-    {'conformsTo': ['https://api.stacspec.org/v1.0.0/core',
-                'https://api.stacspec.org/v1.0.0/collections',
-                'https://api.stacspec.org/v1.0.0/ogcapi-features',
-                'https://api.stacspec.org/v1.0.0/item-search',
-                'https://api.stacspec.org/v1.0.0/ogcapi-features#fields',
-                'https://api.stacspec.org/v1.0.0/ogcapi-features#sort',
-                'https://api.stacspec.org/v1.0.0/ogcapi-features#query',
-                'https://api.stacspec.org/v1.0.0/item-search#fields',
-                'https://api.stacspec.org/v1.0.0/item-search#sort',
-                'https://api.stacspec.org/v1.0.0/item-search#query',
-                'https://api.stacspec.org/v0.3.0/aggregation',
-                'http://www.opengis.net/spec/ogcapi-features-1/1.0/conf/core',
-                'http://www.opengis.net/spec/ogcapi-features-1/1.0/conf/oas30',
-                'http://www.opengis.net/spec/ogcapi-features-1/1.0/conf/geojson'],
- 'description': 'A STAC API of public datasets on AWS',
- 'id': 'earth-search-aws',
- 'stac_version': '1.0.0',
- 'title': 'Earth Search by Element 84',
- 'type': 'Catalog'}
-```
-
-### STAC Catalog plain text metadata
-
-```sh
-t.stac.catalog url=https://earth-search.aws.element84.com/v1/ format=plain -b
-
----------------------------------------------------------------------------
-Catalog: Earth Search by Element 84
----------------------------------------------------------------------------
-Client Id: earth-search-aws
-Client Description: A STAC API of public datasets on AWS
-Client STAC Extensions: []
-Client catalog_type: ABSOLUTE_PUBLISHED
----------------------------------------------------------------------------
-Collections: 9
----------------------------------------------------------------------------
-Collection Id | Collection Title
----------------------------------------------------------------------------
-sentinel-2-pre-c1-l2a: Sentinel-2 Pre-Collection 1 Level-2A
-cop-dem-glo-30: Copernicus DEM GLO-30
-naip: NAIP: National Agriculture Imagery Program
-cop-dem-glo-90: Copernicus DEM GLO-90
-landsat-c2-l2: Landsat Collection 2 Level-2
-sentinel-2-l2a: Sentinel-2 Level-2A
-sentinel-2-l1c: Sentinel-2 Level-1C
-sentinel-2-c1-l2a: Sentinel-2 Collection 1 Level-2A
-sentinel-1-grd: Sentinel-1 Level-1C Ground Range Detected (GRD)
----------------------------------------------------------------------------
-```
-
-### Basic STAC catalog metadata
-
-```sh
-t.stac.catalog url=https://earth-search.aws.element84.com/v1/ format=plain
-
----------------------------------------------------------------------------
-Catalog: Earth Search by Element 84
----------------------------------------------------------------------------
-Client Id: earth-search-aws
-Client Description: A STAC API of public datasets on AWS
-Client STAC Extensions: []
-Client catalog_type: ABSOLUTE_PUBLISHED
----------------------------------------------------------------------------
-Collections: 9
----------------------------------------------------------------------------
-Collection: Sentinel-2 Pre-Collection 1 Level-2A
----------------------------------------------------------------------------
-Collection Id: sentinel-2-pre-c1-l2a
-Sentinel-2 Pre-Collection 1 Level-2A (baseline < 05.00), with data and metadata matching collection sentinel-2-c1-l2a
-Extent: {'spatial': {'bbox': [[-180, -90, 180, 90]]}, 'temporal': {'interval': [['2015-06-27T10:25:31.456000Z', None]]}}
-License: proprietary
----------------------------------------------------------------------------
----------------------------------------------------------------------------
-Collection: Copernicus DEM GLO-30
----------------------------------------------------------------------------
-Collection Id: cop-dem-glo-30
-The Copernicus DEM is a Digital Surface Model (DSM) which represents the surface of the Earth including buildings, infrastructure and vegetation. GLO-30 Public provides limited worldwide coverage at 30 meters because a small subset of tiles covering specific countries are not yet released to the public by the Copernicus Programme.
-Extent: {'spatial': {'bbox': [[-180, -90, 180, 90]]}, 'temporal': {'interval': [['2021-04-22T00:00:00Z', '2021-04-22T00:00:00Z']]}}
-License: proprietary
----------------------------------------------------------------------------
-...
-Extent: {'spatial': {'bbox': [[-180, -90, 180, 90]]}, 'temporal': {'interval': [['2014-10-10T00:28:21Z', None]]}}
-License: proprietary
----------------------------------------------------------------------------
-```
-
-## AUTHENTICATION
-
-The *t.stac.catalog* tool supports authentication with the STAC API
-using the *GDAL's* virtual fie system */vsi/*.
-
-### Basic Authentication
-
-```sh
-t.stac.catalog url="https://earth-search.aws.element84.com/v1/" settings="user:password"
-```
-
-### AWS
-
-[AWS
-S3](https://gdal.org/user/virtual_file_systems.html#vsis3-aws-s3-files)
-
-### Google Cloud Storage
-
-[Google Cloud
-Storage](https://gdal.org/user/virtual_file_systems.html#vsigs-google-cloud-storage-files)
-
-### Microsoft Azure
-
-[Microsoft
-Azure](https://gdal.org/user/virtual_file_systems.html#vsiaz-microsoft-azure-blob-files)
-
-### HTTP
-
-[HTTP](https://gdal.org/user/virtual_file_systems.html#vsicurl-http-https-ftp-files-random-access)
-
-## SEE ALSO
-
-*[t.stac.collection](https://grass.osgeo.org/grass-stable/manuals/addons/t.stac.collection.html),
-[t.stac.item](https://grass.osgeo.org/grass-stable/manuals/addons/t.stac.item.html)*
-
-[GRASS GIS Wiki: temporal data
-processing](https://grasswiki.osgeo.org/wiki/Temporal_data_processing)
-
-## AUTHORS
-
-Corey T. White
-
-## Sponsors
-
-- [OpenPlains Inc.](https://openplains.com)
-- [NCSU GeoForAll Lab](https://geospatial.ncsu.edu/geoforall/)
-
-Center for Geospatial Analytics at North Carolina State University
+- `t.rast.aggregate.seasons/t.rast.aggregate.seasons.py`: `cleanup@95`, `leap_year@111`, `main@136`
+- `t.rast.boxplot/t.rast.boxplot.py`: `lazy_import_py_modules@250`, `apply_style@265`, `create_unique_name@280`, `create_temporary_name@292`, `cleanup@304`, `strip_mapset@325`, `get_rast_name_dates@338`, `get_valid_color@370`, `get_output_options@384`, `get_bx_width@414`, `bxp_stats@459`, `compute_notch@510`, `compute_outliers@529`, `set_axis@592`, `main@685`
+- `t.rast.climatologies/t.rast.climatologies.py`: `main@95`
+- `t.rast.import.netcdf/t.rast.import.netcdf.py`: `align_windows@252`, `legalize_name_string@325`, `get_time_dimensions@330`, `check_semantic_label_support@342`, `parse_semantic_label_conf@376`, `get_metadata@417`, `transform_bounding_box@497`, `check_projection_match@545`, `get_import_type@556`, `setup_temporal_filter@582`, `apply_temporal_filter@605`, `get_cf_time@622`, `get_acdd_time@650`, `get_end_time@661`, `read_data@676`, `create_vrt@741`, `parse_netcdf@829`, `run_modules@1055`, `main@1065`
+- `t.rast.kappa/t.rast.kappa.py`: `_load_skll@90`, `_split_maps@100`, `_kappa_pixel@136`, `_kappa_skll@166`, `_kappa_grass@202`, `main@206`
+- `t.rast.line/t.rast.line.py`: `create_temporary_name@238`, `cleanup@245`, `lazy_import_py_modules@265`, `apply_style@280`, `checkmask@295`, `get_valid_color@304`, `generate_random_color@318`, `get_rast_name_dates@330`, `check_integer@349`, `get_categories@371`, `line_stats@398`, `get_raster_colors@576`, `main@606`
+- `t.rast.null/t.rast.null.py`: `main@65`
+- `t.rast.out.xyz/t.rast.out.xyz.py`: `main@51`
+- `t.rast.patch/t.rast.patch.py`: `main@78`
+- `t.rast.trend/t.rast.stl.zonal/extract.py`: `validate_category_raster@38`, `validate_vector@60`, `shrink_region_to_raster@73`, `shrink_region_to_vector@89`, `vector_category_raster@121`, `discover_categories@241`, `filter_categories@284`, `extract_zonal_series_multi@319`
+- `t.rast.trend/t.rast.stl.zonal/interactive.py`: `_rgba_string@172`, `_sen_line_segments@182`, `_format_stat_cell@228`, `_stats_sidebar_html@240`, `plot_interactive@338`
+- `t.rast.trend/t.rast.stl.zonal/plot.py`: `category_colors@36`, `raster_category_colors@64`, `draw_sen_line@105`, `plot_result@138`
+- `t.rast.trend/t.rast.stl.zonal/stats.py`: `trend_stats_rows@31`, `write_trend_stats_csv@60`, `_trend_stats_row@80`
+- `t.rast.trend/t.rast.stl.zonal/t.rast.stl.zonal.py`: `cleanup@543`, `lazy_import_py_modules@558`, `lazy_import_plotly@627`, `validate_options@648`, `resolve_category_raster@762`, `main@805`
+- `t.rast.trend/t.rast.stl/plot.py`: `grass_color_to_mpl@38`, `trend_color_family@77`, `lighten_color@104`, `draw_trend_lines@121`, `draw_trend_lines_for_dataset@239`, `plot_result@327`
+- `t.rast.trend/t.rast.stl/t.rast.stl.py`: `cleanup@615`, `lazy_import_py_modules@625`, `validate_options@693`, `main@818`
+- `t.rast.trend/trendlib/plotstyle.py`: `apply_style@35`, `parse_vlines@56`, `check_plot_numbers@102`, `parse_plot_dimensions@115`, `check_output_format@132`
+- `t.rast.trend/trendlib/series.py`: `resolve_nprocs@45`, `coords_from_option@71`, `validate_zone@87`, `make_zone_raster@97`, `zone_bbox_center@137`, `validate_raster@153`, `make_raster_zone@163`, `raster_bbox_center@201`, `sampling_location@217`, `find_column@259`, `parse_zonal_token@275`, `extract_series@294`, `percentile_column_name@386`, `extract_zonal_series@401`, `sample_strds@533`, `build_series@579`, `parse_temporal_outliers@596`, `_find_excursions@622`, `detect_temporal_outliers@704`, `remove_temporal_outliers@747`, `resolve_relative_step@786`, `validate_frequency@819`, `gap_runs@844`, `longest_gap@857`, `_step_name@867`, `regularize@876`
+- `t.rast.trend/trendlib/trend.py`: `gs_step@46`, `lazy_import_pygam@63`, `frequency_parts@83`, `infer_period@133`, `run_stl@212`, `effective_trend_window@263`, `effective_low_pass_window@290`, `clean_granularity@322`, `step_length_days@336`, `slope_unit_scale@396`, `resolve_calendar_unit@461`, `unit_label@495`, `step_label@515`, `format_slope@561`, `write_csv@585`, `trend_statistics@653`, `companion_csv_path@683`, `write_segments_csv@697`, `fit_gam@729`, `require_pymannkendall@809`, `mk_name@824`, `mann_kendall@835`, `fit_trend@868`, `write_point_vector@1022`, `validate_odd_window@1067`, `resolve_breakpoints@1091`, `build_segments@1149`, `format_segment_label@1166`, `warn_long_gap@1184`, `decompose_and_fit@1205`
+- `t.rast.vi/t.rast.vi.py`: `check_temporal_exist@189`, `check_map_numbers@199`, `main@223`
+- `t.rast.what.aggr/t.rast.what.aggr.py`: `return_value@156`, `main@190`
+- `t.rast.whatcsv/t.rast.whatcsv.py`: `main@92`
+- `t.stac/libstac/staclib.py`: `_import_tqdm@45`, `_import_pystac_mediatype@57`, `read_json_to_dict@69`, `encode_credentials@269`, `set_request_headers@274`, `estimate_download_size@311`, `generate_indentation@339`, `print_summary@344`, `print_json_to_stdout@363`, `print_list_attribute@385`, `print_attribute@395`, `print_basic_collection_info@404`, `collection_metadata@454`, `report_plain_asset_summary@495`, `region_to_wgs84_decimal_degrees_bbox@514`, `check_url_type@524`, `bbox_to_nodes@558`, `wgs84_bbox_to_boundary@573`, `safe_float_cast@617`, `polygon_centroid@625`, `_flatten_dict@649`, `create_vector_from_feature_collection@660`, `format_datetime@690`, `register_strds_from_items@700`, `fetch_items_with_pagination@724`, `create_metadata_vector@762`, `import_grass_raster@850`, `download_assets@877`
+- `t.stac/t.stac.catalog/t.stac.catalog.py`: `add_sys_path@81`, `main@91`
+- `t.stac/t.stac.collection/t.stac.collection.py`: `add_sys_path@89`, `main@99`
+- `t.stac/t.stac.item/t.stac.item.py`: `add_sys_path@279`, `collect_item_assets@289`, `main@325`
 

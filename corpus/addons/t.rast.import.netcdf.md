@@ -1,8 +1,8 @@
 # t.rast.import.netcdf
 
-> **Provenance**: grassAddonsIHyperDev: nested folder (local repo (not necessarily online)) - `/home/yann/dev/grassAddonsIHyperDev/src/temporal/t.rast.import.netcdf`
-> **Language**: make, python. Entry point: `t.rast.import.netcdf.py`.
-> **Status**: local source; not necessarily published online.
+> **Provenance**: grass-addons mirror (online: github.com/OSGeo/grass-addons) - `/home/yann/dev/grass-addons/src/temporal`
+> **Language**: make, python. Entry point: `t.rast.import.netcdf/t.rast.import.netcdf.py`.
+> **Status**: local source; also in grass-addons (online).
 
 Import netCDF files that adhere to the CF convention as STRDS.
 
@@ -35,261 +35,30 @@ Options:
 
 ## Source map
 
-- `t.rast.import.netcdf.py`: `align_windows@252`, `legalize_name_string@325`, `get_time_dimensions@330`, `check_semantic_label_support@342`, `parse_semantic_label_conf@376`, `get_metadata@417`, `transform_bounding_box@497`, `check_projection_match@545`, `get_import_type@556`, `setup_temporal_filter@582`, `apply_temporal_filter@605`, `get_cf_time@622`, `get_acdd_time@650`, `get_end_time@661`, `read_data@676`, `create_vrt@741`, `parse_netcdf@829`, `run_modules@1055`, `main@1065`
-
-## Documentation found in the project
-
-<!-- source: t.rast.import.netcdf.html -->
-
-## DESCRIPTION
-
-*t.rast.import.netcdf* imports content of one or more NetCDF files into a GRASS GIS Space Time Raster Dataset (STRDS). NetCDF files are expected to follow the [CF-convention](https://cfconventions.org/). Files not adhering to those standards may fail to import.
-
-Input URL(s) to NetCDF files can be provided in the **input** option as either a file, with one URL to a dataset per line, a comma-separated list of URLs or a single URL. "-" causes input to be taken from stdin.
-
-The module works for both local and remote data (e.g. on a Thredds Server). Data can be imported via *r.in.gdal* or linked with *r.external*.
-
-*t.rast.import.netcdf* uses GDALs Virtual Raster format (VRT) if data's Coordinate Reference system differs from the one of the current location where they are supposed to be imported.
-
-Reprojection on import is done using GDAL warp if necessary. In that case, users should be aware of the extent and resolution of the data to import and the current computational region. Import is limited to and aligned with the current computational region, if the **r-flag** is set. Otherwise, extent and resolution in the target CRS is guessed by GDAL. Import of global data to coordinate systems that do not support that extent will thus fail.
-
-Starting with GRASS GIS version 8.0, different variables or subdatasets in a NetCDF file can be imported as "semantic_label" into one STRDS. To achieve this, a configuration file has to be provided in the **semantic_labels** option. That configuration file maps subdatasets in the NetCDF file to GRASS GIS semantic_labels. Each line in that file must have the following format: ` input_netcdf_subdataset=grass_gis_semantic_label ` The equal sign *=* is required. If a semantic_labels configuration file is provided, the import of subdatasets is limited to those subdatasets listed in the file. Hence, it can be used to filter variables of interest.
-
-## KNOWN ISSUES
-
-The VRT format is also used when linking NetCDF data that contains subdatasets, as subdatasets are currently not supported in *r.external*.
-
-Reading NetCDF files directly via HTTP protocol (like in the examples below) is currently not supported on MS Windows.
-
-GDAL versions prior to 3.4.1 do not support reading NetCDF files directly via HTTP protocol on newer Linux kernels either. Please make sure to have at least GDAL version 3.4.1 on recent Linux systems. See posts on the [GDAL-dev mailing list](https://www.mail-archive.com/gdal-dev@lists.osgeo.org/msg37419.html). for reference.
-
-## REQUIREMENTS
-
-Support of semantic_labels is only available with GRASS GIS 8.0 or later. *t.rast.import.netcdf* uses the following non-standard Python modules:
-
-- [numpy](https://pypi.org/project/numpy)
-- [GDAL](https://pypi.org/project/GDAL) (preferably version \>= 3.4.1)
-- [cf-units](https://pypi.org/project/cf-units)
-
-## EXAMPLES
-
-### Link Sentinel-2 scenes from the Norwegian Ground Segment
-
-<div class="code">
-
-    # Choose Scenes to import (see also m.crawl.thredds module)
-    echo "https://nbstds.met.no/thredds/fileServer/NBS/S2A/2021/02/28/S2A_MSIL1C_20210228T103021_N0202_R108_T35WPU_20210228T201033_DTERRENGDATA.nc
-    https://nbstds.met.no/thredds/fileServer/NBS/S2A/2021/02/28/S2A_MSIL1C_20210228T103021_N0202_R108_T32VNL_20210228T201033_DTERRENGDATA.nc" > nc.txt
-
-    # Create a semantic_label configuration file
-    echo "B1=S2_1
-    B2=S2_2" > semantic_labels.conf
-
-    # Import data (link NetCDF files without downloading them)
-    t.rast.import.netcdf -l input=nc.txt output=S2A semantic_labels=semantic_labels.conf \
-    memory=2048 nprocs=2 nodata="-1"
-
-</div>
-
-### Import Norwegian Climate data
-
-<div class="code">
-
-    # Create a semantic_label configuration file
-    echo "tg=temperature_avg
-    tn=temperature_min" > semantic_labels.conf
-
-    # Import data within a selected time window
-    t.rast.import.netcdf output=SeNorge semantic_labels=semantic_labels.conf \
-    memory=2048 nprocs=2 start_time="2020-08-01" end_time="2021-08-01" \
-    input=https://thredds.met.no/thredds/fileServer/senorge/seNorge_2018/Archive/seNorge2018_2020.nc
-
-</div>
-
-### Append to STRDS from previous imports
-
-<div class="code">
-
-    # Choose dataset to import (see also m.crawl.thredds module)
-
-    # Create a semantic_label configuration file
-    echo "tg=temperature_avg
-    tn=temperature_min" > semantic_labels.conf
-
-    # Import data within a selected time window
-    t.rast.import.netcdf output=SeNorge semantic_labels=semantic_labels.conf \
-    memory=2048 nprocs=2 -a start_time="2020-08-01" end_time="2021-08-01" \
-    input=https://thredds.met.no/thredds/fileServer/senorge/seNorge_2018/Archive/seNorge2018_2021.nc
-
-</div>
-
-## TODO
-
-1.  Capture and store extended metadata in a way that allows for filtering of relevant maps.
-2.  Improve printing of metadata and file structure
-3.  Support more options of Virtual Raster files (data type, ...)
-
-## SEE ALSO
-
-*[t.rast.import](https://grass.osgeo.org/grass-stable/manuals/t.rast.import.html), [r3.out.netcdf](https://grass.osgeo.org/grass-stable/manuals/r3.out.netcdf.html), [r.semantic_labels](https://grass.osgeo.org/grass-stable/manuals/r.semantic_labels.html), [i.bands_library](https://grass.osgeo.org/grass-stable/manuals/i.bands_library.html), [r.support](https://grass.osgeo.org/grass-stable/manuals/r.support.html) [m.crawl.thredds](https://grass.osgeo.org/grass-stable/manuals/addons/m.crawl.thredds.html),*
-
-## AUTHORS
-
-Stefan Blumentrath, [Norwegian Institute for Nature Research (NINA), Oslo](https://www.nina.no/Kontakt/Ansatte/Ansattinformasjon.aspx?AnsattID=14230)
-
-<!-- source: t.rast.import.netcdf.md -->
-
-## DESCRIPTION
-
-*t.rast.import.netcdf* imports content of one or more NetCDF files into
-a GRASS GIS Space Time Raster Dataset (STRDS). NetCDF files are expected
-to follow the [CF-convention](https://cfconventions.org/). Files not
-adhering to those standards may fail to import.
-
-The [Attribute Convention for Data Discovery (ACDD)](
-https://wiki.esipfed.org/Attribute_Convention_for_Data_Discovery_1-3)
-that is related to the CF-Convention is partly supported. Datasets
-compliant with ACDD but not CF-Convention the **i-flag** may have to
-be used.
-
-Input URL(s) to NetCDF files can be provided in the **input** option as
-either a file, with one URL to a dataset per line, a comma-separated
-list of URLs or a single URL. "-" causes input to be taken from stdin.
-
-The module works for both local and remote data (e.g. on a Thredds
-Server). Data can be imported via *r.in.gdal* or linked with
-*r.external*.
-
-*t.rast.import.netcdf* uses GDALs Virtual Raster format (VRT) if data's
-Coordinate Reference system differs from the one of the current location
-where they are supposed to be imported.
-
-Reprojection on import is done using GDAL warp if necessary. In that
-case, users should be aware of the extent and resolution of the data to
-import and the current computational region. Import is limited to and
-aligned with the current computational region, if the **r-flag** is set.
-Otherwise, extent and resolution in the target CRS is guessed by GDAL.
-Import of global data to coordinate systems that do not support that
-extent will thus fail.
-
-Starting with GRASS GIS version 8.0, different variables or subdatasets
-in a NetCDF file can be imported as "semantic\_label" into one STRDS. To
-achieve this, a configuration file has to be provided in the
-**semantic\_labels** option. That configuration file maps subdatasets in
-the NetCDF file to GRASS GIS semantic\_labels. Each line in that file
-must have the following format: `
-input_netcdf_subdataset=grass_gis_semantic_label ` The equal sign *=* is
-required. If a semantic\_labels configuration file is provided, the
-import of subdatasets is limited to those subdatasets listed in the
-file. Hence, it can be used to filter variables of interest.
-
-## KNOWN ISSUES
-
-The VRT format is also used when linking NetCDF data that contains
-subdatasets, as subdatasets are currently not supported in *r.external*.
-
-Reading NetCDF files directly via HTTP protocol (like in the examples
-below) is currently not supported on MS Windows.
-
-GDAL versions prior to 3.4.1 do not support reading NetCDF files
-directly via HTTP protocol on newer Linux kernels either. Please make
-sure to have at least GDAL version 3.4.1 on recent Linux systems. See
-posts on the [GDAL-dev mailing
-list](https://www.mail-archive.com/gdal-dev@lists.osgeo.org/msg37419.html).
-for reference.
-
-The Attribute Convention for Data Discovery (ACDD) is not yet fully
-supported, depending on the structure of the datasets, import may or
-may not work.
-
-## REQUIREMENTS
-
-Support of semantic\_labels is only available with GRASS GIS 8.0 or
-later. *t.rast.import.netcdf* uses the following non-standard Python
-modules:
-
-- [numpy](https://pypi.org/project/numpy)
-- [GDAL](https://pypi.org/project/GDAL) (preferably version \>= 3.4.1)
-- [cf-units](https://pypi.org/project/cf-units)
-
-## EXAMPLES
-
-### Link Sentinel-2 scenes from the Norwegian Ground Segment
-
-```sh
-# Choose Scenes to import (see also m.crawl.thredds module)
-echo "https://nbstds.met.no/thredds/fileServer/NBS/S2A/2021/02/28/S2A_MSIL1C_20210228T103021_N0202_R108_T35WPU_20210228T201033_DTERRENGDATA.nc
-https://nbstds.met.no/thredds/fileServer/NBS/S2A/2021/02/28/S2A_MSIL1C_20210228T103021_N0202_R108_T32VNL_20210228T201033_DTERRENGDATA.nc" > nc.txt
-
-# Create a semantic_label configuration file
-echo "B1=S2_1
-B2=S2_2" > semantic_labels.conf
-
-# Import data (link NetCDF files without downloading them)
-t.rast.import.netcdf -l input=nc.txt output=S2A semantic_labels=semantic_labels.conf \
-  memory=2048 nprocs=2 nodata="-1"
-```
-
-### Import Norwegian Climate data
-
-```sh
-# Create a semantic_label configuration file
-echo "tg=temperature_avg
-tn=temperature_min" > semantic_labels.conf
-
-# Import data within a selected time window
-t.rast.import.netcdf output=SeNorge semantic_labels=semantic_labels.conf \
-  memory=2048 nprocs=2 start_time="2020-08-01" end_time="2021-08-01" \
-  input=https://thredds.met.no/thredds/fileServer/senorge/seNorge_2018/Archive/seNorge2018_2020.nc
-```
-
-### Append to STRDS from previous imports
-
-```sh
-# Choose dataset to import (see also m.crawl.thredds module)
-
-# Create a semantic_label configuration file
-echo "tg=temperature_avg
-tn=temperature_min" > semantic_labels.conf
-
-# Import data within a selected time window
-t.rast.import.netcdf output=SeNorge semantic_labels=semantic_labels.conf \
-  memory=2048 nprocs=2 -a start_time="2020-08-01" end_time="2021-08-01" \
-  input=https://thredds.met.no/thredds/fileServer/senorge/seNorge_2018/Archive/seNorge2018_2021.nc
-```
-
-### Import ACDD but not CF-compliant dataset from SWOT
-
-```sh
-# Choose dataset to import (see also m.crawl.thredds module)
-
-# Create a semantic_label configuration file
-echo "wse=SWOT_wse
-wse_ucert=SWOT_wse_uncertainty" > semantic_labels.conf
-
-# Import data within a selected time window
-t.rast.import.netcdf -i output=SWOT semantic_labels=semantic_labels.conf \
-  memory=2048 nprocs=2 \
-  input=./SWOT_L2_HR_Raster_100m_UTM33W_N_x_x_x_020_113_138F_20240824T163805_20240824T163826_PIC0_01.nc
-```
-
-## TODO
-
-1. Capture and store extended metadata in a way that allows for
-    filtering of relevant maps.
-2. Improve printing of metadata and file structure
-3. Support more options of Virtual Raster files (data type, ...)
-
-## SEE ALSO
-
-*[t.rast.import](https://grass.osgeo.org/grass-stable/manuals/t.rast.import.html),
-[r3.out.netcdf](https://grass.osgeo.org/grass-stable/manuals/r3.out.netcdf.html),
-[r.semantic\_labels](https://grass.osgeo.org/grass-stable/manuals/r.semantic_labels.html),
-[i.bands\_library](https://grass.osgeo.org/grass-stable/manuals/i.bands_library.html),
-[r.support](https://grass.osgeo.org/grass-stable/manuals/r.support.html),
-[m.crawl.thredds](https://grass.osgeo.org/grass-stable/manuals/addons/m.crawl.thredds.html)*
-
-## AUTHORS
-
-Stefan Blumentrath, Oslo, Norway
+- `t.rast.aggregate.seasons/t.rast.aggregate.seasons.py`: `cleanup@95`, `leap_year@111`, `main@136`
+- `t.rast.boxplot/t.rast.boxplot.py`: `lazy_import_py_modules@250`, `apply_style@265`, `create_unique_name@280`, `create_temporary_name@292`, `cleanup@304`, `strip_mapset@325`, `get_rast_name_dates@338`, `get_valid_color@370`, `get_output_options@384`, `get_bx_width@414`, `bxp_stats@459`, `compute_notch@510`, `compute_outliers@529`, `set_axis@592`, `main@685`
+- `t.rast.climatologies/t.rast.climatologies.py`: `main@95`
+- `t.rast.import.netcdf/t.rast.import.netcdf.py`: `align_windows@252`, `legalize_name_string@325`, `get_time_dimensions@330`, `check_semantic_label_support@342`, `parse_semantic_label_conf@376`, `get_metadata@417`, `transform_bounding_box@497`, `check_projection_match@545`, `get_import_type@556`, `setup_temporal_filter@582`, `apply_temporal_filter@605`, `get_cf_time@622`, `get_acdd_time@650`, `get_end_time@661`, `read_data@676`, `create_vrt@741`, `parse_netcdf@829`, `run_modules@1055`, `main@1065`
+- `t.rast.kappa/t.rast.kappa.py`: `_load_skll@90`, `_split_maps@100`, `_kappa_pixel@136`, `_kappa_skll@166`, `_kappa_grass@202`, `main@206`
+- `t.rast.line/t.rast.line.py`: `create_temporary_name@238`, `cleanup@245`, `lazy_import_py_modules@265`, `apply_style@280`, `checkmask@295`, `get_valid_color@304`, `generate_random_color@318`, `get_rast_name_dates@330`, `check_integer@349`, `get_categories@371`, `line_stats@398`, `get_raster_colors@576`, `main@606`
+- `t.rast.null/t.rast.null.py`: `main@65`
+- `t.rast.out.xyz/t.rast.out.xyz.py`: `main@51`
+- `t.rast.patch/t.rast.patch.py`: `main@78`
+- `t.rast.trend/t.rast.stl.zonal/extract.py`: `validate_category_raster@38`, `validate_vector@60`, `shrink_region_to_raster@73`, `shrink_region_to_vector@89`, `vector_category_raster@121`, `discover_categories@241`, `filter_categories@284`, `extract_zonal_series_multi@319`
+- `t.rast.trend/t.rast.stl.zonal/interactive.py`: `_rgba_string@172`, `_sen_line_segments@182`, `_format_stat_cell@228`, `_stats_sidebar_html@240`, `plot_interactive@338`
+- `t.rast.trend/t.rast.stl.zonal/plot.py`: `category_colors@36`, `raster_category_colors@64`, `draw_sen_line@105`, `plot_result@138`
+- `t.rast.trend/t.rast.stl.zonal/stats.py`: `trend_stats_rows@31`, `write_trend_stats_csv@60`, `_trend_stats_row@80`
+- `t.rast.trend/t.rast.stl.zonal/t.rast.stl.zonal.py`: `cleanup@543`, `lazy_import_py_modules@558`, `lazy_import_plotly@627`, `validate_options@648`, `resolve_category_raster@762`, `main@805`
+- `t.rast.trend/t.rast.stl/plot.py`: `grass_color_to_mpl@38`, `trend_color_family@77`, `lighten_color@104`, `draw_trend_lines@121`, `draw_trend_lines_for_dataset@239`, `plot_result@327`
+- `t.rast.trend/t.rast.stl/t.rast.stl.py`: `cleanup@615`, `lazy_import_py_modules@625`, `validate_options@693`, `main@818`
+- `t.rast.trend/trendlib/plotstyle.py`: `apply_style@35`, `parse_vlines@56`, `check_plot_numbers@102`, `parse_plot_dimensions@115`, `check_output_format@132`
+- `t.rast.trend/trendlib/series.py`: `resolve_nprocs@45`, `coords_from_option@71`, `validate_zone@87`, `make_zone_raster@97`, `zone_bbox_center@137`, `validate_raster@153`, `make_raster_zone@163`, `raster_bbox_center@201`, `sampling_location@217`, `find_column@259`, `parse_zonal_token@275`, `extract_series@294`, `percentile_column_name@386`, `extract_zonal_series@401`, `sample_strds@533`, `build_series@579`, `parse_temporal_outliers@596`, `_find_excursions@622`, `detect_temporal_outliers@704`, `remove_temporal_outliers@747`, `resolve_relative_step@786`, `validate_frequency@819`, `gap_runs@844`, `longest_gap@857`, `_step_name@867`, `regularize@876`
+- `t.rast.trend/trendlib/trend.py`: `gs_step@46`, `lazy_import_pygam@63`, `frequency_parts@83`, `infer_period@133`, `run_stl@212`, `effective_trend_window@263`, `effective_low_pass_window@290`, `clean_granularity@322`, `step_length_days@336`, `slope_unit_scale@396`, `resolve_calendar_unit@461`, `unit_label@495`, `step_label@515`, `format_slope@561`, `write_csv@585`, `trend_statistics@653`, `companion_csv_path@683`, `write_segments_csv@697`, `fit_gam@729`, `require_pymannkendall@809`, `mk_name@824`, `mann_kendall@835`, `fit_trend@868`, `write_point_vector@1022`, `validate_odd_window@1067`, `resolve_breakpoints@1091`, `build_segments@1149`, `format_segment_label@1166`, `warn_long_gap@1184`, `decompose_and_fit@1205`
+- `t.rast.vi/t.rast.vi.py`: `check_temporal_exist@189`, `check_map_numbers@199`, `main@223`
+- `t.rast.what.aggr/t.rast.what.aggr.py`: `return_value@156`, `main@190`
+- `t.rast.whatcsv/t.rast.whatcsv.py`: `main@92`
+- `t.stac/libstac/staclib.py`: `_import_tqdm@45`, `_import_pystac_mediatype@57`, `read_json_to_dict@69`, `encode_credentials@269`, `set_request_headers@274`, `estimate_download_size@311`, `generate_indentation@339`, `print_summary@344`, `print_json_to_stdout@363`, `print_list_attribute@385`, `print_attribute@395`, `print_basic_collection_info@404`, `collection_metadata@454`, `report_plain_asset_summary@495`, `region_to_wgs84_decimal_degrees_bbox@514`, `check_url_type@524`, `bbox_to_nodes@558`, `wgs84_bbox_to_boundary@573`, `safe_float_cast@617`, `polygon_centroid@625`, `_flatten_dict@649`, `create_vector_from_feature_collection@660`, `format_datetime@690`, `register_strds_from_items@700`, `fetch_items_with_pagination@724`, `create_metadata_vector@762`, `import_grass_raster@850`, `download_assets@877`
+- `t.stac/t.stac.catalog/t.stac.catalog.py`: `add_sys_path@81`, `main@91`
+- `t.stac/t.stac.collection/t.stac.collection.py`: `add_sys_path@89`, `main@99`
+- `t.stac/t.stac.item/t.stac.item.py`: `add_sys_path@279`, `collect_item_assets@289`, `main@325`
 

@@ -1,6 +1,6 @@
 # i.eb.hsebal95
 
-> **Provenance**: grassAddonsIHyperDev: nested folder (local repo (not necessarily online)) - `/home/yann/dev/grassAddonsIHyperDev/src/imagery/i.eb.hsebal95`
+> **Provenance**: grass-addons-emit-radiance (own GitHub repo) - `/home/yann/dev/grass-addons-emit-radiance/src/imagery/i.eb.hsebal95`
 > **Language**: c, make. Entry point: `main.c`.
 > **Status**: local source; not necessarily published online.
 
@@ -175,7 +175,7 @@ r.mapcalc 'NSR=0.0036\*(beam+diffuse+reflected)';
 ## SEE ALSO
 
 *[i.eb.h\_iter](i.eb.h_iter.md), [i.eb.h0](i.eb.h0.md),
-[i.evapo.pm](i.evapo.pm.md)*
+[i.evapo.pm](https://grass.osgeo.org/grass-stable/manuals/i.evapo.pm.html)*
 
 ## REFERENCES
 

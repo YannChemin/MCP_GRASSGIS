@@ -1,6 +1,6 @@
 # i.evapo.zk
 
-> **Provenance**: grassAddonsIHyperDev: nested folder (local repo (not necessarily online)) - `/home/yann/dev/grassAddonsIHyperDev/src/imagery/i.evapo.zk`
+> **Provenance**: grass-addons-emit-radiance (own GitHub repo) - `/home/yann/dev/grass-addons-emit-radiance/src/imagery/i.evapo.zk`
 > **Language**: c, make. Entry point: `main.c`.
 > **Status**: local source; not necessarily published online.
 
@@ -192,7 +192,7 @@ internal parameters of the model*
 [i.evapo.mh](https://grass.osgeo.org/grass-stable/manuals/i.evapo.mh.html)  
 [i.evapo.senay](i.evapo.senay.md)  
 [i.eb.netrad](https://grass.osgeo.org/grass-stable/manuals/i.eb.netrad.html)  
-[i.eb.soilheatflux](i.eb.soilheatflux.md)  
+[i.eb.soilheatflux](https://grass.osgeo.org/grass-stable/manuals/i.eb.soilheatflux.html)  
 *
 
 ## REFERENCES

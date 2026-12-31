@@ -1,6 +1,6 @@
 # i.segment.stats
 
-> **Provenance**: grassAddonsIHyperDev: nested folder (local repo (not necessarily online)) - `/home/yann/dev/grassAddonsIHyperDev/src/imagery/i.segment.stats`
+> **Provenance**: grass-addons-emit-radiance (own GitHub repo) - `/home/yann/dev/grass-addons-emit-radiance/src/imagery/i.segment.stats`
 > **Language**: make, python. Entry point: `i.segment.stats.py`.
 > **Status**: local source; not necessarily published online.
 

@@ -1,6 +1,6 @@
 # i.in.probav
 
-> **Provenance**: grassAddonsIHyperDev: nested folder (local repo (not necessarily online)) - `/home/yann/dev/grassAddonsIHyperDev/src/imagery/i.in.probav`
+> **Provenance**: grass-addons-emit-radiance (own GitHub repo) - `/home/yann/dev/grass-addons-emit-radiance/src/imagery/i.in.probav`
 > **Language**: make, python. Entry point: `i.in.probav.py`.
 > **Status**: local source; not necessarily published online.
 

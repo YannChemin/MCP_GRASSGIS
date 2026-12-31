@@ -1,8 +1,8 @@
 # t.rast.whatcsv
 
-> **Provenance**: grassAddonsIHyperDev: nested folder (local repo (not necessarily online)) - `/home/yann/dev/grassAddonsIHyperDev/src/temporal/t.rast.whatcsv`
-> **Language**: make, python. Entry point: `t.rast.whatcsv.py`.
-> **Status**: local source; not necessarily published online.
+> **Provenance**: grass-addons mirror (online: github.com/OSGeo/grass-addons) - `/home/yann/dev/grass-addons/src/temporal`
+> **Language**: make, python. Entry point: `t.rast.whatcsv/t.rast.whatcsv.py`.
+> **Status**: local source; also in grass-addons (online).
 
 Sample a space time raster dataset at specific space-time point coordinates from a csv file and write the output to stdout
 
@@ -22,260 +22,30 @@ Options:
 
 ## Source map
 
-- `t.rast.whatcsv.py`: `main@92`
-
-## Documentation found in the project
-
-<!-- source: t.rast.whatcsv.html -->
-
-## DESCRIPTION
-
-*t.rast.what* is designed to sample space time raster datasets at specific point coordinates using [r.what](https://grass.osgeo.org/grass-stable/manuals/r.what.html) internally. The output of [r.what](https://grass.osgeo.org/grass-stable/manuals/r.what.html) is transformed to different output layouts. The output layouts can be specified using the *layout* option.
-
-Three layouts can be specified:
-
-- *row* - Row order, one vector sample point value per row
-- *col* - Column order, create a column for each vector sample point of a single time step/raster layer
-- *timerow* - Time order, create a column for each time step, this order is the original r.what output, except that the column names are the time stamps
-
-Please have a look at the example to see the supported layouts.
-
-This module is designed to run several instances of r.what to sample subsets of a space time raster dataset in parallel. Several intermediate text files will be created that are merged into a single file at the end of the processing.
-
-Coordinates can be provided as vector map using the *points* option or as comma separated coordinate list with the *coordinates* option.
-
-An output file can be specified using the *output* option. Stdout will be used if no output is specified or if the *output* option is set to "-".
-
-## EXAMPLES
-
-### Data preparation
-
-In the following examples we sample a space time raster dataset that contains 4 raster map layers. First we create the STRDS that will be sampled with t.rast.what.
-
-<div class="code">
-
-    g.region s=0 n=80 w=0 e=120 b=0 t=50 res=10
-
-    # Generate data
-    r.mapcalc expression="a_1 = 1" -s
-    r.mapcalc expression="a_2 = 2" -s
-    r.mapcalc expression="a_3 = 3" -s
-    r.mapcalc expression="a_4 = 4" -s
-
-    t.create type=strds output=A title="A test" descr="A test"
-
-    t.register -i type=raster input=A maps=a_1,a_2,a_3,a_4 \
-        start='1990-01-01' increment="1 month"
-
-</div>
-
-### Example 1
-
-The first approach uses text coordinates as input and stdout as output, the layout is one coordinate(point per column:
-
-<div class="code">
-
-    t.rast.what strds=A coordinates="115,36,79,45" layout=col -n
-
-    start|end|115.0000000000;36.0000000000|79.0000000000;45.0000000000
-    1990-01-01 00:00:00|1990-02-01 00:00:00|1|1
-    1990-02-01 00:00:00|1990-03-01 00:00:00|2|2
-    1990-03-01 00:00:00|1990-04-01 00:00:00|3|3
-    1990-04-01 00:00:00|1990-05-01 00:00:00|4|4
-
-</div>
-
-### Example 2
-
-A vector map layer can be used as input to sample the STRDS. All three available layouts are demonstrated using the vector map for sampling.
-
-<div class="code">
-
-    # First create the vector map layer based on random points
-    v.random output=points n=3 seed=1
-
-    # Row layout using a text file as output
-    t.rast.what strds=A points=points output=result.txt layout=row -n
-
-    cat result.txt
-
-    115.0043586274|36.3593955783|1990-01-01 00:00:00|1990-02-01 00:00:00|1
-    115.0043586274|36.3593955783|1990-02-01 00:00:00|1990-03-01 00:00:00|2
-    115.0043586274|36.3593955783|1990-03-01 00:00:00|1990-04-01 00:00:00|3
-    115.0043586274|36.3593955783|1990-04-01 00:00:00|1990-05-01 00:00:00|4
-    79.6816763826|45.2391522853|1990-01-01 00:00:00|1990-02-01 00:00:00|1
-    79.6816763826|45.2391522853|1990-02-01 00:00:00|1990-03-01 00:00:00|2
-    79.6816763826|45.2391522853|1990-03-01 00:00:00|1990-04-01 00:00:00|3
-    79.6816763826|45.2391522853|1990-04-01 00:00:00|1990-05-01 00:00:00|4
-    97.4892579600|79.2347263950|1990-01-01 00:00:00|1990-02-01 00:00:00|1
-    97.4892579600|79.2347263950|1990-02-01 00:00:00|1990-03-01 00:00:00|2
-    97.4892579600|79.2347263950|1990-03-01 00:00:00|1990-04-01 00:00:00|3
-    97.4892579600|79.2347263950|1990-04-01 00:00:00|1990-05-01 00:00:00|4
-
-
-    # Column layout order using stdout as output
-    t.rast.what strds=A points=points layout=col -n
-
-    start|end|115.0043586274;36.3593955783|79.6816763826;45.2391522853|97.4892579600;79.2347263950
-    1990-01-01 00:00:00|1990-02-01 00:00:00|1|1|1
-    1990-02-01 00:00:00|1990-03-01 00:00:00|2|2|2
-    1990-03-01 00:00:00|1990-04-01 00:00:00|3|3|3
-    1990-04-01 00:00:00|1990-05-01 00:00:00|4|4|4
-
-    # Timerow layout, one time series per row
-    # using the where statement to select a subset of the STRDS
-    # and stdout as output
-    t.rast.what strds=A points=points \
-        where="start_time >= '1990-03-01'" layout=timerow -n
-
-    x|y|1990-03-01 00:00:00;1990-04-01 00:00:00|1990-04-01 00:00:00;1990-05-01 00:00:00
-    115.004358627375|36.3593955782903|3|4
-    79.681676382576|45.2391522852909|3|4
-    97.4892579600048|79.2347263950131|3|4
-
-</div>
-
-## SEE ALSO
-
-*[r.what](https://grass.osgeo.org/grass-stable/manuals/r.what.html) , [r.neighbors](https://grass.osgeo.org/grass-stable/manuals/r.neighbors.html), [t.rast.aggregate.ds](https://grass.osgeo.org/grass-stable/manuals/t.rast.aggregate.ds.html), [t.rast.extract](https://grass.osgeo.org/grass-stable/manuals/t.rast.extract.html), [t.info](https://grass.osgeo.org/grass-stable/manuals/t.info.html), [g.region](https://grass.osgeo.org/grass-stable/manuals/g.region.html), [r.mask](https://grass.osgeo.org/grass-stable/manuals/r.mask.html)*
-
-## AUTHOR
-
-Sören Gebbert, Thünen Institute of Climate-Smart Agriculture
-
-<!-- source: t.rast.whatcsv.md -->
-
-## DESCRIPTION
-
-*t.rast.what* is designed to sample space time raster datasets at
-specific point coordinates using
-[r.what](https://grass.osgeo.org/grass-stable/manuals/r.what.html)
-internally. The output of
-[r.what](https://grass.osgeo.org/grass-stable/manuals/r.what.html) is
-transformed to different output layouts. The output layouts can be
-specified using the *layout* option.
-
-Three layouts can be specified:
-
-- *row* - Row order, one vector sample point value per row
-- *col* - Column order, create a column for each vector sample point
-    of a single time step/raster layer
-- *timerow* - Time order, create a column for each time step, this
-    order is the original r.what output, except that the column names
-    are the time stamps
-
-Please have a look at the example to see the supported layouts.
-
-This module is designed to run several instances of r.what to sample
-subsets of a space time raster dataset in parallel. Several intermediate
-text files will be created that are merged into a single file at the end
-of the processing.
-
-Coordinates can be provided as vector map using the *points* option or
-as comma separated coordinate list with the *coordinates* option.
-
-An output file can be specified using the *output* option. Stdout will
-be used if no output is specified or if the *output* option is set to
-"-".
-
-## EXAMPLES
-
-### Data preparation
-
-In the following examples we sample a space time raster dataset that
-contains 4 raster map layers. First we create the STRDS that will be
-sampled with t.rast.what.
-
-```sh
-g.region s=0 n=80 w=0 e=120 b=0 t=50 res=10
-
-# Generate data
-r.mapcalc expression="a_1 = 1" -s
-r.mapcalc expression="a_2 = 2" -s
-r.mapcalc expression="a_3 = 3" -s
-r.mapcalc expression="a_4 = 4" -s
-
-t.create type=strds output=A title="A test" descr="A test"
-
-t.register -i type=raster input=A maps=a_1,a_2,a_3,a_4 \
-    start='1990-01-01' increment="1 month"
-```
-
-### Example 1
-
-The first approach uses text coordinates as input and stdout as output,
-the layout is one coordinate(point per column:
-
-```sh
-t.rast.what strds=A coordinates="115,36,79,45" layout=col -n
-
-start|end|115.0000000000;36.0000000000|79.0000000000;45.0000000000
-1990-01-01 00:00:00|1990-02-01 00:00:00|1|1
-1990-02-01 00:00:00|1990-03-01 00:00:00|2|2
-1990-03-01 00:00:00|1990-04-01 00:00:00|3|3
-1990-04-01 00:00:00|1990-05-01 00:00:00|4|4
-```
-
-### Example 2
-
-A vector map layer can be used as input to sample the STRDS. All three
-available layouts are demonstrated using the vector map for sampling.
-
-```sh
-# First create the vector map layer based on random points
-v.random output=points n=3 seed=1
-
-# Row layout using a text file as output
-t.rast.what strds=A points=points output=result.txt layout=row -n
-
-cat result.txt
-
-115.0043586274|36.3593955783|1990-01-01 00:00:00|1990-02-01 00:00:00|1
-115.0043586274|36.3593955783|1990-02-01 00:00:00|1990-03-01 00:00:00|2
-115.0043586274|36.3593955783|1990-03-01 00:00:00|1990-04-01 00:00:00|3
-115.0043586274|36.3593955783|1990-04-01 00:00:00|1990-05-01 00:00:00|4
-79.6816763826|45.2391522853|1990-01-01 00:00:00|1990-02-01 00:00:00|1
-79.6816763826|45.2391522853|1990-02-01 00:00:00|1990-03-01 00:00:00|2
-79.6816763826|45.2391522853|1990-03-01 00:00:00|1990-04-01 00:00:00|3
-79.6816763826|45.2391522853|1990-04-01 00:00:00|1990-05-01 00:00:00|4
-97.4892579600|79.2347263950|1990-01-01 00:00:00|1990-02-01 00:00:00|1
-97.4892579600|79.2347263950|1990-02-01 00:00:00|1990-03-01 00:00:00|2
-97.4892579600|79.2347263950|1990-03-01 00:00:00|1990-04-01 00:00:00|3
-97.4892579600|79.2347263950|1990-04-01 00:00:00|1990-05-01 00:00:00|4
-
-
-# Column layout order using stdout as output
-t.rast.what strds=A points=points layout=col -n
-
-start|end|115.0043586274;36.3593955783|79.6816763826;45.2391522853|97.4892579600;79.2347263950
-1990-01-01 00:00:00|1990-02-01 00:00:00|1|1|1
-1990-02-01 00:00:00|1990-03-01 00:00:00|2|2|2
-1990-03-01 00:00:00|1990-04-01 00:00:00|3|3|3
-1990-04-01 00:00:00|1990-05-01 00:00:00|4|4|4
-
-# Timerow layout, one time series per row
-# using the where statement to select a subset of the STRDS
-# and stdout as output
-t.rast.what strds=A points=points \
-    where="start_time >= '1990-03-01'" layout=timerow -n
-
-x|y|1990-03-01 00:00:00;1990-04-01 00:00:00|1990-04-01 00:00:00;1990-05-01 00:00:00
-115.004358627375|36.3593955782903|3|4
-79.681676382576|45.2391522852909|3|4
-97.4892579600048|79.2347263950131|3|4
-```
-
-## SEE ALSO
-
-*[r.what](https://grass.osgeo.org/grass-stable/manuals/r.what.html) ,
-[r.neighbors](https://grass.osgeo.org/grass-stable/manuals/r.neighbors.html),
-[t.rast.aggregate.ds](https://grass.osgeo.org/grass-stable/manuals/t.rast.aggregate.ds.html),
-[t.rast.extract](https://grass.osgeo.org/grass-stable/manuals/t.rast.extract.html),
-[t.info](https://grass.osgeo.org/grass-stable/manuals/t.info.html),
-[g.region](https://grass.osgeo.org/grass-stable/manuals/g.region.html),
-[r.mask](https://grass.osgeo.org/grass-stable/manuals/r.mask.html)*
-
-## AUTHOR
-
-Sören Gebbert, Thünen Institute of Climate-Smart Agriculture
+- `t.rast.aggregate.seasons/t.rast.aggregate.seasons.py`: `cleanup@95`, `leap_year@111`, `main@136`
+- `t.rast.boxplot/t.rast.boxplot.py`: `lazy_import_py_modules@250`, `apply_style@265`, `create_unique_name@280`, `create_temporary_name@292`, `cleanup@304`, `strip_mapset@325`, `get_rast_name_dates@338`, `get_valid_color@370`, `get_output_options@384`, `get_bx_width@414`, `bxp_stats@459`, `compute_notch@510`, `compute_outliers@529`, `set_axis@592`, `main@685`
+- `t.rast.climatologies/t.rast.climatologies.py`: `main@95`
+- `t.rast.import.netcdf/t.rast.import.netcdf.py`: `align_windows@252`, `legalize_name_string@325`, `get_time_dimensions@330`, `check_semantic_label_support@342`, `parse_semantic_label_conf@376`, `get_metadata@417`, `transform_bounding_box@497`, `check_projection_match@545`, `get_import_type@556`, `setup_temporal_filter@582`, `apply_temporal_filter@605`, `get_cf_time@622`, `get_acdd_time@650`, `get_end_time@661`, `read_data@676`, `create_vrt@741`, `parse_netcdf@829`, `run_modules@1055`, `main@1065`
+- `t.rast.kappa/t.rast.kappa.py`: `_load_skll@90`, `_split_maps@100`, `_kappa_pixel@136`, `_kappa_skll@166`, `_kappa_grass@202`, `main@206`
+- `t.rast.line/t.rast.line.py`: `create_temporary_name@238`, `cleanup@245`, `lazy_import_py_modules@265`, `apply_style@280`, `checkmask@295`, `get_valid_color@304`, `generate_random_color@318`, `get_rast_name_dates@330`, `check_integer@349`, `get_categories@371`, `line_stats@398`, `get_raster_colors@576`, `main@606`
+- `t.rast.null/t.rast.null.py`: `main@65`
+- `t.rast.out.xyz/t.rast.out.xyz.py`: `main@51`
+- `t.rast.patch/t.rast.patch.py`: `main@78`
+- `t.rast.trend/t.rast.stl.zonal/extract.py`: `validate_category_raster@38`, `validate_vector@60`, `shrink_region_to_raster@73`, `shrink_region_to_vector@89`, `vector_category_raster@121`, `discover_categories@241`, `filter_categories@284`, `extract_zonal_series_multi@319`
+- `t.rast.trend/t.rast.stl.zonal/interactive.py`: `_rgba_string@172`, `_sen_line_segments@182`, `_format_stat_cell@228`, `_stats_sidebar_html@240`, `plot_interactive@338`
+- `t.rast.trend/t.rast.stl.zonal/plot.py`: `category_colors@36`, `raster_category_colors@64`, `draw_sen_line@105`, `plot_result@138`
+- `t.rast.trend/t.rast.stl.zonal/stats.py`: `trend_stats_rows@31`, `write_trend_stats_csv@60`, `_trend_stats_row@80`
+- `t.rast.trend/t.rast.stl.zonal/t.rast.stl.zonal.py`: `cleanup@543`, `lazy_import_py_modules@558`, `lazy_import_plotly@627`, `validate_options@648`, `resolve_category_raster@762`, `main@805`
+- `t.rast.trend/t.rast.stl/plot.py`: `grass_color_to_mpl@38`, `trend_color_family@77`, `lighten_color@104`, `draw_trend_lines@121`, `draw_trend_lines_for_dataset@239`, `plot_result@327`
+- `t.rast.trend/t.rast.stl/t.rast.stl.py`: `cleanup@615`, `lazy_import_py_modules@625`, `validate_options@693`, `main@818`
+- `t.rast.trend/trendlib/plotstyle.py`: `apply_style@35`, `parse_vlines@56`, `check_plot_numbers@102`, `parse_plot_dimensions@115`, `check_output_format@132`
+- `t.rast.trend/trendlib/series.py`: `resolve_nprocs@45`, `coords_from_option@71`, `validate_zone@87`, `make_zone_raster@97`, `zone_bbox_center@137`, `validate_raster@153`, `make_raster_zone@163`, `raster_bbox_center@201`, `sampling_location@217`, `find_column@259`, `parse_zonal_token@275`, `extract_series@294`, `percentile_column_name@386`, `extract_zonal_series@401`, `sample_strds@533`, `build_series@579`, `parse_temporal_outliers@596`, `_find_excursions@622`, `detect_temporal_outliers@704`, `remove_temporal_outliers@747`, `resolve_relative_step@786`, `validate_frequency@819`, `gap_runs@844`, `longest_gap@857`, `_step_name@867`, `regularize@876`
+- `t.rast.trend/trendlib/trend.py`: `gs_step@46`, `lazy_import_pygam@63`, `frequency_parts@83`, `infer_period@133`, `run_stl@212`, `effective_trend_window@263`, `effective_low_pass_window@290`, `clean_granularity@322`, `step_length_days@336`, `slope_unit_scale@396`, `resolve_calendar_unit@461`, `unit_label@495`, `step_label@515`, `format_slope@561`, `write_csv@585`, `trend_statistics@653`, `companion_csv_path@683`, `write_segments_csv@697`, `fit_gam@729`, `require_pymannkendall@809`, `mk_name@824`, `mann_kendall@835`, `fit_trend@868`, `write_point_vector@1022`, `validate_odd_window@1067`, `resolve_breakpoints@1091`, `build_segments@1149`, `format_segment_label@1166`, `warn_long_gap@1184`, `decompose_and_fit@1205`
+- `t.rast.vi/t.rast.vi.py`: `check_temporal_exist@189`, `check_map_numbers@199`, `main@223`
+- `t.rast.what.aggr/t.rast.what.aggr.py`: `return_value@156`, `main@190`
+- `t.rast.whatcsv/t.rast.whatcsv.py`: `main@92`
+- `t.stac/libstac/staclib.py`: `_import_tqdm@45`, `_import_pystac_mediatype@57`, `read_json_to_dict@69`, `encode_credentials@269`, `set_request_headers@274`, `estimate_download_size@311`, `generate_indentation@339`, `print_summary@344`, `print_json_to_stdout@363`, `print_list_attribute@385`, `print_attribute@395`, `print_basic_collection_info@404`, `collection_metadata@454`, `report_plain_asset_summary@495`, `region_to_wgs84_decimal_degrees_bbox@514`, `check_url_type@524`, `bbox_to_nodes@558`, `wgs84_bbox_to_boundary@573`, `safe_float_cast@617`, `polygon_centroid@625`, `_flatten_dict@649`, `create_vector_from_feature_collection@660`, `format_datetime@690`, `register_strds_from_items@700`, `fetch_items_with_pagination@724`, `create_metadata_vector@762`, `import_grass_raster@850`, `download_assets@877`
+- `t.stac/t.stac.catalog/t.stac.catalog.py`: `add_sys_path@81`, `main@91`
+- `t.stac/t.stac.collection/t.stac.collection.py`: `add_sys_path@89`, `main@99`
+- `t.stac/t.stac.item/t.stac.item.py`: `add_sys_path@279`, `collect_item_assets@289`, `main@325`
 

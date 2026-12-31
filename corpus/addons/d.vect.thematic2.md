@@ -1,6 +1,6 @@
 # d.vect.thematic2
 
-> **Provenance**: grassAddonsIHyperDev: nested folder (local repo (not necessarily online)) - `/home/yann/dev/grassAddonsIHyperDev/src/display/d.vect.thematic2`
+> **Provenance**: grass-addons-emit-radiance (own GitHub repo) - `/home/yann/dev/grass-addons-emit-radiance/src/display/d.vect.thematic2`
 > **Language**: make, python. Entry point: `d.vect.thematic2.py`.
 > **Status**: local source; not necessarily published online.
 

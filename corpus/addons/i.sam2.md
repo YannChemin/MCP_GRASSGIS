@@ -1,6 +1,6 @@
 # i.sam2
 
-> **Provenance**: grassAddonsIHyperDev: nested folder (local repo (not necessarily online)) - `/home/yann/dev/grassAddonsIHyperDev/src/imagery/i.sam2`
+> **Provenance**: grass-addons-emit-radiance (own GitHub repo) - `/home/yann/dev/grass-addons-emit-radiance/src/imagery/i.sam2`
 > **Language**: make, python. Entry point: `i.sam2.py`.
 > **Status**: local source; not necessarily published online.
 
@@ -21,7 +21,7 @@ Options:
 
 ## Source map
 
-- `i.sam2.py`: `get_device@74`, `read_raster_group@91`, `normalize_rgb_array@107`, `run_langsam_segmentation@137`, `run_samgeo_segmentation@169`, `write_raster@190`, `main@223`
+- `i.sam2.py`: `get_device@74`, `read_raster_group@95`, `normalize_rgb_array@111`, `run_langsam_segmentation@141`, `run_samgeo_segmentation@175`, `merge_masks@195`, `write_raster@214`, `main@229`
 
 ## Documentation found in the project
 

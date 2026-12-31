@@ -1,6 +1,6 @@
 # i.gabor
 
-> **Provenance**: grassAddonsIHyperDev: nested folder (local repo (not necessarily online)) - `/home/yann/dev/grassAddonsIHyperDev/src/imagery/i.gabor`
+> **Provenance**: grass-addons-emit-radiance (own GitHub repo) - `/home/yann/dev/grass-addons-emit-radiance/src/imagery/i.gabor`
 > **Language**: make, python. Entry point: `i.gabor.py`.
 > **Status**: local source; not necessarily published online.
 

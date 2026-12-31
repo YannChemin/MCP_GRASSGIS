@@ -1,7 +1,7 @@
 # i.hyper.atcorr
 
-> **Provenance**: local repo (not necessarily online) - `/home/yann/dev/i.hyper.atcorr`
-> **Language**: c, javascript, make, python. Entry point: `main.c`.
+> **Provenance**: grass-addons-emit-radiance (own GitHub repo) - `/home/yann/dev/grass-addons-emit-radiance/src/imagery/i.hyper`
+> **Language**: c, make, python. Entry point: `i.hyper.atcorr/main.c`.
 > **Status**: local source; not necessarily published online.
 
 TOA radiance per µm or per nm; wavelengths and units are read from 
@@ -50,523 +50,60 @@ Options:
 
 ## Source map
 
-- `libsixsv/developer_tests/_support.py`: `_find_lib@33`, `omp_get_max_threads@69`, `omp_set_num_threads@77`, `omp_get_num_devices@85`, `_fptr@143`, `compute_lut@260`, `srf_compute_is_disabled@274`, `lut_slice@295`, `invert@326`, `solar_E0@339`, `earth_sun_dist2@355`, `chand@366`, `pressure_profile@416`, `fixed_us62_reference_after_init@431`, `gas_transmittance@449`, `gas_quantities@465`, `odrayl@513`, `csalbr@526`, `gauss@545`, `spatial_box_filter@565`, `spatial_gaussian_filter@592`
-- `libsixsv/developer_tests/generate_6sv21_extended_reference.py`: `snap_to_sixs_grid@17`, `values@34`, `verify_checkout@38`, `satellite_input@70`, `aircraft_input@95`, `enmap_rgb_input@118`, `run@151`, `main@190`
-- `libsixsv/developer_tests/generate_6sv21_reference.py`: `verify_checkout@22`, `sixs_input@54`, `values@75`, `run_case@79`, `main@116`
-- `libsixsv/developer_tests/test_6sv21_extended_parity.py`: `compute_case@17`, `test_polarized_aerosol_and_bdm_parity@58`, `test_aircraft_partial_column_parity@86`, `test_positive_surface_pressure_parity@111`, `test_water_continuum_parity@161`, `test_ground_observer_parity@180`
-- `libsixsv/developer_tests/test_6sv21_pipeline_parity.py`: `corrected_lut@17`, `test_satellite_continental_coefficients_match_6sv21@34`, `test_fortran_toa_reflectance_recovers_surface_reflectance@62`
-- `libsixsv/developer_tests/test_fortran_compat.py`: `_ensure_fortran_objects@73`, `_compile_driver@84`, `_run_driver@96`
-- `libsixsv/developer_tests/test_lut.py`: `_make_lut@50`
-- `libsixsv/examples/01_basic_lut.c`: `main@16`
-- `libsixsv/examples/01_basic_lut.py`: `_fp@74`, `compute_lut@80`, `lut_slice@140`, `invert@158`
-- `libsixsv/examples/02_scene_correction.c`: `main@22`
-- `libsixsv/examples/02_scene_correction.py`: `_fp@71`, `compute_lut@75`, `lut_slice@131`, `invert@148`
-- `libsixsv/examples/03_retrievals.c`: `fill_band@29`, `main@35`
-- `libsixsv/examples/03_retrievals.py`: `_fp@73`, `compute_lut@77`, `band@145`
-- `libsixsv/examples/04_brdf.c`: `main@27`
-- `libsixsv/examples/04_brdf.py`: `_fp@35`
-- `libsixsv/examples/05_spatial_filters.c`: `main@29`
-- `libsixsv/examples/05_spatial_filters.py`: `_fp@72`, `compute_lut@76`, `lut_slice@132`
-- `libsixsv/examples/06_full_pipeline.c`: `fill_band@41`, `main@47`
-- `libsixsv/examples/06_full_pipeline.py`: `_fp@78`, `compute_lut@82`, `lut_slice@138`, `invert@155`
-- `libsixsv/src/aeroprof.c`: `sixs_aeroprof@31`
-- `libsixsv/src/aerosol.c`: `sixs_aerosol_init@44`
-- `libsixsv/src/atcorr.c`: `atcorr_version@19`
-- `libsixsv/src/atmosphere.c`: `sixs_init_atmosphere@212`
-- `libsixsv/src/brdf.c`: `clampf@32`, `brdf_rahman@39`, `brdf_roujean@65`, `brdf_hapke@94`, `brdf_ocean@124`, `brdf_minnaert@204`, `brdf_rossthick_std@362`, `brdf_lisparse_std@384`
-- `libsixsv/src/chand.c`: `sixs_chand@25`
-- `libsixsv/src/csalbr.c`: `fintexp1@15`, `fintexp3@34`, `sixs_csalbr@50`
-- `libsixsv/src/discom.c`: `set_aerosol_phase_matrix@45`
-- `libsixsv/src/gas_abs.c`: `get_gas_coef@28`, `profile_columns@336`, `sixs_gas_profile_columns@367`, `default_columns@372`, `column_scale@381`
-- `libsixsv/src/gauss.c`: `sixs_gauss@23`, `sixs_gauss_setup@70`
-- `libsixsv/src/lut.c`: `atcorr_compute_lut@73`, `find_bracket@297`
-- `libsixsv/src/oe_invert.c`: `_h2o_depth@65`
-- `libsixsv/src/possol.c`: `day_number@20`
-- `libsixsv/src/pressure.c`: `compute_columns@28`, `sixs_pressure_checked@75`, `sixs_pressure@194`, `sixs_pressure_columns@213`, `sixs_presplane@220`
-- `libsixsv/src/rayleigh.c`: `sixs_odrayl@27`
-- `libsixsv/src/retrieve.c`: `retrieve_pressure_isa@296`, `_float_cmp@467`, `retrieve_aod_maiac@488`, `leaf_albedo_nir@803`
-- `libsixsv/src/solar.c`: `sixs_E0@19`, `sixs_earth_sun_dist2@46`
-- `libsixsv/src/spatial.c`: `spatial_gaussian_filter@131`
-- `libsixsv/src/spectral_brdf.c`: `spectral_smooth_tikhonov@102`
-- `libsixsv/src/srf_conv.c`: `gas_spectrum_free@98`, `find_uvspec@117`, `find_data_path@160`, `interp1d_nm@260`, `atcorr_srf_free@670`
-- `libsixsv/src/surface_model.c`: `interp1@81`, `surface_model_alloc@107`, `surface_model_discrepancy@268`, `surface_model_free@290`
-- `libsixsv/src/terrain.c`: `skyview_factor@70`, `atcorr_terrain_T_up@129`
-- `libsixsv/src/trunca.c`: `sixs_trunca@29`
-- `libsixsv/src/uncertainty.c`: `cmp_float_asc@33`, `uncertainty_estimate_nedl@55`
-- `libsixsv/tools/extract_aerosol_polar_tables.py`: `numbers@15`, `parse_vector@22`, `parse_phase@40`, `format_vector@63`, `format_matrix@68`, `main@79`
-- `libsixsv/tools/extract_gas_tables.py`: `parse_acr@23`, `format_table@41`, `parse_data_array@57`, `format_vector@80`, `main@90`
-- `main.c`: `json_write_string@219`, `write_json_member@266`, `write_atcorr_metadata@275`, `remove_raster3d_output@384`, `wavelength_unit_name@397`, `wavelength_to_um@408`, `fwhm_to_um@421`, `kv_unescape@434`, `parse_csv_floats@613`, `write_u32@635`, `write_i32@640`, `write_f32a@650`, `radiance_um_factor@660`, `parse_band_wl@700`, `find_closest_band@857`, `main@1756`
-- `python/atcorr.py`: `version@157`, `solar_E0@162`, `earth_sun_dist2@177`, `compute_lut@246`, `lut_slice@328`, `invert@381`, `apply_srf_correction@435`, `retrieve_pressure_isa@645`, `retrieve_h2o_940@653`, `retrieve_h2o_triplet@685`, `retrieve_h2o_consensus@739`, `retrieve_o3_chappuis@776`, `retrieve_aod_ddv@793`, `retrieve_pressure_o2a@831`, `retrieve_quality_mask@860`, `retrieve_aod_maiac@901`, `oe_invert_aod_h2o@920`, `spectral_smooth_tikhonov@1041`, `mcd43_disaggregate@1069`, `retrieve_dasf@1130`
-- `tests/test_basic.c`: `main@29`
-- `tests/test_reflectance.py`: `_load_data@108`, `_compute_correction@133`, `_t_total@157`, `_invert@162`, `_build_masks@176`, `_per_wavelength_stats@203`, `_print_report@242`
-- `testsuite/test_fortran_compat.py`: `_ensure_fortran_objects@54`, `_compile_driver@67`, `_run_driver@79`, `_c_chand@102`, `_c_odrayl@124`, `_c_csalbr@135`, `_c_gauss@149`
-- `testsuite/test_lut.py`: `_make_lut@36`
-- `testsuite/test_retrievals.py`: `_uniform@35`
-- `tools/extract_tables.py`: `fortran_float@18`, `extract_data_array@24`, `_extract_values_from_data@70`, `extract_2d_array_ordered@87`, `extract_acr_array@189`, `write_gas_tables@248`, `extract_aerosol_component@394`, `write_aerosol_tables@474`, `write_solar_table@556`
-
-## Documentation found in the project
-
-<!-- source: i.hyper.atcorr.html -->
-
-## DESCRIPTION
-
-*i.hyper.atcorr* performs atmospheric correction of a hyperspectral 3D raster map. The input is calibrated top of atmosphere spectral radiance. The output is unitless bottom of atmosphere surface reflectance.
-
-The module uses the 6SV2.1 radiative transfer model to compute a lookup table over aerosol optical depth (AOD) at 550 nm, column water vapour, and wavelength. It converts radiance to top of atmosphere reflectance using the acquisition day, solar zenith angle, and solar irradiance spectrum, then interpolates the lookup table to invert surface reflectance.
-
-The *lut* option writes the table computed by the current invocation. It is output-only and is never read as correction input. A lookup table can be written without correcting a raster. Correction requires both *input* and *output*; *lut* may additionally save the table used by that correction.
-
-Atmospheric conditions can be supplied as scene values with *aod_val* and *h2o_val*, or as raster maps with *aod_map* and *h2o_map*. Raster map values take precedence over scene values where they are not null. The atmospheric maps can be smoothed before correction.
-
-The module can estimate selected atmospheric quantities from suitable input bands. It can also apply adjacency, terrain illumination, and surface anisotropy corrections. Optional outputs include reflectance uncertainty, a quality mask, and the directional area scattering factor (DASF).
-
-## OPTIONS
-
-The *aod* and *h2o* options define the lookup table axes. The default H2O grid is `0.5,1.0,1.5,2.0,3.5,5.0` g/cm2. The scene fallback *h2o_val* defaults to 2.0 g/cm2. The wavelength axis is defined by *wl_min*, *wl_max*, and *wl_step* in nanometres. The axes should cover input wavelengths and expected atmospheric values.
-
-The atmosphere can be represented by a standard profile selected with *atmosphere*. The aerosol model is selected with *aerosol*. `aerosol=desert` selects the complete background desert model (BDM), including its optical properties and phase matrices. When `aerosol=custom` is used, *mie_r*, *mie_sigma*, *mie_mr*, and *mie_mi* define a log-normal spherical Mie aerosol.
-
-The *altitude* option is sensor altitude in kilometres. Values less than or equal to zero select ground mode. Values greater than zero and less than 100 select aircraft mode and use partial Rayleigh, aerosol, and gas columns between target and sensor. Values greater than or equal to 100 select satellite mode and use the full atmospheric column. The default is 1000 km.
-
-Flag *-P* enables vector radiative transfer. The built-in aerosol choices `none`, `continental`, `maritime`, `urban`, and `desert` use the complete available polarization phase-matrix data. Combining *-P* with `aerosol=custom` is rejected because custom Mie polarization is unsupported. The vector solver propagates Stokes I, Q, and U internally so polarization feeds back into Stokes I. The module uses the resulting Stokes-I path reflectance but does not output Q or U.
-
-Flags *-a*, *-w*, and *-z* estimate AOD, water vapour, and ozone from the input map. Flag *-p* estimates surface pressure from the oxygen A band. Flag *-e* performs a joint AOD and water vapour retrieval. These operations require wavelength metadata and suitable input bands. The *dem* option instead uses mean terrain elevation to set surface pressure for lookup table computation. Image-based retrievals remain dependent on scene content, metadata, model choices, and configured lookup table ranges; they are not a general standalone replacement for ancillary atmospheric information.
-
-The *slope* and *aspect* raster maps enable terrain illumination correction and must be supplied together. The *sun_azimuth* option or supported scene metadata supplies solar azimuth. Per-pixel view geometry can be given with *view_zenith* for terrain path-length correction and with *view_zenith* and *view_azimuth* for BRDF normalization.
-
-The *brdf_fiso*, *brdf_fvol*, and *brdf_fgeo* raster maps enable nadir BRDF adjusted reflectance normalization and must all be supplied. The *mcd43_fiso*, *mcd43_fvol*, and *mcd43_fgeo* options provide spectral MCD43 kernel weights and must also be supplied together. All MCD43 raster and comma-separated inputs must already have the product scale factor applied. The module does not apply a 0.001 scale factor.
-
-Flag *-u* computes reflectance uncertainty, written when *uncertainty* is specified. Flag *-m* computes the bitmask written with *quality*. The quality mask is an output product only and is not applied to mask or null the corrected reflectance cube. Flag *-D* computes DASF and writes it with *dasf*. Flag *-r* applies surface prior regularisation and requires the complete reflectance cube to be held in memory.
-
-The `quality` output is a 2-D integer raster whose **category values** describe the pre-correction scene classes. Each pixel's value may combine several classes (1 = cloud, 2 = shadow, 4 = water, 8 = snow/ice, summed). The mask is diagnostic only and is not applied to null or clip the reflectance cube. The module currently writes the map without a category table; assign labels with `r.category` if desired.
-
-| Category | Meaning                     |
-|----------|-----------------------------|
-| 0        | No class detected (clear)   |
-| 1        | Cloud                       |
-| 2        | Shadow                      |
-| 3        | Cloud + Shadow              |
-| 4        | Water                       |
-| 5        | Cloud + Water               |
-| 6        | Shadow + Water              |
-| 7        | Cloud + Shadow + Water      |
-| 8        | Snow / ice                  |
-| 9        | Cloud + Snow / ice          |
-| 10       | Shadow + Snow / ice         |
-| 11       | Cloud + Shadow + Snow / ice |
-| 12       | Water + Snow / ice          |
-| 13       | Cloud + Water + Snow / ice  |
-| 14       | Shadow + Water + Snow / ice |
-| 15       | All classes                 |
-
-## RADIATIVE TRANSFER
-
-The lookup table stores four effective inversion coefficients at every grid point: gas-weighted atmospheric path reflectance `R_atm`, total downward transmittance `T_down`, gas-weighted total upward transmittance `T_up`, and atmospheric spherical albedo `s_alb`.
-
-`R_atm` is not gas-free path reflectance. Its aerosol and multiple-scattering part and its Rayleigh part are weighted by their applicable gas transmittances. Similarly, the stored upward coefficient is `T_up_sca * T_gas,total / T_gas,down`, while the stored downward coefficient is `T_down_sca * T_gas,down`. Their product therefore includes total gas absorption over the complete Sun-surface-sensor path.
-
-For a Lambertian surface, the inversion is
-
-<div class="code">
-
-    rho_toa = pi * L * d2 / (E0 * cos(sza))
-    y = (rho_toa - R_atm) / (T_down * T_up)
-    rho_boa = y / (1 + s_alb * y)
-
-</div>
-
-where `L` is radiance per micrometre, `d2` is squared Earth-Sun distance, and `E0` is solar spectral irradiance. The spherical-albedo denominator uses `y`, not the unknown `rho_boa` on its right-hand side.
-
-Automatic libRadtran/reptran spectral response function correction is disabled and unsupported. Its gas parameterization cannot be multiplied into the current 6SV effective coefficients consistently. Support remains pending a mathematically consistent integration into `R_atm`, `T_down`, and `T_up`.
-
-## NOTES
-
-Radiometric metadata may declare spectral radiance per nanometre or per micrometre. Per-nanometre values are multiplied by 1000; per-micrometre values are unchanged, giving internal W m-2 sr-1 um-1. Missing radiometric units produce a warning and are assumed to be per micrometre. Reflectance input and other unsupported radiometric units are rejected.
-
-Band centre and FWHM metadata may use `nm`, `um`, or `cm-1`. Nanometres are divided by 1000 and micrometres are unchanged. Wavenumber centres are converted as `wavelength_um = 10000 / wavenumber_cm-1`; wavenumber FWHM is converted as `fwhm_um = 10000 * fwhm_cm-1 / wavenumber_cm-1^2`. Missing wavelength units default to nm. Unsupported unit strings are rejected. The module reads resolved metadata exclusively through *i.hyper.metadata*; input maps must provide valid hyperspectral metadata.
-
-Output and uncertainty metadata are derived from the input in one atomic *i.hyper.metadata* operation. Each output receives a new dataset identifier, one source-to-output history entry, and its local radiometry and atmospheric correction settings. Failure to create valid output metadata aborts the module.
-
-The module reads the following resolved input metadata. Product availability refers to metadata written by *i.hyper.import*; "when present" means that the field is conditional in the source product.
-
-| Use or option        | Resolved metadata key                             | Units or values                                                   | EnMAP        | PRISMA       | Tanager               | Module fallback                   |
-|----------------------|---------------------------------------------------|-------------------------------------------------------------------|--------------|--------------|-----------------------|-----------------------------------|
-| Band centres         | `bands.wavelength`                                | `nm`, `um` (µm), or `cm-1`                                        | Yes          | Yes          | Yes                   | LUT wavelength grid, with warning |
-| Band FWHM            | `bands.fwhm`                                      | Same unit as band centres                                         | Yes          | Yes          | Yes                   | 0 (unavailable)                   |
-| Wavelength units     | `wavelength_units`                                | `nm`, `um`, or `cm-1`                                             | Yes          | Yes          | Yes                   | `nm`                              |
-| Radiometric quantity | `radiometric_quantity`                            | Radiance or reflectance                                           | Yes          | Yes          | Yes                   | Unset                             |
-| Radiometric units    | `radiometric_units`                               | W m-2 sr-1 nm-1 or W m-2 sr-1 µm-1                                | Yes          | Yes          | Yes                   | W m-2 sr-1 µm-1, with warning     |
-| *sza*                | `extended_metadata.geometry.sun_zenith_deg`       | Degrees                                                           | Yes          | Yes          | Yes                   | Required                          |
-| *vza*                | `extended_metadata.geometry.view_zenith_deg`      | Degrees                                                           | Yes          | Yes          | Yes                   | 0                                 |
-| *raa*                | `extended_metadata.geometry.relative_azimuth_deg` | Degrees                                                           | Yes          | Yes          | Yes                   | 0                                 |
-| *sun_azimuth*        | `extended_metadata.geometry.sun_azimuth_deg`      | Degrees clockwise from north                                      | Yes          | Yes          | Yes                   | 180                               |
-| *altitude*           | `extended_metadata.geometry.sensor_altitude_m`    | Metadata in m; option in km                                       | When present | No           | No                    | 1000 km                           |
-| *doy*                | `extended_metadata.acquisition.day_of_year`       | Day index, 1-366                                                  | Yes          | Yes          | Yes                   | 180                               |
-| *aod_val*            | `extended_metadata.atmosphere.aod_550`            | Unitless, at 550 nm                                               | When present | No           | Map mean when present | 0.1                               |
-| *h2o_val*            | `extended_metadata.atmosphere.h2o_g_cm2`          | g/cm2                                                             | When present | No           | Map mean when present | 2.0 g/cm2                         |
-| *ozone*              | `extended_metadata.atmosphere.ozone_du`           | Dobson units (DU)                                                 | When present | No           | No                    | 300 DU                            |
-| *atmosphere*         | `extended_metadata.atmosphere.atmosphere_model`   | `us62`, `midsum`, `midwin`, `tropical`, `subsum`, or `subwin`     | No           | When present | No                    | `us62`                            |
-| *aerosol*            | `extended_metadata.atmosphere.aerosol_model`      | `none`, `continental`, `maritime`, `urban`, `desert`, or `custom` | No           | No           | No                    | `continental`                     |
-
-For metadata-backed options, values are resolved in this order: command line option, input map metadata, module fallback. Lookup table axes, flags, files, and ancillary raster maps are not read from metadata.
-
-The day-of-year range is 1 through 366, with a default of 180. It is used for Earth-Sun distance. The solar and view angles must describe the input acquisition geometry.
-
-Values outside an AOD or water vapour lookup table axis are limited to its nearest boundary. A finer table increases computation and memory use. The default binary table, with 6 AOD points, 6 H2O points, and 211 wavelengths, is 122448 bytes (about 120 KiB). The format size is `20 + 4*(n_aod+n_h2o+n_wl) + 16*n_aod*n_h2o*n_wl` bytes.
-
-The 2D ancillary raster maps are read in the current computational region. Set the region to the horizontal extent and resolution of the input 3D raster before running the module. Null radiance cells remain null. Bands with round-trip transmittance below 0.10 are also written as null.
-
-Final output reflectance is clipped to the interval from -0.01 to 1.5, retaining the module's established range after all optional processing.
-
-The source-vendored *libsixsv* tree is compiled directly into the GRASS module by both supported build descriptions. A separately installed *libsixsv* shared library is not required. Building requires GRASS development libraries, a C11 compiler, the math library, and OpenMP support. libRadtran is not a supported module dependency while automatic SRF correction is disabled.
-
-Surface prior regularisation, uncertainty calculation, DASF retrieval, and some image-based retrievals need arrays for the complete scene. Memory use therefore increases with the number of cells and bands.
-
-## EXAMPLES
-
-Compute and write a lookup table without correcting a 3D raster:
-
-<div class="code">
-
-    i.hyper.atcorr lut=scene.lut \
-        sza=35 vza=4 raa=95 \
-        atmosphere=midsum aerosol=continental \
-        aod=0.0,0.1,0.2,0.5 h2o=0.5,1.0,1.5,2.0,3.5,5.0 \
-        wl_min=400 wl_max=2500 wl_step=10
-
-</div>
-
-Compute a table in memory, optionally save it, and correct a radiance cube using scene AOD and water vapour:
-
-<div class="code">
-
-    i.hyper.atcorr input=scene_radiance output=scene_reflectance \
-        lut=scene_correction.lut sza=35 vza=4 raa=95 doy=180 \
-        atmosphere=midsum aerosol=continental \
-        aod_val=0.15 h2o_val=2.0
-
-</div>
-
-Use the BDM desert aerosol for a Saharan scene:
-
-<div class="code">
-
-    i.hyper.atcorr input=sahara_radiance output=sahara_reflectance \
-        sza=28 vza=3 raa=110 doy=120 \
-        atmosphere=tropical aerosol=desert \
-        aod_val=0.35 h2o_val=1.0
-
-</div>
-
-Use atmospheric raster maps instead of scene values:
-
-<div class="code">
-
-    i.hyper.atcorr input=scene_radiance output=scene_reflectance \
-        sza=35 vza=4 raa=95 doy=180 \
-        atmosphere=midsum aerosol=continental \
-        aod_map=aod_550 h2o_map=water_vapour smooth=2
-
-</div>
-
-## SEE ALSO
-
-*[i.atcorr](https://grass.osgeo.org/grass-stable/manuals/i.atcorr.html), [i.hyper.metadata](i.hyper.metadata.html), [i.atcorr2](https://github.com/YannChemin/i.atcorr2), [i.hyper.atcorr reference implementation](https://github.com/YannChemin/i.hyper.atcorr)*
-
-## REFERENCES
-
-- Vermote, E.F., Tanre, D., Deuze, J.L., Herman, M. and Morcrette, J.J. (1997). Second simulation of the satellite signal in the solar spectrum, 6S: An overview. *IEEE Transactions on Geoscience and Remote Sensing*, 35(3), 675-686.
-- Kotchenova, S.Y., Vermote, E.F., Matarrese, R. and Klemm, F.J. (2006). Validation of a vector version of the 6S radiative transfer code for atmospheric correction of satellite data. *Applied Optics*, 45(26), 6762-6774.
-- Thompson, D.R. et al. (2018). Optimal estimation for imaging spectrometer atmospheric correction. *Remote Sensing of Environment*, 216, 355-373.
-
-## AUTHORS
-
-Yann Chemin, Seilio Douar EI  
-Tomaz Zagar and Alen Mangafic, Geodetic Institute of Slovenia
-
-<!-- source: i.hyper.atcorr.md -->
-
-## DESCRIPTION
-
-*i.hyper.atcorr* performs atmospheric correction of a hyperspectral 3D
-raster map. The input is calibrated top of atmosphere spectral radiance. The
-output is unitless bottom of atmosphere surface reflectance.
-
-The module uses the 6SV2.1 radiative transfer model to compute a lookup table
-over aerosol optical depth (AOD) at 550 nm, column water vapour, and
-wavelength. It converts radiance to top of atmosphere reflectance using the
-acquisition day, solar zenith angle, and solar irradiance spectrum, then
-interpolates the lookup table to invert surface reflectance.
-
-The *lut* option writes the table computed by the current invocation. It is
-output-only and is never read as correction input. A lookup table can be
-written without correcting a raster. Correction requires both *input* and
-*output*; *lut* may additionally save the table used by that correction.
-
-Atmospheric conditions can be supplied as scene values with *aod_val* and
-*h2o_val*, or as raster maps with *aod_map* and *h2o_map*. Raster map values
-take precedence over scene values where they are not null. The atmospheric
-maps can be smoothed before correction.
-
-The module can estimate selected atmospheric quantities from suitable input
-bands. It can also apply adjacency, terrain illumination, and surface
-anisotropy corrections. Optional outputs include reflectance uncertainty, a
-quality mask, and the directional area scattering factor (DASF).
-
-## OPTIONS
-
-The *aod* and *h2o* options define the lookup table axes. The default H2O grid
-is `0.5,1.0,1.5,2.0,3.5,5.0` g/cm2. The scene fallback *h2o_val* defaults to
-2.0 g/cm2. The wavelength axis is defined by *wl_min*, *wl_max*, and
-*wl_step* in nanometres. The axes should cover input wavelengths and expected
-atmospheric values.
-
-The atmosphere can be represented by a standard profile selected with
-*atmosphere*. The aerosol model is selected with *aerosol*.
-`aerosol=desert` selects the complete background desert model (BDM), including
-its optical properties and phase matrices. When `aerosol=custom` is used,
-*mie_r*, *mie_sigma*, *mie_mr*, and *mie_mi* define a log-normal spherical
-Mie aerosol.
-
-The *altitude* option is sensor altitude in kilometres. Values less than or
-equal to zero select ground mode. Values greater than zero and less than 100
-select aircraft mode and use partial Rayleigh, aerosol, and gas columns
-between target and sensor. Values greater than or equal to 100 select
-satellite mode and use the full atmospheric column. The default is 1000 km.
-
-Flag *-P* enables vector radiative transfer. The built-in aerosol choices
-`none`, `continental`, `maritime`, `urban`, and `desert` use the complete
-available polarization phase-matrix data. Combining *-P* with
-`aerosol=custom` is rejected because custom Mie polarization is unsupported.
-The vector solver propagates Stokes I, Q, and U internally so polarization
-feeds back into Stokes I. The module uses the resulting Stokes-I path
-reflectance but does not output Q or U.
-
-Flags *-a*, *-w*, and *-z* estimate AOD, water vapour, and ozone from the
-input map. Flag *-p* estimates surface pressure from the oxygen A band. Flag
-*-e* performs a joint AOD and water vapour retrieval. These operations require
-wavelength metadata and suitable input bands. The *dem* option instead uses
-mean terrain elevation to set surface pressure for lookup table computation.
-Image-based retrievals remain dependent on scene content, metadata, model
-choices, and configured lookup table ranges; they are not a general
-standalone replacement for ancillary atmospheric information.
-
-The *slope* and *aspect* raster maps enable terrain illumination correction
-and must be supplied together. The *sun_azimuth* option or supported scene
-metadata supplies solar azimuth. Per-pixel view geometry can be given with
-*view_zenith* for terrain path-length correction and with *view_zenith* and
-*view_azimuth* for BRDF normalization.
-
-The *brdf_fiso*, *brdf_fvol*, and *brdf_fgeo* raster maps enable nadir BRDF
-adjusted reflectance normalization and must all be supplied. The
-*mcd43_fiso*, *mcd43_fvol*, and *mcd43_fgeo* options provide spectral MCD43
-kernel weights and must also be supplied together. All MCD43 raster and
-comma-separated inputs must already have the product scale factor applied.
-The module does not apply a 0.001 scale factor.
-
-Flag *-u* computes reflectance uncertainty, written when *uncertainty* is
-specified. Flag *-m* computes the bitmask written with *quality*. The quality
-mask is an output product only and is not applied to mask or null the
-corrected reflectance cube. Flag *-D* computes DASF and writes it with *dasf*.
-Flag *-r* applies surface prior regularisation and requires the complete
-reflectance cube to be held in memory.
-
-The `quality` output is a 2-D integer raster whose **category values** describe
-the pre-correction scene classes. Each pixel's value may combine several
-classes (1 = cloud, 2 = shadow, 4 = water, 8 = snow/ice, summed). The mask is
-diagnostic only and is not applied to null or clip the reflectance cube. The
-module currently writes the map without a category table; assign labels with
-`r.category` if desired.
-
-| Category | Meaning |
-| --- | --- |
-| 0 | No class detected (clear) |
-| 1 | Cloud |
-| 2 | Shadow |
-| 3 | Cloud + Shadow |
-| 4 | Water |
-| 5 | Cloud + Water |
-| 6 | Shadow + Water |
-| 7 | Cloud + Shadow + Water |
-| 8 | Snow / ice |
-| 9 | Cloud + Snow / ice |
-| 10 | Shadow + Snow / ice |
-| 11 | Cloud + Shadow + Snow / ice |
-| 12 | Water + Snow / ice |
-| 13 | Cloud + Water + Snow / ice |
-| 14 | Shadow + Water + Snow / ice |
-| 15 | All classes |
-
-## RADIATIVE TRANSFER
-
-The lookup table stores four effective inversion coefficients at every grid
-point: gas-weighted atmospheric path reflectance `R_atm`, total downward
-transmittance `T_down`, gas-weighted total upward transmittance `T_up`, and
-atmospheric spherical albedo `s_alb`.
-
-`R_atm` is not gas-free path reflectance. Its aerosol and multiple-scattering
-part and its Rayleigh part are weighted by their applicable gas
-transmittances. Similarly, the stored upward coefficient is
-`T_up_sca * T_gas,total / T_gas,down`, while the stored downward coefficient
-is `T_down_sca * T_gas,down`. Their product therefore includes total gas
-absorption over the complete Sun-surface-sensor path.
-
-For a Lambertian surface, the inversion is
-
-```text
-rho_toa = pi * L * d2 / (E0 * cos(sza))
-y = (rho_toa - R_atm) / (T_down * T_up)
-rho_boa = y / (1 + s_alb * y)
-```
-
-where `L` is radiance per micrometre, `d2` is squared Earth-Sun distance, and
-`E0` is solar spectral irradiance. The spherical-albedo denominator uses `y`,
-not the unknown `rho_boa` on its right-hand side.
-
-Automatic libRadtran/reptran spectral response function correction is
-disabled and unsupported. Its gas parameterization cannot be multiplied into
-the current 6SV effective coefficients consistently. Support remains pending
-a mathematically consistent integration into `R_atm`, `T_down`, and `T_up`.
-
-## NOTES
-
-Radiometric metadata may declare spectral radiance per nanometre or per
-micrometre. Per-nanometre values are multiplied by 1000; per-micrometre values
-are unchanged, giving internal W m-2 sr-1 um-1. Missing radiometric units
-produce a warning and are assumed to be per micrometre. Reflectance input and
-other unsupported radiometric units are rejected.
-
-Band centre and FWHM metadata may use `nm`, `um`, or `cm-1`. Nanometres are
-divided by 1000 and micrometres are unchanged. Wavenumber centres are
-converted as `wavelength_um = 10000 / wavenumber_cm-1`; wavenumber FWHM is
-converted as `fwhm_um = 10000 * fwhm_cm-1 / wavenumber_cm-1^2`. Missing
-wavelength units default to nm. Unsupported unit strings are rejected. The
-module reads resolved metadata exclusively through `i.hyper.metadata`; input
-maps must provide valid hyperspectral metadata.
-
-Output and uncertainty metadata are derived from the input in one atomic
-`i.hyper.metadata` operation. Each output receives a new dataset identifier,
-one source-to-output history entry, and its local radiometry and atmospheric
-correction settings. Failure to create valid output metadata aborts the module.
-
-The module reads the following resolved input metadata. Product availability
-refers to metadata written by *i.hyper.import*; "when present" means that the
-field is conditional in the source product.
-
-| Use or option | Resolved metadata key | Units or values | EnMAP | PRISMA | Tanager | Module fallback |
-| --- | --- | --- | --- | --- | --- | --- |
-| Band centres | `bands.wavelength` | `nm`, `um` (µm), or `cm-1` | Yes | Yes | Yes | LUT wavelength grid, with warning |
-| Band FWHM | `bands.fwhm` | Same unit as band centres | Yes | Yes | Yes | 0 (unavailable) |
-| Wavelength units | `wavelength_units` | `nm`, `um`, or `cm-1` | Yes | Yes | Yes | `nm` |
-| Radiometric quantity | `radiometric_quantity` | Radiance or reflectance | Yes | Yes | Yes | Unset |
-| Radiometric units | `radiometric_units` | W m-2 sr-1 nm-1 or W m-2 sr-1 µm-1 | Yes | Yes | Yes | W m-2 sr-1 µm-1, with warning |
-| *sza* | `extended_metadata.geometry.sun_zenith_deg` | Degrees | Yes | Yes | Yes | Required |
-| *vza* | `extended_metadata.geometry.view_zenith_deg` | Degrees | Yes | Yes | Yes | 0 |
-| *raa* | `extended_metadata.geometry.relative_azimuth_deg` | Degrees | Yes | Yes | Yes | 0 |
-| *sun_azimuth* | `extended_metadata.geometry.sun_azimuth_deg` | Degrees clockwise from north | Yes | Yes | Yes | 180 |
-| *altitude* | `extended_metadata.geometry.sensor_altitude_m` | Metadata in m; option in km | When present | No | No | 1000 km |
-| *doy* | `extended_metadata.acquisition.day_of_year` | Day index, 1-366 | Yes | Yes | Yes | 180 |
-| *aod_val* | `extended_metadata.atmosphere.aod_550` | Unitless, at 550 nm | When present | No | Map mean when present | 0.1 |
-| *h2o_val* | `extended_metadata.atmosphere.h2o_g_cm2` | g/cm2 | When present | No | Map mean when present | 2.0 g/cm2 |
-| *ozone* | `extended_metadata.atmosphere.ozone_du` | Dobson units (DU) | When present | No | No | 300 DU |
-| *atmosphere* | `extended_metadata.atmosphere.atmosphere_model` | `us62`, `midsum`, `midwin`, `tropical`, `subsum`, or `subwin` | No | When present | No | `us62` |
-| *aerosol* | `extended_metadata.atmosphere.aerosol_model` | `none`, `continental`, `maritime`, `urban`, `desert`, or `custom` | No | No | No | `continental` |
-
-For metadata-backed options, values are resolved in this order: command line
-option, input map metadata, module fallback. Lookup table axes, flags, files,
-and ancillary raster maps are not read from metadata.
-
-The day-of-year range is 1 through 366, with a default of 180.
-It is used for Earth-Sun distance. The solar and view angles must describe the
-input acquisition geometry.
-
-Values outside an AOD or water vapour lookup table axis are limited to its
-nearest boundary. A finer table increases computation and memory use. The
-default binary table, with 6 AOD points, 6 H2O points, and 211 wavelengths,
-is 122448 bytes (about 120 KiB). The format size is
-`20 + 4*(n_aod+n_h2o+n_wl) + 16*n_aod*n_h2o*n_wl` bytes.
-
-The 2D ancillary raster maps are read in the current computational region.
-Set the region to the horizontal extent and resolution of the input 3D raster
-before running the module. Null radiance cells remain null. Bands with
-round-trip transmittance below 0.10 are also written as null.
-
-Final output reflectance is clipped to the interval from
--0.01 to 1.5, retaining the module's established range after all optional
-processing.
-
-The source-vendored *libsixsv* tree is compiled directly into the GRASS
-module by both supported build descriptions. A separately installed
-*libsixsv* shared library is not required. Building requires GRASS development
-libraries, a C11 compiler, the math library, and OpenMP support. libRadtran is
-not a supported module dependency while automatic SRF correction is disabled.
-
-Surface prior regularisation, uncertainty calculation, DASF retrieval, and
-some image-based retrievals need arrays for the complete scene. Memory use
-therefore increases with the number of cells and bands.
-
-## EXAMPLES
-
-Compute and write a lookup table without correcting a 3D raster:
-
-```sh
-i.hyper.atcorr lut=scene.lut \
-    sza=35 vza=4 raa=95 \
-    atmosphere=midsum aerosol=continental \
-    aod=0.0,0.1,0.2,0.5 h2o=0.5,1.0,1.5,2.0,3.5,5.0 \
-    wl_min=400 wl_max=2500 wl_step=10
-```
-
-Compute a table in memory, optionally save it, and correct a radiance cube
-using scene AOD and water vapour:
-
-```sh
-i.hyper.atcorr input=scene_radiance output=scene_reflectance \
-    lut=scene_correction.lut sza=35 vza=4 raa=95 doy=180 \
-    atmosphere=midsum aerosol=continental \
-    aod_val=0.15 h2o_val=2.0
-```
-
-Use the BDM desert aerosol for a Saharan scene:
-
-```sh
-i.hyper.atcorr input=sahara_radiance output=sahara_reflectance \
-    sza=28 vza=3 raa=110 doy=120 \
-    atmosphere=tropical aerosol=desert \
-    aod_val=0.35 h2o_val=1.0
-```
-
-Use atmospheric raster maps instead of scene values:
-
-```sh
-i.hyper.atcorr input=scene_radiance output=scene_reflectance \
-    sza=35 vza=4 raa=95 doy=180 \
-    atmosphere=midsum aerosol=continental \
-    aod_map=aod_550 h2o_map=water_vapour smooth=2
-```
-
-## SEE ALSO
-
-*[i.atcorr](https://grass.osgeo.org/grass-stable/manuals/i.atcorr.html),
-[i.hyper.metadata](i.hyper.metadata.md),
-[i.atcorr2](https://github.com/YannChemin/i.atcorr2),
-[i.hyper.atcorr reference implementation](https://github.com/YannChemin/i.hyper.atcorr)*
-
-## REFERENCES
-
-- Vermote, E.F., Tanre, D., Deuze, J.L., Herman, M. and Morcrette, J.J.
-  (1997). Second simulation of the satellite signal in the solar spectrum,
-  6S: An overview. *IEEE Transactions on Geoscience and Remote Sensing*,
-  35(3), 675-686.
-- Kotchenova, S.Y., Vermote, E.F., Matarrese, R. and Klemm, F.J. (2006).
-  Validation of a vector version of the 6S radiative transfer code for
-  atmospheric correction of satellite data. *Applied Optics*, 45(26),
-  6762-6774.
-- Thompson, D.R. et al. (2018). Optimal estimation for imaging spectrometer
-  atmospheric correction. *Remote Sensing of Environment*, 216, 355-373.
-
-## AUTHORS
-
-Yann Chemin, Seilio Douar EI; Tomaž Žagar and Alen Mangafić, Geodetic Institute
-of Slovenia
+- `i.hyper.atcorr/libsixsv/developer_tests/_support.py`: `_find_lib@32`, `omp_get_max_threads@65`, `omp_set_num_threads@73`, `omp_get_num_devices@81`, `_fptr@139`, `compute_lut@256`, `srf_compute_is_disabled@270`, `lut_slice@291`, `invert@322`, `solar_E0@335`, `earth_sun_dist2@351`, `chand@362`, `pressure_profile@412`, `fixed_us62_reference_after_init@427`, `gas_transmittance@445`, `gas_quantities@461`, `odrayl@509`, `csalbr@522`, `gauss@541`, `spatial_box_filter@561`, `spatial_gaussian_filter@588`
+- `i.hyper.atcorr/libsixsv/developer_tests/generate_6sv21_extended_reference.py`: `snap_to_sixs_grid@17`, `values@34`, `verify_checkout@38`, `satellite_input@70`, `aircraft_input@95`, `enmap_rgb_input@118`, `run@151`, `main@190`
+- `i.hyper.atcorr/libsixsv/developer_tests/generate_6sv21_reference.py`: `verify_checkout@22`, `sixs_input@54`, `values@75`, `run_case@79`, `main@116`
+- `i.hyper.atcorr/libsixsv/developer_tests/test_6sv21_extended_parity.py`: `compute_case@17`, `test_polarized_aerosol_and_bdm_parity@58`, `test_aircraft_partial_column_parity@86`, `test_positive_surface_pressure_parity@111`, `test_water_continuum_parity@161`, `test_ground_observer_parity@180`
+- `i.hyper.atcorr/libsixsv/developer_tests/test_6sv21_pipeline_parity.py`: `corrected_lut@17`, `test_satellite_continental_coefficients_match_6sv21@34`, `test_fortran_toa_reflectance_recovers_surface_reflectance@62`
+- `i.hyper.atcorr/libsixsv/developer_tests/test_fortran_compat.py`: `_ensure_fortran_objects@73`, `_compile_driver@84`, `_run_driver@96`
+- `i.hyper.atcorr/libsixsv/developer_tests/test_lut.py`: `_make_lut@50`
+- `i.hyper.atcorr/libsixsv/src/aeroprof.c`: `sixs_aeroprof@31`
+- `i.hyper.atcorr/libsixsv/src/aerosol.c`: `sixs_aerosol_init@44`
+- `i.hyper.atcorr/libsixsv/src/atcorr.c`: `atcorr_version@19`
+- `i.hyper.atcorr/libsixsv/src/atmosphere.c`: `sixs_init_atmosphere@212`
+- `i.hyper.atcorr/libsixsv/src/brdf.c`: `clampf@32`, `brdf_rahman@39`, `brdf_roujean@65`, `brdf_hapke@94`, `brdf_ocean@124`, `brdf_minnaert@204`, `brdf_rossthick_std@362`, `brdf_lisparse_std@384`
+- `i.hyper.atcorr/libsixsv/src/chand.c`: `sixs_chand@25`
+- `i.hyper.atcorr/libsixsv/src/csalbr.c`: `fintexp1@15`, `fintexp3@34`, `sixs_csalbr@50`
+- `i.hyper.atcorr/libsixsv/src/discom.c`: `set_aerosol_phase_matrix@45`
+- `i.hyper.atcorr/libsixsv/src/gas_abs.c`: `get_gas_coef@28`, `profile_columns@336`, `sixs_gas_profile_columns@367`, `default_columns@372`, `column_scale@381`
+- `i.hyper.atcorr/libsixsv/src/gauss.c`: `sixs_gauss@23`, `sixs_gauss_setup@70`
+- `i.hyper.atcorr/libsixsv/src/lut.c`: `atcorr_compute_lut@73`, `find_bracket@297`
+- `i.hyper.atcorr/libsixsv/src/oe_invert.c`: `_h2o_depth@65`
+- `i.hyper.atcorr/libsixsv/src/possol.c`: `day_number@20`
+- `i.hyper.atcorr/libsixsv/src/pressure.c`: `compute_columns@28`, `sixs_pressure_checked@75`, `sixs_pressure@194`, `sixs_pressure_columns@213`, `sixs_presplane@220`
+- `i.hyper.atcorr/libsixsv/src/rayleigh.c`: `sixs_odrayl@27`
+- `i.hyper.atcorr/libsixsv/src/retrieve.c`: `retrieve_pressure_isa@296`, `_float_cmp@467`, `retrieve_aod_maiac@488`, `leaf_albedo_nir@803`
+- `i.hyper.atcorr/libsixsv/src/solar.c`: `sixs_E0@19`, `sixs_earth_sun_dist2@46`
+- `i.hyper.atcorr/libsixsv/src/spatial.c`: `spatial_gaussian_filter@131`
+- `i.hyper.atcorr/libsixsv/src/spectral_brdf.c`: `spectral_smooth_tikhonov@102`
+- `i.hyper.atcorr/libsixsv/src/srf_conv.c`: `gas_spectrum_free@100`, `find_uvspec@119`, `find_data_path@162`, `interp1d_nm@262`, `atcorr_srf_free@678`
+- `i.hyper.atcorr/libsixsv/src/surface_model.c`: `interp1@81`, `surface_model_alloc@107`, `surface_model_discrepancy@268`, `surface_model_free@290`
+- `i.hyper.atcorr/libsixsv/src/terrain.c`: `skyview_factor@70`, `atcorr_terrain_T_up@129`
+- `i.hyper.atcorr/libsixsv/src/trunca.c`: `sixs_trunca@29`
+- `i.hyper.atcorr/libsixsv/src/uncertainty.c`: `cmp_float_asc@33`, `uncertainty_estimate_nedl@55`
+- `i.hyper.atcorr/libsixsv/tools/extract_aerosol_polar_tables.py`: `numbers@15`, `parse_vector@22`, `parse_phase@40`, `format_vector@63`, `format_matrix@68`, `main@79`
+- `i.hyper.atcorr/libsixsv/tools/extract_gas_tables.py`: `parse_acr@23`, `format_table@41`, `parse_data_array@57`, `format_vector@80`, `main@90`
+- `i.hyper.atcorr/main.c`: `json_write_string@219`, `write_json_member@266`, `write_atcorr_metadata@275`, `remove_raster3d_output@384`, `wavelength_unit_name@397`, `wavelength_to_um@408`, `fwhm_to_um@421`, `kv_unescape@434`, `parse_csv_floats@613`, `write_u32@635`, `write_i32@640`, `write_f32a@650`, `radiance_um_factor@660`, `parse_band_wl@700`, `find_closest_band@857`, `main@1756`
+- `i.hyper.composite/i.hyper.composite.py`: `_get_hyper_meta_class@74`, `_band_count@96`, `_band_wavelengths@104`, `_explode_cube@145`, `_nearest_index@158`, `_enhance_and_composite@163`, `main@195`
+- `i.hyper.explore/i.hyper.explore.py`: `_get_hyper_meta_class@82`, `_pad_or_trim@109`, `_band_count@116`, `_dataset_metadata@124`, `_full_map_name@168`, `_command_options@175`, `_candidate_uncertainty_maps@191`, `_is_compatible_uncertainty@219`, `_find_uncertainty_map@243`, `_expand_values_with_validity@261`, `_align_values_to_source_axis@275`, `_sample_all_bands_at_point@287`, `_sample_at_3dpoint@319`, `_plot_results_multi@331`, `_parse_maps@585`, `_parse_coordinates@595`, `_read_points_from_vector@608`, `main@633`
+- `i.hyper.export/i.hyper.export.py`: `_mapset_path@78`, `_grid3_map_path@85`, `_validate_hyper_map@89`, `_copy_tree@95`, `_list_related_composites@103`, `_copy_raster_support@111`, `_normalize_output_path@129`, `_dms_to_decimal@142`, `_normalize_r3_info@152`, `_load_hyper_metadata@190`, `_load_resolved_bands@198`, `_get_projection_wkt@232`, `_build_export_metadata@239`, `_parse_chunks@283`, `_safe_numeric_array@305`, `_create_slices@312`, `_cleanup_slices@338`, `_stack_cube@352`, `_write_gtiff_metadata@360`, `_export_native_archive@417`, `_export_gtiff@465`, `_write_h5_metadata@496`, `_export_h5@527`, `_export_zarr@561`, `main@617`
+- `i.hyper.import/i.hyper.import.py`: `_mapset_path@102`, `_is_safe_archive_member_name@107`, `_manifest_composite_members@112`, `_open_ihyper_archive@142`, `_safe_extract_ihyper@198`, `_update_region_from_cube@286`, `import_by_product@290`, `main@315`
+- `i.hyper.import/tests/i_hyper_import_emit_test.py`: `_write_granule@29`, `raise_on_error@60`, `_ortho@66`, `test_crop_matches_full_read@72`, `test_radiance_units_from_file@97`, `test_reflectance_units@107`, `test_folder_prefers_radiance_over_obs@114`, `test_obs_file_rejected@121`, `test_region_outside_scene_rejected@127`
+- `i.hyper.metadata/i.hyper.metadata.py`: `_import_hyper_meta@119`, `_load_raw_metadata@148`, `_get_raster_depth@153`, `_get_copy_command@162`, `_discover_dataset_index@167`, `_resolve_history_names@172`, `_collect_aggregated_history@176`, `_summary_from_data@180`, `_write_csv@184`, `_print_summary@191`, `_to_csv_value@205`, `_print_full@211`, `_kv_escape@219`, `_print_key_value@230`, `_unwrap_form_values@258`, `_resolved_metadata_view@269`, `_parse_extended_selectors@302`, `_get_nested_value@335`, `_set_nested_value@345`, `_select_extended_metadata@358`, `_build_band_rows@386`, `_print_bands@393`, `_print_history@422`, `_validate_metadata@485`, `_print_validate@502`, `_copy_metadata_from_other_cube@527`, `_merge_overrides@629`, `_load_overrides@693`, `_apply_derive_overrides@716`, `_validate_derive_bands@761`, `_derive_metadata@806`, `_add_history_entry@870`, `main@914`
+- `i.hyper.metadata/testsuite/test_metadata_unit.py`: `_install_grass_stub@22`, `_load_module@36`
+- `i.hyper.preproc/i.hyper.preproc.py`: `_import_from_i_hyper_lib@212`, `_load_processing_libs@231`, `_load_hyper_meta_class@244`, `_fill_nans_1d@263`, `_get_wavelengths@275`, `_to_full_map_name@286`, `_copy_and_update_hyper_metadata@293`, `_set_dr_metadata_payload@325`, `_set_dr_metadata@361`, `preprocess_hyperspectral@401`, `main@625`
+- `i.hyper.specresamp/i.hyper.specresamp.py`: `_import_from_i_hyper_lib@83`, `_load_hyper_meta_class@102`, `_to_full_map_name@121`, `_get_raster_depth@128`, `_load_input_meta@136`, `_resolve_target_wavelengths@174`, `_clip_to_input_range@214`, `_write_resampled_metadata@229`, `main@267`
+- `i_hyper_lib/base_corr.py`: `_baseline_correction@5`
+- `i_hyper_lib/check_proj.py`: `_load_proj_module@13`, `get_proj_info@48`, `_format_grid@56`, `_format_swath@76`, `_format_local@100`, `format_proj_info@117`, `print_proj_info@135`, `_is_xy_location@140`, `_normalize_srid@149`, `_current_location_srid@158`, `check_import_allowed@166`
+- `i_hyper_lib/continuum_rem.py`: `_continuum_removal@7`
+- `i_hyper_lib/dim_red.py`: `_parse_band_intervals@12`, `_choose_train_subset@28`, `_fit_once_then_transform_in_chunks@36`, `_apply_dimensionality_reduction@52`
+- `i_hyper_lib/emit.py`: `_require@33`, `_resolve_nc@38`, `_find_nearest_band_1based@54`, `_temp_name@59`, `_write_float_raster@63`, `_decode_text@69`, `_to_iso_utc@86`, `_day_of_year@103`, `_relative_azimuth@118`, `_to_float@124`, `_to_int@133`, `_radiometric_units@142`, `_crop_window@156`, `_read_emit_netcdf@169`, `_orthorectify_band@289`, `_populate_emit_extended_metadata@303`, `get_emit_proj_info@368`, `_create_emit_3d_cube@415`, `_build_emit_metadata@443`, `import_emit@504`, `run_import@787`
+- `i_hyper_lib/enmap.py`: `_to_float@27`, `_first_nonempty_text@36`, `_first_float@47`, `_enmap_sun_zenith@51`, `_enmap_sun_azimuth@75`, `_to_int@88`, `_to_iso_utc@97`, `_day_of_year@114`, `_relative_azimuth@129`, `_to_int_list@136`, `_enmap_center_latlon@151`, `_enmap_line_time_summary@175`, `_enmap_jitter_summary@202`, `suppress_stderr@219`, `_enmap_product_level@230`, `_enmap_radiometry_from_metadata@239`, `parse_band_metadata@305`, `parse_dataset_metadata@436`, `_populate_enmap_extended_metadata@517`, `_find_optional_file@1120`, `_find_required_file@1136`, `_find_product_image@1155`, `_enmap_spectral_sources@1176`, `find_nearest_band@1226`, `_warp_to_northup_tif@1232`, `get_enmap_proj_info@1268`, `import_enmap@1329`, `_resolve_enmap_dir@1616`, `run_import@1623`
+- `i_hyper_lib/hyper_meta.py`: `load_hyper_metadata@1796`, `save_hyper_metadata@1801`, `has_hyper_metadata@1812`, `copy_hyper_metadata@1817`, `remove_hyper_metadata@1828`
+- `i_hyper_lib/prisma.py`: `_require@37`, `_resolve_he5@42`, `_find_nearest_band_1based@51`, `_temp_name@56`, `_to_float@60`, `_decode_text@69`, `_first_attr@88`, `_to_iso_utc@103`, `_day_of_year@120`, `_mean_dataset@135`, `_line_time_summary@145`, `_populate_prisma_extended_metadata@165`, `_compute_edges_from_centers@381`, `_force_region_exact_for_transposed@414`, `_median_spacing@434`, `_target_transformer_from_location@448`, `_geocode_cube_nearest@454`, `_set_region_from_grid@525`, `_write_float_raster@539`, `import_prisma@546`, `run_import@863`
+- `i_hyper_lib/prisma_reader.py`: `_detect_prisma_product_type@72`, `_get_prisma_paths@89`, `_read_attr_as_array@254`, `_read_attr_scalar@278`, `_select_present_bands@295`, `_maybe_read@301`, `_load_bandinfo_from_attrs@305`, `_read_corners@320`, `_infer_utm_epsg@336`, `_project_lonlat_corners@345`, `_project_grid_corners@382`, `_l2d_bil_to_rows_cols_bands@410`, `load_prisma_l2d@421`, `get_prisma_proj_info@588`, `concatenate_hyperspectral@696`, `_open_prisma_h5@751`
+- `i_hyper_lib/sav_gol.py`: `_savgol_preserve_nan@8`
+- `i_hyper_lib/specresamp.py`: `_gen_range@17`, `parse_wavelength_ranges@23`, `gaussian_weight_matrix@103`, `resample_gaussian@126`, `resample_linear@147`, `resample_nearest@177`, `resample@188`
+- `i_hyper_lib/tanager.py`: `_require@43`, `_resolve_h5@48`, `_find_nearest_band_1based@61`, `_temp_name@66`, `_write_float_raster@70`, `_decode_text@76`, `_to_iso_utc@93`, `_day_of_year@110`, `_relative_azimuth@125`, `_to_int@131`, `_to_iso_from_epoch@140`, `_line_time_summary@157`, `_mean_dataset@174`, `_coverage_percent@191`, `_populate_tanager_extended_metadata@206`, `import_tanager@466`, `run_import@750`
+- `i_hyper_lib/tanager_reader.py`: `_maybe@133`, `_units_from_attrs@137`, `_read_tanager_h5_product@156`, `load_tanager_basic@236`, `_parse_structmetadata_pair@262`, `_read_tanager_map_grid_from_h5@270`, `read_planet_map_grid@344`, `get_tanager_proj_info@364`, `_transform_lonlat@400`, `map_grid_center_lonlat@409`, `build_splat_plan@427`, `splat_band_with_plan@506`, `project_band_to_map_grid@535`, `_open_tanager_h5@557`
 

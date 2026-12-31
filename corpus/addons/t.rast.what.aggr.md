@@ -1,8 +1,8 @@
 # t.rast.what.aggr
 
-> **Provenance**: grassAddonsIHyperDev: nested folder (local repo (not necessarily online)) - `/home/yann/dev/grassAddonsIHyperDev/src/temporal/t.rast.what.aggr`
-> **Language**: make, python. Entry point: `t.rast.what.aggr.py`.
-> **Status**: local source; not necessarily published online.
+> **Provenance**: grass-addons mirror (online: github.com/OSGeo/grass-addons) - `/home/yann/dev/grass-addons/src/temporal`
+> **Language**: make, python. Entry point: `t.rast.what.aggr/t.rast.what.aggr.py`.
+> **Status**: local source; also in grass-addons (online).
 
 Sample a space time raster dataset at specific vector point map returning aggregate values and write the output to stdout or to attribute table
 
@@ -30,291 +30,30 @@ Options:
 
 ## Source map
 
-- `t.rast.what.aggr.py`: `return_value@156`, `main@190`
-
-## Documentation found in the project
-
-<!-- source: t.rast.what.aggr.html -->
-
-## DESCRIPTION
-
-*t.rast.what.aggr* samples a space time raster dataset at points from a vector map and returns aggregated values either printing them to stdout or updating the attribute table. A single date for the aggregation can be provided with the option *date* or alteratively, different dates for each point in the vector map can be passed through the option *date_column*. Either *date* or *date_column* must be provided. The aggregation is done by default backwards in time starting from the date provided and with the *granularity* set. Alternatively, the data can be aggregated forward in time by using the *a* flag. By default, the output is printed to stdout. To write the output into the attribute table of the vector map, *u* flag must be set and the target column should be created beforehand (See [v.db.addcolumn](https://grass.osgeo.org/grass-stable/manuals/v.db.addcolumn.html)). Alternatively, *c* flag creates the columns using the name of the space time raster dataset (strds) and the method(s) as column name(s).
-
-## NOTES
-
-For *method=mode* the module requires [scipy](https://www.scipy.org/scipylib/index.html) library to be installed.
-
-## EXAMPLES
-
-Average NDVI for the previous 2 months starting from 2015-05-01 (i.e.: date="2015-05-01") for all points in the vector map.
-
-<div class="code">
-
-    t.rast.what.aggr input=GR_GSOM_stations strds=ndvi_16_5600m \
-     date=2015-05-01 granularity="2 months"
-
-    1|2015-05-01|4480.0
-    2|2015-05-01|5852.66666667
-    3|2015-05-01|5683.33333333
-    4|2015-05-01|4985.0
-
-</div>
-
-Average, minimum and maximum NDVI for the previous 2 months starting from 2015-05-01 (i.e.: date="2015-05-01") for all points in the vector map.
-
-<div class="code">
-
-    t.rast.what.aggr input=GR_GSOM_stations strds=ndvi_16_5600m \
-     date=2015-05-01 granularity="2 months" method=average,minimum,maximum
-
-    1|2015-05-01|4480.0|4371.0|4545.0
-    2|2015-05-01|5852.66666667|5618.0|6249.0
-    3|2015-05-01|5683.33333333|5530.0|5955.0
-    4|2015-05-01|4985.0|4820.0|5169.0
-
-</div>
-
-Average NDVI for the previous 2 months, starting from different dates for each point in the vector map (i.e.: providing date_column).
-
-<div class="code">
-
-    t.rast.what.aggr input=GR_GSOM_stations strds=ndvi_16_5600m \
-     granularity="2 months" date_column=fechas
-
-    1|2015-01-01|*
-    2|2015-02-01|5254.0
-    3|2015-03-01|6023.66666667
-    4|2015-04-01|4399.66666667
-
-</div>
-
-Minimum and maximum NDVI for the previous 2 months, starting from different dates for each point in the vector map (i.e.: providing date_column).
-
-<div class="code">
-
-    t.rast.what.aggr input=GR_GSOM_stations strds=ndvi_16_5600m \
-     date_column=fechas granularity="2 months" \
-     method=minimum,maximum
-
-    1|2015-01-01|*|*
-    2|2015-02-01|5254.0|5254.0
-    3|2015-03-01|5944.0|6119.0
-    4|2015-04-01|3786.0|4820.0
-
-</div>
-
-Minimum and maximum NDVI for the 2 months after (i.e.: set -a flag) the date provided in *date_column*. Note that in this example the first point gets populated.
-
-<div class="code">
-
-    t.rast.what.aggr -a input=GR_GSOM_stations date_column=fechas \
-     granularity="2 months" strds=ndvi_16_5600m method=minimum,maximum
-
-    1|2015-01-01|3497.0|4280.0
-    2|2015-02-01|4801.0|6249.0
-    3|2015-03-01|5530.0|5955.0
-    4|2015-04-01|5169.0|6390.0
-
-</div>
-
-Minimum and maximum NDVI for the previous 2 months, starting from different dates for each point in the vector map (i.e.: providing date_column) and write the output into the vector atrribute's table.
-
-<div class="code">
-
-    # create columns
-    v.db.addcolumn map=GR_GSOM_stations column="ndvi_min double precision"
-    v.db.addcolumn map=GR_GSOM_stations column="ndvi_max double precision"
-
-    # write the aggregated values to the attribute table
-    t.rast.what.aggr -u input=GR_GSOM_stations strds=ndvi_16_5600m \
-     date_column=fechas granularity="2 months" columns=ndvi_min,ndvi_max \
-     method=minimum,maximum
-
-    # check the result
-    v.db.select map=GR_GSOM_stations
-
-    cat|station|name|long|lat|fechas|ndvi_min|ndvi_max
-    1|GRE00105244|LAMIA|22.4|38.9|2015-01-01||
-    2|GRE00105246|TANAGRA|23.53|38.32|2015-02-01|5254|5254
-    3|GRE00105240|CHIOS|26.13|38.33|2015-03-01|5944|6119
-    4|GRE00105242|FLORINA|21.4|40.78|2015-04-01|3786|4820
-
-</div>
-
-Automatically create the columns and populate them with the aggregated values.
-
-<div class="code">
-
-    t.rast.what.aggr -u -c input=GR_GSOM_stations date_column=fechas \
-     granularity="2 months" strds=ndvi_16_5600m method=minimum,maximum
-
-    v.db.select map=GR_GSOM_stations
-    cat|station|name|long|lat|fechas|ndvi_mean|ndvi_max|ndvi_16_5600m_minimum|ndvi_16_5600m_maximum
-    1|GRE00105244|LAMIA|22.4|38.9|2015-01-01||||
-    2|GRE00105246|TANAGRA|23.53|38.32|2015-02-01|5254|5254|5254|5254
-    3|GRE00105240|CHIOS|26.13|38.33|2015-03-01|5944|6119|5944|6119
-    4|GRE00105242|FLORINA|21.4|40.78|2015-04-01|3786|4820|3786|4820
-
-</div>
-
-## SEE ALSO
-
-*[r.what](https://grass.osgeo.org/grass-stable/manuals/r.what.html), [t.rast.what](https://grass.osgeo.org/grass-stable/manuals/t.rast.what.html), [t.rast.aggregate](https://grass.osgeo.org/grass-stable/manuals/t.rast.aggregate.html)*
-
-[GRASS GIS Wiki: temporal data processing](https://grasswiki.osgeo.org/wiki/Temporal_data_processing)
-
-## AUTHORS
-
-Luca Delucchi  
-Documentation by Veronica Andreo
-
-<!-- source: t.rast.what.aggr.md -->
-
-## DESCRIPTION
-
-*t.rast.what.aggr* samples a space time raster dataset at points from a
-vector map and returns aggregated values either printing them to stdout
-or updating the attribute table. A single date for the aggregation can
-be provided with the option *date* or alteratively, different dates for
-each point in the vector map can be passed through the option
-*date\_column*. Either *date* or *date\_column* must be provided. The
-aggregation is done by default backwards in time starting from the date
-provided and with the *granularity* set. Alternatively, the data can be
-aggregated forward in time by using the *a* flag. By default, the output
-is printed to stdout. To write the output into the attribute table of
-the vector map, *u* flag must be set and the target column should be
-created beforehand (See
-[v.db.addcolumn](https://grass.osgeo.org/grass-stable/manuals/v.db.addcolumn.html)).
-Alternatively, *c* flag creates the columns using the name of the space
-time raster dataset (strds) and the method(s) as column name(s).
-
-## NOTES
-
-For *method=mode* the module requires
-[scipy](https://www.scipy.org/scipylib/index.html) library to be
-installed.
-
-## EXAMPLES
-
-Average NDVI for the previous 2 months starting from 2015-05-01 (i.e.:
-date="2015-05-01") for all points in the vector map.
-
-```sh
-t.rast.what.aggr input=GR_GSOM_stations strds=ndvi_16_5600m \
- date=2015-05-01 granularity="2 months"
-
-1|2015-05-01|4480.0
-2|2015-05-01|5852.66666667
-3|2015-05-01|5683.33333333
-4|2015-05-01|4985.0
-```
-
-Average, minimum and maximum NDVI for the previous 2 months starting
-from 2015-05-01 (i.e.: date="2015-05-01") for all points in the vector
-map.
-
-```sh
-t.rast.what.aggr input=GR_GSOM_stations strds=ndvi_16_5600m \
- date=2015-05-01 granularity="2 months" method=average,minimum,maximum
-
-1|2015-05-01|4480.0|4371.0|4545.0
-2|2015-05-01|5852.66666667|5618.0|6249.0
-3|2015-05-01|5683.33333333|5530.0|5955.0
-4|2015-05-01|4985.0|4820.0|5169.0
-```
-
-Average NDVI for the previous 2 months, starting from different dates
-for each point in the vector map (i.e.: providing date\_column).
-
-```sh
-t.rast.what.aggr input=GR_GSOM_stations strds=ndvi_16_5600m \
- granularity="2 months" date_column=fechas
-
-1|2015-01-01|*
-2|2015-02-01|5254.0
-3|2015-03-01|6023.66666667
-4|2015-04-01|4399.66666667
-```
-
-Minimum and maximum NDVI for the previous 2 months, starting from
-different dates for each point in the vector map (i.e.: providing
-date\_column).
-
-```sh
-t.rast.what.aggr input=GR_GSOM_stations strds=ndvi_16_5600m \
- date_column=fechas granularity="2 months" \
- method=minimum,maximum
-
-1|2015-01-01|*|*
-2|2015-02-01|5254.0|5254.0
-3|2015-03-01|5944.0|6119.0
-4|2015-04-01|3786.0|4820.0
-```
-
-Minimum and maximum NDVI for the 2 months after (i.e.: set -a flag) the
-date provided in *date\_column*. Note that in this example the first
-point gets populated.
-
-```sh
-t.rast.what.aggr -a input=GR_GSOM_stations date_column=fechas \
- granularity="2 months" strds=ndvi_16_5600m method=minimum,maximum
-
-1|2015-01-01|3497.0|4280.0
-2|2015-02-01|4801.0|6249.0
-3|2015-03-01|5530.0|5955.0
-4|2015-04-01|5169.0|6390.0
-```
-
-Minimum and maximum NDVI for the previous 2 months, starting from
-different dates for each point in the vector map (i.e.: providing
-date\_column) and write the output into the vector atrribute's table.
-
-```sh
-# create columns
-v.db.addcolumn map=GR_GSOM_stations column="ndvi_min double precision"
-v.db.addcolumn map=GR_GSOM_stations column="ndvi_max double precision"
-
-# write the aggregated values to the attribute table
-t.rast.what.aggr -u input=GR_GSOM_stations strds=ndvi_16_5600m \
- date_column=fechas granularity="2 months" columns=ndvi_min,ndvi_max \
- method=minimum,maximum
-
-# check the result
-v.db.select map=GR_GSOM_stations
-
-cat|station|name|long|lat|fechas|ndvi_min|ndvi_max
-1|GRE00105244|LAMIA|22.4|38.9|2015-01-01||
-2|GRE00105246|TANAGRA|23.53|38.32|2015-02-01|5254|5254
-3|GRE00105240|CHIOS|26.13|38.33|2015-03-01|5944|6119
-4|GRE00105242|FLORINA|21.4|40.78|2015-04-01|3786|4820
-```
-
-Automatically create the columns and populate them with the aggregated
-values.
-
-```sh
-t.rast.what.aggr -u -c input=GR_GSOM_stations date_column=fechas \
- granularity="2 months" strds=ndvi_16_5600m method=minimum,maximum
-
-v.db.select map=GR_GSOM_stations
-cat|station|name|long|lat|fechas|ndvi_mean|ndvi_max|ndvi_16_5600m_minimum|ndvi_16_5600m_maximum
-1|GRE00105244|LAMIA|22.4|38.9|2015-01-01||||
-2|GRE00105246|TANAGRA|23.53|38.32|2015-02-01|5254|5254|5254|5254
-3|GRE00105240|CHIOS|26.13|38.33|2015-03-01|5944|6119|5944|6119
-4|GRE00105242|FLORINA|21.4|40.78|2015-04-01|3786|4820|3786|4820
-```
-
-## SEE ALSO
-
-*[r.what](https://grass.osgeo.org/grass-stable/manuals/r.what.html),
-[t.rast.what](https://grass.osgeo.org/grass-stable/manuals/t.rast.what.html),
-[t.rast.aggregate](https://grass.osgeo.org/grass-stable/manuals/t.rast.aggregate.html)*
-
-[GRASS GIS Wiki: temporal data
-processing](https://grasswiki.osgeo.org/wiki/Temporal_data_processing)
-
-## AUTHORS
-
-Luca Delucchi  
-Documentation by Veronica Andreo
+- `t.rast.aggregate.seasons/t.rast.aggregate.seasons.py`: `cleanup@95`, `leap_year@111`, `main@136`
+- `t.rast.boxplot/t.rast.boxplot.py`: `lazy_import_py_modules@250`, `apply_style@265`, `create_unique_name@280`, `create_temporary_name@292`, `cleanup@304`, `strip_mapset@325`, `get_rast_name_dates@338`, `get_valid_color@370`, `get_output_options@384`, `get_bx_width@414`, `bxp_stats@459`, `compute_notch@510`, `compute_outliers@529`, `set_axis@592`, `main@685`
+- `t.rast.climatologies/t.rast.climatologies.py`: `main@95`
+- `t.rast.import.netcdf/t.rast.import.netcdf.py`: `align_windows@252`, `legalize_name_string@325`, `get_time_dimensions@330`, `check_semantic_label_support@342`, `parse_semantic_label_conf@376`, `get_metadata@417`, `transform_bounding_box@497`, `check_projection_match@545`, `get_import_type@556`, `setup_temporal_filter@582`, `apply_temporal_filter@605`, `get_cf_time@622`, `get_acdd_time@650`, `get_end_time@661`, `read_data@676`, `create_vrt@741`, `parse_netcdf@829`, `run_modules@1055`, `main@1065`
+- `t.rast.kappa/t.rast.kappa.py`: `_load_skll@90`, `_split_maps@100`, `_kappa_pixel@136`, `_kappa_skll@166`, `_kappa_grass@202`, `main@206`
+- `t.rast.line/t.rast.line.py`: `create_temporary_name@238`, `cleanup@245`, `lazy_import_py_modules@265`, `apply_style@280`, `checkmask@295`, `get_valid_color@304`, `generate_random_color@318`, `get_rast_name_dates@330`, `check_integer@349`, `get_categories@371`, `line_stats@398`, `get_raster_colors@576`, `main@606`
+- `t.rast.null/t.rast.null.py`: `main@65`
+- `t.rast.out.xyz/t.rast.out.xyz.py`: `main@51`
+- `t.rast.patch/t.rast.patch.py`: `main@78`
+- `t.rast.trend/t.rast.stl.zonal/extract.py`: `validate_category_raster@38`, `validate_vector@60`, `shrink_region_to_raster@73`, `shrink_region_to_vector@89`, `vector_category_raster@121`, `discover_categories@241`, `filter_categories@284`, `extract_zonal_series_multi@319`
+- `t.rast.trend/t.rast.stl.zonal/interactive.py`: `_rgba_string@172`, `_sen_line_segments@182`, `_format_stat_cell@228`, `_stats_sidebar_html@240`, `plot_interactive@338`
+- `t.rast.trend/t.rast.stl.zonal/plot.py`: `category_colors@36`, `raster_category_colors@64`, `draw_sen_line@105`, `plot_result@138`
+- `t.rast.trend/t.rast.stl.zonal/stats.py`: `trend_stats_rows@31`, `write_trend_stats_csv@60`, `_trend_stats_row@80`
+- `t.rast.trend/t.rast.stl.zonal/t.rast.stl.zonal.py`: `cleanup@543`, `lazy_import_py_modules@558`, `lazy_import_plotly@627`, `validate_options@648`, `resolve_category_raster@762`, `main@805`
+- `t.rast.trend/t.rast.stl/plot.py`: `grass_color_to_mpl@38`, `trend_color_family@77`, `lighten_color@104`, `draw_trend_lines@121`, `draw_trend_lines_for_dataset@239`, `plot_result@327`
+- `t.rast.trend/t.rast.stl/t.rast.stl.py`: `cleanup@615`, `lazy_import_py_modules@625`, `validate_options@693`, `main@818`
+- `t.rast.trend/trendlib/plotstyle.py`: `apply_style@35`, `parse_vlines@56`, `check_plot_numbers@102`, `parse_plot_dimensions@115`, `check_output_format@132`
+- `t.rast.trend/trendlib/series.py`: `resolve_nprocs@45`, `coords_from_option@71`, `validate_zone@87`, `make_zone_raster@97`, `zone_bbox_center@137`, `validate_raster@153`, `make_raster_zone@163`, `raster_bbox_center@201`, `sampling_location@217`, `find_column@259`, `parse_zonal_token@275`, `extract_series@294`, `percentile_column_name@386`, `extract_zonal_series@401`, `sample_strds@533`, `build_series@579`, `parse_temporal_outliers@596`, `_find_excursions@622`, `detect_temporal_outliers@704`, `remove_temporal_outliers@747`, `resolve_relative_step@786`, `validate_frequency@819`, `gap_runs@844`, `longest_gap@857`, `_step_name@867`, `regularize@876`
+- `t.rast.trend/trendlib/trend.py`: `gs_step@46`, `lazy_import_pygam@63`, `frequency_parts@83`, `infer_period@133`, `run_stl@212`, `effective_trend_window@263`, `effective_low_pass_window@290`, `clean_granularity@322`, `step_length_days@336`, `slope_unit_scale@396`, `resolve_calendar_unit@461`, `unit_label@495`, `step_label@515`, `format_slope@561`, `write_csv@585`, `trend_statistics@653`, `companion_csv_path@683`, `write_segments_csv@697`, `fit_gam@729`, `require_pymannkendall@809`, `mk_name@824`, `mann_kendall@835`, `fit_trend@868`, `write_point_vector@1022`, `validate_odd_window@1067`, `resolve_breakpoints@1091`, `build_segments@1149`, `format_segment_label@1166`, `warn_long_gap@1184`, `decompose_and_fit@1205`
+- `t.rast.vi/t.rast.vi.py`: `check_temporal_exist@189`, `check_map_numbers@199`, `main@223`
+- `t.rast.what.aggr/t.rast.what.aggr.py`: `return_value@156`, `main@190`
+- `t.rast.whatcsv/t.rast.whatcsv.py`: `main@92`
+- `t.stac/libstac/staclib.py`: `_import_tqdm@45`, `_import_pystac_mediatype@57`, `read_json_to_dict@69`, `encode_credentials@269`, `set_request_headers@274`, `estimate_download_size@311`, `generate_indentation@339`, `print_summary@344`, `print_json_to_stdout@363`, `print_list_attribute@385`, `print_attribute@395`, `print_basic_collection_info@404`, `collection_metadata@454`, `report_plain_asset_summary@495`, `region_to_wgs84_decimal_degrees_bbox@514`, `check_url_type@524`, `bbox_to_nodes@558`, `wgs84_bbox_to_boundary@573`, `safe_float_cast@617`, `polygon_centroid@625`, `_flatten_dict@649`, `create_vector_from_feature_collection@660`, `format_datetime@690`, `register_strds_from_items@700`, `fetch_items_with_pagination@724`, `create_metadata_vector@762`, `import_grass_raster@850`, `download_assets@877`
+- `t.stac/t.stac.catalog/t.stac.catalog.py`: `add_sys_path@81`, `main@91`
+- `t.stac/t.stac.collection/t.stac.collection.py`: `add_sys_path@89`, `main@99`
+- `t.stac/t.stac.item/t.stac.item.py`: `add_sys_path@279`, `collect_item_assets@289`, `main@325`
 

@@ -1,6 +1,6 @@
 # i.landsat8.swlst
 
-> **Provenance**: grassAddonsIHyperDev: nested folder (local repo (not necessarily online)) - `/home/yann/dev/grassAddonsIHyperDev/src/imagery/i.landsat8.swlst`
+> **Provenance**: grass-addons-emit-radiance (own GitHub repo) - `/home/yann/dev/grass-addons-emit-radiance/src/imagery/i.landsat8.swlst`
 > **Language**: make, python. Entry point: `i.landsat8.swlst.py`.
 > **Status**: local source; not necessarily published online.
 

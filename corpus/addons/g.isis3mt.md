@@ -1,6 +1,6 @@
 # g.isis3mt
 
-> **Provenance**: grassAddonsIHyperDev: nested folder (local repo (not necessarily online)) - `/home/yann/dev/grassAddonsIHyperDev/src/general/g.isis3mt`
+> **Provenance**: grass-addons-emit-radiance (own GitHub repo) - `/home/yann/dev/grass-addons-emit-radiance/src/general/g.isis3mt`
 > **Language**: make, python. Entry point: `g.isis3mt.py`.
 > **Status**: local source; not necessarily published online.
 

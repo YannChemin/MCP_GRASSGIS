@@ -1,6 +1,6 @@
 # d.mon2
 
-> **Provenance**: grassAddonsIHyperDev: nested folder (local repo (not necessarily online)) - `/home/yann/dev/grassAddonsIHyperDev/src/display/d.mon2`
+> **Provenance**: grass-addons-emit-radiance (own GitHub repo) - `/home/yann/dev/grass-addons-emit-radiance/src/display/d.mon2`
 > **Language**: make, python. Entry point: `d.mon2.py`.
 > **Status**: local source; not necessarily published online.
 

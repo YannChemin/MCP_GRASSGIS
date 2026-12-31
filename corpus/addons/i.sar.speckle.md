@@ -1,6 +1,6 @@
 # i.sar.speckle
 
-> **Provenance**: grassAddonsIHyperDev: nested folder (local repo (not necessarily online)) - `/home/yann/dev/grassAddonsIHyperDev/src/imagery/i.sar.speckle`
+> **Provenance**: grass-addons-emit-radiance (own GitHub repo) - `/home/yann/dev/grass-addons-emit-radiance/src/imagery/i.sar.speckle`
 > **Language**: make, python. Entry point: `i.sar.speckle.py`.
 > **Status**: local source; not necessarily published online.
 

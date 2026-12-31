@@ -1,6 +1,6 @@
 # i.spec.unmix
 
-> **Provenance**: grassAddonsIHyperDev: nested folder (local repo (not necessarily online)) - `/home/yann/dev/grassAddonsIHyperDev/src/imagery/i.spec.unmix`
+> **Provenance**: grass-addons-emit-radiance (own GitHub repo) - `/home/yann/dev/grass-addons-emit-radiance/src/imagery/i.spec.unmix`
 > **Language**: c, make, shell. Entry point: `main.c`.
 > **Status**: local source; not necessarily published online.
 
