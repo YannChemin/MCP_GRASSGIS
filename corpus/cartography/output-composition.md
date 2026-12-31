@@ -438,9 +438,15 @@ does it:
    image's edge.
 
 Use one helper for every map of a document, so that type sizes, inks and the credit line
-are identical across plates. One ships here: `assets/frame/plate.sh` (`plate_begin`,
-`plate_frame`, `plate_legend_row`, `plate_legend`, `plate_end`), with `check_plate.sh`, which
-renders test plates and checks where the ink lands; see `cartography/assets/frame/README.md`.
+are identical across plates. One ships here: `assets/frame/plate.sh`, drawn after the conventions of
+IGN paper maps (double frame with grid ticks in the band, grid values with small leading
+digits, scale as bar and ratio, grid convergence, every piece of furniture in the margin,
+the key in a panel right of the map), with `check_plate.sh`, which renders test plates and
+checks where the ink lands; see `cartography/assets/frame/README.md`.
+Where the key goes: a single map on a portrait page takes the full text width with its key
+below it, outside the image (`plate_key`, set in a box by the document); on a landscape
+page the key goes in a panel right of the map (`plate_side_legend`); a pair of maps gets one
+box with both keys under it. A key on the body is the last resort: it hides map.
 Write the legend file yourself (nine fields, `cartography/legends-layout`) instead of
 exporting `GRASS_LEGEND_FILE`.
 

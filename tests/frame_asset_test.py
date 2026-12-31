@@ -38,7 +38,20 @@ def test_readme_lists_every_function():
     defined = set(re.findall(r"^(plate_\w+)\s*\(\)", (FRAME / "plate.sh").read_text(), re.M))
     readme = (FRAME / "README.md").read_text()
     public = {
-        f for f in defined if f not in {"plate_fmt", "plate_x", "plate_y", "plate_text_px", "plate_bar_length", "plate_scalebar"}
+        f
+        for f in defined
+        if f
+        not in {
+            "plate_fmt",
+            "plate_x",
+            "plate_y",
+            "plate_text_px",
+            "plate_bar_length",
+            "plate_scale_row",
+            "plate_coord_px",
+            "plate_graph_px",
+            "plate_convergence",
+        }
     }
     missing = sorted(f for f in public if f"`{f}" not in readme)
     assert not missing, missing

@@ -116,6 +116,19 @@ Measured on a 400×400 frame (bounding box of non-white ink):
 | `d.barscale at=0,0` / `at=100,*` | **nothing on the plate** — it is drawn off-frame; keep the second value ≥ ~5 and the first small |
 | `d.legend.vect at=0,0` / `at=100,100` | nothing on the plate — the box grows from the anchor, so give it room (the shipped scripts use `at=2,25`) |
 
+### Pitfall: `d.legend.vect` spaces rows by their own text
+
+Each row advances by the larger of the symbol size and the height of that row's label box
+(`display/d.legend.vect/draw.c:219-228`: `offs_y += max(symb_h, text_h) + row_ind`), and
+`D_get_text_box` measures the ink of the string, so a label with a descender, a comma or a
+superscript (`g`, `,`, `m²`) is taller than one without. On a six-row key at 6.5 pt with
+7 pt symbols, rows without descenders sat visibly closer than the rest. Two ways out:
+
+* give `symbol_size=` more than the tallest label box (about 1.3 × `fontsize=` covers
+  descenders and superscripts; TODO verify), so every row advances by the symbol size; or
+* draw the key yourself at a fixed pitch: swatches with `d.graph` (`polygon`, `symbol`),
+  labels with `d.text align=cl`. `assets/frame/plate.sh` does this in `plate_side_legend`.
+
 ### Pitfall: `d.barscale length=` is an integer, so short bars vanish
 
 `main()` reads `length=` with `atof()`, but `draw_scale()` takes `int length`

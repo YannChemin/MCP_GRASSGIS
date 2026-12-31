@@ -160,9 +160,9 @@ Note for existing command lines: before this, the absolute thresholds were compa
 
 ### Detected, absent, or indeterminate
 
-Band depth is a ratio, so it says nothing about the absolute size of the dip. On a surface reflecting 2 % in the SWIR, a depth of 0.3 is a reflectance difference of 0.006, at or below the noise of an atmospherically corrected imaging spectrometer. Measured on the C2RD Pourrières ground targets, every apparent polyamide detection — N-H 1535 nm and amide 2049 nm depths of 0.12 to 0.31 — came from a surface below 0.07 SWIR reflectance, and the apparent depth tracked darkness rather than material.
+Band depth is a ratio, so it says nothing about the absolute size of the dip. On a surface reflecting 2 % in the SWIR, a depth of 0.3 is a reflectance difference of 0.006, at or below the noise of an atmospherically corrected imaging spectrometer. Measured on the expeSiteAlpha Pourrières ground targets, every apparent polyamide detection — N-H 1535 nm and amide 2049 nm depths of 0.12 to 0.31 — came from a surface below 0.07 SWIR reflectance, and the apparent depth tracked darkness rather than material.
 
-A species whose own bands are all darker than **min_reflectance** is therefore reported as **indeterminate**: neither detected nor absent. No rule that needs that species, as a required or as a required-absent species, is scored at such a pixel. Treating "unreadable" as "absent" is the same mistake as treating an unsampled exclusion as a pass, and it has the same consequence: the rule fires on exactly the surface that cannot support it. With the default 0.02 this removes the open-water false positives on the C2RD scene; raise it towards 0.07 for work on dark targets.
+A species whose own bands are all darker than **min_reflectance** is therefore reported as **indeterminate**: neither detected nor absent. No rule that needs that species, as a required or as a required-absent species, is scored at such a pixel. Treating "unreadable" as "absent" is the same mistake as treating an unsampled exclusion as a pass, and it has the same consequence: the rule fires on exactly the surface that cannot support it. With the default 0.02 this removes the open-water false positives on the expeSiteAlpha scene; raise it towards 0.07 for work on dark targets.
 
 **validity=** writes the per-pixel outcome, which the class map alone cannot express:
 
@@ -174,7 +174,7 @@ A species whose own bands are all darker than **min_reflectance** is therefore r
 | 3    | low signal — every band below **min_reflectance** |
 | 4    | saturated — a band above **max_reflectance**      |
 
-Low-signal and saturated pixels are left unclassified rather than passed off as an ordinary no-match. On the C2RD scene the white glass-fibre panel reads 113 % reflectance at 550 nm with no data through the SWIR, and came out of earlier runs merely "unclassified", indistinguishable from a confident negative.
+Low-signal and saturated pixels are left unclassified rather than passed off as an ordinary no-match. On the expeSiteAlpha scene the white glass-fibre panel reads 113 % reflectance at 550 nm with no data through the SWIR, and came out of earlier runs merely "unclassified", indistinguishable from a confident negative.
 
 ### Sensor band coverage
 
@@ -204,11 +204,11 @@ Each composite rule defines a `base_score` (0-1) and a list of required species 
 - `band_support_sp` is the fraction of that species' sampled bands which cleared the threshold
 - `bonus_count` is the number of bonus species also detected
 
-The `base_score` is therefore a ceiling that says how diagnostic the rule is when it fires, and the pixel's own evidence decides how much of that ceiling it earns. A match that only just clears every threshold keeps 55 % of the base score; one well clear of all of them keeps all of it. Before this, the confidence was `base_score × bonus_factor` and carried no information about fit at all, which is how a strict run on the C2RD scene could report a mean confidence of 0.99 over what was a degenerate two-way split.
+The `base_score` is therefore a ceiling that says how diagnostic the rule is when it fires, and the pixel's own evidence decides how much of that ceiling it earns. A match that only just clears every threshold keeps 55 % of the base score; one well clear of all of them keeps all of it. Before this, the confidence was `base_score × bonus_factor` and carried no information about fit at all, which is how a strict run on the expeSiteAlpha scene could report a mean confidence of 0.99 over what was a degenerate two-way split.
 
 The two components are deliberately independent: a single band scraping over the threshold while its neighbours stay flat is a spike, whereas the same depth across six of eight bands is an absorption band, and the geometric mean requires both. Using the geometric mean across required species means one species sitting at its threshold pulls the whole match down without zeroing it, and adding a required species to a rule can never raise its score.
 
-**Confidence is not a correctness probability.** It measures how well the pixel fits the rule that was applied, which cannot detect a rule that is not diagnostic in the first place. On the C2RD scene the surviving misclassifications — a red roof, an orange court floor and a windsock all read as `phycoerythrin_algae` — have genuinely deep features in the windows the rule tests, and score high for that reason. Confidence calibration narrows what a score means; it does not substitute for rule specificity.
+**Confidence is not a correctness probability.** It measures how well the pixel fits the rule that was applied, which cannot detect a rule that is not diagnostic in the first place. On the expeSiteAlpha scene the surviving misclassifications — a red roof, an orange court floor and a windsock all read as `phycoerythrin_algae` — have genuinely deep features in the windows the rule tests, and score high for that reason. Confidence calibration narrows what a score means; it does not substitute for rule specificity.
 
 ### Band slice extraction
 
