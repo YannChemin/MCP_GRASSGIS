@@ -1158,7 +1158,7 @@ def helper_legend_rows(text: str, names: dict[str, str]) -> tuple[list[str], lis
             ink = marks[0]
         named = names.get(cls, "")
         label = (f"{named} [{cls}]" if named and named != cls else cls).replace("|", "/")
-        row = "|".join([label, symbol, size, "lf", ink, fill, width, geom, "0"])
+        row = f"{label}|{symbol}|{size}|lf|{ink}|{fill}|{width}|{geom}|0"
         groups.setdefault(cls.split(".")[0].replace("_", " ").capitalize(), []).append(row)
     rows = []
     for group, members in groups.items():

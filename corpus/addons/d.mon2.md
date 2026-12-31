@@ -1,7 +1,7 @@
 # d.mon2
 
-> **Provenance**: grass-addons-emit-radiance (own GitHub repo) - `/home/yann/dev/grass-addons-emit-radiance/src/display/d.mon2`
-> **Language**: make, python. Entry point: `d.mon2.py`.
+> **Provenance**: grass-addons-emit-radiance (own GitHub repo) - `/home/yann/dev/grass-addons-emit-radiance/src/display`
+> **Language**: make, python. Entry point: `d.mon2/d.mon2.py`.
 > **Status**: local source; not necessarily published online.
 
 Starts a graphics display monitor which can be controlled from the command line.
@@ -27,69 +27,9 @@ Options:
 
 ## Source map
 
-- `d.mon2.py`: `main@76`
-
-## Documentation found in the project
-
-<!-- source: d.mon2.html -->
-
-## DESCRIPTION
-
-This is just a little experiment to see if we can make the ximgview, wximgview, and wxpyimgview programs a bit simpler to start up.
-
-Add this to your `~/.grass.bashrc` file:
-
-<div class="code">
-
-      if [ `echo "$GRASS_VERSION" | cut -f1 -d.` -eq 7 ] ; then
-         alias d.mon='eval `d.mon.py -b`'
-      fi
-
-</div>
-
-By default the temporary file will be stored in \$MAPSET/.tmp/ and cleared at the end of the session. You can put it somewhere else with the **tempfile** option. For example, when working remotely with PuTTY (ssh without tunnelled X) + Apache:
-
-<div class="code">
-
-       alias d.mon='eval `d.mon.py -b handler=none tempfile=/var/www/grassmap.png`'
-
-</div>
-
-then just hit reload in your web browser whenever a refresh is needed.
-
-## AUTHOR
-
-Hamish Bowman  
-Dunedin, New Zealand
-
-<!-- source: d.mon2.md -->
-
-## DESCRIPTION
-
-This is just a little experiment to see if we can make the ximgview,
-wximgview, and wxpyimgview programs a bit simpler to start up.
-
-Add this to your `~/.grass.bashrc` file:
-
-```sh
-  if [ `echo "$GRASS_VERSION" | cut -f1 -d.` -eq 7 ] ; then
-     alias d.mon='eval `d.mon.py -b`'
-  fi
-```
-
-By default the temporary file will be stored in $MAPSET/.tmp/ and
-cleared at the end of the session. You can put it somewhere else with
-the **tempfile** option. For example, when working remotely with PuTTY
-(ssh without tunnelled X) + Apache:
-
-```sh
-   alias d.mon='eval `d.mon.py -b handler=none tempfile=/var/www/grassmap.png`'
-```
-
-then just hit reload in your web browser whenever a refresh is needed.
-
-## AUTHOR
-
-Hamish Bowman  
-Dunedin, New Zealand
+- `d.explanation.plot/d.explanation.plot.py`: `make_frame@135`, `main@153`
+- `d.frame/d.frame.py`: `check_monitor@83`, `read_monitor_file@88`, `check_monitor_file@105`, `write_monitor_file@115`, `erase@128`, `find_frame@142`, `print_frames@152`, `get_frame_name@165`, `calculate_frame@170`, `create_frame@192`, `select_frame@222`, `main@237`
+- `d.mon2/d.mon2.py`: `main@76`
+- `d.region.grid/d.region.grid.py`: `main@62`
+- `d.vect.thematic2/d.vect.thematic2.py`: `cleanup@219`, `subs@230`, `msg@234`, `out@241`, `main@245`
 

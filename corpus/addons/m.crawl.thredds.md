@@ -1,8 +1,8 @@
 # m.crawl.thredds
 
-> **Provenance**: grass-addons mirror (online: github.com/OSGeo/grass-addons) - `/home/yann/dev/grass-addons/src/misc`
+> **Provenance**: grass-addons-emit-radiance (own GitHub repo) - `/home/yann/dev/grass-addons-emit-radiance/src/misc`
 > **Language**: c, make, python. Entry point: `m.crawl.thredds/m.crawl.thredds.py`.
-> **Status**: local source; also in grass-addons (online).
+> **Status**: local source; not necessarily published online.
 
 List dataset urls from a Thredds Data Server (TDS) catalog.
 

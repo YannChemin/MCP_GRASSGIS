@@ -118,6 +118,40 @@ def test_cartography_is_served():
     assert not check.get("unknown"), f"render scripts use options this build lacks: {check.get('unknown')}"
 
 
+def test_legends_describe_the_classes():
+    """Every style has a full legend: d.legend.vect crashes on a short row and says nothing of a poor one."""
+    render = REPO / "corpus" / "cartography" / "assets" / "render"
+    scripts = sorted(render.glob("render_*.sh"))
+    assert len(scripts) >= 34
+    for script in scripts:
+        rows = [r.split("|") for r in script.with_suffix(".legend").read_text(encoding="utf-8").splitlines()]
+        assert all(len(r) == 9 for r in rows), f"{script.stem}: a row without nine fields"
+        classes = [r for r in rows if r[1]]
+        assert len(classes) >= 130, f"{script.stem}: only {len(classes)} classes in the legend"
+        assert not any("$" in "".join(r) for r in rows), f"{script.stem}: a shell variable reached the legend"
+        assert all(r[4] != "none" or r[5] != "none" for r in classes), f"{script.stem}: a class without any ink"
+    french = (render / "render_fr_ign25.legend").read_text(encoding="utf-8")
+    assert "[road.motorway]|legend/area|5|lf|20:20:20|222:70:14|" in french, "a cased road shows both its inks"
+    assert "[pub.church]|mapstyle_fr_ign25/church|" in french, "a sign keeps its glyph"
+
+
+def test_network_links_are_recognised_without_following(tmp_path):
+    """The addon scan must not wait for a server that is off."""
+    import sys
+
+    sys.path.insert(0, str(REPO / "scripts"))
+    import harvest_addons
+
+    share = str(tmp_path / "share")
+    (tmp_path / "direct").symlink_to(share + "/data")
+    (tmp_path / "chained").symlink_to("direct/image.tif")
+    (tmp_path / "loop").symlink_to("loop")
+    (tmp_path / "real").mkdir()
+    (tmp_path / "local").symlink_to("real")
+    leads = {n: harvest_addons.leads_to_network(str(tmp_path / n), {share}) for n in ("direct", "chained", "loop", "local")}
+    assert leads == {"direct": True, "chained": True, "loop": True, "local": False}
+
+
 def test_env_info():
     out = api.env_info()
     assert "installations" in out and str(config.CORPUS) in out

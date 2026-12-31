@@ -1,8 +1,8 @@
 # v.histogram
 
-> **Provenance**: grass-addons mirror (online: github.com/OSGeo/grass-addons) - `/home/yann/dev/grass-addons/src/vector`
+> **Provenance**: grass-addons-emit-radiance (own GitHub repo) - `/home/yann/dev/grass-addons-emit-radiance/src/vector`
 > **Language**: c, c++, make, python, shell. Entry point: `v.histogram/v.histogram.py`.
-> **Status**: local source; also in grass-addons (online).
+> **Status**: local source; not necessarily published online.
 
 Draws the histogram of values in a vector attribute column
 
@@ -106,7 +106,7 @@ Options:
 - `v.in.ags/tests/test_v_in_ags.py`: `_load_module@38`, `_network_ok@853`
 - `v.in.ags/v.in.ags.py`: `cleanup@221`, `_fetch_raw@232`, `fetch_json@256`, `_read_varint@277`, `_zigzag@296`, `_decode_packed_sint64@305`, `_decode_packed_uint32@320`, `_parse_pbf_message@335`, `_split_by_lengths@387`, `_ring_is_ccw@407`, `_close_ring@421`, `_group_polygon_rings@435`, `_decode_esri_geometry@469`, `_decode_pbf_value@534`, `_pbf_to_geojson@564`, `normalize_url@662`, `get_service_info@678`, `_format_layer_list@696`, `_format_layer_info@722`, `list_layers@769`, `describe_layer@807`, `_apply_bbox@858`, `build_query_url@881`, `get_feature_count@938`, `fetch_features_page@961`, `fetch_all_features@1033`, `write_geojson@1143`, `main@1157`
 - `v.in.csv/v.in.csv.py`: `get_current_crs@102`, `get_header_from_csv@111`, `names_to_sql_columns@125`, `get_tmp_file_name@153`, `main@165`
-- `v.in.gbif/v.in.gbif.py`: `process_csv@64`, `main@151`
+- `v.in.gbif/v.in.gbif.py`: `process_csv@64`, `main@132`
 - `v.in.geopaparazzi/v.in.geopaparazzi.py`: `returnClear@62`, `returnAll@72`, `checkEle@78`, `checkForm@84`, `returnFormKeys@102`, `returnFormValues@120`, `importGeom@127`, `main@156`
 - `v.in.gns/v.in.gns.py`: `main@45`
 - `v.in.gps/v.in.gps.py`: `main@94`
@@ -145,8 +145,6 @@ Options:
 - `v.median/tests/conftest.py`: `module_session@19`, `median@36`
 - `v.median/tests/test_v_median.py`: `test_output_to_vector_map_matches_expected_median@15`, `test_stdout_output_prints_median@26`, `test_stdout_output_creates_no_map@32`, `test_overwrite_protection@37`, `test_even_point_count_averages_middle_values@44`
 - `v.median/v.median.py`: `point_med@45`, `main@51`
-- `v.mgwr/tests/test_v_mgwr.py`: `session@16`, `test_mgwr_results@40`
-- `v.mgwr/v.mgwr.py`: `vector_columns@112`, `sql_identifier@125`, `sql_number@130`, `main@138`, `_safe_float@418`
 - `v.mrmr/v.mrmr.py`: `cleanup@91`, `main@96`
 - `v.multi2singlepart/v.multi2singlepart.py`: `create_temporary_name@52`, `cleanup@58`, `testdbcon@79`, `main@85`
 - `v.neighborhoodmatrix/v.neighborhoodmatrix.py`: `cleanup@52`, `main@56`
@@ -176,9 +174,7 @@ Options:
 - `v.photo.geometry/tests/v_photo_geometry_test.py`: `test_get_coords@16`, `test_get_coords_missing_gps@23`, `test_parse_datetime_subsecond@27`, `test_parse_datetime_plain@34`, `test_parse_datetime_missing@39`, `test_get_coords_sea_level_altitude@43`, `test_parse_datetime_mixed_offsets_sortable@48`, `test_compute_gsd_image_width_fallback@57`, `test_compute_gsd_missing_inputs@64`, `test_focal_length_missing@75`, `test_camera_details@79`, `test_camera_details_lens_id_fallback@86`, `test_orientation_dji_string_tags@91`, `test_orientation_unparseable_yaw_stays_missing@104`, `test_orientation_absent_defaults@110`, `test_sensor_size_focal_plane@117`, `test_sensor_size_override@125`, `test_sensor_size_scale_factor@133`, `test_sensor_size_unavailable@142`, `test_camera_serial@146`, `test_camera_serial_model_fallback@151`, `_track_image@155`, `test_headings_dual_camera_rig@167`, `test_headings_split_at_time_gap@180`, `test_headings_keep_recorded_yaw@203`, `_footprint_image@210`, `_flat_region@227`, `test_footprint_nadir_flat_dem@231`, `test_footprint_yaw_rotates@250`, `test_footprint_slope_asymmetry@262`, `test_flat_footprint_matches_raytrace_at_oblique_yaw@277`, `test_footprint_horizon_ray_rejected@300`, `test_catmull_rom_endpoints_and_density@308`, `test_is_grid_flight@316`, `_square@325`, `test_footprint_overlap_half@335`, `test_footprint_overlap_disjoint@339`, `test_footprint_overlap_identical@343`, `test_footprint_overlap_quarter@347`, `test_find_exiftool_missing@351`
 - `v.photo.geometry/v.photo.geometry.py`: `find_exiftool@124`, `read_metadata@153`, `as_float@179`, `get_coords@187`, `parse_exif_datetime@201`, `get_camera_serial@230`, `group_by_camera@241`, `split_on_time_gaps@249`, `planar_distance@271`, `bearing@278`, `heading@293`, `circular_mean@302`, `compute_headings_from_gps@309`, `_estimate_segment_headings@324`, `get_focal_length@358`, `compute_sensor_size@370`, `compute_gsd@409`, `_open_ccw@427`, `polygon_area@439`, `_clip_polygon@448`, `footprint_overlap@484`, `_bbox@497`, `_bboxes_intersect@503`, `compute_overlaps@509`, `write_overlap@551`, `get_orientation@590`, `intersect_ray_dem@609`, `rotation_matrix_aircraft@650`, `make_footprint@678`, `make_footprint_basic@741`, `get_camera_details@789`, `get_photo_specs@798`, `build_attrs@882`, `validate_attrs@887`, `write_footprints@919`, `write_stations@949`, `catmull_rom_spline@973`, `is_grid_flight@1017`, `write_flight_path@1054`, `write_overlap_density@1107`
 - `v.ply.rectify/v.ply.rectify.py`: `main@46`
-- `v.profile.points/tests/conftest.py`: `module_session@35`, `profile@61`
-- `v.profile.points/tests/test_v_profile_points.py`: `read_points@7`, `test_profile_from_coordinates@15`, `test_line_input_matches_coordinates@32`, `test_width_limits_selected_points@46`, `test_default_width_is_fraction_of_line_length@55`, `test_z_flag_starts_heights_at_zero@66`, `test_overwrite_protection@79`, `test_no_temporary_maps_left@93`
-- `v.profile.points/v.profile.points.py`: `cleanup@95`, `create_tmp_map_name@102`, `main@108`
+- `v.profile.points/v.profile.points.py`: `cleanup@96`, `create_tmp_map_name@103`, `main@109`
 - `v.rast.bufferstats/v.rast.bufferstats.py`: `cleanup@168`, `unset_mask@190`, `reset_mask@196`, `align_current@202`, `random_name@232`, `is_number@257`, `raster_type@265`, `main@319`
 - `v.rast.move/tests/conftest.py`: `line_dataset@54`
 - `v.rast.move/tests/test_v_rast_move.py`: `test_displacement_result@9`, `test_null_options_accepted@31`, `test_nulls_as_zeros@44`, `test_nulls_fail@62`, `test_non_lines_ignored@76`
@@ -205,7 +201,7 @@ Options:
 - `v.surf.tps/tps.c`: `solvemat@15`, `cmp_rc@259`
 - `v.tin.to.rast/v.tin.to.rast.py`: `cleanup@60`, `main@69`
 - `v.to.rast.multi/v.to.rast.multi.py`: `check_columns@171`, `main@218`
-- `v.transects/v.transects.py`: `tempmap@84`, `loadVector@101`, `get_transects_locs@162`, `get_transect_ends@195`, `dist_euclidean@237`, `dist_along_line@242`, `NR@249`, `writeTransects@257`, `writeQuads@290`, `writePoints@339`, `main@360`
+- `v.transects/v.transects.py`: `tempmap@84`, `loadVector@101`, `get_transects_locs@153`, `get_transect_ends@186`, `dist_euclidean@228`, `dist_along_line@233`, `NR@240`, `writeTransects@248`, `writeQuads@283`, `writePoints@332`, `main@353`
 - `v.vect.stats.multi/v.vect.stats.multi.py`: `main@140`
 - `v.vol.idw/main.c`: `main@35`, `newpoint@293`
 - `v.what.rast.label/v.what.rast.label.py`: `tmpname@79`, `cleanup@86`, `main@99`

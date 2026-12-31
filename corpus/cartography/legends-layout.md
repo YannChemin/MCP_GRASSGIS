@@ -6,8 +6,10 @@ so a stray comment line brings the module down. All of this was read out of
 `display/d.legend.vect/{main.c,draw.c}` and measured on GRASS 8.6.0dev
 (`/usr/local/grass86`), including the crashes.
 
-1 959 legend rows ship in `corpus/cartography/assets/render/*.legend`, one file per style,
-each passed to `d.legend.vect input=` by its own script.
+Each style ships one in `corpus/cartography/assets/render/*.legend`, a row per class, written by
+`scripts/build_cartography.py`. The render scripts do not draw it: pass it to
+`d.legend.vect input=` yourself. One row has one line colour and no dash, so a cased road is a
+swatch (casing around ink) and a dashed line is drawn solid.
 
 ## The legend file: 9 fields, nothing else
 

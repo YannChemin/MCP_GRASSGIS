@@ -1,8 +1,8 @@
 # m.printws
 
-> **Provenance**: grass-addons mirror (online: github.com/OSGeo/grass-addons) - `/home/yann/dev/grass-addons/src/misc`
+> **Provenance**: grass-addons-emit-radiance (own GitHub repo) - `/home/yann/dev/grass-addons-emit-radiance/src/misc`
 > **Language**: c, make, python. Entry point: `m.printws/m.printws.py`.
-> **Status**: local source; also in grass-addons (online).
+> **Status**: local source; not necessarily published online.
 
 Opens a workspace file and creates a map sheet according to its visible contents.
 
