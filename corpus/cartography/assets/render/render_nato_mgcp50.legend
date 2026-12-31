@@ -1,0 +1,117 @@
+Cover||||||||
+Terre arable [cover.crop]|legend/area|5|lf|none|247:237:237|1|area|0
+Forêt de feuillus [cover.wood.broadleaf]|legend/area|5|lf|61:245:61|194:252:194|1|area|0
+Forêt de résineux [cover.wood.conifer]|legend/area|5|lf|61:245:61|194:252:194|1|area|0
+Forêt mixte [cover.wood.mixed]|legend/area|5|lf|61:245:61|194:252:194|1|area|0
+Glacier, névé [cover.glacier]|legend/line|5|lf|0:255:255|none|1|line|0
+Zone rocheuse [cover.rock]|legend/line|5|lf|153:0:0|none|1|line|0
+Lande, maquis [cover.heath]|legend/area|5|lf|61:245:61|none|1|area|0
+Sable sec et humide [cover.sand]|legend/area|5|lf|153:0:0|none|1|area|0
+Éboulis [cover.scree]|legend/area|5|lf|153:0:0|none|1|area|0
+Prairie humide [cover.wet]|legend/area|5|lf|0:255:255|none|1|area|0
+Prairie, pelouse [cover.grass]|legend/area|5|lf|61:245:61|none|1|area|0
+Verger, houblon, riz [cover.orchard]|legend/area|5|lf|61:245:61|none|1|area|0
+Vigne [cover.vine]|legend/area|5|lf|61:245:61|none|1|area|0
+Bois clair, peupleraie [cover.wood.open]|legend/area|5|lf|61:245:61|none|1|area|0
+Zone d'estran [cover.tidal]|legend/area|5|lf|none|176:255:255|1|area|0
+Zone marécageuse [cover.marsh]|legend/area|5|lf|0:255:255|none|1|area|0
+Arbre remarquable [cover.tree.remarkable]|mapstyle_nato_mgcp50/tree|17|lf|61:245:61|61:245:61|1|point|0
+Hydro||||||||
+Surface d'eau [hydro.area]|legend/area|5|lf|0:255:255|176:255:255|1|area|0
+Admin||||||||
+Parc, jardin public [admin.area.park]|legend/area|5|lf|61:245:61|232:255:232|1|area|0
+Zone résidentielle, campus [admin.area.residential]|legend/area|5|lf|0:0:0|235:201:201|1|area|0
+Enceinte sportive [admin.area.sports]|legend/area|5|lf|61:245:61|232:255:232|1|area|0
+Emprise aéroportuaire [admin.area.airport]|legend/line|5|lf|0:0:0|none|1|line|0
+Cimetière [admin.area.cemetery]|legend/line|5|lf|0:0:0|none|1|line|0
+Place||||||||
+Ville agglomérée [place.city]|legend/area|5|lf|0:0:0|212:148:148|1|area|0
+Hameau [place.hamlet]|legend/area|5|lf|0:0:0|242:224:224|1|area|0
+Bourg [place.town]|legend/area|5|lf|0:0:0|212:148:148|1|area|0
+Village [place.village]|legend/area|5|lf|0:0:0|235:201:201|1|area|0
+Relief||||||||
+Courbe de niveau maitresse [relief.contour]|legend/line|5|lf|153:0:0|none|1|line|0
+Courbe de cuvette [relief.contour.depression]|legend/line|5|lf|153:0:0|none|1|line|0
+Courbe intercalaire [relief.contour.intermediate]|legend/line|5|lf|153:0:0|none|1|line|0
+Courbe de niveau normale [relief.contour.normal]|legend/line|5|lf|153:0:0|none|1|line|0
+Falaise maritime [relief.cliff]|legend/line|5|lf|153:0:0|none|1|line|0
+Barre rocheuse, falaise [relief.crag]|legend/line|5|lf|153:0:0|none|1|line|0
+Déblai [relief.cut]|legend/line|5|lf|153:0:0|none|1|line|0
+Talus, remblai [relief.embankment]|legend/line|5|lf|153:0:0|none|1|line|0
+Point coté [relief.spot]|mapstyle_nato_mgcp50/spot_height|13|lf|0:0:0|0:0:0|1|point|0
+Bloc rocheux isolé [relief.block]|mapstyle_nato_mgcp50/boulder|13|lf|0:0:0|0:0:0|1|point|0
+Gouffre, excavations [relief.hole]|mapstyle_nato_mgcp50/sinkhole|15|lf|0:0:0|0:0:0|1|point|0
+Stream||||||||
+Canal, aqueduc [stream.canal]|legend/line|5|lf|0:255:255|none|2|line|0
+Cours d'eau permanent [stream.river]|legend/line|5|lf|0:255:255|none|1|line|0
+Road||||||||
+Autoroute [road.motorway]|legend/area|5|lf|0:0:0|153:0:0|1|area|0
+Route à 2 chaussées séparées [road.dual]|legend/area|5|lf|0:0:0|153:0:0|1|area|0
+Route nationale [road.main]|legend/area|5|lf|0:0:0|153:0:0|1|area|0
+Route départementale [road.regional]|legend/area|5|lf|0:0:0|199:117:117|1|area|0
+Chemin vicinal ordinaire [road.local]|legend/area|5|lf|0:0:0|199:117:117|1|area|0
+Voie non classée [road.other]|legend/area|5|lf|0:0:0|255:255:255|1|area|0
+Chemin carrossable, piste [road.track]|legend/line|5|lf|0:0:0|none|1|line|0
+Sentier, chemin [road.path]|legend/line|5|lf|0:0:0|none|1|line|0
+Rail||||||||
+Voie ferrée 1 ou 2 voies [rail.double]|legend/line|5|lf|0:0:0|none|2|line|0
+Voie ferrée à écartement réduit [rail.narrow]|legend/line|5|lf|0:0:0|none|2|line|0
+Voie ferrée désaffectée [rail.disused]|legend/line|5|lf|0:0:0|none|2|line|0
+Cable||||||||
+Téléphérique, remontée mécanique [cable.car]|legend/line|5|lf|0:0:0|none|1|line|0
+Route||||||||
+Liaison maritime, bac [route.ferry]|legend/line|5|lf|0:0:0|none|1|line|0
+Line||||||||
+Ligne électrique [line.power]|legend/line|5|lf|64:77:252|none|2|line|0
+Conduite forcée, oléoduc [line.pipeline]|legend/line|5|lf|0:0:0|none|1|line|0
+Clôture [line.fence]|legend/line|5|lf|0:0:0|none|1|line|0
+Haie [line.hedge]|legend/line|5|lf|61:245:61|none|1|line|0
+Ligne à main, layon [line.layon]|legend/line|5|lf|153:0:0|none|1|line|0
+Mur [line.wall]|legend/line|5|lf|0:0:0|none|1|line|0
+Boundary||||||||
+Limite de région [boundary.region]|legend/area|5|lf|212:148:148|0:0:0|2|area|0
+Frontière internationale [boundary.state]|legend/area|5|lf|199:117:117|0:0:0|4|area|0
+Limite d'arrondissement [boundary.arrondissement]|legend/line|5|lf|0:0:0|none|2|line|0
+Limite de département [boundary.department]|legend/line|5|lf|0:0:0|none|2|line|0
+Area||||||||
+Enceinte militaire [area.military]|legend/line|5|lf|0:0:0|none|1|line|0
+Structure||||||||
+Construction en dur [structure.building]|legend/area|5|lf|none|0:0:0|1|area|0
+Serre [structure.greenhouse]|legend/area|5|lf|0:0:0|173:250:173|1|area|0
+Ruine [structure.ruins]|legend/line|5|lf|0:0:0|none|1|line|0
+Barrière [structure.barrier]|mapstyle_nato_mgcp50/barrier|15|lf|0:0:0|0:0:0|1|point|0
+Pont [structure.bridge]|mapstyle_nato_mgcp50/bridge|19|lf|0:0:0|0:0:0|1|point|0
+Gué [structure.ford]|mapstyle_nato_mgcp50/ford|17|lf|0:0:0|0:0:0|1|point|0
+Écluse [structure.lock]|mapstyle_nato_mgcp50/lock|17|lf|0:0:0|0:0:0|1|point|0
+Embarcadère, appontement [structure.pier]|mapstyle_nato_mgcp50/pier|17|lf|0:0:0|0:0:0|1|point|0
+Pylône électrique [structure.pylone]|mapstyle_nato_mgcp50/pylon|19|lf|0:0:0|0:0:0|1|point|0
+Barrage, seuil, digue [structure.weir]|mapstyle_nato_mgcp50/dam|17|lf|0:0:0|0:0:0|1|point|0
+Barrage en travers d'un cours d'eau [structure.dam]|mapstyle_nato_mgcp50/dam|17|lf|0:0:0|0:0:0|1|point|0
+Pub||||||||
+Aérodrome [pub.aerodrome]|mapstyle_nato_mgcp50/aerodrome|23|lf|64:77:252|64:77:252|1|point|0
+Camping [pub.camping]|mapstyle_nato_mgcp50/camping|19|lf|0:0:0|0:0:0|1|point|0
+Cimetière (signe) [pub.cemetery]|mapstyle_nato_mgcp50/cemetery|17|lf|0:0:0|0:0:0|1|point|0
+Chapelle [pub.chapel]|mapstyle_nato_mgcp50/chapel|17|lf|0:0:0|0:0:0|1|point|0
+Église [pub.church]|mapstyle_nato_mgcp50/church|21|lf|0:0:0|0:0:0|1|point|0
+Fort, château [pub.fort]|mapstyle_nato_mgcp50/castle|21|lf|0:0:0|0:0:0|1|point|0
+Station-service [pub.fuel]|mapstyle_nato_mgcp50/fuel|17|lf|0:0:0|0:0:0|1|point|0
+Hôpital, soins [pub.hospital]|mapstyle_nato_mgcp50/hospital|19|lf|0:0:0|0:0:0|1|point|0
+Usine, atelier [pub.industry]|mapstyle_nato_mgcp50/industry|17|lf|0:0:0|0:0:0|1|point|0
+Synagogue [pub.jewish]|mapstyle_nato_mgcp50/synagogue|19|lf|0:0:0|0:0:0|1|point|0
+Antenne, émetteur [pub.mast]|mapstyle_nato_mgcp50/mast|19|lf|64:77:252|64:77:252|1|point|0
+Mosquée [pub.moslem]|mapstyle_nato_mgcp50/mosque|19|lf|0:0:0|0:0:0|1|point|0
+Gendarmerie, police [pub.police]|mapstyle_nato_mgcp50/police|17|lf|0:0:0|0:0:0|1|point|0
+Port [pub.port]|mapstyle_nato_mgcp50/port|17|lf|0:0:0|0:0:0|1|point|0
+Altitude radio (aéronautique) [pub.radioalt]|mapstyle_nato_mgcp50/radio_alt|17|lf|64:77:252|64:77:252|1|point|0
+Ruine (signe) [pub.ruins]|mapstyle_nato_mgcp50/ruins|17|lf|0:0:0|0:0:0|1|point|0
+École, lycée [pub.school]|mapstyle_nato_mgcp50/school|17|lf|0:0:0|0:0:0|1|point|0
+Silo [pub.silo]|mapstyle_nato_mgcp50/silo|17|lf|0:0:0|0:0:0|1|point|0
+Gare [pub.station]|mapstyle_nato_mgcp50/station|19|lf|0:0:0|0:0:0|1|point|0
+Tour [pub.tower]|mapstyle_nato_mgcp50/tower|19|lf|0:0:0|0:0:0|1|point|0
+Mairie [pub.townhall]|mapstyle_nato_mgcp50/townhall|19|lf|0:0:0|0:0:0|1|point|0
+Moulin à vent [pub.windmill]|mapstyle_nato_mgcp50/windmill|17|lf|0:0:0|0:0:0|1|point|0
+Éolienne [pub.windturbine]|mapstyle_nato_mgcp50/windturbine|21|lf|0:0:0|0:0:0|1|point|0
+Balise, amer [pub.beacon]|mapstyle_nato_mgcp50/beacon|17|lf|0:0:0|0:0:0|1|point|0
+Feu [pub.light]|mapstyle_nato_mgcp50/light|17|lf|0:0:0|0:0:0|1|point|0
+Phare [pub.lighthouse]|mapstyle_nato_mgcp50/lighthouse|21|lf|0:0:0|0:0:0|1|point|0
+Signal géodésique [pub.mark.geodetic]|mapstyle_nato_mgcp50/triangulation|17|lf|0:0:0|0:0:0|1|point|0

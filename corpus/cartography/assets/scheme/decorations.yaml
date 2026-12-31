@@ -15,6 +15,7 @@
 # Kept here rather than in scheme/palettes/*.yaml because five of those files
 # are regenerated from the IGN styles, which would erase it.
 #
+# contour_note    empty where the document shows no contours
 # notes           `{declination}` is replaced by the magnetic declination
 # title.pos       left | center | right, above the map
 # frame.style     line      one neatline
@@ -422,3 +423,42 @@ palettes:
     title: {pos: left, family: sans, size_pt: 15, bold: true, ink: "#000000"}
     basis:
       all: {is: default, ref: SG-SLA-0003, why: "raster tiles, without a sheet"}
+
+  osm_hot:
+    title: {pos: left, family: sans, size_pt: 15, bold: true, ink: "#000000"}
+    basis:
+      all: {is: default, ref: UN-HOT-0001, why: "a style of map tiles, without a sheet"}
+
+  un_unhcr:
+    title: {pos: left, family: sans, size_pt: 17, bold: true, ink: "#0072BC"}
+    scale: {text: "Scale 1:{denom}", family: sans, size_pt: 7, bold: false, bars: [km], style: ticks}
+    legend: {title: "Legend", size_pt: 7, family: sans}
+    text_ink: "#333333"
+    contour_note: ""
+    notes: ["The boundaries and names shown and the designations used on this map do not imply official endorsement or acceptance by the United Nations.", "Projection Lambert-93, datum RGF93"]
+    basis:
+      title: {is: text, ref: UN-UNHCR-0001, where: "A4 layout: Lato bold 17 pt, UNHCR blue"}
+      notes: {is: text, ref: UN-UNHCR-0001, where: "short disclaimer on every map"}
+      scale: {is: adapted, ref: UN-UNHCR-0001, where: "page 7: a line with its length, 7 pt", why: "a ratio is added, to keep the page plan of the scheme"}
+      legend: {is: text, ref: UN-UNHCR-0001, where: "page 7: 7 pt, K 80"}
+      frame: {is: default, ref: UN-UNHCR-0001, why: "bars above and below the map are drawn, no neatline"}
+      grid: {is: default, ref: UN-UNHCR-0001, why: "the document asks for none"}
+      north: {is: default, ref: UN-UNHCR-0001, why: "the table of elements has none"}
+
+  un_ocha:
+    title: {pos: left, family: sans, size_pt: 15, bold: true, ink: "#000000"}
+    contour_note: ""
+    notes: ["The boundaries and names shown and the designations used on this map do not imply official endorsement or acceptance by the United Nations.", "Projection Lambert-93, datum RGF93"]
+    basis:
+      notes: {is: text, ref: UN-OCHA-0001, where: "disclaimer at the foot of the example"}
+      title: {is: default, ref: UN-OCHA-0001, why: "the table gives the signs of the map, not the sizes of the margin"}
+      scale: {is: default, ref: UN-OCHA-0001, why: "idem; the example has a bar only"}
+      legend: {is: default, ref: UN-OCHA-0001, why: "idem"}
+      frame: {is: default, ref: UN-OCHA-0001, why: "idem"}
+      grid: {is: default, ref: UN-OCHA-0001, why: "idem"}
+      north: {is: default, ref: UN-OCHA-0001, why: "idem"}
+
+  nato_mgcp50:
+    title: {pos: left, family: sans, size_pt: 15, bold: true, ink: "#000000"}
+    basis:
+      all: {is: default, ref: NATO-DGIWG-0001, why: "the rules cover signs and names; the margin is left to the producer"}

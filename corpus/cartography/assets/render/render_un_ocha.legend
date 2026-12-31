@@ -1,0 +1,16 @@
+Hydro||||||||
+Surface d'eau [hydro.area]|legend/area|5|lf|158:207:255|230:242:255|1|area|0
+Stream||||||||
+Canal, aqueduc [stream.canal]|legend/line|5|lf|158:207:255|none|1|line|0
+Cours d'eau permanent [stream.river]|legend/line|5|lf|158:207:255|none|1|line|0
+Road||||||||
+Autoroute [road.motorway]|legend/area|5|lf|255:71:77|255:255:255|1|area|0
+Route à 2 chaussées séparées [road.dual]|legend/area|5|lf|255:71:77|255:255:255|1|area|0
+Route nationale [road.main]|legend/area|5|lf|255:71:77|255:255:255|1|area|0
+Route départementale [road.regional]|legend/line|5|lf|255:71:77|none|1|line|0
+Chemin vicinal ordinaire [road.local]|legend/line|5|lf|255:71:77|none|1|line|0
+Chemin carrossable, piste [road.track]|legend/line|5|lf|255:71:77|none|1|line|0
+Boundary||||||||
+Limite de département [boundary.department]|legend/line|5|lf|191:191:191|none|2|line|0
+Limite de région [boundary.region]|legend/line|5|lf|191:191:191|none|3|line|0
+Frontière internationale [boundary.state]|legend/line|5|lf|185:185:185|none|4|line|0

@@ -50,8 +50,8 @@ area.forest,line,boundaries,64:255:38,,0.43,,,,,,,PASS,"IE-TE-0002, legend of 20
 area.park,line,boundaries,77:255:153,,0.85,,,,,,,PASS,"IE-TE-0002, legend of 2025, national park: star signs inside left out; measured at 300 dpi"
 area.reserve,line,boundaries,255:25:25,,0.34,,,,,,,PASS,"IE-TE-0002, legend of 2025, nature reserve; measured at 300 dpi"
 area.regulated,line,boundaries,0:0:0,,1.4,6 3,,,,,,GROUP,
-area.military,area,boundaries,255:25:25,255:255:230,,,,,,,,PASS,"IE-TE-0002, legend of 2025, Department of Defence property; measured at 300 dpi"
-area.firing,area,boundaries,255:25:25,255:255:230,,,,,,,,PASS,"IE-TE-0002, legend of 2025, Department of Defence property; measured at 300 dpi"
+area.military,area,boundaries,255:25:25,255:255:230,0.34,,,,,,,PASS,"IE-TE-0002, legend of 2025, Department of Defence property; measured at 300 dpi"
+area.firing,area,boundaries,255:25:25,255:255:230,0.34,,,,,,,PASS,"IE-TE-0002, legend of 2025, Department of Defence property; measured at 300 dpi"
 place.city,area,settlement,204:230:230,204:230:230,,,,,,,,PASS,"IE-TE-0002, legend of 2025, built-up area; measured at 300 dpi"
 place.town,area,settlement,204:230:230,204:230:230,,,,,,,,PASS,"IE-TE-0002, legend of 2025, built-up area; measured at 300 dpi"
 place.village,area,settlement,204:230:230,204:230:230,,,,,,,,PASS,"IE-TE-0002, legend of 2025, built-up area; measured at 300 dpi"

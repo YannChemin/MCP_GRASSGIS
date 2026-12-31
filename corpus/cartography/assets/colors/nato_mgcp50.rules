@@ -1,0 +1,21 @@
+# MGCP topographic map 1:50 000 (DGIWG 109)
+# standard NATO-DGIWG-0001  compiled 2026-12-31
+# r.color map=<dem> rules=<this file>
+# The classes of a topographic standard are not ordered; the ramp
+# below sorts them by ink, which is an ordering the standard does not
+# define. Use the class table, not this file, for vector styling.
+1 0:0:0
+2 0:255:255
+3 61:245:61
+4 64:77:252
+5 153:0:0
+6 173:250:173
+7 176:255:255
+8 194:252:194
+9 199:117:117
+10 212:148:148
+11 232:255:232
+12 235:201:201
+13 242:224:224
+14 247:237:237
+15 255:255:255

@@ -1,0 +1,13 @@
+cls,geom,group,ink_rgb,fill_rgb,width_pt,dash,casing_rgb,casing_pt,glyph,symbol_line,opacity,named_in_standard,provenance
+road.motorway,line,transport_road,255:255:255,,1.3,,255:71:77,2.1,,,,PASS,"UN-OCHA-0001, layer table, A3 map: main road"
+road.dual,line,transport_road,255:255:255,,1.3,,255:71:77,2.1,,,,PASS,"UN-OCHA-0001, layer table, A3 map: main road"
+road.main,line,transport_road,255:255:255,,1.3,,255:71:77,2.1,,,,PASS,"UN-OCHA-0001, layer table, A3 map: main road"
+road.regional,line,transport_road,255:71:77,,0.5,,,,,,,PASS,"UN-OCHA-0001, layer table, A3 map: secondary road"
+road.local,line,transport_road,255:71:77,,0.5,,,,,,,PASS,"UN-OCHA-0001, layer table, A3 map: secondary road"
+road.track,line,transport_road,255:71:77,,0.3,,,,,,,PASS,"UN-OCHA-0001, layer table, A3 map: track"
+stream.river,line,hydrography,158:207:255,,0.5,,,,,,,PASS,"UN-OCHA-0001, layer table, A3 map: river"
+stream.canal,line,hydrography,158:207:255,,0.5,,,,,,,PASS,"UN-OCHA-0001, layer table, A3 map: river"
+hydro.area,area,hydrography,,230:242:255,,,,,,,,PASS,"UN-OCHA-0001, layer table, A3 map: water"
+boundary.state,line,boundaries,185:185:185,,2.1,,,,,,,PASS,"UN-OCHA-0001, layer table, A3 map: international boundary"
+boundary.department,line,boundaries,191:191:191,,0.8,0.8 2.2,,,,,,PASS,"UN-OCHA-0001, layer table, A3 map: administrative level 2: dots"
+boundary.region,line,boundaries,191:191:191,,1.3,3 3,,,,,,PASS,"UN-OCHA-0001, layer table, A3 map: administrative level 1"

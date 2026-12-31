@@ -1,6 +1,6 @@
 # Surveyed cartographic standards index
 
-328 entries (codes, issuers, status, URLs) surveyed by the map-styles report; `inks` counts machine-readable colour values found, `->` is the drawing implication for a map.
+340 entries (codes, issuers, status, URLs) surveyed by the map-styles report; `inks` counts machine-readable colour values found, `->` is the drawing implication for a map.
 Colour values themselves are only in `assets/` for the compiled palettes (`palettes.md`); the rest
 of these entries document standards that publish no machine-readable colour.
 
@@ -752,6 +752,17 @@ of these entries document standards that publish no machine-readable colour.
   - https://www.ancfcc.gov.ma/nos-m%C3%A9tiers/cartographie/produits/
   - draws: no — nothing readable to draw. Valuable as evidence for the report's section on unpublished national graphic charters
 
+## NATO (3)
+
+- **NATO-APP6-0001** - APP-6(C) NATO Joint Military Symbology _(allied publication under STANAG 2019; th | edition C, May 2011)_ [0 inks]
+  - draws: no — operational overlay, without base map
+- **NATO-DGIWG-0001** - DGIWG 109 — MGCP Portrayal Standard 2.0.1, topographic map 1:50 000 and 1:100 000 _(normative portrayal standard, 571 pages  | 2.0.1, 29 May 2015)_ [7 inks]
+  - https://portal.dgiwg.org/files/10819
+  - draws: yes — compiled as `nato_mgcp50`
+- **NATO-DGIWG-0002** - DGIWG cross-reference between STANAG 3675 and the DGIWG symbol register _(technical report, 201 pages | 2024)_ [0 inks]
+  - https://portal.dgiwg.org/files/74430
+  - draws: no — a concordance
+
 ## New Zealand (NZTopo50 covers the mainland plus 6… (1)
 
 - **NZ-LINZ-0001** - NZTopo50 / NZTopo250 printed map series and the *NZ Topo – New Zealand Topographic Data Dictionary* (with its per-class "representation specification" plates) _(Toitū Te Whenua Land Information New Zealand | normative agency product + machine-reada | Data Dictionary **version 5.2** (its change sche)_ [7 inks]
@@ -1001,6 +1012,36 @@ of these entries document standards that publish no machine-readable colour.
   - https://nongyalad-local.go.th/wp-content/uploads/2024/09/มาตรฐานการวางและจัดทำผังเมืองรวมพ.ศ.2566.pdf`
   - https://nongyalad-local.go.th/มาตรฐานการวางและจัดทำผ/`
   - draws: yes — a 24-cell Thai land-use plate in the standard's exact assignment (hue + frame + diagonal-hatch + Thai abbreviation
+
+## UN (9)
+
+- **UN-CEMS-0001** - Copernicus Emergency Management Service: manual for on-demand mapping, map marginalia _(guidance/manual, web pages | legend page updated 9 July 2024; the printed man)_ [0 inks]
+  - https://mapping.emergency.copernicus.eu/
+  - draws: no — no colour value was found
+- **UN-FEWSNET-0001** - FEWS NET brand guide: maps _(guidance/manual, web pages | web page, not dated)_ [17 inks]
+  - https://help.fews.net/brand/map-body
+  - draws: no — a thematic scale on a base map of six layers; values recorded, no palette yet
+- **UN-GICHD-0001** - Map symbols for humanitarian demining (IMSMA) _(symbol set and fact sheet, 2 pages | June 2007, for version 4 of the Information Mana)_ [0 inks]
+  - draws: no — overlay, and its colours have names only
+- **UN-HOT-0001** - Humanitarian Data Model style (HDM-CartoCSS) — the map layer of the Humanitarian OpenStreetMap Team _(style file (machine-readable), CartoCSS  | repository, last change 2021-07-22)_ [24 inks]
+  - https://github.com/hotosm/HDM-CartoCSS
+  - draws: yes — compiled as `osm_hot`
+- **UN-MAPACTION-0001** - Field Guide to Humanitarian Mapping _(guidance/manual, 160 pages | second edition, July 2011)_ [0 inks]
+  - https://www.rgs.org/media/g2lnsevi/fieldguidetohumanitarianmapping.pdf
+  - draws: no — a manual of practice
+- **UN-OCHA-0001** - OCHA Graphics Stylebook, chapter on maps _(guidance/manual, 8 pages | January 2018)_ [10 inks]
+  - https://humanitarian.atlassian.net/wiki/
+  - draws: yes — compiled as `un_ocha` (values of the A3 map, the one with roads)
+- **UN-OCHA-0002** - OCHA Humanitarian Icons _(symbol set (machine-readable), SVG in th | version 2, from 2018; the repository has grown s)_ [0 inks]
+  - https://github.com/UN-OCHA/humanitarian-icons
+  - https://github.com/mapaction/ocha-humanitarian-icons-for-gis
+  - draws: no — an overlay of point signs, without base map
+- **UN-UNGIS-0001** - ST/AI/189/Add.25/Rev.1 — Guidelines for the publication of maps _(administrative instruction | 20 January 1997)_ [0 inks]
+  - https://digitallibrary.un.org/record/230825
+  - draws: no — text only; its short disclaimer is printed on the two UN sheets
+- **UN-UNHCR-0001** - UNHCR Mapping Guidelines, 2024 _(guidance/manual, 16 pages, with template | 2024)_ [15 inks]
+  - https://dataviz.unhcr.org/download/UNHCR_Mapping_Guidelines_2024.pdf
+  - draws: yes — compiled as `un_unhcr` (values of the A4 map)
 
 ## US (86)
 

@@ -122,12 +122,15 @@ def test_legends_describe_the_classes():
     """Every style has a full legend: d.legend.vect crashes on a short row and says nothing of a poor one."""
     render = REPO / "corpus" / "cartography" / "assets" / "render"
     scripts = sorted(render.glob("render_*.sh"))
-    assert len(scripts) >= 34
+    assert len(scripts) >= 38
     for script in scripts:
         rows = [r.split("|") for r in script.with_suffix(".legend").read_text(encoding="utf-8").splitlines()]
         assert all(len(r) == 9 for r in rows), f"{script.stem}: a row without nine fields"
         classes = [r for r in rows if r[1]]
-        assert len(classes) >= 130, f"{script.stem}: only {len(classes)} classes in the legend"
+        # Some documents list every layer of their maps; the table has the classes that a style draws.
+        table = render.parent / "colors" / f"{script.stem.removeprefix('render_')}_class.csv"
+        drawn = len(table.read_text(encoding="utf-8").splitlines()) - 1
+        assert drawn > 0 and len(classes) >= 0.9 * drawn, f"{script.stem}: {len(classes)} of {drawn} classes in the legend"
         assert not any("$" in "".join(r) for r in rows), f"{script.stem}: a shell variable reached the legend"
         assert all(r[4] != "none" or r[5] != "none" for r in classes), f"{script.stem}: a class without any ink"
     french = (render / "render_fr_ign25.legend").read_text(encoding="utf-8")

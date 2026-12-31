@@ -50,7 +50,7 @@ area.park,line,boundaries,0:0:0,,0.28,,118:166:117,4.25,,,,PASS,"ZA-NGI-0001 B 3
 area.reserve,line,boundaries,0:0:0,,0.28,,118:166:117,4.25,,,,PASS,"ZA-NGI-0001 B 3, nature reserve"
 area.regulated,line,boundaries,158:158:158,,1.4,6 3,,,,,,FALL,
 area.military,area,boundaries,,226:226:226,,,,,,,,FALL,
-area.firing,area,boundaries,,255:255:255,,,,,,,,PASS,"ZA-NGI-0001 B 3, shooting range"
+area.firing,area,boundaries,0:0:0,255:255:255,0.28,,,,,,,PASS,"ZA-NGI-0001 B 3, shooting range"
 place.city,area,settlement,,165:165:165,,,,,,,,PASS,"ZA-NGI-0001 B 3, residential, high density"
 place.town,area,settlement,,165:165:165,,,,,,,,PASS,"ZA-NGI-0001 B 3, residential, high density"
 place.village,area,settlement,,203:203:203,,,,,,,,PASS,"ZA-NGI-0001 B 3, residential, low density"

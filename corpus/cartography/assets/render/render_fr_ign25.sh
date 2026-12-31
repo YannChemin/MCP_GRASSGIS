@@ -285,9 +285,9 @@ ms_line line_fence 20:20:20 0.5 1
 ms_line line_hedge__d2_1 40:123:0 0.7 1
 ms_line line_layon__d4_2 40:123:0 0.5 1
 ms_line line_wall 20:20:20 0.9 1
-ms_line area_firing 126:119:184 0.5 1
+ms_line area_firing__d5_3 222:70:14 1 1
 ms_line area_forest__d4_2_1_2 40:123:0 1.2 1
-ms_line area_military 126:119:184 0.5 1
+ms_line area_military__d5_3 222:70:14 1 1
 ms_line area_park 40:123:0 1.5 1
 ms_line area_regulated__d6_3 222:70:14 1.2 1
 ms_line area_reserve__d2_2 255:194:203 1.5 1

@@ -23,10 +23,10 @@ the whole GRASS GIS (8.x) stack:
   hydrology, temporal, batching, performance...) and a curated index of online
   recipe sources;
 - **cartography**: how official bodies prescribe the look of a map, in GRASS-usable
-  form - 34 compiled styles (IGN PLAN.IGN and 1:25 000, ATKIS-SK25, NTS 1:50 000, USGS
+  form - 38 compiled styles (IGN PLAN.IGN and 1:25 000, ATKIS-SK25, NTS 1:50 000, USGS
   Topo, Corine Land Cover, PPR hazard...) as `r.colors` rules and `d.vect` render
   scripts that run on this build, a 149-class entity vocabulary, 82 point signs as
-  GRASS symbol files, an index of 328 surveyed standards, and six practice pages
+  GRASS symbol files, an index of 340 surveyed standards, and six practice pages
   (styling, colour tables, labels, legends, output and composition) verified against
   this GRASS.
 

@@ -133,13 +133,13 @@ default is one anyway.
 
 The same rule, measured with a shipped script: `render_ign_classique.sh` without `MS_OUT`, so that
 it draws straight into one file, on the specimen of `scripts/check_render_runtime.sh` (one cell
-per map, 924×1056 px, 150 dpi) —
+per map, 924×1100 px, 150 dpi) —
 
 | env | result | ink px | colours |
 |---|---|---|---|
-| `GRASS_RENDER_IMMEDIATE=cairo` only | @F_BYTES@ B PNG | @F_INK@ | @F_COL@ |
-| the same with `GRASS_RENDER_FILE_READ=TRUE` | @T_BYTES@ B PNG | **@T_INK@** | @T_COL@ |
-| the same with `GRASS_RENDER_FILE=plate.pdf` | @P_BYTES@ B PDF, 1 page of 924×1056 pts, @P_IMG@ image XObjects | @P_INK@ | @P_COL@ |
+| `GRASS_RENDER_IMMEDIATE=cairo` only | 6 795 B PNG | 396 | 149 |
+| the same with `GRASS_RENDER_FILE_READ=TRUE` | 40 173 B PNG | **95 614** | 1 126 |
+| the same with `GRASS_RENDER_FILE=plate.pdf` | 370 142 B PDF, 1 page of 924×1100 pts, 450 image XObjects | 585 | 180 |
 
 All three exit 0 without an error. The first PNG and the PDF hold only the last call, the
 `d.labels` of one kind of name; every letter in the PDF is a bitmap. **With `MS_OUT` set the
@@ -555,5 +555,5 @@ d.mon --help; d.out.file --help; d.frame --help; d.grid --help; d.colortable --h
 And every shipped script at once, with the colour of each class read back from its sheet:
 
 ```bash
-bash scripts/check_render_runtime.sh       # about @MIN@ min; SECTIONS= and ONLY= limit it
+bash scripts/check_render_runtime.sh       # about 8 min; SECTIONS= and ONLY= limit it
 ```

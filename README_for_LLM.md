@@ -122,7 +122,7 @@ MCP_GRASSGIS/
 .venv/bin/grassgis env             # what is installed, corpus provenance
 .venv/bin/pytest tests/            # or: python3 tests/grassgis_test.py
 .venv/bin/grassgis build all       # regenerate corpus after a GRASS upgrade
-bash scripts/check_render_runtime.sh   # about @MIN@ min, starts its own GRASS sessions
+bash scripts/check_render_runtime.sh   # about 8 min, starts its own GRASS sessions
 .venv/bin/grassgis-mcp             # run the MCP server on stdio (debug)
 ```
 
@@ -268,7 +268,7 @@ draw).
 
 ### 31 December 2026
 
-- The map-style report now has 34 styles, and its GRASS scripts have a new form: helpers
+- The map-style report now has 38 styles, and its GRASS scripts have a new form: helpers
   (`ms_area`, `ms_line`, `ms_point`, `ms_label`), one vector map per class, derived maps for
   dashes, hatches and patterns, and `g.pnmcomp` for opacity. The notes of 21 December above
   describe the first form. The ports made then (`px_pt`, `$L_<name>`, dropped `alpha=`, links

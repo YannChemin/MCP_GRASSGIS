@@ -53,7 +53,8 @@ def make(folder: Path) -> None:
         # Half a unit puts the outline on the centre of a pixel, so that a thin line is not blurred.
         x0, x1 = left + MARGIN + 0.5, left + CELL - MARGIN - 0.5
         y0, y1 = height - top - MARGIN - 0.5, height - top - CELL + MARGIN + 0.5
-        x, y = left + CELL / 2, height - top - CELL / 2
+        # So does a sign of one pixel, which would otherwise fade into four.
+        x, y = left + CELL / 2 + 0.5, height - top - CELL / 2 - 0.5
         ring = "".join(f" {a} {b}\n" for a, b in ((x0, y0), (x1, y0), (x1, y1), (x0, y1), (x0, y0)))
         (folder / f"{name}.txt").write_text(f"B 5\n{ring}C 1 1\n {x} {y}\n 1 1\nP 1 1\n {x} {y}\n 1 1\n")
     for i, kind in enumerate(sorted(labels)):

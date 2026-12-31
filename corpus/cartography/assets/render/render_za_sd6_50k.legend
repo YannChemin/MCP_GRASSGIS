@@ -92,7 +92,7 @@ Area||||||||
 Limite de forêt domaniale [area.forest]|legend/area|5|lf|118:166:117|0:0:0|4|area|0
 Limite de parc naturel [area.park]|legend/area|5|lf|118:166:117|0:0:0|4|area|0
 Limite de réserve naturelle [area.reserve]|legend/area|5|lf|118:166:117|0:0:0|4|area|0
-Champ de tir [area.firing]|legend/line|5|lf|255:255:255|none|1|line|0
+Champ de tir [area.firing]|legend/line|5|lf|0:0:0|none|1|line|0
 Enceinte militaire [area.military]|legend/line|5|lf|226:226:226|none|1|line|0
 Zone réglementée [area.regulated]|legend/line|5|lf|158:158:158|none|3|line|0
 Boundary||||||||

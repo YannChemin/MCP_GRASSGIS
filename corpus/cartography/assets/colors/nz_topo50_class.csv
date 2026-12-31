@@ -51,7 +51,7 @@ area.park,line,boundaries,158:158:158,,1.6,,,,,,,FALL,
 area.reserve,line,boundaries,158:158:158,,1.6,2 2,,,,,,FALL,
 area.regulated,line,boundaries,158:158:158,,1.4,6 3,,,,,,FALL,
 area.military,area,boundaries,,226:226:226,,,,,,,,FALL,
-area.firing,area,boundaries,,255:255:255,,,,,,,,PASS,"NZ-LINZ-0002, land_use_map, rifle_range"
+area.firing,area,boundaries,0:0:0,255:255:255,0.28,2.83 1.42,,,,,,PASS,"NZ-LINZ-0002, land_use_map, rifle_range"
 place.city,area,settlement,0:0:0,191:191:191,,,,,,,,PASS,"NZ-LINZ-0002, residential_area_map"
 place.town,area,settlement,0:0:0,191:191:191,,,,,,,,PASS,"NZ-LINZ-0002, residential_area_map"
 place.village,area,settlement,0:0:0,191:191:191,,,,,,,,PASS,"NZ-LINZ-0002, residential_area_map"

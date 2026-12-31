@@ -50,7 +50,7 @@ area.forest,line,boundaries,102:102:255,,1.3,4 2 1 2,,,,,,GROUP,
 area.park,line,boundaries,51:255:25,,0.94,,186:255:166,3.69,,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Nationalparkgrenze"
 area.reserve,line,boundaries,102:102:255,,1.6,2 2,,,,,,GROUP,
 area.regulated,line,boundaries,102:102:255,,1.4,6 3,,,,,,GROUP,
-area.military,area,boundaries,102:102:255,255:255:255,,,,,,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Militärisches Sperrgebiet"
+area.military,area,boundaries,255:0:0,255:255:255,0.79,,,,,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Militärisches Sperrgebiet"
 area.firing,area,boundaries,102:102:255,226:226:226,,,,,,,,GROUP,
 place.city,area,settlement,0:0:0,226:226:226,,,,,,,,GROUP,
 place.town,area,settlement,0:0:0,226:226:226,,,,,,,,GROUP,

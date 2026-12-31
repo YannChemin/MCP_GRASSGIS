@@ -48,7 +48,7 @@ assets run on this GRASS.
   `lib/symbol/read.c` parses, one 9-field `.legend` per style). Every script's
   header counts the rewrites applied to it.
 
-- [x] 31 December 2026: the scripts of the 34 styles have a new form (one map per class, helper
+- [x] 31 December 2026: the scripts of the 38 styles have a new form (one map per class, helper
   calls). Legends, checks, `check_render_runtime.sh` and the practice pages follow it; the
   figures of 21 December in this file are those of the first eleven scripts.
 

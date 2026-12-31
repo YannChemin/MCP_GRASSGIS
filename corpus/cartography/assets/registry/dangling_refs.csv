@@ -26,11 +26,15 @@ ID-BIG-0001,yes,palette standard
 IE-TE-0002,yes,palette standard
 IHO-S4,yes,"structure.lock, route.ferry, structure.pier, cover.tidal, structure.weir, relief.cliff"
 JP-GSI-0001,yes,palette standard
+NATO-DGIWG-0001,yes,palette standard
 NZ-LINZ-0002,yes,palette standard
 PH-JICA-0001,yes,palette standard
 PL-GUGIK-0002,yes,palette standard
 PT-DGT-0001,yes,palette standard
 SG-SLA-0003,yes,palette standard
+UN-HOT-0001,yes,palette standard
+UN-OCHA-0001,yes,palette standard
+UN-UNHCR-0001,yes,palette standard
 US-NOAA-0001,yes,"cover.tidal, pub.lighthouse, pub.beacon"
 US-USGS-0002,yes,"road.motorway, structure.ford, line.wall, rail.double, stream.river, hydro.area"
 US-USGS-0008,yes,palette standard

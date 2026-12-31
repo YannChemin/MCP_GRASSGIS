@@ -1,0 +1,83 @@
+Cover||||||||
+Terre arable [cover.crop]|legend/area|5|lf|none|222:221:190|1|area|0
+Prairie, pelouse [cover.grass]|legend/area|5|lf|none|208:220:174|1|area|0
+Lande, maquis [cover.heath]|legend/area|5|lf|none|225:233:214|1|area|0
+Verger, houblon, riz [cover.orchard]|legend/area|5|lf|none|222:221:190|1|area|0
+Sable sec et humide [cover.sand]|legend/area|5|lf|none|238:229:178|1|area|0
+Vigne [cover.vine]|legend/area|5|lf|none|222:221:190|1|area|0
+Prairie humide [cover.wet]|legend/area|5|lf|207:219:211|227:233:226|1|area|0
+Forêt de feuillus [cover.wood.broadleaf]|legend/area|5|lf|none|178:194:157|1|area|0
+Forêt de résineux [cover.wood.conifer]|legend/area|5|lf|none|178:194:157|1|area|0
+Forêt mixte [cover.wood.mixed]|legend/area|5|lf|none|178:194:157|1|area|0
+Bois clair, peupleraie [cover.wood.open]|legend/area|5|lf|none|178:194:157|1|area|0
+Zone marécageuse [cover.marsh]|legend/area|5|lf|207:219:211|227:233:226|1|area|0
+Hydro||||||||
+Surface d'eau [hydro.area]|legend/area|5|lf|none|144:204:203|1|area|0
+Admin||||||||
+Emprise aéroportuaire [admin.area.airport]|legend/area|5|lf|none|221:221:221|1|area|0
+Cimetière [admin.area.cemetery]|legend/area|5|lf|none|214:222:210|1|area|0
+Zone commerciale [admin.area.commercial]|legend/area|5|lf|none|215:200:203|1|area|0
+Zone industrielle [admin.area.industrial]|legend/area|5|lf|none|215:200:203|1|area|0
+Parc, jardin public [admin.area.park]|legend/area|5|lf|none|208:220:174|1|area|0
+Zone résidentielle, campus [admin.area.residential]|legend/area|5|lf|none|240:238:228|1|area|0
+Enceinte sportive [admin.area.sports]|legend/area|5|lf|none|208:220:174|1|area|0
+Place||||||||
+Ville agglomérée [place.city]|legend/area|5|lf|none|240:238:228|1|area|0
+Hameau [place.hamlet]|legend/area|5|lf|none|240:238:228|1|area|0
+Bourg [place.town]|legend/area|5|lf|none|240:238:228|1|area|0
+Village [place.village]|legend/area|5|lf|none|240:238:228|1|area|0
+Relief||||||||
+Courbe de niveau maitresse [relief.contour]|legend/line|5|lf|210:204:176|none|2|line|0
+Courbe de niveau normale [relief.contour.normal]|legend/line|5|lf|210:204:176|none|1|line|0
+Stream||||||||
+Canal, aqueduc [stream.canal]|legend/line|5|lf|144:204:203|none|9|line|0
+Cours d'eau permanent [stream.river]|legend/line|5|lf|144:204:203|none|9|line|0
+Road||||||||
+Autoroute [road.motorway]|legend/line|5|lf|160:152:176|none|9|line|0
+Route à 2 chaussées séparées [road.dual]|legend/line|5|lf|160:152:176|none|9|line|0
+Route nationale [road.main]|legend/line|5|lf|210:147:142|none|8|line|0
+Route départementale [road.regional]|legend/line|5|lf|233:203:176|none|8|line|0
+Chemin vicinal ordinaire [road.local]|legend/line|5|lf|219:222:153|none|6|line|0
+Voie non classée [road.other]|legend/area|5|lf|205:202:188|228:225:209|1|area|0
+Chemin carrossable, piste [road.track]|legend/line|5|lf|191:162:134|none|4|line|0
+Sentier, chemin [road.path]|legend/line|5|lf|191:162:134|none|2|line|0
+Rail||||||||
+Voie ferrée 1 ou 2 voies [rail.double]|legend/line|5|lf|153:153:153|none|2|line|0
+Voie ferrée à écartement réduit [rail.narrow]|legend/line|5|lf|153:153:153|none|2|line|0
+Voie ferrée désaffectée [rail.disused]|legend/line|5|lf|102:102:102|none|1|line|0
+Route||||||||
+Liaison maritime, bac [route.ferry]|legend/line|5|lf|66:144:143|none|1|line|0
+Line||||||||
+Ligne électrique [line.power]|legend/line|5|lf|154:116:124|none|2|line|0
+Clôture [line.fence]|legend/line|5|lf|170:170:187|none|2|line|0
+Haie [line.hedge]|legend/line|5|lf|177:197:121|none|3|line|0
+Mur [line.wall]|legend/line|5|lf|201:194:160|none|2|line|0
+Boundary||||||||
+Frontière internationale [boundary.state]|legend/area|5|lf|148:175:180|83:112:118|2|area|0
+Limite de commune [boundary.commune]|legend/line|5|lf|165:156:155|none|1|line|0
+Limite de département [boundary.department]|legend/line|5|lf|165:156:155|none|1|line|0
+Limite de région [boundary.region]|legend/line|5|lf|165:156:155|none|2|line|0
+Area||||||||
+Limite de parc naturel [area.park]|legend/line|5|lf|166:184:141|none|3|line|0
+Limite de réserve naturelle [area.reserve]|legend/line|5|lf|166:184:141|none|3|line|0
+Structure||||||||
+Construction en dur [structure.building]|legend/area|5|lf|208:201:201|220:215:215|1|area|0
+Pylône électrique [structure.pylone]|mapstyle_osm_hot/pylon|19|lf|116:116:116|116:116:116|1|point|0
+Pub||||||||
+Aérodrome [pub.aerodrome]|mapstyle_osm_hot/aerodrome|23|lf|116:116:116|116:116:116|1|point|0
+Camping [pub.camping]|mapstyle_osm_hot/camping|19|lf|116:116:116|116:116:116|1|point|0
+Chapelle [pub.chapel]|mapstyle_osm_hot/chapel|17|lf|116:116:116|116:116:116|1|point|0
+Église [pub.church]|mapstyle_osm_hot/church|21|lf|116:116:116|116:116:116|1|point|0
+Médecin [pub.doctor]|mapstyle_osm_hot/doctor|17|lf|116:116:116|116:116:116|1|point|0
+Station-service [pub.fuel]|mapstyle_osm_hot/fuel|17|lf|116:116:116|116:116:116|1|point|0
+Hôpital, soins [pub.hospital]|mapstyle_osm_hot/hospital|19|lf|116:116:116|116:116:116|1|point|0
+Office de tourisme [pub.information]|mapstyle_osm_hot/information|19|lf|116:116:116|116:116:116|1|point|0
+Synagogue [pub.jewish]|mapstyle_osm_hot/synagogue|19|lf|116:116:116|116:116:116|1|point|0
+Mosquée [pub.moslem]|mapstyle_osm_hot/mosque|19|lf|116:116:116|116:116:116|1|point|0
+Pharmacie [pub.pharmacy]|mapstyle_osm_hot/pharmacy|17|lf|116:116:116|116:116:116|1|point|0
+Gendarmerie, police [pub.police]|mapstyle_osm_hot/police|17|lf|82:82:82|82:82:82|1|point|0
+Bureau de poste [pub.post]|mapstyle_osm_hot/post|17|lf|116:116:116|116:116:116|1|point|0
+École, lycée [pub.school]|mapstyle_osm_hot/school|17|lf|82:82:82|82:82:82|1|point|0
+Mairie [pub.townhall]|mapstyle_osm_hot/townhall|19|lf|82:82:82|82:82:82|1|point|0
+Point de vue [pub.viewpoint]|mapstyle_osm_hot/viewpoint|17|lf|116:116:116|116:116:116|1|point|0
+Éolienne [pub.windturbine]|mapstyle_osm_hot/windturbine|21|lf|116:116:116|116:116:116|1|point|0

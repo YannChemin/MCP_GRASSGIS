@@ -1,0 +1,10 @@
+# UNHCR: mapping guidelines, A4 map
+# standard UN-UNHCR-0001  compiled 2026-12-31
+# r.color map=<dem> rules=<this file>
+# The classes of a topographic standard are not ordered; the ramp
+# below sorts them by ink, which is an ordering the standard does not
+# define. Use the class table, not this file, for vector styling.
+1 121:170:201
+2 168:170:173
+3 225:238:249
+4 249:181:177

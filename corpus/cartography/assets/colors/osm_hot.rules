@@ -1,0 +1,38 @@
+# Humanitarian OpenStreetMap Team: HDM style
+# standard UN-HOT-0001  compiled 2026-12-31
+# r.color map=<dem> rules=<this file>
+# The classes of a topographic standard are not ordered; the ramp
+# below sorts them by ink, which is an ordering the standard does not
+# define. Use the class table, not this file, for vector styling.
+1 66:144:143
+2 82:82:82
+3 83:112:118
+4 102:102:102
+5 116:116:116
+6 144:204:203
+7 153:153:153
+8 154:116:124
+9 160:152:176
+10 165:156:155
+11 166:184:141
+12 170:170:187
+13 177:197:121
+14 178:194:157
+15 191:162:134
+16 201:194:160
+17 207:219:211
+18 208:220:174
+19 210:147:142
+20 210:204:176
+21 214:222:210
+22 215:200:203
+23 219:222:153
+24 220:215:215
+25 221:221:221
+26 222:221:190
+27 225:233:214
+28 227:233:226
+29 228:225:209
+30 233:203:176
+31 238:229:178
+32 240:238:228

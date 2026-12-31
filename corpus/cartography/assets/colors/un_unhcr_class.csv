@@ -1,0 +1,12 @@
+cls,geom,group,ink_rgb,fill_rgb,width_pt,dash,casing_rgb,casing_pt,glyph,symbol_line,opacity,named_in_standard,provenance
+road.motorway,line,transport_road,249:181:177,,0.7,,,,,,,PASS,"UN-UNHCR-0001, layer table, A4 column: major road"
+road.dual,line,transport_road,249:181:177,,0.7,,,,,,,PASS,"UN-UNHCR-0001, layer table, A4 column: major road"
+road.main,line,transport_road,249:181:177,,0.7,,,,,,,PASS,"UN-UNHCR-0001, layer table, A4 column: major road"
+road.regional,line,transport_road,249:181:177,,0.4,,,,,,,PASS,"UN-UNHCR-0001, layer table, A4 column: minor road"
+road.local,line,transport_road,249:181:177,,0.4,,,,,,,PASS,"UN-UNHCR-0001, layer table, A4 column: minor road"
+stream.river,line,hydrography,121:170:201,,0.5,,,,,,,PASS,"UN-UNHCR-0001, layer table, A4 column: river"
+stream.canal,line,hydrography,121:170:201,,0.5,,,,,,,PASS,"UN-UNHCR-0001, layer table, A4 column: river"
+hydro.area,area,hydrography,,225:238:249,,,,,,,,PASS,"UN-UNHCR-0001, layer table, A4 column: water, coastline"
+boundary.state,line,boundaries,168:170:173,,1.0,,,,,,,PASS,"UN-UNHCR-0001, layer table, A4 column: international boundary"
+boundary.department,line,boundaries,168:170:173,,0.5,2 3,,,,,,PASS,"UN-UNHCR-0001, layer table, A4 column: administrative level 2"
+boundary.region,line,boundaries,168:170:173,,0.5,,,,,,,PASS,"UN-UNHCR-0001, layer table, A4 column: administrative level 1"

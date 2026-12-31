@@ -22,6 +22,8 @@ dirs:
   opensans: /usr/share/fonts/truetype/open-sans
   crosextra: /usr/share/fonts/truetype/crosextra
   libertine: /usr/share/fonts/opentype/linux-libertine
+  lato: /usr/share/fonts/truetype/lato
+  noto: /usr/share/fonts/truetype/noto
   tex: /usr/share/texlive/texmf-dist/fonts/opentype
 
 faces:
@@ -34,6 +36,11 @@ faces:
   caladea: {family: Caladea, regular: crosextra/Caladea-Regular.ttf, bold: crosextra/Caladea-Bold.ttf, italic: crosextra/Caladea-Italic.ttf, bolditalic: crosextra/Caladea-BoldItalic.ttf}
   sourcesans: {family: Source Sans Pro, regular: tex/adobe/sourcesanspro/SourceSansPro-Regular.otf, bold: tex/adobe/sourcesanspro/SourceSansPro-Bold.otf, italic: tex/adobe/sourcesanspro/SourceSansPro-RegularIt.otf, bolditalic: tex/adobe/sourcesanspro/SourceSansPro-BoldIt.otf}
   opensans: {family: Open Sans, regular: opensans/OpenSans-Regular.ttf, bold: opensans/OpenSans-Bold.ttf, italic: opensans/OpenSans-Italic.ttf, bolditalic: opensans/OpenSans-BoldItalic.ttf}
+  lato: {family: Lato, regular: lato/Lato-Regular.ttf, bold: lato/Lato-Bold.ttf, italic: lato/Lato-Italic.ttf, bolditalic: lato/Lato-BoldItalic.ttf}
+  notomedium: {family: Noto Sans Medium, regular: noto/NotoSans-Medium.ttf, italic: noto/NotoSans-MediumItalic.ttf}
+  roboto: {family: Roboto, regular: roboto/RobotoTTF/Roboto-Regular.ttf, bold: roboto/RobotoTTF/Roboto-Bold.ttf, italic: roboto/RobotoTTF/Roboto-Italic.ttf}
+  robotocn: {family: Roboto Condensed, regular: roboto/RobotoCondensed-Regular.ttf, bold: roboto/RobotoCondensed-Bold.ttf, italic: roboto/RobotoCondensed-Italic.ttf, bolditalic: roboto/RobotoCondensed-BoldItalic.ttf}
+  crimson: {family: Crimson, regular: tex/kosch/crimson/Crimson-Roman.otf, italic: tex/kosch/crimson/Crimson-Italic.otf}
   robotolight: {family: Roboto Light, regular: roboto/RobotoTTF/Roboto-Light.ttf, italic: roboto/RobotoTTF/Roboto-LightItalic.ttf}
   robotocnmedium: {family: Roboto Condensed Medium, regular: roboto/RobotoCondensed-Medium.ttf, italic: roboto/RobotoCondensed-MediumItalic.ttf}
   robotoslab: {family: Roboto Slab, regular: slab/RobotoSlab-Regular.otf, bold: slab/RobotoSlab-Bold.otf}
@@ -47,6 +54,12 @@ names:
   Source Sans Pro: [sourcesans, same]
   Open Sans: [opensans, same]
   Roboto Light: [robotolight, same]
+  Lato: [lato, same]
+  Noto Sans Medium: [notomedium, same]
+  Roboto: [roboto, same]
+  Roboto Condensed: [robotocn, same]
+  Crimson Text: [crimson, same]
+  Swiss 742 Condensed: [heroscn, near]
   Arial: [liberation, metric]
   Arial Narrow: [liberationcn, metric]
   Cambria: [caladea, metric]
@@ -101,3 +114,7 @@ palettes:
   za_sd6_500k: {all: Univers, margin: Univers, city: Grotesque MT Condensed, locality: Gill Sans, poi: Gill Sans, oronym: Grotesque MT, forest: Memphis, area: Memphis, source: "ZA-NGI-0005, style chart"}
   za_sd6_1000k: {all: Univers, margin: Univers, city: Grotesque MT Condensed, locality: Gill Sans, poi: Gill Sans, oronym: Grotesque MT, forest: Memphis, area: Memphis, source: "inferred from ZA-NGI-0005, as its colours"}
   za_sd20_provincial: {all: Helvetica, margin: Arial, hydro: Univers, area: Memphis, route: Univers Condensed, source: "ZA-NGI-0003, B 2.1 and C 2"}
+  osm_hot: {all: Noto Sans Medium, source: "labels.mss, text-face-name"}
+  un_unhcr: {all: Lato, margin: Lato, source: "UN-UNHCR-0001, layer table"}
+  un_ocha: {all: Roboto Condensed, area: Roboto, hydro: Crimson Text, source: "UN-OCHA-0001, layer table"}
+  nato_mgcp50: {all: Swiss 742 Condensed, source: "NATO-DGIWG-0001, table 2 and annex D"}

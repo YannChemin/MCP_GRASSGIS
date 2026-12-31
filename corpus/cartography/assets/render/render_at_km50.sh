@@ -262,7 +262,7 @@ ms_line line_layon__d4_2 0:0:0 0.5 1  # not named by the standard
 ms_line line_wall 0:0:0 1 1  # not named by the standard
 ms_line area_firing 102:102:255 0.5 1  # not named by the standard
 ms_line area_forest__d4_2_1_2 102:102:255 1.3 1  # not named by the standard
-ms_line area_military 102:102:255 0.5 1
+ms_line area_military 255:0:0 0.79 1
 ms_line area_park 51:255:25 0.94 1
 ms_line area_regulated__d6_3 102:102:255 1.4 1  # not named by the standard
 ms_line area_reserve__d2_2 102:102:255 1.6 1  # not named by the standard

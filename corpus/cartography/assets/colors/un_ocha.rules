@@ -1,0 +1,12 @@
+# OCHA: graphics stylebook, A3 map
+# standard UN-OCHA-0001  compiled 2026-12-31
+# r.color map=<dem> rules=<this file>
+# The classes of a topographic standard are not ordered; the ramp
+# below sorts them by ink, which is an ordering the standard does not
+# define. Use the class table, not this file, for vector styling.
+1 158:207:255
+2 185:185:185
+3 191:191:191
+4 230:242:255
+5 255:71:77
+6 255:255:255

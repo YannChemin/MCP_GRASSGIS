@@ -261,7 +261,7 @@ ms_line line_fence 81:2:5 0.6 1  # not named by the standard
 ms_line line_hedge__d2_1 81:2:5 0.8 1  # not named by the standard
 ms_line line_layon__d8p5_1p42 117:190:112 0.57 1
 ms_line line_wall 0:0:0 0.85 1
-ms_line area_firing 204:25:255 0.5 1
+ms_line area_firing__d6p52_1p7 255:0:161 0.85 1
 ms_line area_forest__d4_2_1_2 204:25:255 1.3 1  # not named by the standard
 ms_line area_military 204:25:255 0.5 1  # not named by the standard
 ms_line area_park 61:237:25 1.13 1

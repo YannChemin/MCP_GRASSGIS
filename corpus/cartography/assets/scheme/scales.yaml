@@ -74,3 +74,7 @@ palettes:
   ign_attenue: {set: c25000, scales: [], basis: screen, ref: FR-IGN-0004, where: "vector tile style"}
   ign_gris: {set: c25000, scales: [], basis: screen, ref: FR-IGN-0004, where: "vector tile style"}
   ign_transparent: {set: c25000, scales: [], basis: screen, ref: FR-IGN-0004, where: "vector tile style"}
+  osm_hot: {set: c25000, scales: [], basis: screen, ref: UN-HOT-0001, where: "widths of zoom 15"}
+  un_unhcr: {set: r1000000, scales: [], basis: adapted, ref: UN-UNHCR-0001, where: "maps of a country or an operation, sized by the sheet; no scale is stated"}
+  un_ocha: {set: r1000000, scales: [], basis: adapted, ref: UN-OCHA-0001, where: "A3 map of a province; no scale is stated"}
+  nato_mgcp50: {set: c50000, scales: [50000, 100000], also: [r100000], basis: text, ref: NATO-DGIWG-0001, where: "scope: hardcopy at 1:50 000 and 1:100 000"}

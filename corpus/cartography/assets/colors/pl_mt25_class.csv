@@ -51,7 +51,7 @@ area.park,line,boundaries,61:237:25,,1.13,,,,,,,PASS,"PL-GUGIK-0002, annex 5, si
 area.reserve,line,boundaries,61:237:25,,0.71,,,,,,,PASS,"PL-GUGIK-0002, annex 5, sign 0025_508_1"
 area.regulated,line,boundaries,204:25:255,,1.4,6 3,,,,,,GROUP,
 area.military,area,boundaries,204:25:255,226:226:226,,,,,,,,GROUP,
-area.firing,area,boundaries,204:25:255,255:255:255,,,,,,,,PASS,"PL-GUGIK-0002, annex 5, sign 0025_510"
+area.firing,area,boundaries,255:0:161,255:255:255,0.85,6.52 1.7,,,,,,PASS,"PL-GUGIK-0002, annex 5, sign 0025_510"
 place.city,area,settlement,0:0:0,226:226:226,,,,,,,,GROUP,
 place.town,area,settlement,0:0:0,226:226:226,,,,,,,,GROUP,
 place.village,area,settlement,0:0:0,226:226:226,,,,,,,,GROUP,

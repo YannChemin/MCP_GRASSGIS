@@ -51,7 +51,7 @@ area.park,line,boundaries,0:156:0,,0.75,,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:
 area.reserve,line,boundaries,0:156:0,,0.75,,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Naturverngrense"
 area.regulated,line,boundaries,180:135:255,,1.4,6 3,,,,,,GROUP,
 area.military,area,boundaries,180:135:255,226:226:226,,,,,,,,GROUP,
-area.firing,area,boundaries,180:135:255,255:255:255,,,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Skytefeltgrense"
+area.firing,area,boundaries,0:0:0,255:255:255,0.75,2 2,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Skytefeltgrense"
 place.city,area,settlement,0:0:0,247:190:140,,,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, BymessigBebyggelse"
 place.town,area,settlement,0:0:0,247:190:140,,,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Tettbebyggelse"
 place.village,area,settlement,0:0:0,247:190:140,,,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Tettbebyggelse"

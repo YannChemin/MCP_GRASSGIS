@@ -89,7 +89,7 @@ Parcellaire||||||||
 Parcelle cadastrale [parcellaire.parcel]|legend/line|5|lf|180:135:255|none|1|line|0
 Section cadastrale [parcellaire.section]|legend/line|5|lf|180:135:255|none|3|line|0
 Area||||||||
-Champ de tir [area.firing]|legend/line|5|lf|180:135:255|none|1|line|0
+Champ de tir [area.firing]|legend/line|5|lf|0:0:0|none|2|line|0
 Limite de forêt domaniale [area.forest]|legend/line|5|lf|0:0:0|none|2|line|0
 Enceinte militaire [area.military]|legend/line|5|lf|180:135:255|none|1|line|0
 Limite de parc naturel [area.park]|legend/line|5|lf|0:156:0|none|2|line|0

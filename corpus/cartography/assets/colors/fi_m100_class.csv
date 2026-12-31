@@ -51,7 +51,7 @@ area.park,line,boundaries,0:178:0,,1.36,,,,,,,PASS,"FI-MAV-0001, legend sheet M1
 area.reserve,line,boundaries,0:178:0,,1.36,,,,,,,PASS,"FI-MAV-0001, legend sheet M100, boundary of conservation area"
 area.regulated,line,boundaries,204:0:255,,1.36,11.34 2.83,,,,,,PASS,"FI-MAV-0001, legend sheet M100, boundary of restricted area"
 area.military,area,boundaries,77:0:255,226:226:226,,,,,,,,GROUP,
-area.firing,area,boundaries,77:0:255,255:255:255,,,,,,,,PASS,"FI-MAV-0001, legend sheet M100, firing danger area"
+area.firing,area,boundaries,204:0:255,255:255:255,1.13,,,,,,,PASS,"FI-MAV-0001, legend sheet M100, firing danger area"
 place.city,area,settlement,102:102:102,242:206:242,,,,,,,,PASS,"FI-MAV-0001, legend sheet M100, built-up area"
 place.town,area,settlement,102:102:102,242:206:242,,,,,,,,PASS,"FI-MAV-0001, legend sheet M100, built-up area"
 place.village,area,settlement,102:102:102,242:206:242,,,,,,,,PASS,"FI-MAV-0001, legend sheet M100, built-up area"

@@ -141,14 +141,18 @@ definition is "every colour the style can put on paper", not "every class".
 | `ign_planign` | 53 | 81.9 | 8 | 1.11-21.00 | 36 |
 | `ign_transparent` | 50 | 81.9 | 8 | 1.11-21.00 | 34 |
 | `jp_dtk25` | 17 | 45.0 | 0 | 1.01-21.00 | 11 |
+| `nato_mgcp50` | 14 | 69.1 | 0 | 1.06-21.00 | 10 |
 | `no_n50` | 31 | 49.0 | 0 | 1.01-21.00 | 15 |
 | `nz_topo50` | 15 | 47.7 | 0 | 1.08-21.00 | 10 |
+| `osm_hot` | 41 | 46.3 | 0 | 1.07-14.70 | 31 |
 | `ph_pms50k` | 13 | 50.3 | 0 | 1.11-21.00 | 12 |
 | `pl_mt25` | 32 | 56.4 | 0 | 1.03-21.00 | 19 |
 | `ppr_hazard` | 9 | 18.8 | 0 | 1.26-15.53 | 5 |
 | `pt_et10k` | 7 | 47.7 | 0 | 1.30-21.00 | 3 |
 | `sg_onemap` | 11 | 13.4 | 0 | 1.06-19.82 | 8 |
 | `uk_osmm` | 33 | 30.2 | 0 | 1.07-21.00 | 22 |
+| `un_ocha` | 8 | 8.1 | 0 | 1.13-15.13 | 5 |
+| `un_unhcr` | 9 | 7.4 | 0 | 1.18-17.40 | 6 |
 | `us_usgs_tm` | 13 | 97.3 | 0 | 1.12-17.04 | 7 |
 | `vn_qcvn88` | 16 | 20.1 | 0 | 1.07-21.00 | 11 |
 | `za_sd20_provincial` | 15 | 14.8 | 0 | 1.13-21.00 | 9 |
@@ -159,19 +163,19 @@ definition is "every colour the style can put on paper", not "every class".
 
 Read that column as what it is: **a topographic style is mostly pale fills**, and the low
 ratios are the *ground* the map stands on, not a defect. The same numbers regrouped by theme
-(`group` in the class table, all 11 compiled styles pooled, distinct values only) say more:
+(`group` in the class table, all 38 compiled styles pooled, distinct values only) say more:
 
 | theme | distinct inks | median hue (range) | median value | median contrast | share < 3:1 |
 |---|---|---|---|---|---|
-| `vegetation` | 159 | 79 (0-300) | 0.96 | 1.29 | 87 % |
-| `transport_road` | 132 | 34 (0-359) | 0.85 | 2.49 | 58 % |
-| `settlement` | 116 | 38 (0-351) | 0.90 | 1.40 | 83 % |
-| `services` | 85 | 30 (0-348) | 0.80 | 3.53 | 44 % |
-| `hydrography` | 84 | 180 (0-240) | 0.92 | 1.67 | 70 % |
-| `boundaries` | 80 | 113 (0-352) | 0.87 | 2.67 | 61 % |
-| `relief` | 62 | 30 (0-289) | 0.75 | 3.00 | 50 % |
-| `transport_rail` | 52 | 0 (0-358) | 0.75 | 3.38 | 42 % |
-| `energy` | 30 | 0 (0-279) | 0.65 | 3.93 | 30 % |
+| `vegetation` | 170 | 81 (0-300) | 0.95 | 1.29 | 88 % |
+| `transport_road` | 147 | 34 (0-359) | 0.85 | 2.44 | 60 % |
+| `settlement` | 126 | 39 (0-351) | 0.90 | 1.40 | 84 % |
+| `hydrography` | 92 | 180 (0-240) | 0.92 | 1.61 | 73 % |
+| `boundaries` | 89 | 113 (0-352) | 0.86 | 2.67 | 62 % |
+| `services` | 88 | 25 (0-348) | 0.80 | 3.59 | 42 % |
+| `relief` | 64 | 30 (0-289) | 0.75 | 3.00 | 50 % |
+| `transport_rail` | 58 | 0 (0-358) | 0.75 | 3.50 | 41 % |
+| `energy` | 33 | 0 (0-347) | 0.64 | 4.00 | 27 % |
 | `risk` | 26 | 74 (0-351) | 0.95 | 1.70 | 69 % |
 | `marks` | 19 | 0 (0-346) | 0.74 | 4.57 | 26 % |
 | `toponymy` | 4 | 0 (0-0) | 0.09 | 17.91 | 0 % |
@@ -180,9 +184,9 @@ The conventions the textbooks describe are visible in the numbers, and each one 
 in this GRASS:
 
 * **water is blue and pale**: hydrography inks `0:145:255`, `46:125:191`, `63:134:190` with
-  fills `128:217:255`, `168:203:228` — median hue 180, 70 % under 3:1. Nothing to do, but
+  fills `128:217:255`, `168:203:228` — median hue 180, 73 % under 3:1. Nothing to do, but
   blue-on-white is the worst pair for a projector: that is a venue problem, not a style one.
-* **vegetation is green and the palest of all** (median value 0.96, 87 % under 3:1): woods
+* **vegetation is green and the palest of all** (median value 0.95, 88 % under 3:1): woods
   are meant to recede. Expect them to fail any screen-contrast test and do not "fix" the
   standard to pass it.
 * **relief is brown/beige and dark enough to read**: the compiled relief fills are
