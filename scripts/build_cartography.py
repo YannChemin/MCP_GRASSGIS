@@ -360,7 +360,7 @@ def build_palettes_md(palettes: dict[str, dict], render_check: dict | None = Non
                 f"- {ingest.get('glyph_files_repaired', 0)} glyph file(s) rewritten onto the grammar lib/symbol/read.c parses",
                 "  (`COLOR r g b`, not `COLOR r:g:b`; a `RING` holds `LINE` elements, so a bare coordinate",
                 "  list has to be wrapped) - as generated, those glyphs did not load at all;",
-                f"- {ingest.get('legend_rows', 0)} legend rows written into one `.legend` file per style and passed to",
+                f"- {ingest.get('legend_rows', 0)} legend rows written into one `.legend` file per style, for",
                 "  `d.legend.vect input=` - without a legend file that module stops with",
                 "  `No legend file defined`, and `d.vect` appends to `$GRASS_LEGEND_FILE` on every run;",
                 f"- {ingest.get('glyph_dir_links', 0)} glyph director(ies) linked into `$GISBASE/etc/symbol` by the scripts (and unlinked on exit)",
@@ -842,7 +842,11 @@ def grassify_render(path: Path, class_names: dict[str, str] | None = None) -> di
             " label_bcolor= - verified, label_bcolor draws an outline around the glyphs) and d.text -b"
             " is bold, not a background"
         )
-    rows = legend_rows(text, class_names)
+    unmatched: list[str] = []
+    if MS_CALL_RE.search(text):
+        rows, unmatched = helper_legend_rows(text, class_names or {})
+    else:
+        rows = legend_rows(text, class_names)
     counts["legend_rows"] = len(rows)
     legend = path.with_suffix(".legend")
     if rows:
@@ -860,11 +864,13 @@ def grassify_render(path: Path, class_names: dict[str, str] | None = None) -> di
 
         text = re.sub(r"^d\.legend\.vect .*$", _add_input, text, flags=re.MULTILINE)
         notes.append(
-            f"{legend.name} written with {len(rows)} legend row(s) and passed to d.legend.vect input=:"
-            " without a legend file that module stops with 'No legend file defined'. The file holds only"
+            f"{legend.name} written with {len(rows)} legend row(s): draw it with d.legend.vect input=<that file>,"
+            " which stops with 'No legend file defined' without one. The file holds only"
             f" {_LEGEND_COLS}-field rows - a comment line, a blank line or a short row segfaults"
             " d.legend.vect, so never add one"
         )
+    if unmatched:
+        notes.append(f"layers left out of the legend, being no class of the scheme: {', '.join(unmatched)}")
     if notes:
         text = text.replace("\n", "".join(f"\n# ingest note: {n}\n" for n in notes), 1)
     path.write_text(text, encoding="utf-8")
@@ -935,7 +941,7 @@ LEGEND_NOTE = (
     "this file with input= and never export it. The count column is metadata: d.legend.vect does",
     "not draw it (verified, ink identical for 0 and 12345). Geometry and symbol names are this",
     "build's (legend/area, legend/line, or the class's own point symbol). Written by",
-    "scripts/build_cartography.py from the d.vect calls below: label = legend_label, else the cls",
+    "scripts/build_cartography.py from the class calls below: label = legend_label, else the cls",
     "in where=, else the map name; a cased class takes its colours from the topmost pass.",
 )
 
@@ -1064,6 +1070,125 @@ def legend_rows(text: str, names: dict[str, str] | None = None) -> list[str]:
     return lines
 
 
+# One class and pass of a current render script: ``ms_area cover_crop 255:255:255 1``.
+MS_CALL_RE = re.compile(r"^(ms_area|ms_line|ms_point) ([a-z]\w*) (.+?)(?:\s+#.*)?$", re.MULTILINE)
+_MS_FIELDS = {"ms_area": 2, "ms_line": 3, "ms_point": 4}
+_WHITE = 235  # an ink with every channel above this vanishes on a white legend
+
+
+def helper_calls(text: str) -> list[tuple[str, str, str, list[str]]]:
+    """``(helper, layer, derived suffix, arguments)`` for each class call of a render script.
+
+    The map name is the class with its dots as underscores, plus ``__<suffix>`` on layers cut
+    from it: ``d`` dashes, ``h`` hatches, ``p`` patterns, ``m`` repeated marks, ``f`` line fills.
+    """
+    calls = []
+    for helper, name, args in MS_CALL_RE.findall(text):
+        layer, _, suffix = name.partition("__")
+        calls.append((helper, layer, suffix, args.split()))
+    return calls
+
+
+def _on_paper(ink: str, opacity: str, paper: str) -> str:
+    """The opaque colour an ink gives over the paper: d.legend.vect has no transparency."""
+    share = float(opacity)
+    if share >= 1:
+        return ink
+    mixed = (round(int(i) * share + int(p) * (1 - share)) for i, p in zip(ink.split(":"), paper.split(":"), strict=True))
+    return ":".join(str(v) for v in mixed)
+
+
+def _is_white(ink: str) -> bool:
+    return min(int(v) for v in ink.split(":")) > _WHITE
+
+
+def helper_legend_rows(text: str, names: dict[str, str]) -> tuple[list[str], list[str]]:
+    """Legend file lines for a script made of ``ms_area``/``ms_line``/``ms_point`` calls.
+
+    One row per class, grouped by the part before the first dot:
+
+    * a sign keeps its glyph, ink and size;
+    * an area shows its fill inside its own outline, or the ink of its pattern without either;
+    * a cased line is a swatch, casing around ink, because one legend line has one colour. A white
+      under-pass is a halo, not a casing, and is left out;
+    * any other line is a line, dashed ones included: the module has no dash.
+
+    :param text: render script text
+    :param names: ``{cls: name}`` of the whole scheme, which also turns map names back into classes
+    :returns: ``(rows, layers that belong to no class)``
+    """
+    classes = {cls.replace(".", "_"): cls for cls in names}
+    found = re.search(r"^MS_PAPER=(\d+:\d+:\d+)", text, re.MULTILINE)
+    paper = found.group(1) if found else "255:255:255"
+    found = re.search(r"^MS_SYMBOLS=(\S+)", text, re.MULTILINE)
+    glyphs = found.group(1) if found else ""
+    passes: dict[str, list[tuple[str, str, list[str]]]] = {}
+    unmatched: set[str] = set()
+    for helper, layer, suffix, args in helper_calls(text):
+        if layer in classes:
+            passes.setdefault(classes[layer], []).append((helper, suffix, args))
+        else:
+            unmatched.add(layer)
+
+    groups: dict[str, list[str]] = {}
+    for cls, drawn in passes.items():
+        own = [(h, a) for h, s, a in drawn if not s or s[0] == "d"]
+        fills = [_on_paper(a[0], a[1], paper) for h, a in own if h == "ms_area"]
+        lines = [(_on_paper(a[0], a[2], paper), float(a[1])) for h, a in own if h == "ms_line"]
+        signs = [a for h, a in own if h == "ms_point"]
+        marks = [_on_paper(a[0], a[-1], paper) for h, s, a in drawn if s and s[0] != "d" and h != "ms_point"]
+        symbol, size, ink, fill, width, geom = "legend/area", "5", "none", "none", "1", "area"
+        if fills:
+            fill = fills[-1]
+            if lines:
+                ink, width = lines[-1][0], str(_px_points(f"px_pt {lines[-1][1]}"))
+            elif marks:
+                ink = marks[0]
+        elif lines:
+            (under, wide), (top, narrow) = lines[0], lines[-1]
+            if wide > narrow and under != top and not _is_white(under):
+                ink, fill, width = under, top, str(_px_points(f"px_pt {(wide - narrow) / 2}"))
+            else:
+                symbol, ink, width, geom = "legend/line", top, str(_px_points(f"px_pt {narrow}")), "line"
+        elif signs:
+            glyph, points, colour, opacity = signs[-1]
+            ink = fill = _on_paper(colour, opacity, paper)
+            symbol, size, geom = f"{glyphs}/{glyph}", str(_px_points(f"px_pt {points}")), "point"
+        elif marks:
+            ink = marks[0]
+        named = names.get(cls, "")
+        label = (f"{named} [{cls}]" if named and named != cls else cls).replace("|", "/")
+        row = "|".join([label, symbol, size, "lf", ink, fill, width, geom, "0"])
+        groups.setdefault(cls.split(".")[0].replace("_", " ").capitalize(), []).append(row)
+    rows = []
+    for group, members in groups.items():
+        rows += [group + "|" * (_LEGEND_COLS - 1), *members]
+    return rows, sorted(unmatched)
+
+
+def check_helper_calls(text: str, render_dir: Path) -> tuple[dict[str, int], list[str]]:
+    """Count the class calls of a render script and list those that could not draw."""
+    counts: dict[str, int] = {}
+    faults: list[str] = []
+    found = re.search(r"^MS_SYMBOLS=(\S+)", text, re.MULTILINE)
+    glyphs = found.group(1) if found else ""
+    for helper, layer, _, args in helper_calls(text):
+        counts[helper] = counts.get(helper, 0) + 1
+        where = f"{helper} {layer}"
+        if len(args) != _MS_FIELDS[helper]:
+            faults.append(f"{where} has {len(args)} arguments, not {_MS_FIELDS[helper]}")
+            continue
+        ink = args[2] if helper == "ms_point" else args[0]
+        if not re.fullmatch(r"\d{1,3}:\d{1,3}:\d{1,3}", ink) or max(map(int, ink.split(":"))) > 255:
+            faults.append(f"{where} colour {ink} is not R:G:B")
+        numbers = args[1:] if helper != "ms_point" else [args[1], args[3]]
+        if not all(re.fullmatch(r"\d*\.?\d+", n) for n in numbers) or float(args[-1]) > 1:
+            faults.append(f"{where} has a size or opacity out of range: {' '.join(numbers)}")
+        if helper == "ms_point" and not _symbol_exists(f"{glyphs}/{args[0]}", render_dir):
+            faults.append(f"{where} glyph {glyphs}/{args[0]} has no symbol file")
+    return counts, faults
+
+
 def _blank_substitutions(code: str) -> str:
     """Empty every ``$(...)`` in a shell line, nested ones included.
 
@@ -1108,8 +1233,14 @@ def check_render_scripts(render_dir: Path, modules_json: Path) -> dict:
     unknown: dict[str, list[str]] = {}
     types: dict[str, list[str]] = {}
     for script in sorted(render_dir.glob("render_*.sh")):
+        body = script.read_text(encoding="utf-8", errors="replace")
+        helped, faults = check_helper_calls(body, render_dir)
+        for helper, n in helped.items():
+            calls[helper] = calls.get(helper, 0) + n
+        if faults:
+            types.setdefault(script.name, []).extend(faults)
         pending = ""
-        for raw in script.read_text(encoding="utf-8", errors="replace").splitlines():
+        for raw in body.splitlines():
             if raw.lstrip().startswith("#"):
                 continue
             line = (pending + " " + raw.strip()).strip() if pending else raw.strip()

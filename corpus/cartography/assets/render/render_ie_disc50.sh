@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-# ingest note: render_ie_disc50.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+# ingest note: render_ie_disc50.legend written with 160 legend row(s): draw it with d.legend.vect input=<that file>, which stops with 'No legend file defined' without one. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+
+# ingest note: layers left out of the legend, being no class of the scheme: relief_tint
 # =====================================================================
 # Ireland: Discovery Series 1:50 000
 # standard IE-TE-0002 (published legend: CMYK of its plates and sizes measured at 300 dpi)

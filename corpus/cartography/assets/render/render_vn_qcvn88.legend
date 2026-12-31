@@ -1,1 +1,166 @@
-${SPEC}_$1|$MS_SYMBOLS/$2|5|lf|$4|$4|1|point|0
+Clc||||||||
+Classe Corine Land Cover [clc]|legend/area|5|lf|77:255:0|166:255:128|1|area|0
+Cover||||||||
+Terre arable [cover.crop]|legend/area|5|lf|77:255:0|166:255:128|1|area|0
+Glacier, névé [cover.glacier]|legend/area|5|lf|77:255:0|166:255:128|1|area|0
+Prairie, pelouse [cover.grass]|legend/area|5|lf|77:255:0|224:255:191|1|area|0
+Lande, maquis [cover.heath]|legend/area|5|lf|77:255:0|224:255:191|1|area|0
+Verger, houblon, riz [cover.orchard]|legend/area|5|lf|77:255:0|166:255:128|1|area|0
+Zone rocheuse [cover.rock]|legend/area|5|lf|77:255:0|166:255:128|1|area|0
+Sable sec et humide [cover.sand]|legend/area|5|lf|77:255:0|166:255:128|1|area|0
+Éboulis [cover.scree]|legend/area|5|lf|77:255:0|166:255:128|1|area|0
+Vigne [cover.vine]|legend/area|5|lf|77:255:0|166:255:128|1|area|0
+Prairie humide [cover.wet]|legend/area|5|lf|77:255:0|166:255:128|1|area|0
+Forêt de feuillus [cover.wood.broadleaf]|legend/area|5|lf|77:255:0|166:255:128|1|area|0
+Forêt de résineux [cover.wood.conifer]|legend/area|5|lf|77:255:0|166:255:128|1|area|0
+Forêt mixte [cover.wood.mixed]|legend/area|5|lf|77:255:0|166:255:128|1|area|0
+Bois clair, peupleraie [cover.wood.open]|legend/area|5|lf|none|224:255:191|1|area|0
+Zone marécageuse [cover.marsh]|legend/area|5|lf|0:255:255|217:255:255|1|area|0
+Zone d'estran [cover.tidal]|legend/area|5|lf|0:255:255|217:255:255|1|area|0
+Arbre remarquable [cover.tree.remarkable]|mapstyle_vn_qcvn88/tree|17|lf|77:255:0|77:255:0|1|point|0
+Hydro||||||||
+Surface d'eau [hydro.area]|legend/area|5|lf|0:255:255|217:255:255|1|area|0
+Admin||||||||
+Emprise aéroportuaire [admin.area.airport]|legend/area|5|lf|217:217:217|226:226:226|1|area|0
+Cimetière [admin.area.cemetery]|legend/area|5|lf|102:102:102|255:255:255|1|area|0
+Zone commerciale [admin.area.commercial]|legend/area|5|lf|102:102:102|178:178:178|1|area|0
+Zone industrielle [admin.area.industrial]|legend/area|5|lf|102:102:102|178:178:178|1|area|0
+Parc, jardin public [admin.area.park]|legend/area|5|lf|102:102:102|226:226:226|1|area|0
+Zone résidentielle, campus [admin.area.residential]|legend/area|5|lf|102:102:102|178:178:178|1|area|0
+Enceinte sportive [admin.area.sports]|legend/area|5|lf|102:102:102|226:226:226|1|area|0
+Place||||||||
+Ville agglomérée [place.city]|legend/area|5|lf|102:102:102|226:226:226|1|area|0
+Hameau [place.hamlet]|legend/area|5|lf|102:102:102|226:226:226|1|area|0
+Bourg [place.town]|legend/area|5|lf|102:102:102|226:226:226|1|area|0
+Village [place.village]|legend/area|5|lf|102:102:102|226:226:226|1|area|0
+Hazard||||||||
+Aléa retrait-gonflement des argiles [hazard.clay]|legend/area|5|lf|none|236:255:217|1|area|0
+Aléa d'inondation [hazard.flood]|legend/area|5|lf|none|238:255:220|1|area|0
+Mouvement de terrain [hazard.slide]|legend/area|5|lf|178:38:255|236:255:217|1|area|0
+Submersion marine [hazard.submersion]|legend/area|5|lf|none|238:255:220|1|area|0
+Érosion de rive [hazard.erosion]|legend/line|5|lf|178:38:255|none|2|line|0
+Ppr||||||||
+Zonage de PPR [ppr.zone]|legend/area|5|lf|178:38:255|232:255:207|2|area|0
+Relief||||||||
+Courbe de niveau maitresse [relief.contour]|legend/line|5|lf|230:128:0|none|1|line|0
+Courbe de cuvette [relief.contour.depression]|legend/line|5|lf|230:128:0|none|1|line|0
+Courbe intercalaire [relief.contour.intermediate]|legend/line|5|lf|230:128:0|none|1|line|0
+Courbe de niveau normale [relief.contour.normal]|legend/line|5|lf|230:128:0|none|1|line|0
+Falaise maritime [relief.cliff]|legend/line|5|lf|242:230:204|none|2|line|0
+Barre rocheuse, falaise [relief.crag]|legend/line|5|lf|242:230:204|none|2|line|0
+Déblai [relief.cut]|legend/line|5|lf|230:128:0|none|1|line|0
+Talus, remblai [relief.embankment]|legend/line|5|lf|230:128:0|none|1|line|0
+Mur de soutènement [relief.retaining]|legend/line|5|lf|230:128:0|none|1|line|0
+Carrière, ballastière [relief.sandpit]|legend/area|5|lf|230:128:0|255:255:255|1|area|0
+Crevasse [relief.crevasse]|legend/line|5|lf|230:128:0|none|1|line|0
+Point coté [relief.spot]|mapstyle_vn_qcvn88/spot_height|13|lf|0:255:255|0:255:255|1|point|0
+Bloc rocheux isolé [relief.block]|mapstyle_vn_qcvn88/boulder|13|lf|230:128:0|230:128:0|1|point|0
+Gouffre, excavations [relief.hole]|mapstyle_vn_qcvn88/sinkhole|15|lf|230:128:0|230:128:0|1|point|0
+Stream||||||||
+Canal, aqueduc [stream.canal]|legend/line|5|lf|0:255:255|none|3|line|0
+Cours d'eau permanent [stream.river]|legend/line|5|lf|0:255:255|none|2|line|0
+Road||||||||
+Autoroute [road.motorway]|legend/line|5|lf|230:77:77|none|5|line|0
+Route à 2 chaussées séparées [road.dual]|legend/line|5|lf|230:77:77|none|4|line|0
+Route nationale [road.main]|legend/line|5|lf|230:128:0|none|3|line|0
+Route départementale [road.regional]|legend/line|5|lf|230:128:0|none|3|line|0
+Chemin vicinal ordinaire [road.local]|legend/line|5|lf|217:217:217|none|2|line|0
+Voie non classée [road.other]|legend/line|5|lf|217:217:217|none|1|line|0
+Chemin carrossable, piste [road.track]|legend/line|5|lf|217:217:217|none|1|line|0
+Piste cyclable, voie verte [road.cycle]|legend/line|5|lf|217:217:217|none|2|line|0
+Sentier, chemin [road.path]|legend/line|5|lf|217:217:217|none|1|line|0
+Escalier [road.stairs]|legend/line|5|lf|217:217:217|none|2|line|0
+Rail||||||||
+Voie ferrée 1 ou 2 voies [rail.double]|legend/line|5|lf|217:217:217|none|2|line|0
+Voie ferrée à écartement réduit [rail.narrow]|legend/line|5|lf|217:217:217|none|2|line|0
+Voie ferrée désaffectée [rail.disused]|legend/line|5|lf|217:217:217|none|2|line|0
+Cable||||||||
+Téléphérique, remontée mécanique [cable.car]|legend/line|5|lf|217:217:217|none|2|line|0
+Route||||||||
+Liaison maritime, bac [route.ferry]|legend/line|5|lf|217:217:217|none|2|line|0
+Line||||||||
+Ligne électrique [line.power]|legend/line|5|lf|178:38:255|none|1|line|0
+Conduite forcée, oléoduc [line.pipeline]|legend/line|5|lf|178:38:255|none|1|line|0
+Clôture [line.fence]|legend/line|5|lf|217:217:217|none|2|line|0
+Haie [line.hedge]|legend/line|5|lf|217:217:217|none|2|line|0
+Ligne à main, layon [line.layon]|legend/line|5|lf|217:217:217|none|2|line|0
+Mur [line.wall]|legend/line|5|lf|217:217:217|none|2|line|0
+Parcellaire||||||||
+Parcelle cadastrale [parcellaire.parcel]|legend/line|5|lf|255:0:0|none|2|line|0
+Section cadastrale [parcellaire.section]|legend/line|5|lf|255:0:0|none|2|line|0
+Area||||||||
+Champ de tir [area.firing]|legend/line|5|lf|255:0:0|none|2|line|0
+Limite de forêt domaniale [area.forest]|legend/line|5|lf|255:0:0|none|2|line|0
+Enceinte militaire [area.military]|legend/line|5|lf|255:0:0|none|2|line|0
+Limite de parc naturel [area.park]|legend/line|5|lf|77:255:0|none|2|line|0
+Zone réglementée [area.regulated]|legend/line|5|lf|255:0:0|none|2|line|0
+Limite de réserve naturelle [area.reserve]|legend/line|5|lf|77:255:0|none|2|line|0
+Boundary||||||||
+Limite d'arrondissement [boundary.arrondissement]|legend/line|5|lf|255:0:0|none|2|line|0
+Limite de canton [boundary.canton]|legend/line|5|lf|255:0:0|none|2|line|0
+Limite de commune [boundary.commune]|legend/line|5|lf|255:0:0|none|2|line|0
+Limite de département [boundary.department]|legend/line|5|lf|255:0:0|none|2|line|0
+Limite de région [boundary.region]|legend/line|5|lf|255:0:0|none|2|line|0
+Frontière internationale [boundary.state]|legend/line|5|lf|255:0:0|none|2|line|0
+Structure||||||||
+Construction en dur [structure.building]|legend/area|5|lf|102:102:102|178:178:178|1|area|0
+Serre [structure.greenhouse]|legend/area|5|lf|102:102:102|226:226:226|1|area|0
+Ruine [structure.ruins]|legend/area|5|lf|102:102:102|255:255:255|1|area|0
+Barrière [structure.barrier]|mapstyle_vn_qcvn88/barrier|15|lf|217:217:217|217:217:217|1|point|0
+Pont [structure.bridge]|mapstyle_vn_qcvn88/bridge|19|lf|217:217:217|217:217:217|1|point|0
+Gué [structure.ford]|mapstyle_vn_qcvn88/ford|17|lf|217:217:217|217:217:217|1|point|0
+Passage à niveau [structure.levelcross]|mapstyle_vn_qcvn88/levelcross|17|lf|217:217:217|217:217:217|1|point|0
+Écluse [structure.lock]|mapstyle_vn_qcvn88/lock|17|lf|217:217:217|217:217:217|1|point|0
+Péage [structure.toll]|mapstyle_vn_qcvn88/toll|15|lf|217:217:217|217:217:217|1|point|0
+Embarcadère, appontement [structure.pier]|mapstyle_vn_qcvn88/pier|17|lf|217:217:217|217:217:217|1|point|0
+Pylône électrique [structure.pylone]|mapstyle_vn_qcvn88/pylon|19|lf|178:38:255|178:38:255|1|point|0
+Barrage, seuil, digue [structure.weir]|mapstyle_vn_qcvn88/dam|17|lf|178:38:255|178:38:255|1|point|0
+Barrage en travers d'un cours d'eau [structure.dam]|mapstyle_vn_qcvn88/dam|17|lf|158:158:158|158:158:158|1|point|0
+Pub||||||||
+Aire de repos [pub.layby]|mapstyle_vn_qcvn88/picnic|17|lf|217:217:217|217:217:217|1|point|0
+Aérodrome [pub.aerodrome]|mapstyle_vn_qcvn88/aerodrome|23|lf|217:217:217|217:217:217|1|point|0
+Vestige archéologique [pub.archaeologic]|mapstyle_vn_qcvn88/monument|17|lf|217:217:217|217:217:217|1|point|0
+Blockhaus [pub.blockhouse]|mapstyle_vn_qcvn88/bunker|15|lf|217:217:217|217:217:217|1|point|0
+Gare de téléphérique [pub.cablecar]|mapstyle_vn_qcvn88/cablecar|19|lf|217:217:217|217:217:217|1|point|0
+Camping [pub.camping]|mapstyle_vn_qcvn88/camping|19|lf|217:217:217|217:217:217|1|point|0
+Cimetière (signe) [pub.cemetery]|mapstyle_vn_qcvn88/cemetery|17|lf|217:217:217|217:217:217|1|point|0
+Chapelle [pub.chapel]|mapstyle_vn_qcvn88/chapel|17|lf|217:217:217|217:217:217|1|point|0
+Église [pub.church]|mapstyle_vn_qcvn88/church|21|lf|217:217:217|217:217:217|1|point|0
+Site d'escalade, via ferrata [pub.climbing]|mapstyle_vn_qcvn88/climbing|17|lf|217:217:217|217:217:217|1|point|0
+Médecin [pub.doctor]|mapstyle_vn_qcvn88/doctor|17|lf|217:217:217|217:217:217|1|point|0
+Fort, château [pub.fort]|mapstyle_vn_qcvn88/castle|21|lf|217:217:217|217:217:217|1|point|0
+Station-service [pub.fuel]|mapstyle_vn_qcvn88/fuel|17|lf|217:217:217|217:217:217|1|point|0
+Golf [pub.golf]|mapstyle_vn_qcvn88/golf|19|lf|217:217:217|217:217:217|1|point|0
+Sentier de randonnée balisé [pub.hiking]|mapstyle_vn_qcvn88/hiking|17|lf|217:217:217|217:217:217|1|point|0
+Hôpital, soins [pub.hospital]|mapstyle_vn_qcvn88/hospital|19|lf|217:217:217|217:217:217|1|point|0
+Gîte, refuge [pub.hostel]|mapstyle_vn_qcvn88/hostel|19|lf|217:217:217|217:217:217|1|point|0
+Cabane [pub.hut]|mapstyle_vn_qcvn88/hut|17|lf|217:217:217|217:217:217|1|point|0
+Usine, atelier [pub.industry]|mapstyle_vn_qcvn88/industry|17|lf|217:217:217|217:217:217|1|point|0
+Office de tourisme [pub.information]|mapstyle_vn_qcvn88/information|19|lf|217:217:217|217:217:217|1|point|0
+Synagogue [pub.jewish]|mapstyle_vn_qcvn88/synagogue|19|lf|217:217:217|217:217:217|1|point|0
+Antenne, émetteur [pub.mast]|mapstyle_vn_qcvn88/mast|19|lf|217:217:217|217:217:217|1|point|0
+Menhir, dolmen [pub.menhir]|mapstyle_vn_qcvn88/menhir|15|lf|217:217:217|217:217:217|1|point|0
+Mosquée [pub.moslem]|mapstyle_vn_qcvn88/mosque|19|lf|217:217:217|217:217:217|1|point|0
+Parking [pub.parking]|mapstyle_vn_qcvn88/parking|17|lf|217:217:217|217:217:217|1|point|0
+Pharmacie [pub.pharmacy]|mapstyle_vn_qcvn88/pharmacy|17|lf|217:217:217|217:217:217|1|point|0
+Aire de pique-nique [pub.picnic]|mapstyle_vn_qcvn88/picnic|19|lf|217:217:217|217:217:217|1|point|0
+Gendarmerie, police [pub.police]|mapstyle_vn_qcvn88/police|17|lf|217:217:217|217:217:217|1|point|0
+Piscine [pub.pool]|mapstyle_vn_qcvn88/pool|19|lf|217:217:217|217:217:217|1|point|0
+Port [pub.port]|mapstyle_vn_qcvn88/port|17|lf|217:217:217|217:217:217|1|point|0
+Bureau de poste [pub.post]|mapstyle_vn_qcvn88/post|17|lf|217:217:217|217:217:217|1|point|0
+Altitude radio (aéronautique) [pub.radioalt]|mapstyle_vn_qcvn88/radio_alt|17|lf|217:217:217|217:217:217|1|point|0
+Ruine (signe) [pub.ruins]|mapstyle_vn_qcvn88/ruins|17|lf|217:217:217|217:217:217|1|point|0
+École, lycée [pub.school]|mapstyle_vn_qcvn88/school|17|lf|217:217:217|217:217:217|1|point|0
+Abri [pub.shelter]|mapstyle_vn_qcvn88/shelter|17|lf|217:217:217|217:217:217|1|point|0
+Silo [pub.silo]|mapstyle_vn_qcvn88/silo|17|lf|217:217:217|217:217:217|1|point|0
+Terrain de sport [pub.sports]|mapstyle_vn_qcvn88/sports|19|lf|217:217:217|217:217:217|1|point|0
+Gare [pub.station]|mapstyle_vn_qcvn88/station|19|lf|217:217:217|217:217:217|1|point|0
+Tour [pub.tower]|mapstyle_vn_qcvn88/tower|19|lf|217:217:217|217:217:217|1|point|0
+Mairie [pub.townhall]|mapstyle_vn_qcvn88/townhall|19|lf|217:217:217|217:217:217|1|point|0
+Point de vue [pub.viewpoint]|mapstyle_vn_qcvn88/viewpoint|17|lf|217:217:217|217:217:217|1|point|0
+Moulin à vent [pub.windmill]|mapstyle_vn_qcvn88/windmill|17|lf|217:217:217|217:217:217|1|point|0
+Éolienne [pub.windturbine]|mapstyle_vn_qcvn88/windturbine|21|lf|217:217:217|217:217:217|1|point|0
+Balise, amer [pub.beacon]|mapstyle_vn_qcvn88/beacon|17|lf|217:217:217|217:217:217|1|point|0
+Feu [pub.light]|mapstyle_vn_qcvn88/light|17|lf|217:217:217|217:217:217|1|point|0
+Phare [pub.lighthouse]|mapstyle_vn_qcvn88/lighthouse|21|lf|217:217:217|217:217:217|1|point|0
+Signal géodésique [pub.mark.geodetic]|mapstyle_vn_qcvn88/triangulation|17|lf|230:128:0|230:128:0|1|point|0

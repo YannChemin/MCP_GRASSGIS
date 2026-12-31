@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ingest note: render_fr_ign25.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+# ingest note: render_fr_ign25.legend written with 166 legend row(s): draw it with d.legend.vect input=<that file>, which stops with 'No legend file defined' without one. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
 # =====================================================================
 # Carte IGN 1:25 000 Type 2010 — séparation en six encres
 # standard FR-IGN-0001 (reconstructed: six ink families of the printed sheet, anchored on the inks measured in FR-IGN-0004)

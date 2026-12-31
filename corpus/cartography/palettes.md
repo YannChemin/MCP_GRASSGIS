@@ -83,7 +83,7 @@ r.colors map=dem rules=$GRASSGIS/corpus/cartography/assets/colors/ign_classique_
 From the generated script's own header:
 
 ```
-ingest note: render_at_km50.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+ingest note: render_at_km50.legend written with 166 legend row(s): draw it with d.legend.vect input=<that file>, which stops with 'No legend file defined' without one. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
 =====================================================================
 Austria: cartographic model 1:50 000, symbol key of 2021
 standard AT-BEV-0001 (measured: CMYK, widths and dashes read from the vector comparison sheet)
@@ -117,7 +117,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
 From the generated script's own header:
 
 ```
-ingest note: render_atkis_sk25.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+ingest note: render_atkis_sk25.legend written with 166 legend row(s): draw it with d.legend.vect input=<that file>, which stops with 'No legend file defined' without one. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
 =====================================================================
 ATKIS-SK25 Signaturkatalog, ColorTable-SYCAT025
 standard EU-DE-0002 (measured)
@@ -150,7 +150,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
 From the generated script's own header:
 
 ```
-ingest note: render_be_top25.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+ingest note: render_be_top25.legend written with 166 legend row(s): draw it with d.legend.vect input=<that file>, which stops with 'No legend file defined' without one. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
 =====================================================================
 Belgium: topographic map 1:25 000
 standard BE-NGI-0002 (published legend: CMYK of its plates and sizes measured at 600 dpi)
@@ -183,7 +183,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
 From the generated script's own header:
 
 ```
-ingest note: render_be_top50.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+ingest note: render_be_top50.legend written with 166 legend row(s): draw it with d.legend.vect input=<that file>, which stops with 'No legend file defined' without one. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
 =====================================================================
 Belgium: topographic map 1:50 000
 standard BE-NGI-0002 (published legend: CMYK of its plates and sizes measured at 600 dpi)
@@ -217,7 +217,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
 From the generated script's own header:
 
 ```
-ingest note: render_ca_nts50.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+ingest note: render_ca_nts50.legend written with 166 legend row(s): draw it with d.legend.vect input=<that file>, which stops with 'No legend file defined' without one. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
 =====================================================================
 National Topographic System, polychrome 1:50 000
 standard CA-NRCAN-0001 (converted: CMYK recipes as published, hex by synthetic conversion (no ICC))
@@ -250,7 +250,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
 From the generated script's own header:
 
 ```
-ingest note: render_ch_basemap.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+ingest note: render_ch_basemap.legend written with 166 legend row(s): draw it with d.legend.vect input=<that file>, which stops with 'No legend file defined' without one. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
 =====================================================================
 Switzerland: light base map vector style (screen)
 standard EU-CH-0004 (published style: colours as written, widths near zoom 15 to 16)
@@ -283,7 +283,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
 From the generated script's own header:
 
 ```
-ingest note: render_cz_ztm25.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+ingest note: render_cz_ztm25.legend written with 166 legend row(s): draw it with d.legend.vect input=<that file>, which stops with 'No legend file defined' without one. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
 =====================================================================
 Czechia: basic topographic map ZTM 25, symbol key 2026
 standard CZ-CUZK-0003 (published: CMYK and RGB of each colour, sizes in mm per sign)
@@ -316,7 +316,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
 From the generated script's own header:
 
 ```
-ingest note: render_es_mtn25.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+ingest note: render_es_mtn25.legend written with 166 legend row(s): draw it with d.legend.vect input=<that file>, which stops with 'No legend file defined' without one. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
 =====================================================================
 Spain: Mapa Topográfico Nacional, 1:25 000
 standard EU-ES-0006 (published: CMYK and mm, read from the vector drawing of each sign)
@@ -349,7 +349,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
 From the generated script's own header:
 
 ```
-ingest note: render_eu_clc.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+ingest note: render_eu_clc.legend written with 166 legend row(s): draw it with d.legend.vect input=<that file>, which stops with 'No legend file defined' without one. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
 =====================================================================
 Corine Land Cover, official colour legend
 standard EU-CLC-COLOURS (measured (as shipped by an engine))
@@ -382,7 +382,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
 From the generated script's own header:
 
 ```
-ingest note: render_fi_m100.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+ingest note: render_fi_m100.legend written with 166 legend row(s): draw it with d.legend.vect input=<that file>, which stops with 'No legend file defined' without one. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
 =====================================================================
 Finland: topographic map 1:100 000 (legend sheet of the raster)
 standard FI-MAV-0001 (measured: CMYK, widths and dashes read from the vector legend sheet)
@@ -415,7 +415,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
 From the generated script's own header:
 
 ```
-ingest note: render_fr_ign25.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+ingest note: render_fr_ign25.legend written with 166 legend row(s): draw it with d.legend.vect input=<that file>, which stops with 'No legend file defined' without one. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
 =====================================================================
 Carte IGN 1:25 000 Type 2010 — séparation en six encres
 standard FR-IGN-0001 (reconstructed: six ink families of the printed sheet, anchored on the inks measured in FR-IGN-0004)
@@ -448,7 +448,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
 From the generated script's own header:
 
 ```
-ingest note: render_id_sni25.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+ingest note: render_id_sni25.legend written with 166 legend row(s): draw it with d.legend.vect input=<that file>, which stops with 'No legend file defined' without one. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
 =====================================================================
 Indonesia: rupa bumi map, 1:25 000 (SNI 6502.2:2010)
 standard ID-BIG-0001 (published: CMYK and RGB per sign; no line width)
@@ -483,20 +483,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
 From the generated script's own header:
 
 ```
-ingest note: render_ie_disc50.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
-=====================================================================
-Ireland: Discovery Series 1:50 000
-standard IE-TE-0002 (published legend: CMYK of its plates and sizes measured at 300 dpi)
-=====================================================================
-GENERATED by scripts/compile_scheme.py on 2026-12-31 from scheme/palettes/ie_disc50.yaml
-
-A GRASS GIS 8 template: one d.vect call per class and per pass, in the order
-of scheme/draw_order.yaml. Run it inside a GRASS session whose mapset holds
-one vector map per class, named <SPEC>_<class with dots as _>, plus the
-derived layers of scripts/derive_engraving.py (dashes, hatches, patterns,
-repeated signs). scripts/render_engines.sh grass prepares all of it.
-
-SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
+ingest note: render_ie_disc50.legend written with 160 legend row(s): draw it with d.legend.vect input=<that file>, which stops with 'No legend file defined' without one. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
 ```
 
 ## ign_attenue - Plan IGN (BD TOPO), style «attenue»
@@ -519,20 +506,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
 From the generated script's own header:
 
 ```
-ingest note: render_ign_attenue.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
-=====================================================================
-Plan IGN (BD TOPO), style «attenue»
-standard FR-IGN-0004 (measured)
-=====================================================================
-GENERATED by scripts/compile_scheme.py on 2026-12-31 from scheme/palettes/ign_attenue.yaml
-
-A GRASS GIS 8 template: one d.vect call per class and per pass, in the order
-of scheme/draw_order.yaml. Run it inside a GRASS session whose mapset holds
-one vector map per class, named <SPEC>_<class with dots as _>, plus the
-derived layers of scripts/derive_engraving.py (dashes, hatches, patterns,
-repeated signs). scripts/render_engines.sh grass prepares all of it.
-
-SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
+ingest note: render_ign_attenue.legend written with 166 legend row(s): draw it with d.legend.vect input=<that file>, which stops with 'No legend file defined' without one. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
 ```
 
 ## ign_classique - Plan IGN (BD TOPO), style «classique»
@@ -555,20 +529,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
 From the generated script's own header:
 
 ```
-ingest note: render_ign_classique.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
-=====================================================================
-Plan IGN (BD TOPO), style «classique»
-standard FR-IGN-0004 (measured)
-=====================================================================
-GENERATED by scripts/compile_scheme.py on 2026-12-31 from scheme/palettes/ign_classique.yaml
-
-A GRASS GIS 8 template: one d.vect call per class and per pass, in the order
-of scheme/draw_order.yaml. Run it inside a GRASS session whose mapset holds
-one vector map per class, named <SPEC>_<class with dots as _>, plus the
-derived layers of scripts/derive_engraving.py (dashes, hatches, patterns,
-repeated signs). scripts/render_engines.sh grass prepares all of it.
-
-SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
+ingest note: render_ign_classique.legend written with 166 legend row(s): draw it with d.legend.vect input=<that file>, which stops with 'No legend file defined' without one. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
 ```
 
 ## ign_gris - Plan IGN (BD TOPO), style «gris»
@@ -591,20 +552,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
 From the generated script's own header:
 
 ```
-ingest note: render_ign_gris.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
-=====================================================================
-Plan IGN (BD TOPO), style «gris»
-standard FR-IGN-0004 (measured)
-=====================================================================
-GENERATED by scripts/compile_scheme.py on 2026-12-31 from scheme/palettes/ign_gris.yaml
-
-A GRASS GIS 8 template: one d.vect call per class and per pass, in the order
-of scheme/draw_order.yaml. Run it inside a GRASS session whose mapset holds
-one vector map per class, named <SPEC>_<class with dots as _>, plus the
-derived layers of scripts/derive_engraving.py (dashes, hatches, patterns,
-repeated signs). scripts/render_engines.sh grass prepares all of it.
-
-SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
+ingest note: render_ign_gris.legend written with 166 legend row(s): draw it with d.legend.vect input=<that file>, which stops with 'No legend file defined' without one. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
 ```
 
 ## ign_planign - Plan IGN (BD TOPO), style «standard»
@@ -627,20 +575,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
 From the generated script's own header:
 
 ```
-ingest note: render_ign_planign.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
-=====================================================================
-Plan IGN (BD TOPO), style «standard»
-standard FR-IGN-0004 (measured)
-=====================================================================
-GENERATED by scripts/compile_scheme.py on 2026-12-31 from scheme/palettes/ign_planign.yaml
-
-A GRASS GIS 8 template: one d.vect call per class and per pass, in the order
-of scheme/draw_order.yaml. Run it inside a GRASS session whose mapset holds
-one vector map per class, named <SPEC>_<class with dots as _>, plus the
-derived layers of scripts/derive_engraving.py (dashes, hatches, patterns,
-repeated signs). scripts/render_engines.sh grass prepares all of it.
-
-SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
+ingest note: render_ign_planign.legend written with 166 legend row(s): draw it with d.legend.vect input=<that file>, which stops with 'No legend file defined' without one. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
 ```
 
 ## ign_transparent - Plan IGN (BD TOPO), style «transparent»
@@ -663,20 +598,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
 From the generated script's own header:
 
 ```
-ingest note: render_ign_transparent.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
-=====================================================================
-Plan IGN (BD TOPO), style «transparent»
-standard FR-IGN-0004 (measured)
-=====================================================================
-GENERATED by scripts/compile_scheme.py on 2026-12-31 from scheme/palettes/ign_transparent.yaml
-
-A GRASS GIS 8 template: one d.vect call per class and per pass, in the order
-of scheme/draw_order.yaml. Run it inside a GRASS session whose mapset holds
-one vector map per class, named <SPEC>_<class with dots as _>, plus the
-derived layers of scripts/derive_engraving.py (dashes, hatches, patterns,
-repeated signs). scripts/render_engines.sh grass prepares all of it.
-
-SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
+ingest note: render_ign_transparent.legend written with 166 legend row(s): draw it with d.legend.vect input=<that file>, which stops with 'No legend file defined' without one. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
 ```
 
 ## jp_dtk25 - Japan: electronic topographic map, 1:25 000 (display standard)
@@ -696,7 +618,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
 From the generated script's own header:
 
 ```
-ingest note: render_jp_dtk25.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+ingest note: render_jp_dtk25.legend written with 166 legend row(s): draw it with d.legend.vect input=<that file>, which stops with 'No legend file defined' without one. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
 =====================================================================
 Japan: electronic topographic map, 1:25 000 (display standard)
 standard JP-GSI-0001 (published: RGB and width in mm per sign)
@@ -729,7 +651,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
 From the generated script's own header:
 
 ```
-ingest note: render_no_n50.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+ingest note: render_no_n50.legend written with 166 legend row(s): draw it with d.legend.vect input=<that file>, which stops with 'No legend file defined' without one. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
 =====================================================================
 Norway: N50 map data, screen cartography at 1:42 000 to 1:12 000
 standard EU-NO-0001 (published: RGB and mm per object type)
@@ -762,7 +684,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
 From the generated script's own header:
 
 ```
-ingest note: render_nz_topo50.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+ingest note: render_nz_topo50.legend written with 166 legend row(s): draw it with d.legend.vect input=<that file>, which stops with 'No legend file defined' without one. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
 =====================================================================
 New Zealand: Topo50, the published QGIS map style
 standard NZ-LINZ-0002 (published as code: QML and QGIS project, RGB with CMYK beside it)
@@ -795,7 +717,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
 From the generated script's own header:
 
 ```
-ingest note: render_ph_pms50k.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+ingest note: render_ph_pms50k.legend written with 165 legend row(s): draw it with d.legend.vect input=<that file>, which stops with 'No legend file defined' without one. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
 =====================================================================
 Philippines: topographic map 1:50 000, symbol catalogue PMS50K
 standard PH-JICA-0001 (published: ink names with screen percentages and sizes in mm)
@@ -828,7 +750,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
 From the generated script's own header:
 
 ```
-ingest note: render_pl_mt25.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+ingest note: render_pl_mt25.legend written with 166 legend row(s): draw it with d.legend.vect input=<that file>, which stops with 'No legend file defined' without one. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
 =====================================================================
 Poland: digital topographic map, 1:25 000 (annex 5)
 standard PL-GUGIK-0002 (published: CMYK per sign element and sizes in mm; hex by synthetic conversion)
@@ -861,7 +783,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
 From the generated script's own header:
 
 ```
-ingest note: render_ppr_hazard.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+ingest note: render_ppr_hazard.legend written with 166 legend row(s): draw it with d.legend.vect input=<that file>, which stops with 'No legend file defined' without one. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
 =====================================================================
 Plans de prévention des risques et aléas nationaux
 standard FR-ENV-0001 (de-facto: the code prescribes the document, not the ink; orange/yellow for clay hazard are published values)
@@ -894,7 +816,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
 From the generated script's own header:
 
 ```
-ingest note: render_pt_et10k.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+ingest note: render_pt_et10k.legend written with 166 legend row(s): draw it with d.legend.vect input=<that file>, which stops with 'No legend file defined' without one. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
 =====================================================================
 Portugal: topographic cartography 1:10 000, output model
 standard PT-DGT-0001 (published: RGB table and colour number per object; pen numbers, not mm)
@@ -927,7 +849,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
 From the generated script's own header:
 
 ```
-ingest note: render_sg_onemap.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+ingest note: render_sg_onemap.legend written with 166 legend row(s): draw it with d.legend.vect input=<that file>, which stops with 'No legend file defined' without one. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
 =====================================================================
 Singapore: OneMap default style (measured on the screen)
 standard SG-SLA-0003 (measured: no colour specification is published)
@@ -960,7 +882,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
 From the generated script's own header:
 
 ```
-ingest note: render_uk_osmm.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+ingest note: render_uk_osmm.legend written with 166 legend row(s): draw it with d.legend.vect input=<that file>, which stops with 'No legend file defined' without one. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
 =====================================================================
 Great Britain: OS MasterMap Topography Layer, outdoor style
 standard EU-UK-0002 (published: hexadecimal colours and widths per feature description)
@@ -993,7 +915,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
 From the generated script's own header:
 
 ```
-ingest note: render_us_usgs_tm.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+ingest note: render_us_usgs_tm.legend written with 166 legend row(s): draw it with d.legend.vect input=<that file>, which stops with 'No legend file defined' without one. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
 =====================================================================
 USGS topographic quadrangle, model of five separations
 standard US-USGS-0008 (reconstructed: plate assignment measured from Table 5-1, ink values ours)
@@ -1027,7 +949,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
 From the generated script's own header:
 
 ```
-ingest note: render_vn_qcvn88.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+ingest note: render_vn_qcvn88.legend written with 166 legend row(s): draw it with d.legend.vect input=<that file>, which stops with 'No legend file defined' without one. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
 =====================================================================
 QCVN 88:2025/BNNMT — presentation colours, annex D
 standard VN-BTNMT-0003 (measured)
@@ -1060,7 +982,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
 From the generated script's own header:
 
 ```
-ingest note: render_za_sd20_provincial.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+ingest note: render_za_sd20_provincial.legend written with 166 legend row(s): draw it with d.legend.vect input=<that file>, which stops with 'No legend file defined' without one. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
 =====================================================================
 South Africa -- provincial map series colour palette (SD.20)
 standard ZA-NGI-0003 (published: RGB (0-255) and screen percentages as printed, hex from RGB)
@@ -1095,20 +1017,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
 From the generated script's own header:
 
 ```
-ingest note: render_za_sd6_1000k.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
-=====================================================================
-South Africa -- CD:NGI colours, 1:1 000 000 aeronautical chart series (B.5.3.4)
-standard ZA-NGI-0002 (published: colour numbers and CMYK/RGB/Lab as printed, hex from the RGB)
-=====================================================================
-GENERATED by scripts/compile_scheme.py on 2026-12-31 from scheme/palettes/za_sd6_1000k.yaml
-
-A GRASS GIS 8 template: one d.vect call per class and per pass, in the order
-of scheme/draw_order.yaml. Run it inside a GRASS session whose mapset holds
-one vector map per class, named <SPEC>_<class with dots as _>, plus the
-derived layers of scripts/derive_engraving.py (dashes, hatches, patterns,
-repeated signs). scripts/render_engines.sh grass prepares all of it.
-
-SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
+ingest note: render_za_sd6_1000k.legend written with 160 legend row(s): draw it with d.legend.vect input=<that file>, which stops with 'No legend file defined' without one. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
 ```
 
 ## za_sd6_250k - South Africa -- CD:NGI colours, 1:250 000 topographical map series (B.5.3.2)
@@ -1130,20 +1039,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
 From the generated script's own header:
 
 ```
-ingest note: render_za_sd6_250k.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
-=====================================================================
-South Africa -- CD:NGI colours, 1:250 000 topographical map series (B.5.3.2)
-standard ZA-NGI-0004 (published: colour numbers and CMYK/RGB/Lab as printed, hex from the RGB)
-=====================================================================
-GENERATED by scripts/compile_scheme.py on 2026-12-31 from scheme/palettes/za_sd6_250k.yaml
-
-A GRASS GIS 8 template: one d.vect call per class and per pass, in the order
-of scheme/draw_order.yaml. Run it inside a GRASS session whose mapset holds
-one vector map per class, named <SPEC>_<class with dots as _>, plus the
-derived layers of scripts/derive_engraving.py (dashes, hatches, patterns,
-repeated signs). scripts/render_engines.sh grass prepares all of it.
-
-SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
+ingest note: render_za_sd6_250k.legend written with 162 legend row(s): draw it with d.legend.vect input=<that file>, which stops with 'No legend file defined' without one. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
 ```
 
 ## za_sd6_500k - South Africa -- CD:NGI colours, 1:500 000 topographic / aeronautical chart series (B.5.3.3)
@@ -1165,20 +1061,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
 From the generated script's own header:
 
 ```
-ingest note: render_za_sd6_500k.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
-=====================================================================
-South Africa -- CD:NGI colours, 1:500 000 topographic / aeronautical chart series (B.5.3.3)
-standard ZA-NGI-0005 (published: colour numbers and CMYK/RGB/Lab as printed, hex from the RGB)
-=====================================================================
-GENERATED by scripts/compile_scheme.py on 2026-12-31 from scheme/palettes/za_sd6_500k.yaml
-
-A GRASS GIS 8 template: one d.vect call per class and per pass, in the order
-of scheme/draw_order.yaml. Run it inside a GRASS session whose mapset holds
-one vector map per class, named <SPEC>_<class with dots as _>, plus the
-derived layers of scripts/derive_engraving.py (dashes, hatches, patterns,
-repeated signs). scripts/render_engines.sh grass prepares all of it.
-
-SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
+ingest note: render_za_sd6_500k.legend written with 162 legend row(s): draw it with d.legend.vect input=<that file>, which stops with 'No legend file defined' without one. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
 ```
 
 ## za_sd6_50k - South Africa -- CD:NGI colours, 1:50 000 topographic map series (B.5.3.1)
@@ -1198,7 +1081,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
 From the generated script's own header:
 
 ```
-ingest note: render_za_sd6_50k.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+ingest note: render_za_sd6_50k.legend written with 166 legend row(s): draw it with d.legend.vect input=<that file>, which stops with 'No legend file defined' without one. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
 =====================================================================
 South Africa -- CD:NGI colours, 1:50 000 topographic map series (B.5.3.1)
 standard ZA-NGI-0002 (published: colour numbers and CMYK/RGB/Lab as printed, hex from the RGB)
@@ -1220,7 +1103,7 @@ Every `d.*` call in the render scripts was checked option-by-option against the 
 `src/grassgis/data/modules.json` (this machine's GRASS), and every `.rules` file was applied to
 a scratch raster with `r.colors` by `scripts/build_cartography.py` at build time:
 
-- 34 `d.labels` calls, 102 `d.vect` calls - all options exist here
+- 34 `d.labels` calls, 102 `d.vect` calls, 2014 `ms_area` calls, 3495 `ms_line` calls, 2074 `ms_point` calls - all options exist here
 - no unknown module, option or flag in any script
 - 43 rules file(s) applied without error by `r.colors`
 
@@ -1242,7 +1125,7 @@ because the report's GRASS backend was written against a different GRASS build:
 - 0 glyph file(s) rewritten onto the grammar lib/symbol/read.c parses
   (`COLOR r g b`, not `COLOR r:g:b`; a `RING` holds `LINE` elements, so a bare coordinate
   list has to be wrapped) - as generated, those glyphs did not load at all;
-- 34 legend rows written into one `.legend` file per style and passed to
+- 5623 legend rows written into one `.legend` file per style, for
   `d.legend.vect input=` - without a legend file that module stops with
   `No legend file defined`, and `d.vect` appends to `$GRASS_LEGEND_FILE` on every run;
 - 0 glyph director(ies) linked into `$GISBASE/etc/symbol` by the scripts (and unlinked on exit)

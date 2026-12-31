@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ingest note: render_jp_dtk25.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+# ingest note: render_jp_dtk25.legend written with 166 legend row(s): draw it with d.legend.vect input=<that file>, which stops with 'No legend file defined' without one. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
 # =====================================================================
 # Japan: electronic topographic map, 1:25 000 (display standard)
 # standard JP-GSI-0001 (published: RGB and width in mm per sign)

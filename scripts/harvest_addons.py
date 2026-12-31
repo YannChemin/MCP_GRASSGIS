@@ -92,10 +92,61 @@ def _is_grass_source_tree(root: Path) -> bool:
     return all((root / Path(*parts)).is_dir() for parts in CORE_TREE_MARKERS)
 
 
+def network_mounts() -> set[str]:
+    """Mount points of network file systems, idle automounts included."""
+    try:
+        table = Path("/proc/self/mounts").read_text(encoding="utf-8")
+    except OSError:
+        return set()
+    kinds = ("nfs", "cifs", "smb", "autofs", "fuse.sshfs")
+    return {f[1] for f in (line.split() for line in table.splitlines()) if f[2].startswith(kinds)}
+
+
+def leads_to_network(path: str, mounts: set[str]) -> bool:
+    """True when ``path`` ends up on a network mount, found without touching that mount.
+
+    Links are followed by hand: any ``stat`` through them waits for ever on a server that is off.
+    """
+    parts = os.path.abspath(path).split(os.sep)[:0:-1]
+    here = os.sep
+    for _ in range(400):  # a loop of links ends here
+        if not parts:
+            return False
+        here = os.path.normpath(os.path.join(here, parts.pop()))
+        if here in mounts:
+            return True
+        try:
+            target = os.readlink(here)
+        except OSError:
+            continue
+        parts += [p for p in target.split(os.sep)[::-1] if p]
+        here = os.sep if os.path.isabs(target) else os.path.dirname(here)
+    return True
+
+
+def walk(root: Path):
+    """``os.walk`` without the links that lead to a network mount, which it would ``stat``."""
+    mounts = network_mounts()
+    pending = [str(root)]
+    while pending:
+        here = pending.pop()
+        dirnames, filenames = [], []
+        try:
+            entries = list(os.scandir(here))
+        except OSError:
+            continue
+        for entry in entries:
+            if entry.is_symlink() and leads_to_network(entry.path, mounts):
+                continue
+            (dirnames if entry.is_dir() else filenames).append(entry.name)
+        yield here, dirnames, filenames
+        pending += [p for p in (os.path.join(here, d) for d in reversed(dirnames)) if not os.path.islink(p)]
+
+
 def iter_files(root: Path):
     """Files under ``root``, pruning vendored/build/venv trees instead of walking them."""
 
-    for dirpath, dirnames, filenames in os.walk(root, onerror=lambda e: None):
+    for dirpath, dirnames, filenames in walk(root):
         dirnames[:] = sorted(d for d in dirnames if not _skip_name(d))
         for name in sorted(filenames):
             yield Path(dirpath) / name
@@ -151,7 +202,7 @@ def dev_addon_dirs() -> list[tuple[Path, str]]:
     for root, origin, allow_root in roots:
         if not root.is_dir():
             continue
-        for dirpath, dirnames, filenames in os.walk(root, onerror=lambda e: None):
+        for dirpath, dirnames, filenames in walk(root):
             here = Path(dirpath)
             depth = len(here.relative_to(root).parts)
             dirnames[:] = sorted(d for d in dirnames if not _skip_name(d)) if depth < NEST_MAX_PARTS else []

@@ -386,8 +386,9 @@ def _mapstyle_palette(name: str, palettes: dict[str, dict]) -> str:
             if key == "render":
                 lines.append(
                     f"- `corpus/cartography/{hit[key].replace('.sh', '.legend')}` - the 9-field legend file"
-                    " the script passes to `d.legend.vect input=` (that module stops without one,"
-                    " and a comment or blank line in it segfaults it)"
+                    " for `d.legend.vect input=` (that module stops without one, and a comment or"
+                    " blank line in it segfaults it); its signs are found only once"
+                    " `assets/symbols/mapstyle_*` is where GRASS looks for symbols"
                 )
     lines += ["", "## Apply it", "", "```bash", "# class-coded raster: cat values are the scheme class codes"]
     if hit.get("rules"):
@@ -395,14 +396,15 @@ def _mapstyle_palette(name: str, palettes: dict[str, dict]) -> str:
     if hit.get("hypsometry"):
         lines.append(f"r.colors map=dem rules=$GRASSGIS/corpus/cartography/{hit['hypsometry']}")
     if hit.get("render"):
-        lines.append(f"SPEC=my_vector bash $GRASSGIS/corpus/cartography/{hit['render']}   # one d.vect per class")
+        lines.append("# one vector map per class, named <SPEC>_<class with dots as _>")
+        lines.append(f"SPEC=spec MS_DPI=300 MS_OUT=sheet.png bash $GRASSGIS/corpus/cartography/{hit['render']}")
     lines += [
         "```",
         "",
-        "> The script draws one `d.vect` per class, filtered on `where=\"cls = '…'\"`. Two things differ",
-        "> from the way a standard writes a legend line: `layer=` is numeric (the scripts keep one",
-        "> `layer=$L_<theme>` each, default 1) and `width=` is device pixels, so paper widths arrive",
-        "> as `$(px_pt <pt>)` with `DPI` set at the top:",
+        "> The script draws one vector map per class and pass; dashes, hatches and patterns are maps",
+        "> of their own, cut at paper size. To draw a class from a single map with a `cls` column",
+        "> instead, filter it as below: `layer=` is a number, and `width=` is device pixels, so",
+        "> `px_pt` stands for `pt x DPI / 72`:",
         "",
         "```bash",
     ]

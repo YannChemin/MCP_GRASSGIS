@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-# ingest note: render_za_sd6_500k.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+# ingest note: render_za_sd6_500k.legend written with 162 legend row(s): draw it with d.legend.vect input=<that file>, which stops with 'No legend file defined' without one. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+
+# ingest note: layers left out of the legend, being no class of the scheme: relief_tint
 # =====================================================================
 # South Africa -- CD:NGI colours, 1:500 000 topographic / aeronautical chart series (B.5.3.3)
 # standard ZA-NGI-0005 (published: colour numbers and CMYK/RGB/Lab as printed, hex from the RGB)

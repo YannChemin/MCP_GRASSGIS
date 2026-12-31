@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ingest note: render_us_usgs_tm.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+# ingest note: render_us_usgs_tm.legend written with 166 legend row(s): draw it with d.legend.vect input=<that file>, which stops with 'No legend file defined' without one. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
 # =====================================================================
 # USGS topographic quadrangle, model of five separations
 # standard US-USGS-0008 (reconstructed: plate assignment measured from Table 5-1, ink values ours)

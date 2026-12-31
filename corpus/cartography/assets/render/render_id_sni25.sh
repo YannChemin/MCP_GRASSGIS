@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ingest note: render_id_sni25.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+# ingest note: render_id_sni25.legend written with 166 legend row(s): draw it with d.legend.vect input=<that file>, which stops with 'No legend file defined' without one. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
 # =====================================================================
 # Indonesia: rupa bumi map, 1:25 000 (SNI 6502.2:2010)
 # standard ID-BIG-0001 (published: CMYK and RGB per sign; no line width)
