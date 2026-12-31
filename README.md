@@ -23,10 +23,10 @@ the whole GRASS GIS (8.x) stack:
   hydrology, temporal, batching, performance...) and a curated index of online
   recipe sources;
 - **cartography**: how official bodies prescribe the look of a map, in GRASS-usable
-  form - 11 compiled styles (IGN PLAN.IGN and 1:25 000, ATKIS-SK25, NTS 1:50 000, USGS
+  form - 34 compiled styles (IGN PLAN.IGN and 1:25 000, ATKIS-SK25, NTS 1:50 000, USGS
   Topo, Corine Land Cover, PPR hazard...) as `r.colors` rules and `d.vect` render
-  scripts that run on this build, a 149-class entity vocabulary, 79 point signs as 948
-  GRASS symbol files, an index of 307 surveyed standards, and five practice pages
+  scripts that run on this build, a 149-class entity vocabulary, 82 point signs as
+  GRASS symbol files, an index of 328 surveyed standards, and six practice pages
   (styling, colour tables, labels, legends, output and composition) verified against
   this GRASS.
 
@@ -85,7 +85,7 @@ Prompts: `solve_task_in_grass(task)`, `write_addon(language)`.
 ## Corpus layout and rebuild
 
 See `corpus/INDEX.md`. Pages are either hand-written (languages, architecture,
-recipes, the five `cartography/` practice pages) or generated (`scripts/`): the
+recipes, the six `cartography/` practice pages) or generated (`scripts/`): the
 generators can be re-run at any time, for example after a GRASS upgrade or when
 new addons land in `~/dev`:
 

@@ -265,12 +265,12 @@ _MAPSTYLE_LIMIT = 20
 
 _STYLE_LIMITS = (
     (
-        "**dashes**: this GRASS has no `dash`/`dashpattern` option anywhere - draw the class in its own"
-        " colour, or cut a dashed symbol if the distinction is load-bearing;"
+        "**dashes**: `d.vect` has no dash option - the script draws a map of dashes cut at paper size"
+        " (`<class>__d...`), and nothing for a dashed class when that map is missing;"
     ),
     "**casings**: no line offset - draw the same geometry twice, wide+light first, narrow+dark on top;",
-    "**fill patterns/hatching**: no fill patterns - keep the tint and name the engraving in the legend;",
-    "**vector transparency**: `d.vect` has no alpha - lighten the ink toward paper instead;",
+    "**fill patterns/hatching**: no fill patterns - the script draws them from maps too (`__p`, `__h`);",
+    "**vector transparency**: `d.vect` has no alpha - the script blends images with `g.pnmcomp`;",
     (
         "**units**: `width=` and `label_size=` are device pixels while standards state pt at print scale"
         " (`px = pt x DPI / 72`) - see `cartography/grass-styling.md`."
@@ -464,8 +464,8 @@ def _mapstyle_class(name: str, classes: list[dict], palettes: dict[str, dict]) -
         lines += [
             "",
             "Draw it (one call per class, casing under the line). `width=` is device pixels here,",
-            "so the paper value arrives as `$(px_pt <pt>)` with `DPI` set at the top of the script",
-            "(`px = pt x DPI / 72`), and `layer=` has to be a number:",
+            "so `px_pt` stands for `pt x DPI / 72`, and `layer=` has to be a number. The shipped scripts",
+            "use one map per class instead of `where=`:",
             "",
             "```bash",
         ]

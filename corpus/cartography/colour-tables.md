@@ -180,22 +180,22 @@ The conventions the textbooks describe are visible in the numbers, and each one 
 in this GRASS:
 
 * **water is blue and pale**: hydrography inks `0:145:255`, `46:125:191`, `63:134:190` with
-  fills `128:217:255`, `168:203:228` — median hue 180, 59 % under 3:1. Nothing to do, but
+  fills `128:217:255`, `168:203:228` — median hue 180, 70 % under 3:1. Nothing to do, but
   blue-on-white is the worst pair for a projector: that is a venue problem, not a style one.
-* **vegetation is green and the palest of all** (median value 0.96, 89 % under 3:1): woods
+* **vegetation is green and the palest of all** (median value 0.96, 87 % under 3:1): woods
   are meant to recede. Expect them to fail any screen-contrast test and do not "fix" the
   standard to pass it.
 * **relief is brown/beige and dark enough to read**: the compiled relief fills are
   `242:242:240 → 232:220:192 → 217:200:169 → 128:77:25`, i.e. a tint ramp ending in brown,
-  with the highest median contrast of the area themes. In GRASS the ramp goes in
-  `r.colors rules=` (`assets/colors/*_hypsometry.rules`, 8 bands for the five IGN styles) and
+  with a higher median contrast than vegetation, water or settlement. In GRASS the ramp goes in
+  `r.colors rules=` (`assets/colors/*_hypsometry.rules`, 8 bands for the five IGN styles, 9 to 14 for the Irish and South African ones) and
   the shading on top with `d.shade` — see `cartography/output-composition`.
 * **settlement and transport are greys and reds**: dark greys `20:20:20`, `26:26:26`,
   `102:102:102` for built mass, greys `200:200:200…227:227:227` for road casings, red
   `255:0:51` for motorways. Grey families are where styles get *genuinely* close to each
   other: counting pairs of distinct inks whose channels all differ by less than 30/255,
-  `ign_attenue` has **120 of 630** such pairs and `ign_gris` **118 of 406**, while
-  `atkis_sk25` has 0 of 136 and `fr_ign25` 0 of 55. A quiet IGN style separates classes by
+  `ign_gris` has **297 of 861** such pairs and `ign_attenue` **359 of 1 225**, while
+  `be_top25` has 7 of 378 and `fr_ign25` 0 of 78. A quiet IGN style separates classes by
   5 grey levels, which is a printer decision, not a screen decision: on a monitor, darken
   the inks you actually need to distinguish (and say so — it is then no longer the standard).
 * **lettering is near-black**: `toponymy` is `0:0:0`, `20:20:20`, `26:26:26`, `28:28:28` in
@@ -207,10 +207,9 @@ in this GRASS:
   (`font=DejaVuSans-Oblique`), a casing is the same feature drawn twice with a wider
   `width=` first, and a three-tier lettering hierarchy is three `d.vect` passes with three
   `label_size=` values (`cartography/type-labels` has the pattern).
-* **translucent styles** (`ign_transparent`, and the 440 `alpha=` values the ingest had to
-  drop) cannot be expressed at all for vectors: the shipped tables carry an ink lightened
-  toward paper instead, which composites correctly against white paper and *not* against a
-  satellite image underneath.
+* **translucent classes** cannot be expressed in a colour table or by one `d.vect` call. The
+  shipped scripts draw them apart and blend with `g.pnmcomp` over the paper colour; for a map
+  over an image, blend over that image instead (`cartography/output-composition`).
 
 To list the classes that are thin against paper in one shipped style:
 

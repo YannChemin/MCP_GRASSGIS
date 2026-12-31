@@ -72,7 +72,10 @@ MCP_GRASSGIS/
 │   ├── build_manuals.sh      $GISBASE/docs/html -> corpus/manuals (pandoc, parallel)
 │   ├── build_modules.py      --interface-description of every executable -> data/modules.json
 │   ├── build_cartography.py  the map-style report -> corpus/cartography + data/cartography.json
-│   ├── check_render_runtime.sh  runs every render script in a GRASS session and measures plates
+│   ├── check_render_runtime.sh  runs every render script and reads each class colour back
+│   ├── render_specimen.py    the specimen maps and the colour check of that script
+│   ├── symbol_overlay.sh     private GRASS etc folder with the mapstyle_* signs, for GRASS_ETCDIR
+│   ├── ink_statistics.py     prints the tables of cartography/colour-tables.md
 │   ├── dump_python_api.py    grass.* introspection -> data/api_python.json
 │   ├── index_c_api.py        include/grass/*.h + ~/dev/grass -> data/api_c.json
 │   └── harvest_addons.py     ~/dev (top-level + nested PGM folders, GRASSGIS_ADDON_ROOTS) + grass-addons* -> data/addons.json
@@ -119,13 +122,13 @@ MCP_GRASSGIS/
 .venv/bin/grassgis env             # what is installed, corpus provenance
 .venv/bin/pytest tests/            # or: python3 tests/grassgis_test.py
 .venv/bin/grassgis build all       # regenerate corpus after a GRASS upgrade
-grass --tmp-project XY --exec bash scripts/check_render_runtime.sh   # ~10 min, needs GRASS
+bash scripts/check_render_runtime.sh   # about @MIN@ min, starts its own GRASS sessions
 .venv/bin/grassgis-mcp             # run the MCP server on stdio (debug)
 ```
 
 `tests/` never needs a GRASS session; `scripts/check_render_runtime.sh` does, and is the only
-check that measures a rendered plate (a static option check cannot see that a plate lost every
-layer but its last).
+check that looks at a rendered sheet (a static option check cannot see a class that did not
+draw).
 
 ## 6. Development history
 
@@ -262,6 +265,21 @@ layer but its last).
   else - `query=`/`values=` is refused and `value=` stores its argument verbatim, so quoting
   it stores the quote characters. Each shipped script's header now also names the attribute
   columns it reads (`needed_columns()` in `scripts/build_cartography.py`).
+
+### 31 December 2026
+
+- The map-style report now has 34 styles, and its GRASS scripts have a new form: helpers
+  (`ms_area`, `ms_line`, `ms_point`, `ms_label`), one vector map per class, derived maps for
+  dashes, hatches and patterns, and `g.pnmcomp` for opacity. The notes of 21 December above
+  describe the first form. The ports made then (`px_pt`, `$L_<name>`, dropped `alpha=`, links
+  in `$GISBASE/etc/symbol`) are still in `build_cartography.py` but find nothing to change.
+- `build_cartography.py` reads the helper calls for the legends and checks each of them.
+- `check_render_runtime.sh` was rewritten: a cell for every map, and the colour of each class
+  compared with the call that drew it. It replaces the area and point specimens.
+- Testing the recipe of `grass-styling.md` showed that the highlight of `d.labels` is in whole
+  map units, so label halos came apart at large scales and vanished at small ones. Fixed in
+  the report's script generator.
+- `harvest_addons.py` does not follow links onto network mounts, which hung when one was off.
 
 ## 7. Open work
 

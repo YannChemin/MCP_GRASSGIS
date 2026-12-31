@@ -316,7 +316,11 @@ def build_palettes_md(palettes: dict[str, dict], render_check: dict | None = Non
             "",
         ]
         if calls:
-            lines.append("- " + ", ".join(f"{n} `{m}` calls" for m, n in sorted(calls.items())) + " - all options exist here")
+            lines.append(
+                "- "
+                + ", ".join(f"{n} `{m}` calls" for m, n in sorted(calls.items()))
+                + " - all options, signs and colours valid here"
+            )
         if unknown:
             lines.append(f"- **not runnable as written** ({len(unknown)} script(s)):")
             for script, problems in sorted(unknown.items()):
@@ -340,39 +344,32 @@ def build_palettes_md(palettes: dict[str, dict], render_check: dict | None = Non
                 lines.append(f"  - `{script}`: {', '.join(problems[:6])}")
         ingest = render_check.get("ingest") or {}
         if ingest:
-            lines += [
-                "",
-                "Applied at ingest by `scripts/build_cartography.py` (visible in each script's header notes),",
-                "because the report's GRASS backend was written against a different GRASS build:",
-                "",
-                f"- {ingest.get('renamed', 0)} option name(s) renamed (`icon_size`→`size`, `label_column`→`attribute_column`, `labl_*`→`label_*`/`font`);",
-                f"- {ingest.get('units_ported', 0)} paper-unit value(s) wrapped in `$(px_pt …)`/`$(px_cm …)` - `width`, `label_size`",
-                "  and `fontsize` are device pixels here while the standards state pt at print scale, so run",
-                "  a script with `DPI=<the resolution you render at>` (default 150);",
-                f"- {ingest.get('glyphs_hidden', 0)} sub-millimetre `size=` values turned into `size=0`, which is how this `d.vect`",
-                "  says `no glyph, label only`;",
-                f"- {ingest.get('layer_names_ported', 0)} themed `layer=<name>` value(s) turned into `layer=$L_<name>` (default 1) -",
-                "  `layer=` is numeric here and a name parses as 0 and aborts;",
-                f"- {ingest.get('types_ported', 0)} `type=boundary+centroid` turned into `type=area` - the compound is not one",
-                "  of this `d.vect`'s types, while `type=area` fills with `fill_color` and outlines with `color`",
-                "  (`color=none` leaves it unstroked; `type=boundary,centroid` strokes and draws centroid symbols);",
-                f"- {ingest.get('alpha_dropped', 0)} `alpha=` removed - this `d.vect` has no transparency option;",
-                f"- {ingest.get('glyph_files_repaired', 0)} glyph file(s) rewritten onto the grammar lib/symbol/read.c parses",
-                "  (`COLOR r g b`, not `COLOR r:g:b`; a `RING` holds `LINE` elements, so a bare coordinate",
-                "  list has to be wrapped) - as generated, those glyphs did not load at all;",
-                f"- {ingest.get('legend_rows', 0)} legend rows written into one `.legend` file per style, for",
-                "  `d.legend.vect input=` - without a legend file that module stops with",
-                "  `No legend file defined`, and `d.vect` appends to `$GRASS_LEGEND_FILE` on every run;",
-                f"- {ingest.get('glyph_dir_links', 0)} glyph director(ies) linked into `$GISBASE/etc/symbol` by the scripts (and unlinked on exit)",
-                "  themselves - `d.vect` builds its `icon=` value list by scanning that one directory,",
-                "  so a symbol shipped anywhere else is refused at parse time;",
-                f"- {ingest.get('legend_symbol_dropped', 0)} `icon_area=0`/`icon_line=0` removed - those are legend symbol",
-                "  names here and `0` aborts the call; use `-s` to keep a layer out of the legend;",
-                f"- {ingest.get('hypsometry_bands_converted', 0)} hypsometric bands rewritten as pinned point rules;",
-                f"- {ingest.get('comments_corrected', 0)} comment(s) about label haloes corrected - this `d.vect` does draw one",
-                "  with `label_bgcolor=`/`label_bcolor=`, and `d.text -b` is bold, not a background;",
-                "- the claim that GRASS takes no hex colour corrected in the headers (hex is accepted).",
+            done = [
+                (
+                    ingest.get("legend_rows", 0),
+                    "legend rows written into one `.legend` file per style, for `d.legend.vect input=`: that module"
+                    " stops with `No legend file defined` without one",
+                ),
+                (
+                    ingest.get("hypsometry_bands_converted", 0),
+                    "hypsometric bands rewritten as pinned point rules",
+                ),
+                (
+                    ingest.get("glyph_files_repaired", 0),
+                    "symbol files rewritten onto the grammar `lib/symbol/read.c` parses (`COLOR r g b`, and a `RING`"
+                    " that holds `LINE` elements)",
+                ),
+                (ingest.get("renamed", 0), "legacy option names replaced"),
+                (ingest.get("units_ported", 0), "paper sizes wrapped in `$(px_pt ...)` or `$(px_cm ...)`"),
+                (ingest.get("layer_names_ported", 0), "named layers turned into `layer=$L_<name>`"),
+                (ingest.get("types_ported", 0), "`type=boundary+centroid` turned into `type=area`"),
+                (ingest.get("alpha_dropped", 0), "`alpha=` options removed: `d.vect` has none"),
+                (ingest.get("glyph_dir_links", 0), "sign folders linked into `$GISBASE/etc/symbol` during a run"),
+                (ingest.get("legend_symbol_dropped", 0), "`icon_area=0` or `icon_line=0` removed: `0` aborts the call"),
             ]
+            lines += ["", "Changed by `scripts/build_cartography.py` in its last run, when copying from the report:", ""]
+            lines += [f"- {count} {what};" for count, what in done if count]
+            lines[-1] = lines[-1].rstrip(";") + "."
         lines += [
             "",
             "Hypsometric tables ship as **point rules pinned at both ends of each band**. A `r.colors` rule",
@@ -479,20 +476,20 @@ def build_glyphs_md(glyphs: dict) -> str:
         "",
         "So the per-mapset copy that works for other symbol readers is refused here",
         "(`Value <mapstyle_x/glyph> out of range for parameter <icon>`), and `GIS_DATA_PATH` does not",
-        "help either. The generated render scripts link their glyph directory into `$GISBASE/etc/symbol`",
-        "(user-writable on this machine) at the top of the script, and unlink their own links again on",
-        "exit (`trap`) so nothing accumulates in the shared install:",
+        "help either. `$GISBASE/etc` can be replaced, though: point `GRASS_ETCDIR` at a folder that links",
+        "the installed one and adds these signs. `scripts/symbol_overlay.sh` makes it, and leaves the",
+        "installation alone. Set the variable inside the session, since GRASS sets its own at start-up:",
         "",
         "```bash",
-        'ln -sfn "$PWD/corpus/cartography/assets/symbols/mapstyle_ign_classique" "$GISBASE/etc/symbol/mapstyle"',
-        "d.vect map=pois icon=mapstyle/church size=20       # size in device pixels",
+        "export ETCO=$(bash scripts/symbol_overlay.sh)",
+        "grass <mapset> --exec bash -c 'export GRASS_ETCDIR=$ETCO",
+        "    d.vect map=pois icon=mapstyle_ign_classique/church size=20'    # size in device pixels",
         "```",
         "",
         "`size` is a double (default 5, and a scale factor when `size_column=` is used) in **device",
         "pixels**: measured identical on-frame size at 600, 1200 and 2400 px wide frames, and `size=0`",
-        "hides the glyph (1 ink pixel vs 33). The report's own scripts carry paper-mm numbers",
-        "(0.21-0.28) for signs, which are not those pixels, so the scripts convert with `px_cm`/`px_pt`",
-        "at a stated `DPI`. `cartography/grass-styling` has the grammar's failure modes.",
+        "hides the glyph (1 ink pixel vs 33). The render scripts give signs in points and convert with",
+        "`ms_px`. `cartography/grass-styling` has the grammar's failure modes.",
         "",
         "To convert an SVG icon of your own instead: `~/dev/svg2grass.symbol` (`svg2grasssymbol`, pure",
         "Python, no dependencies).",
@@ -511,9 +508,9 @@ def build_glyphs_md(glyphs: dict) -> str:
         lines += [
             f"## Area patterns named by the standards ({len(glyphs['patterns'])})",
             "",
-            "GRASS has no fill pattern: the generated rules emit the tint and a comment naming the",
-            "engraving the standard prescribes (`marsh`, `scree`, `sand`, ...). Draw them yourself with",
-            "`d.vect icon=` along a grid, or accept the tint and say so in the legend.",
+            "GRASS has no fill pattern. The render scripts draw the signs of a pattern as geometry, from",
+            "derived maps (`<class>__p_...`) that the report's `scripts/derive_engraving.py` cuts at paper",
+            "size. Without those maps the class keeps its tint only.",
             "",
             ", ".join(f"`{g}`" for g in glyphs["patterns"]),
             "",
@@ -645,6 +642,10 @@ def convert_paper_units(text: str) -> tuple[str, dict]:
 
 
 RENDER_CLAIM_FIXES = (
+    # the overlay of the signs is made by a script of this repository, not of the report
+    ("GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh)", "GRASS_ETCDIR=$(scripts/symbol_overlay.sh)"),
+    ("derived layers of scripts/derive_engraving.py", "derived layers of the report's scripts/derive_engraving.py"),
+    (". scripts/render_engines.sh grass prepares all of it.", ". The report's scripts/render_engines.sh prepares all of it."),
     # the report states GRASS takes no hex colour; that is wrong for this build - both
     # d.vect color=#RRGGBB and hex inside `r.colors rules=` were applied successfully here
     (
