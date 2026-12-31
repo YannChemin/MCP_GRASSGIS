@@ -1,0 +1,149 @@
+cls,geom,group,ink_rgb,fill_rgb,width_pt,dash,casing_rgb,casing_pt,glyph,symbol_line,opacity,named_in_standard,provenance
+road.motorway,line,transport_road,227:26:28,,1.3,,0:0:0,1.87,,,,PASS,"NZ-LINZ-0002, road_line_map, 2 lane highway"
+road.dual,line,transport_road,227:26:28,,1.3,,0:0:0,1.87,,,,PASS,"NZ-LINZ-0002, road_line_map, 2 lane highway"
+road.main,line,transport_road,227:26:28,,1.3,,0:0:0,1.87,,,,PASS,"NZ-LINZ-0002, road_line_map, 2 lane highway"
+road.regional,line,transport_road,255:127:0,,1.3,,0:0:0,1.87,,,,PASS,"NZ-LINZ-0002, road_line_map, 2 lane sealed"
+road.local,line,transport_road,255:127:0,,0.74,,0:0:0,1.3,,,,PASS,"NZ-LINZ-0002, road_line_map, 1 lane sealed"
+road.other,line,transport_road,255:255:255,,0.74,,0:0:0,1.3,,,,PASS,"NZ-LINZ-0002, road_line_map, 1 lane unmetalled"
+road.track,line,transport_road,0:0:0,,0.74,2.83 1.98,,,,,,PASS,"NZ-LINZ-0002, track_line map"
+road.path,line,transport_road,0:0:0,,0.43,2.83 1.42,,,,,,PASS,"NZ-LINZ-0002, track_line map"
+road.cycle,line,transport_road,0:0:0,,1.1,,,,,,,GROUP,
+road.stairs,line,transport_road,0:0:0,,1.6,0.35 1.1,,,,,,GROUP,
+structure.bridge,point,transport_road,0:0:0,,,,,,bridge,,,PASS,"NZ-LINZ-0002, bridge_line"
+structure.tunnel,label,transport_road,0:0:0,,,,,,,,,GROUP,
+structure.ford,point,transport_road,0:0:0,,,,,,ford,,,PASS,"NZ-LINZ-0002, transport_point_map"
+structure.lock,point,transport_road,0:0:0,,,,,,lock,,,GROUP,
+structure.toll,point,transport_road,0:0:0,,,,,,toll,,,GROUP,
+structure.barrier,point,transport_road,0:0:0,,,,,,barrier,,,PASS,"NZ-LINZ-0002, structure_point_map, gate"
+structure.levelcross,point,transport_road,0:0:0,,,,,,levelcross,,,GROUP,
+line.fence,line,transport_road,0:0:0,,0.28,,,,,,,PASS,"NZ-LINZ-0002, fence_line_map"
+line.wall,line,transport_road,0:0:0,,1.0,,,,,wall_tick,,GROUP,
+line.hedge,line,transport_road,148:255:59,,0.71,,,,,,,PASS,"NZ-LINZ-0002, vegetation_line map, shelter belt"
+line.layon,line,transport_road,0:0:0,,0.5,4 2,,,,,,GROUP,
+rail.double,line,transport_rail,0:0:0,,0.71,,,,,,,PASS,"NZ-LINZ-0002, railway_line map"
+rail.narrow,line,transport_rail,0:0:0,,0.9,,,,,rail_tie,,GROUP,
+rail.disused,line,transport_rail,0:0:0,,1.0,3 2,,,,,,GROUP,
+cable.car,line,transport_rail,0:0:0,,0.35,,,,,cable_support,,PASS,"NZ-LINZ-0002, structure_line_map, cableway_people"
+route.ferry,line,transport_rail,0:0:0,,0.9,6 3,,,,,,GROUP,
+structure.pier,point,transport_rail,0:0:0,,,,,,pier,,,PASS,"NZ-LINZ-0002, structure_line_map, wharf"
+pub.aerodrome,point,transport_rail,0:0:0,,,,,,aerodrome,,,GROUP,
+admin.area.airport,area,transport_rail,0:0:0,255:255:255,,,,,,,,PASS,"NZ-LINZ-0002, airport_map"
+stream.river,line,hydrography,0:158:255,,0.57,,,,,,,PASS,"NZ-LINZ-0002, waterway_line map"
+stream.canal,line,hydrography,0:158:255,,0.43,,,,,,,PASS,"NZ-LINZ-0002, structure_line_map, water_race"
+hydro.area,area,hydrography,0:158:255,204:236:255,,,,,,,,PASS,"NZ-LINZ-0002, water_map, lake"
+cover.marsh,area,hydrography,0:158:255,255:255:255,,,,,,,,PASS,"NZ-LINZ-0002, land_cover_map, swamp"
+cover.tidal,area,hydrography,0:158:255,255:255:255,,,,,,,,PASS,"NZ-LINZ-0002, land_cover_map, mud"
+relief.spot,point,hydrography,0:0:0,,,,,,spot_height,,,PASS,"NZ-LINZ-0002, relief_point_map, spot height"
+line.power,line,energy,0:0:0,,0.35,,,,,pylon,,PASS,"NZ-LINZ-0002, utility_line_map, powerline_pylon"
+line.pipeline,line,energy,0:0:0,,0.35,,,,,,,PASS,"NZ-LINZ-0002, utility_line_map, pipeline_overground"
+structure.pylone,point,energy,0:0:0,,,,,,pylon,,,PASS,"NZ-LINZ-0002, utility_point_map"
+structure.weir,point,energy,0:0:0,,,,,,dam,,,PASS,"NZ-LINZ-0002, structure_line_map, weir"
+boundary.state,line,boundaries,158:158:158,,1.6,7 2 1.5 2,,,,,,FALL,
+boundary.department,line,boundaries,158:158:158,,1.2,8 3,,,,,,FALL,
+boundary.region,line,boundaries,158:158:158,,1.4,11 3 1.5 3,,,,,,FALL,
+boundary.arrondissement,line,boundaries,158:158:158,,1.0,5 3,,,,,,FALL,
+boundary.canton,line,boundaries,158:158:158,,0.9,4 2.5,,,,,,FALL,
+boundary.commune,line,boundaries,158:158:158,,0.9,3 2,,,,,,FALL,
+parcellaire.parcel,line,boundaries,158:158:158,,0.4,,,,,,,FALL,
+parcellaire.section,line,boundaries,158:158:158,,1.4,,,,,,,FALL,
+area.forest,line,boundaries,158:158:158,,1.3,4 2 1 2,,,,,,FALL,
+area.park,line,boundaries,158:158:158,,1.6,,,,,,,FALL,
+area.reserve,line,boundaries,158:158:158,,1.6,2 2,,,,,,FALL,
+area.regulated,line,boundaries,158:158:158,,1.4,6 3,,,,,,FALL,
+area.military,area,boundaries,,226:226:226,,,,,,,,FALL,
+area.firing,area,boundaries,,255:255:255,,,,,,,,PASS,"NZ-LINZ-0002, land_use_map, rifle_range"
+place.city,area,settlement,0:0:0,191:191:191,,,,,,,,PASS,"NZ-LINZ-0002, residential_area_map"
+place.town,area,settlement,0:0:0,191:191:191,,,,,,,,PASS,"NZ-LINZ-0002, residential_area_map"
+place.village,area,settlement,0:0:0,191:191:191,,,,,,,,PASS,"NZ-LINZ-0002, residential_area_map"
+place.hamlet,area,settlement,0:0:0,226:226:226,,,,,,,,GROUP,
+admin.area.industrial,area,settlement,0:0:0,226:226:226,,,,,,,,GROUP,
+admin.area.commercial,area,settlement,0:0:0,226:226:226,,,,,,,,GROUP,
+admin.area.residential,area,settlement,0:0:0,191:191:191,,,,,,,,PASS,"NZ-LINZ-0002, residential_area_map"
+admin.area.sports,area,settlement,0:0:0,255:255:255,,,,,,,,PASS,"NZ-LINZ-0002, land_use_map, sportsfield"
+admin.area.cemetery,area,settlement,0:0:0,255:255:255,,,,,,,,PASS,"NZ-LINZ-0002, land_use_map, cemetery"
+admin.area.park,area,settlement,0:0:0,226:226:226,,,,,,,,GROUP,
+structure.building,area,settlement,0:0:0,0:0:0,,,,,,,,PASS,"NZ-LINZ-0002, building_map: solid black"
+structure.greenhouse,area,settlement,0:0:0,226:226:226,,,,,,,,GROUP,
+structure.dam,point,settlement,0:0:0,,,,,,dam,,,PASS,"NZ-LINZ-0002, structure_line_map, dam"
+relief.embankment,line,relief,0:0:0,,0.17,,,,,talus,,PASS,"NZ-LINZ-0002, relief_line_map, embankment"
+relief.cut,line,relief,0:0:0,,0.15,,,,,talus_down,,PASS,"NZ-LINZ-0002, relief_line_map, cutting_edge"
+relief.retaining,line,relief,255:127:0,,1.1,,,,,retaining,,GROUP,
+structure.ruins,area,settlement,0:0:0,255:255:255,,,,,,,,GROUP,
+cover.wood.broadleaf,area,vegetation,148:255:59,228:255:206,,,,,,,,PASS,"NZ-LINZ-0002, vegetation_map, native"
+cover.wood.conifer,area,vegetation,255:255:255,228:255:206,,,,,,,,PASS,"NZ-LINZ-0002, vegetation_map, coniferous: white signs"
+cover.wood.mixed,area,vegetation,148:255:59,228:255:206,,,,,,,,PASS,"NZ-LINZ-0002, vegetation_map, exotic"
+cover.wood.open,area,vegetation,148:255:59,228:255:206,,,,,,,,PASS,"NZ-LINZ-0002, vegetation_map, scrub"
+cover.heath,area,vegetation,148:255:59,228:255:206,,,,,,,,PASS,"NZ-LINZ-0002, vegetation_map, scrub"
+cover.vine,area,vegetation,148:255:59,255:255:255,,,,,,,,PASS,"NZ-LINZ-0002, land_use_map, vineyard"
+cover.orchard,area,vegetation,148:255:59,255:255:255,,,,,,,,PASS,"NZ-LINZ-0002, land_use_map, orchard"
+cover.grass,area,vegetation,148:255:59,255:255:255,,,,,,,,GROUP,
+cover.crop,area,vegetation,148:255:59,226:226:226,,,,,,,,GROUP,
+cover.sand,area,vegetation,0:0:0,255:255:255,,,,,,,,PASS,"NZ-LINZ-0002, land_cover_map, sand"
+cover.scree,area,vegetation,0:0:0,255:255:255,,,,,,,,PASS,"NZ-LINZ-0002, land_cover_map, scree"
+cover.rock,area,vegetation,148:255:59,255:255:255,,,,,,,,GROUP,
+cover.glacier,area,vegetation,0:158:255,204:236:255,,,,,,,,PASS,"NZ-LINZ-0002, land_cover_map, ice"
+cover.wet,area,vegetation,0:158:255,255:255:255,,,,,,,,PASS,"NZ-LINZ-0002, land_cover_map, swamp"
+cover.tree.remarkable,point,vegetation,148:255:59,,,,,,tree,,,GROUP,
+relief.contour,line,relief,255:127:0,,0.34,,,,,,,PASS,"NZ-LINZ-0002, contour: one weight for every contour"
+relief.contour.normal,line,relief,255:127:0,,0.34,,,,,,,PASS,"NZ-LINZ-0002, contour: one weight for every contour"
+relief.contour.intermediate,line,relief,255:127:0,,0.3,3 1.5,,,,,,GROUP,
+relief.contour.depression,line,relief,255:127:0,,0.6,,,,,,,GROUP,
+relief.crag,line,relief,0:0:0,,0.15,,,,,crag,,PASS,"NZ-LINZ-0002, relief_line_map, cliff_edge"
+relief.cliff,line,relief,0:0:0,,0.15,,,,,crag,,PASS,"NZ-LINZ-0002, relief_line_map, cliff_edge"
+relief.block,point,relief,0:0:0,,,,,,boulder,,,PASS,"NZ-LINZ-0002, land_cover_point_map, rock_outcrop"
+relief.hole,point,relief,255:127:0,,,,,,sinkhole,,,PASS,"NZ-LINZ-0002, relief_point_map, sinkhole"
+relief.sandpit,area,relief,0:0:0,255:255:255,,,,,,,,PASS,"NZ-LINZ-0002, land_use_map, gravel_pit"
+relief.crevasse,line,relief,255:127:0,,0.6,,,,,,,GROUP,
+pub.mark.geodetic,point,relief,0:0:0,,,,,,triangulation,,,PASS,"NZ-LINZ-0002, trig_point_map"
+pub.church,point,services,0:0:0,,,,,,church,,,PASS,"NZ-LINZ-0002, building_point_map, church"
+pub.chapel,point,services,0:0:0,,,,,,chapel,,,PASS,"NZ-LINZ-0002, building_point_map, church"
+pub.moslem,point,services,0:0:0,,,,,,mosque,,,GROUP,
+pub.jewish,point,services,0:0:0,,,,,,synagogue,,,GROUP,
+pub.cemetery,point,services,0:0:0,,,,,,cemetery,,,PASS,"NZ-LINZ-0002, place_point_map, cemetery"
+pub.townhall,point,services,0:0:0,,,,,,townhall,,,GROUP,
+pub.school,point,services,0:0:0,,,,,,school,,,GROUP,
+pub.hospital,point,services,0:0:0,,,,,,hospital,,,GROUP,
+pub.pharmacy,point,services,0:0:0,,,,,,pharmacy,,,GROUP,
+pub.doctor,point,services,0:0:0,,,,,,doctor,,,GROUP,
+pub.police,point,services,0:0:0,,,,,,police,,,GROUP,
+pub.post,point,services,0:0:0,,,,,,post,,,GROUP,
+pub.fuel,point,services,0:0:0,,,,,,fuel,,,GROUP,
+pub.parking,point,services,0:0:0,,,,,,parking,,,GROUP,
+pub.station,point,services,255:69:56,,,,,,station,,,PASS,"NZ-LINZ-0002, railway_station_map"
+pub.cablecar,point,services,0:0:0,,,,,,cablecar,,,GROUP,
+pub.industry,point,services,0:0:0,,,,,,industry,,,GROUP,
+pub.silo,point,services,0:0:0,,,,,,silo,,,GROUP,
+pub.mast,point,services,0:0:0,,,,,,mast,,,PASS,"NZ-LINZ-0002, structure_point_map, mast"
+pub.windturbine,point,services,0:0:0,,,,,,windturbine,,,PASS,"NZ-LINZ-0002, structure_point_map, windmill_power"
+pub.windmill,point,services,0:0:0,,,,,,windmill,,,PASS,"NZ-LINZ-0002, structure_point_map, windmill"
+pub.tower,point,services,229:182:54,,,,,,tower,,,PASS,"NZ-LINZ-0002, structure_point_map, tower"
+pub.fort,point,services,152:125:183,,,,,,castle,,,PASS,"NZ-LINZ-0002, structure_point_map, redoubt"
+pub.blockhouse,point,services,0:0:0,,,,,,bunker,,,GROUP,
+pub.ruins,point,services,0:0:0,,,,,,ruins,,,GROUP,
+pub.archaeologic,point,services,0:0:0,,,,,,monument,,,PASS,"NZ-LINZ-0002, place_point_map, monument"
+pub.menhir,point,services,0:0:0,,,,,,menhir,,,GROUP,
+pub.information,point,services,0:0:0,,,,,,information,,,GROUP,
+pub.viewpoint,point,services,0:0:0,,,,,,viewpoint,,,GROUP,
+pub.picnic,point,services,0:0:0,,,,,,picnic,,,GROUP,
+pub.camping,point,services,0:0:0,,,,,,camping,,,GROUP,
+pub.hostel,point,services,0:0:0,,,,,,hostel,,,GROUP,
+pub.hut,point,services,0:0:0,,,,,,hut,,,PASS,"NZ-LINZ-0002, building_point_map, hut"
+pub.shelter,point,services,0:0:0,,,,,,shelter,,,PASS,"NZ-LINZ-0002, structure_point_map, bivouac"
+pub.sports,point,services,0:0:0,,,,,,sports,,,GROUP,
+pub.pool,point,services,0:0:0,,,,,,pool,,,GROUP,
+pub.golf,point,services,0:0:0,,,,,,golf,,,GROUP,
+pub.hiking,point,services,0:0:0,,,,,,hiking,,,GROUP,
+pub.climbing,point,services,0:0:0,,,,,,climbing,,,GROUP,
+pub.port,point,services,0:0:0,,,,,,port,,,GROUP,
+pub.layby,point,services,0:0:0,,,,,,picnic,,,GROUP,
+pub.radioalt,point,services,0:0:0,,,,,,radio_alt,,,GROUP,
+pub.lighthouse,point,marks,0:0:188,,,,,,lighthouse,,,PASS,"NZ-LINZ-0002, structure_point_map, beacon_lighthouse"
+pub.beacon,point,marks,190:178:151,,,,,,beacon,,,PASS,"NZ-LINZ-0002, structure_point_map, beacon"
+pub.light,point,marks,0:0:0,,,,,,light,,,GROUP,
+hazard.flood,area,risk,,226:226:226,,,,,,,0.55,FALL,
+ppr.zone,area,risk,,226:226:226,,,,,,,0.75,FALL,
+hazard.clay,area,risk,,226:226:226,,,,,,,0.6,FALL,
+hazard.slide,area,risk,,226:226:226,,,,,,,0.6,FALL,
+hazard.erosion,line,risk,158:158:158,,1.0,2 2,,,,,,FALL,
+hazard.submersion,area,risk,,226:226:226,,,,,,,0.55,FALL,
+clc,area,vegetation,148:255:59,226:226:226,,,,,,,,GROUP,

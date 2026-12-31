@@ -1,0 +1,16 @@
+# Singapore: OneMap default style (measured on the screen)
+# standard SG-SLA-0003  compiled 2026-12-31
+# r.color map=<dem> rules=<this file>
+# The classes of a topographic standard are not ordered; the ramp
+# below sorts them by ink, which is an ordering the standard does not
+# define. Use the class table, not this file, for vector styling.
+1 0:150:69
+2 109:168:228
+3 158:158:158
+4 172:226:164
+5 223:221:218
+6 229:230:209
+7 247:180:93
+8 250:232:162
+9 251:248:243
+10 255:255:255

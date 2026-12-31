@@ -1,18 +1,21 @@
 # Surveyed cartographic standards index
 
-307 entries (codes, issuers, status, URLs) surveyed by the map-styles report; `inks` counts machine-readable colour values found, `->` is the drawing implication for a map.
+328 entries (codes, issuers, status, URLs) surveyed by the map-styles report; `inks` counts machine-readable colour values found, `->` is the drawing implication for a map.
 Colour values themselves are only in `assets/` for the compiled palettes (`palettes.md`); the rest
 of these entries document standards that publish no machine-readable colour.
 
 ## AT (3)
 
-- **AT-BEV-0001** - Zeichenschlüssel für das Kartographische Modell 1:50 000-V (*Symbol key for the Cartographic Model 1:50 000 — vector*) [14 inks]
+- **AT-BEV-0001** - Zeichenschlüssel für das Kartographische Modell 1:50 000-V (*Symbol key for the Cartographic Model 1:50 000 — vector*) _(Bundesamt für Eich- und Vermessungswesen | normative agency spec | PDF created 2022-03-24 (InDesign 15.1); the KM50)_ [14 inks]
   - https://bev.gv.at/dam/jcr:9a8113b9-6545-423f-96ae-d09ae6e6056d/Zeichenschluessel_fuer_das_KM_1_50_000-V.pdf
   - https://www.bev.gv.at/Services/Produkte/Landkarten/OEK50-UTM.html
-- **AT-BEV-0002** - Zeichenschlüssel für die Österreichische Karte 1:500 000 (*Symbol key of the Austrian Map 1:500 000, ÖK500*) [6 inks]
+  - draws: yes — the strongest available "before/after" specimen in this dossier: draw one 1:50 000 map fragment twice, once with t
+- **AT-BEV-0002** - Zeichenschlüssel für die Österreichische Karte 1:500 000 (*Symbol key of the Austrian Map 1:500 000, ÖK500*) _(Bundesamt für Eich- und Vermessungswesen | normative agency spec | PDF created 2022-03-24; product still listed cur)_ [6 inks]
   - https://bev.gv.at/dam/jcr:3c9119d7-3078-42a2-903a-0b3e7909624d/Zeichenschluessel_fuer_die_Oesterreichische_Karte_1_500_000.pdf
-- **AT-BEV-0003** - Produktdefinition ÖK50-UTM (*Product definition — Österreichische Karte 1:50 000-UTM*) [0 inks]
+  - draws: yes — a "population-graded capital lettering" specimen (5 classes from > 1 000 000 to < 5 000) plus the bilingual label 
+- **AT-BEV-0003** - Produktdefinition ÖK50-UTM (*Product definition — Österreichische Karte 1:50 000-UTM*) _(Bundesamt für Eich- und Vermessungswesen | specification (product definition / "Pro | page live and unchanged on 2026-12-20; describes)_ [0 inks]
   - https://www.bev.gv.at/Services/Produkte/Landkarten/OEK50-UTM.html
+  - draws: yes — a small "sheet geometry" specimen: 12′×20′ UTM sheet with full 1 km UTM grid and BMN ticks on the frame, plus the 
 
 ## Arab Republic of Egypt. Binding on the national… (1)
 
@@ -36,12 +39,14 @@ of these entries document standards that publish no machine-readable colour.
 
 ## BE (2)
 
-- **BE-NGI-0001** - Productspecificatie Top25Map / Top50Map (NGI-IGN standardised topographic map, *product specification*) [2 inks]
+- **BE-NGI-0001** - Productspecificatie Top25Map / Top50Map (NGI-IGN standardised topographic map, *product specification*) _(Nationaal Geografisch Instituut / Institut géographique nati | normative agency spec (product specifica | edition 2 of the 1:25 000 — first sheets publish)_ [2 inks]
   - https://ngi.be/aanbod/digitale-geodata/standaard-topografische-kaarten/
   - https://ngi.be/wp-content/uploads/2025/04/Top25Map_ProductSpecification_NL.pdf
-- **BE-NGI-0002** - Legende Topo25Map uitgave 2 / Topo50Map édition 5 (*four-language print legends of the standard topographic maps*) [4 inks]
+  - draws: no plate from this document (no symbol shapes); yes for the report's *methods* figure: the Lambert 2008 parameter table 
+- **BE-NGI-0002** - Legende Topo25Map uitgave 2 / Topo50Map édition 5 (*four-language print legends of the standard topographic maps*) _(Nationaal Geografisch Instituut / Institut géographique nati | normative agency spec (the legend is the | legend copyright line "© - 2024"; title block "u)_ [4 inks]
   - https://www.ngi.be/website/wp-content/uploads/2024/04/Legende250k_A4_ed2023_Nl.pdf
   - https://www.ngi.be/website/wp-content/uploads/2024/04/Legende25k_A4_ed2_Nl.pdf
+  - draws: yes — the best available "one ink set, three scales" specimen: draw the road-width ramp (>10 m red 0/100/100/0, 7–10 m o
 
 ## Brazil (1)
 
@@ -135,90 +140,134 @@ of these entries document standards that publish no machine-readable colour.
   - https://www.statcan.gc.ca/en/subjects/standard/sgc/2021/map-information
   - draws: fig-ca-sgc-volii-map-types (map sheet inventory of Volume II)
 
-## CZ (3)
+## CZ (2)
 
-- **CZ-CUZK-0001** - Katalog kartografických symbolů DTM ČR, verze 1.5.0.1 (*national symbology catalogue for the Digital Technical Map, published as a working XLSX + style library + SVG set*) [31 inks]
+- **CZ-CUZK-0001** - Katalog kartografických symbolů DTM ČR, verze 1.5.0.1 (*national symbology catalogue for the Digital Technical Map, published as a working XLSX + style library + SVG set*) _(Český úřad zeměměřický a katastrální | normative agency catalogue + machine-rea | 1.5.0.1 current; the previous 1.4.3 was valid un)_ [34 inks]
   - https://cuzk.gov.cz/DMVS/Podklady-IS-DTM/Znackovy-klic.aspx
   - https://geoportal.cuzk.gov.cz/Dokumenty/katalog_produkce_ZU.pdf
-- **CZ-CUZK-0002** - DATA 10 — Katalog mapových značek ZTM 10 a ZTM 25 v Informačním systému státního [0 inks]
+  - draws: yes — this is the dossier's cleanest "one national style, four encodings" figure: the utility-network colour set (8 hues
+- **CZ-CUZK-0002** - DATA 10 — Katalog mapových značek ZTM 10 a ZTM 25 v Informačním systému státního _(Český úřad zeměměřický a katastrální | normative agency production specificatio | "Stav odpovídající 1. 1. 2026" (state correspond)_ [0 inks]
   - https://geoportal.cuzk.cz/Dokumenty/ZTM10_Katalog.pdf
   - https://geoportal.cuzk.gov.cz/Dokumenty/ZTM10_Katalog.pdf
-- **CZ-CUZK-0003** - Značkový klíč Základních topografických map ČR 1 : 5 000 — 1 : 250 000, stav k 1. 1. [82 inks]
-  - https://geoportal.cuzk.cz/Default.aspx?mode=TextMeta&side=mapy_tiskZTM&text=mapy_tiskZTM
-  - https://geoportal.cuzk.gov.cz/Dokumenty/Znackovy_klic_ZTM_CR.pdf
+  - draws: yes — but as a *diagram of the system*, not as symbol copies: the seven-digit code anatomy (3+2+2, annotation variant `X
 
 ## DK (1)
 
-- **DK-SDFI-0001** - Kort 1 · INT 1 — Symboler, forkortelser og begreber i søkort / *Symbols, Abbreviations and Terms Used on Charts*, 5. udgave 2022 [1 inks]
+- **DK-SDFI-0001** - Kort 1 · INT 1 — Symboler, forkortelser og begreber i søkort / *Symbols, Abbreviations and Terms Used on Charts*, 5. udgave 2022 _(Geodatastyrelsen | normative agency spec (national implemen | 5th edition 2022 (PDF created 2022-06-28, last a)_ [1 inks]
   - https://cdn1.gopublic.dk/geodatastyrelsen/Media/637920160110982763/KORT_1_INT_1_2022_%28lr%29.pdf
+  - draws: yes — two specimen plates are directly supported by the text: (a) the buoy/beacon colour-notation grammar (single, horiz
 
-## EU (30)
+## EEA member countries and pan-European CORINE Lan… (1)
 
-- **EU-CH-0001** - Zeichenerklärung zu den Karten von swisstopo (*Symbol explanation for the maps of swisstopo*) [0 inks]
+- **EU-CLC-COLOURS** - CORINE Land Cover legend colours as transmitted by the GRASS GIS `colors/corine` table _(European Environment Agency | de-facto convention / style file (machin | the table carries no edition statement; read fro)_ [0 inks]
+  - draws: yes — plate “CLC code-to-ink”: the specimen’s `clc` polygons coloured by their code, with every unmatched class kept in 
+
+## EU (33)
+
+- **EU-CH-0001** - Zeichenerklärung zu den Karten von swisstopo (*Symbol explanation for the maps of swisstopo*) _(swisstopo — Federal Office of Topography | normative | 2024 edition, 12 pages)_ [0 inks]
   - https://api3.geo.admin.ch/static/images/legends/ch.swisstopo.landeskarte-farbe-10_de_big.pdf
   - https://prod-swishop-s3.s3.eu-central-1.amazonaws.com/2024-03/symbols_de.pdf`
-- **EU-CH-0002** - Beitrag zur Neuen Landeskarte 1:25 000 (KartoGraphisch / Kartografische Nachrichten) (*Contribution on the New Land Map 1:25 000*) [0 inks]
+  - draws: Switzerland's approach — *one* symbol explanation spanning an order of magnitude of scales, delivered from the same API 
+- **EU-CH-0002** - Beitrag zur Neuen Landeskarte 1:25 000 (KartoGraphisch / Kartografische Nachrichten) (*Contribution on the New Land Map 1:25 000*) _(swisstopo, in the professional journal *Kartografische Nachr | guidance | PDF on the swisstopo DAM, retrieved 2026-12-20, )_ [0 inks]
   - https://www.swisstopo.admin.ch/dam/de/sd-web/nu5hIbnzez7k/Artikel-KartoNachrichten-NLK25-DE.pdf
-- **EU-CH-0003** - SwissTLM3D Karte — Legende / Produktänderung 2.4 (*SwissTLM3D map — legend and product change note*) [0 inks]
+  - draws: an unusually explicit record of print colour-profile thinking (8 spot inks, AM 70 lpi + FM mix, CMYK conversion tested) 
+- **EU-CH-0003** - SwissTLM3D Karte — Legende / Produktänderung 2.4 (*SwissTLM3D map — legend and product change note*) _(swisstopo | specification | legend PDF live 2026-12-20; product-change note )_ [0 inks]
   - https://api3.geo.admin.ch/static/images/legends/ch.swisstopo.swisstlm3d-karte-farbe_de_big.pdf
   - https://www.swisstopo.admin.ch/dam/de/sd-web/A3kQ2dAgenqG/2026-02%20swissTLM3D%202.4%20OK-DE.pdf`
-- **EU-DE-0001** - SymbologyCatalog — Signaturenkatalog ATKIS-SK25 (*Symbology catalogue ATKIS-SK25*) [0 inks]
+  - draws: shows how a country keeps one visual grammar across paper maps, a landscape model and a web viewer.
+- **EU-CH-0004** - basemap vector tile style `ch.swisstopo.basemap.vt` (*Style of the Swiss light base map*) _(Federal Office of Topography swisstopo | de-facto | v1.26.0, retrieved 2026-12-31)_ [0 inks]
+  - https://vectortiles.geo.admin.ch/styles/ch.swisstopo.basemap.vt/style.json
+  - draws: palette `ch_basemap`. The printed national maps have another design: EU-CH-0001 shows their signs and gives no colour va
+- **EU-DE-0001** - SymbologyCatalog — Signaturenkatalog ATKIS-SK25 (*Symbology catalogue ATKIS-SK25*) _(AdV — Arbeitsgemeinschaft der Vermessungsverwaltungen der Lä | normative | `dateOfIssue` 2024-11-30, version 2.1.3; bound t)_ [0 inks]
   - https://sg.geodatenzentrum.de/web_public/adv/sk/v2.1.3/atkis/docAtkisSK25/SymbologyCatalog.html
-- **EU-DE-0002** - Colors — Farbtabelle des Signaturenkatalogs ATKIS-SK25 (ColorTable-SYCAT025) (*Colour table of the ATKIS-SK25 symbol catalogue*) [20 inks]
+  - draws: Germany's presentation rules are published as an *exported OGC catalogue*, not a PDF book — the same artefact feeds the 
+- **EU-DE-0002** - Colors — Farbtabelle des Signaturenkatalogs ATKIS-SK25 (ColorTable-SYCAT025) (*Colour table of the ATKIS-SK25 symbol catalogue*) _(AdV | normative | 2024-11-30)_ [50 inks]
   - https://sg.geodatenzentrum.de/web_public/adv/sk/v2.1.3/atkis/docAtkisSK25/html/ColorTable-SYCAT025.html
-- **EU-DE-0003** - Fonts — Schrifttabelle des Signaturenkatalogs ATKIS-SK25 (FontsTable-SYCAT025) (*Lettering table of the ATKIS-SK25 symbol catalogue*) [0 inks]
+  - draws: the naming itself is the design theory — "Bachblau" vs "Seeblau" (stream vs lake) and "Reliefbraun" vs "Grundrissbraun" 
+- **EU-DE-0003** - Fonts — Schrifttabelle des Signaturenkatalogs ATKIS-SK25 (FontsTable-SYCAT025) (*Lettering table of the ATKIS-SK25 symbol catalogue*) _(AdV | normative | 2024-11-30)_ [0 inks]
   - https://sg.geodatenzentrum.de/web_public/adv/sk/v2.1.3/atkis/docAtkisSK25/html/FontsTable-SYCAT025.html
-- **EU-DE-0004** - SymbologyCatalog — Signaturenkatalog ATKIS-SK50 (*Symbology catalogue ATKIS-SK50*) [0 inks]
+  - draws: Germany keeps to one grotesque family across the whole national map — a strong, citable contrast to the multi-family, mu
+- **EU-DE-0004** - SymbologyCatalog — Signaturenkatalog ATKIS-SK50 (*Symbology catalogue ATKIS-SK50*) _(AdV | normative | published in the same v2.1.3 release tree (URL p)_ [0 inks]
   - https://sg.geodatenzentrum.de/web_public/adv/sk/v2.1.3/atkis/docAtkisSK50/SymbologyCatalog.html
-- **EU-DE-0005** - AAA-Signaturenkatalog 2.1 (ALKIS und ATKIS) (*AAA symbol catalogue 2.1 for the land and real-property and the authoritative topographic-geographic information systems*) [0 inks]
+  - draws: a useful proof of concept: the *same* named palette must survive two scale series, which is exactly the "scale bands" qu
+- **EU-DE-0005** - AAA-Signaturenkatalog 2.1 (ALKIS und ATKIS) (*AAA symbol catalogue 2.1 for the land and real-property and the authoritative topographic-geographic information systems*) _(AdV | regulatory | catalogue series 2.1; page current as of 2026-12)_ [0 inks]
   - https://www.adv-online.de/de/geoinfodok/aaa-signaturenkatalog-21-alkis-und-atkis
-- **EU-DE-0006** - Digitale Topographische Karte 1:25 000 (DTK25) — Produktseite (*DTK25 product page*) [0 inks]
+  - draws: the citation to use when arguing that national map style in Germany is a governed standard with a published change histo
+- **EU-DE-0006** - Digitale Topographische Karte 1:25 000 (DTK25) — Produktseite (*DTK25 product page*) _(AdV / BKG | specification | product page live 2026-12-20; DTK25 issued in th)_ [0 inks]
   - https://www.adv-online.de/de/produkte/digitale-topographische-karte-125-000-dtk25
-- **EU-DE-0007** - Produktblatt DTK25 (*DTK25 product sheet*) [0 inks]
+  - draws: the bridge entry between the abstract catalogue and the printed/screen map people actually use.
+- **EU-DE-0007** - Produktblatt DTK25 (*DTK25 product sheet*) _(AdV / BKG | specification | document set dated 2026-04)_ [0 inks]
   - https://adv-online.de/sites/default/files/documents/2026-04/Produktblatt_DTK25_0.pdf
-- **EU-DE-0008** - Dokumentation Digitale Topographische Karte 1:25 000 (BKG) (*Documentation of the Digital Topographic Map 1:25 000*) [0 inks]
+  - draws: short, quotable, and dated — the cleanest way to point at "the German 1:25k is its symbol catalogue applied to ATKIS".
+- **EU-DE-0008** - Dokumentation Digitale Topographische Karte 1:25 000 (BKG) (*Documentation of the Digital Topographic Map 1:25 000*) _(BKG — Bundesamt für Kartographie und Geodäsie | specification | current file on the BKG documentation tree (2026)_ [0 inks]
   - https://sg.geodatenzentrum.de/web_public/gdz/dokumentation/deu/dtk25.pdf
-- **EU-ES-0001** - Normas de edición de la Carta Topográfica Nacional de España a escala 1:25.000. MTN25, versión 1.3 (*Edition rules for the National Topographic Map of Spain at 1:25 000, MTN25 v1.3*) [0 inks]
+  - draws: the "what the standard produces" counterpart to the catalogue entries.
+- **EU-DE-0009** - Musterblatt für die Topographische Karte 1:25 000, 2nd edition 1981 (*Specimen sheet for the topographic map 1:25 000*) _(Landesvermessungsamt Nordrhein-Westfalen | normative | 1981 (2nd edition))_ [0 inks]
+  - https://www.lgln.niedersachsen.de/download/126558/Musterblatt_TK25_Ausgabe_1981.pdf
+  - draws: yes, used for the furniture of the `atkis_sk25` sheets
+- **EU-ES-0001** - Normas de edición de la Carta Topográfica Nacional de España a escala 1:25.000. MTN25, versión 1.3 (*Edition rules for the National Topographic Map of Spain at 1:25 000, MTN25 v1.3*) _(IGN — Instituto Geográfico Nacional / Centro Nacional de Inf | normative | version 1.3, dated 2014-04-20)_ [0 inks]
   - https://www.ign.es/web/resources/docs/IGNCnig/NORMAS_EDICION_MTN25_V1.3_20140420.pdf
-- **EU-ES-0002** - ESPBTN — Especificaciones de la Base Topográfica Nacional (National Base Topographic model specification) [0 inks]
+  - draws: a classic southern-European national map standard: sheet-level engraving rules in a versioned "normas de edición" — the 
+- **EU-ES-0002** - ESPBTN — Especificaciones de la Base Topográfica Nacional (National Base Topographic model specification) _(IGN / CNIG | specification | current document on the IGN repository (retrieve)_ [0 inks]
   - http://www.ign.es/...`
   - https://www.ign.es/resources/docs/IGNCnig/BTN/ESPBTN.pdf
-- **EU-ES-0003** - Real Decreto 1545/2007 — marco oficial del Mapa Topográfico Nacional (*Official system of coordinates, reference frameworks and the national topographic map*) [0 inks]
+  - draws: shows Spain solving scale-dependence at the *data-model* level rather than by per-scale symbol catalogues (contrast with
+- **EU-ES-0003** - Real Decreto 1545/2007 — marco oficial del Mapa Topográfico Nacional (*Official system of coordinates, reference frameworks and the national topographic map*) _(Jefatura del Estado, published in the Boletín Oficial del Es | regulatory | 2007 (consolidated text in BOE, retrieved 2026-1)_ [0 inks]
   - https://www.boe.es/buscar/act.php?id=BOE-A-2007-20556
-- **EU-ES-0004** - Centro de Descargas CNIG — Mapa Topográfico Nacional (*CNIG download centre, National Topographic Map entry*) [0 inks]
+  - draws: needed for the report's argument that national map style is anchored in law, not habit.
+- **EU-ES-0004** - Centro de Descargas CNIG — Mapa Topográfico Nacional (*CNIG download centre, National Topographic Map entry*) _(CNIG — Centro Nacional de Información Geográfica | specification | portal state 2026-12-20)_ [0 inks]
   - https://centrodedescargas.cnig.es/CentroDescargas/mapa-topografico-nacional
-- **EU-ES-0005** - Servicio de visualización oficial de la BTN — vt-btn.idee.es (INSPIRE view service root) (*Official BTN view service*) [0 inks]
+  - draws: proves the citation chain from regulation → normas → published sheet is public and versioned in Spain.
+- **EU-ES-0005** - Servicio de visualización oficial de la BTN — vt-btn.idee.es (INSPIRE view service root) (*Official BTN view service*) _(IGN / CNIG | de-facto | service root live 2026-12-20)_ [0 inks]
   - https://vt-btn.idee.es/1.0.0/
-- **EU-NL-0001** - BGT / IMGeo — Visualisatieregels (version 2.3, 15-10-2018) (*Visualisation rules for the Large-Scale Topographic Map / IMGeo*) [0 inks]
+  - draws: the honest way to include "the standard is the service" — and a warning about citing deep service paths in a bibliograph
+- **EU-ES-0006** - Catálogo de símbolos cartográficos MTN25 (*Catalogue of the signs of the National Topographic Map 1:25 000*) _(IGN — Instituto Geográfico Nacional | normative | 2017 (file dated 2017-02-06))_ [1 inks]
+  - https://www.ign.es/web/ign/portal/catalogo-de-simbolos-cartograficos-mtn25
+  - draws: palette `es_mtn25`, read from the vector paths of the catalogue.
+- **EU-NL-0001** - BGT / IMGeo — Visualisatieregels (version 2.3, 15-10-2018) (*Visualisation rules for the Large-Scale Topographic Map / IMGeo*) _(Stanget-on / Geonextus registry under the Dutch Ministry of  | normative | version 2.3, dated 15 October 2018)_ [0 inks]
   - https://docs.geostandaarden.nl/bgt/visualisatie/
-- **EU-NL-0002** - TOP10NL — Visualisatieregels 1.2.0 (register.geostandaarden.nl) (*TOP10NL visualisation rules 1.2.0*) [0 inks]
+  - draws: one of very few European *nationally standardised* visualisation rulebooks that is openly published as a web standard ra
+- **EU-NL-0002** - TOP10NL — Visualisatieregels 1.2.0 (register.geostandaarden.nl) (*TOP10NL visualisation rules 1.2.0*) _(Geo Standaarden Nederland — formal register of published sta | normative | version 1.2.0 (register entry, retrievable 2026-)_ [0 inks]
   - https://register.geostandaarden.nl/visualisatie/top10nl/1.2.0/
-- **EU-NL-0003** - IMBRT — visuele vormgeving van de nieuwe grootschalige topografische kaart (*IMBRT: visual design of the new large-scale topographic map*) [0 inks]
+  - draws: the cleanest European example of "map style under configuration management", comparable to a data standard with DOI-like
+- **EU-NL-0003** - IMBRT — visuele vormgeving van de nieuwe grootschalige topografische kaart (*IMBRT: visual design of the new large-scale topographic map*) _(Kadaster | de-facto | live repository, retrieved 2026-12-20)_ [0 inks]
   - https://kadaster.github.io/imbrt/
-- **EU-NO-0001** - Spesifikasjon for skjermkartografi — FKB og N50–N5000 Kartdata, versjon 2.0 / 2.2 (*Specification for screen cartography*) [11 inks]
+  - draws: pairs with [EU-NL-0001/0002] to show a national transition from "rulebook PDF" to "rulebook as repository" — a documenta
+- **EU-NO-0001** - Spesifikasjon for skjermkartografi — FKB og N50–N5000 Kartdata, versjon 2.0 / 2.2 (*Specification for screen cartography*) _(Kartverket | normative | v1.0 = 2009-10-20, v2.0 = 2023-01-01, v2.2 packa)_ [11 inks]
   - https://dokument.geonorge.no/tegneregler/n50-kartdata/Versjon%2020230101/spesifikasjon-for-skjermkartografi-v2-20230127.pdf`
   - https://dokument.geonorge.no/tegneregler/spesifikasjon-for-skjermkartografi/2.2/skjermkartografi.zip
-- **EU-NO-0002** - Tegneregler i Geonorge — register of national presentation rules (*Presentation rules register, Geonorge*) [0 inks]
+  - draws: the strongest non-INSPIRE "official style guide with machine-readable colour" in Europe — Norway publishes the *numbers*
+- **EU-NO-0002** - Tegneregler i Geonorge — register of national presentation rules (*Presentation rules register, Geonorge*) _(Kartverket / Geonorge | normative | register state 2026-12-20)_ [0 inks]
   - https://register.geonorge.no/tegneregler
   - https://register.geonorge.no/tegneregler.csv?filterOrganization=kartverket`
-- **EU-NO-0003** - Produktspesifikasjon for N50 Kartdata, versjon april 2023 (*Product specification for N50 Kartdata*) [0 inks]
+  - draws: the single best model found anywhere for *how to catalogue* national map styles: every rule set has one row, one owner, 
+- **EU-NO-0003** - Produktspesifikasjon for N50 Kartdata, versjon april 2023 (*Product specification for N50 Kartdata*) _(Kartverket | specification | version "april 2023" (file path dated 2023-01-01)_ [0 inks]
   - https://dokument.geonorge.no/produktspesifikasjoner/n50-kartdata/Versjon%20april%202023/produktspesifikasjon-n50-kartdata-versjon-april-2023.pdf
-- **EU-NO-0004** - Grafisk utforming av kart i målestokk 1:500 – 1:10 000, versjon 1.1 (SOSI) (*Graphic design of maps at 1:500–1:10 000 — withdrawn*) [0 inks]
+  - draws: for a section on the *sheer size* of national map specifications (and how much style content sits in product specs rathe
+- **EU-NO-0004** - Grafisk utforming av kart i målestokk 1:500 – 1:10 000, versjon 1.1 (SOSI) (*Graphic design of maps at 1:500–1:10 000 — withdrawn*) _(Statens kartverk | normative | version 1.1, 2002-09-10; **withdrawn ("Tilbaketr)_ [0 inks]
   - https://standarder.geonorge.no/sosi/standarder-geografisk-informasjon/grafisk-utforming-av-kart-i-m%C3%A5lestokk-1-500-1-10000/1.1/grafisk-utforming-av-kart-11-standarder-geografisk-informasjon.pdf
-- **EU-UK-0001** - OS MasterMap Topography Layer Standard Styling Specification [0 inks]
+  - draws: perfect evidence for the report's "standards die, symbols persist" theme, and for the transition from SOSI print rules t
+- **EU-UK-0001** - OS MasterMap Topography Layer Standard Styling Specification _(Ordnance Survey Limited | normative | maintained document, retrieved 2026-12-20 from d)_ [0 inks]
   - https://docs.os.uk/os-downloads/topography/os-mastermap-topography-layer/os-mastermap-topography-layer-standard-styling-specification
-- **EU-UK-0002** - OS MasterMap Topography Layer Colour Values (Schema version 9) [26 inks]
+  - draws: shows the modern model — *appearance is an attribute-driven stylesheet*, versioned with the schema, not a printed legend
+- **EU-UK-0002** - OS MasterMap Topography Layer Colour Values (Schema version 9) _(Ordnance Survey Limited | normative | Schema version 9; file on master branch (repo la)_ [26 inks]
   - https://raw.githubusercontent.com/OrdnanceSurvey/OSMM-Topography-Layer-stylesheets/master/Schema%20version%209/Stylesheets/Colour%20Values/OSMM-Topography-Layer-Colour-Values.xlsx
-- **EU-UK-0003** - OS MasterMap Topography Layer SQL & stylesheets (repository) [0 inks]
+  - draws: the only national document in this collection that publishes **RGB/hex for a printed data styling family as a spreadshee
+- **EU-UK-0003** - OS MasterMap Topography Layer SQL & stylesheets (repository) _(Ordnance Survey Limited | de-facto | master branch, repository last pushed 2025-09-23)_ [0 inks]
   - https://github.com/OrdnanceSurvey/OSMM-Topography-Layer-stylesheets
-- **EU-UK-0004** - 1:25 000 Scale Colour Raster — Map symbols legend (English), version 2022-09 [0 inks]
+  - draws: the national appearance of Britain's official base data is now *open source* — the strongest available evidence that "ma
+- **EU-UK-0004** - 1:25 000 Scale Colour Raster — Map symbols legend (English), version 2022-09 _(Ordnance Survey Limited | normative | version 2022-09 (© Crown copyright 2022))_ [0 inks]
   - https://www.ordnancesurvey.co.uk/documents/Explorer-Generic-Legend-English-2022-09.pdf
-- **EU-UK-0005** - OS MasterMap Topography Layer Technical Specification (Schema version 9) [0 inks]
+  - draws: useful for the report's "one legend, many scales" theme — a *generic* legend shared across the series, and an explicit n
+- **EU-UK-0005** - OS MasterMap Topography Layer Technical Specification (Schema version 9) _(Ordnance Survey Limited | normative | schema v9; document retrieved 2026-12-20)_ [0 inks]
   - https://docs.os.uk/os-downloads/topography/os-mastermap-topography-layer/os-mastermap-topography-layer-technical-specification.md
-- **EU-UK-0006** - Guide to cartography — Symbology (OS docs) [0 inks]
+  - draws: pairs with the styling spec to show the two-layer structure of British style: *schema first, stylesheet second*.
+- **EU-UK-0006** - Guide to cartography — Symbology (OS docs) _(Ordnance Survey Limited | guidance | live page, retrieved 2026-12-20)_ [0 inks]
   - https://docs.os.uk/more-than-maps/geographic-data-visualisation/guide-to-cartography/symbology
-- **EU-UK-0007** - OS MasterMap Real World Object Catalogue [0 inks]
+  - draws: a rare case of a national agency publishing the *reasoning* behind its symbols.
+- **EU-UK-0007** - OS MasterMap Real World Object Catalogue _(Ordnance Survey Limited | specification | retrieved 2026-12-20)_ [0 inks]
   - https://www.ordnancesurvey.co.uk/documents/os-mastermap-real-world-object-catalogue.pdf
+  - draws: the "objects→appearance" link: good evidence for a section on how many symbols a national map actually needs (OS enumera
 
 ## EU + EEA member countries (EEA32 / EEA38 groupin… (1)
 
@@ -294,15 +343,19 @@ of these entries document standards that publish no machine-readable colour.
 
 ## FI (4)
 
-- **FI-MAV-0001** - Maastokarttarasteri 1:100 000 — Merkkienselite / Teckenförklaring / Legend (*Symbol explanation for the 1:100 000 topographic map raster*) [21 inks]
+- **FI-MAV-0001** - Maastokarttarasteri 1:100 000 — Merkkienselite / Teckenförklaring / Legend (*Symbol explanation for the 1:100 000 topographic map raster*) _(Maanmittauslaitos / Lantmäteriverket / National Land Survey  | normative agency spec (the legend *is* t | sheet internal date 2012-05-08 (Illustrator CS3 )_ [21 inks]
   - https://www.maanmittauslaitos.fi/en/maps-and-spatial-data/datasets-and-interfaces/product-descriptions/topographic-map-series-raster
   - https://www.maanmittauslaitos.fi/sites/maanmittauslaitos.fi/files/attachments/2017/05/M100_rasteri_merkkienselite.pdf
-- **FI-MAV-0002** - M100 — 1:100 000 karttatietokannan kohdemalli (*Object model of the 1:100 000 map database*) [0 inks]
+  - draws: yes — redraw the Finnish 1:100 000 "house style" as a specimen strip using the extracted ink list (white arable ground, 
+- **FI-MAV-0002** - M100 — 1:100 000 karttatietokannan kohdemalli (*Object model of the 1:100 000 map database*) _(Maanmittauslaitos / National Land Survey of Finland | normative agency spec | 2026-01-15; published on the "Topographic map se)_ [0 inks]
   - https://www.maanmittauslaitos.fi/sites/maanmittauslaitos.fi/files/attachments/2026/01/M100_kohdemalli.pdf
-- **FI-MAV-0003** - Kansallisen maastotietokannan kohteiden kuvaus (*Description of the objects of the National Topographic Database*) [0 inks]
+  - draws: no as a colour plate — but yes as the *threshold* half of a specimen: a "generalisation ladder" figure (5 000 / 10 000 /
+- **FI-MAV-0003** - Kansallisen maastotietokannan kohteiden kuvaus (*Description of the objects of the National Topographic Database*) _(Maanmittauslaitos / National Land Survey of Finland | normative agency spec (dataset/product d | 2026-12-16 (published days before this dossier))_ [0 inks]
   - https://www.maanmittauslaitos.fi/sites/maanmittauslaitos.fi/files/attachments/2026/12/KMTK_kohteiden_kuvaus.pdf
-- **FI-MAV-0004** - KKJ — Karttalehtijako (*Map sheet division of the Finnish base map*) [0 inks]
+  - draws: no — a class inventory, not a graphic specification; useful as the entity list a symbol standard must cover.
+- **FI-MAV-0004** - KKJ — Karttalehtijako (*Map sheet division of the Finnish base map*) _(Maanmittauslaitos | specification (sheet index / grid))_ [0 inks]
   - https://www.maanmittauslaitos.fi/sites/maanmittauslaitos.fi/files/attachments/2023/11/KKJ_karttalehtijako.pdf
+  - draws: no (values could not be transcribed without reading the raster); the sheet-system logic is summarised in the analysis se
 
 ## FR (1)
 
@@ -396,6 +449,13 @@ of these entries document standards that publish no machine-readable colour.
   - https://mdm.sandre.eaufrance.fr/id/nomenclature/22/html
   - draws: a register-table figure + a count of valid versus frozen codes.
 
+## GR (1)
+
+- **GR-GYS-0001** - *Τοπογραφικά Διαγράμματα Κλίμακας 1:5.000* (Hellenic Military Geographical Service, Athens 2020) — the only Greek document that states map line weights, and it states them for a paper sheet nobody can buy a legend for _(**Γεωγραφική Υπηρεσία Στρατού | **an agency monograph describing a live  | title page "Αθήνα, Φεβρουάριος 2020"; the PDF wa)_ [6 inks]
+  - https://web.gys.gr/assets/pdf/xartografika_epomena.pdf
+  - https://web.gys.gr/assets/pdf/xartografika_prohgoumena.pdf
+  - draws: **the line recipes can be drawn exactly** — 20 m index contour at 0.30 mm, 4 m curves at 0.15 mm, 2 m dashed 2/1, 1 m da
+
 ## ICAO (3)
 
 - **ICAO-AIXM** - Annex 15 + PANS-AIM + AIXM: the chart becomes a rendering of a dataset _(SARPs for aeronautical information servi | **Annex 15 Aeronautical Information Services, 16)_ [0 inks]
@@ -413,15 +473,18 @@ of these entries document standards that publish no machine-readable colour.
 
 ## IE (3)
 
-- **IE-TE-0001** - *Large Scale Mapping Legend*, version V1.05 — Ireland's national large-scale topographic legend, published as one flat PNG and nothing else [12 inks]
+- **IE-TE-0001** - *Large Scale Mapping Legend*, version V1.05 — Ireland's national large-scale topographic legend, published as one flat PNG and nothing else _(**Tailte Éireann** | **a published legend with no normative t | V1.05, page published 2025-02-06, page last modi)_ [12 inks]
   - https://tailte.ie/!KCYET1`
   - https://tailte.ie/large-scale-legend/
-- **IE-TE-0002** - *Discovery Series Legend* (1:50 000) — Ireland's only published small-scale colour standard, measured off two 300 dpi separations, and the education circulars that are its real change log [11 inks]
+  - draws: **partly, and only by tracing the image**. All 92 marks are present as graphics and can be re-digitised, but no size, we
+- **IE-TE-0002** - *Discovery Series Legend* (1:50 000) — Ireland's only published small-scale colour standard, measured off two 300 dpi separations, and the education circulars that are its real change log _(**Ordnance Survey Ireland / Suirbhéireacht Ordanáis Éireann | **a printed legend sheet, published twic | the PDF's own metadata is unambiguous — embedded)_ [11 inks]
   - http://circulars.gov.ie/pdf/circular/education/2013/50.pdf
   - https://assets.gov.ie/static/documents/2930ce0f/Circular_0001_2026_Change_to_maps_EN.pdf
-- **IE-TE-0003** - *Registration Mapping Guides* 1-12, with the 2007 *Digitisation Protocol* — the Irish cadastral map: the only part of Irish cartography that is written down, and the only place Ireland publishes colour as numbers [14 inks]
+  - draws: **the colour system, yes; the symbols, no.** The cream ground, the four-ink core, the K-ladder and the nine-band height 
+- **IE-TE-0003** - *Registration Mapping Guides* 1-12, with the 2007 *Digitisation Protocol* — the Irish cadastral map: the only part of Irish cartography that is written down, and the only place Ireland publishes colour as numbers _(**Tailte Éireann — Registration Services** | **acceptance rules for maps submitted by | the guides were reissued together on **21 Decemb)_ [14 inks]
   - https://tailte.ie/
   - https://tailte.ie/category/checklists-guidance/?_type=mapping-guides
+  - draws: **the colour model, yes**: red/green/purple + light dotted fill + hatch for leasehold, black lettering for the plan refe
 
 ## IHO (9)
 
@@ -470,9 +533,10 @@ of these entries document standards that publish no machine-readable colour.
 
 ## IS (1)
 
-- **IS-LMI-0001** - *Reglugerð nr. 918/2009* on IS 50V, with the IS 50V release reports and the Veðurstofa basemap legend service — Iceland legislates what may appear on the map and publishes no symbol standard at all [23 inks]
+- **IS-LMI-0001** - *Reglugerð nr. 918/2009* on IS 50V, with the IS 50V release reports and the Veðurstofa basemap legend service — Iceland legislates what may appear on the map and publishes no symbol standard at all _(**Landmælingar Íslands | a **statutory data-content regulation**  | regulation made **2009-10-29**, published **2009)_ [23 inks]
   - https://adverts.stjornartidindi.is/B_nr_918_2009.pdf
   - https://api.reglugerd.is/api/v1/regulation/0918-2009/current
+  - draws: **the basemap palette, yes, from `is_vedur-grunnkort_legend-symbols.csv`** — grey land, #6699CD water, a 12-step blue ba
 
 ## ISO (26)
 
@@ -569,15 +633,18 @@ of these entries document standards that publish no machine-readable colour.
 
 ## IT (3)
 
-- **IT-IGMI-0001** - *Norme e Segni convenzionali per la realizzazione dei fogli della Carta d'Italia alla scala 1:50.000* (and *Segni convenzionali per le sezioni della carta d'Italia alla scala 1:25.000 e norme sul loro uso*) — the normative symbol codes of the Italian official topographic map [2 inks]
+- **IT-IGMI-0001** - *Norme e Segni convenzionali per la realizzazione dei fogli della Carta d'Italia alla scala 1:50.000* (and *Segni convenzionali per le sezioni della carta d'Italia alla scala 1:25.000 e norme sul loro uso*) — the normative symbol codes of the Italian official topographic map _(**Istituto Geografico Militare | **the printed normative code of conventi | **not stated on the official product pages** — t)_ [2 inks]
   - https://igmi.esercito.difesa.it/prodotto/segni-convenzionali-per-i-fogli-della-carta-ditalia/
   - https://igmi.esercito.difesa.it/prodotto/segni_convenzionali_25000/
-- **IT-SGI-0002** - *Manuale cromatico di riferimento per la stampa delle carte geologiche* — Italy's spot-ink colour standard, and the 5,376-symbol QGIS library that now carries it [34 inks]
+  - draws: no — an entry whose most reportable property is the *absence* of a drawable colour system. Instead the closing sections 
+- **IT-SGI-0002** - *Manuale cromatico di riferimento per la stampa delle carte geologiche* — Italy's spot-ink colour standard, and the 5,376-symbol QGIS library that now carries it _(**APAT** — Agenzia per la protezione dell'ambiente e per i s | **a colour standard with a printing spec | printed **2007** ("S.EL.CA. - Firenze 2007", l. )_ [34 inks]
   - https://isprambiente.gov.it/files/pubblicazioni/periodicitecnici/quaderni-sgi/quaderno11/quad11_testo.pdf
   - https://isprambiente.gov.it/resolveuid/5ef3461062004645864444f7fa85e00a
-- **IT-SGI-0003** - *Libreria dei Simboli CARG* — Allegato 5 (December 2026): a national symbol standard published as a table *and* as QGIS symbols and layer styles [34 inks]
+  - draws: **yes** — this is the one Italian source that can be rendered without retyping anything: the .zip is a native QGIS style
+- **IT-SGI-0003** - *Libreria dei Simboli CARG* — Allegato 5 (December 2026): a national symbol standard published as a table *and* as QGIS symbols and layer styles _(**ISPRA — Dipartimento per il Servizio Geologico d'Italia**, | **the per-symbol specification sheet of  | parent guide **2022** (Quaderno 15); symbol anne)_ [34 inks]
   - https://progetto-carg.isprambiente.it/documentazione/lineeguida/download/libreriasimboli/Simboli%20CARG.zip
   - https://progetto-carg.isprambiente.it/documentazione/lineeguida/download/quaderno/Allegato_5-Integrazione_nuovi_simboli-Dicembre_2026.pdf
+  - draws: **yes** — the library is a native QGIS style database and the styles are native QGIS layer definitions; the four derived
 
 ## India — the metric topographic series (1:25 000,… (1)
 
@@ -761,20 +828,24 @@ of these entries document standards that publish no machine-readable colour.
 
 ## PL (2)
 
-- **PL-GUGIK-0001** - Rozporządzenie w sprawie bazy danych obiektów topograficznych oraz mapy zasadniczej — Załącznik nr 4: *Standardy techniczne tworzenia mapy zasadniczej, w tym zakres jej treści dla poszczególnych skal oraz znaki umowne* (*Technical standards for producing the base map, including its content per scale, and the conventional signs*) [11 inks]
+- **PL-GUGIK-0001** - Rozporządzenie w sprawie bazy danych obiektów topograficznych oraz mapy zasadniczej — Załącznik nr 4: *Standardy techniczne tworzenia mapy zasadniczej, w tym zakres jej treści dla poszczególnych skal oraz znaki umowne* (*Technical standards for producing the base map, including its content per scale, and the conventional signs*) _(Minister Rozwoju, Pracy i Technologii | **statute-level symbology standard** — a | signed 23 July 2021, promulgated 30 July 2021, i)_ [11 inks]
   - http://data.sejm.gov.pl/eli/DU/2021/1385`
   - https://api.sejm.gov.pl/eli/acts/DU/2021/1385/text.pdf`
-- **PL-GUGIK-0002** - Rozporządzenie w sprawie BDOT10k, BDOO oraz standardowych opracowań kartograficznych — Załącznik nr 5: *Standardy techniczne tworzenia cyfrowych map topograficznych i map ogólnogeograficznych* (*Technical standards for producing digital topographic maps and general-geographic maps*) [6 inks]
+  - draws: yes — one diagram of the *colour-as-network-code* rule: a horizontal strip of the eleven published RGB inks (swatch + he
+- **PL-GUGIK-0002** - Rozporządzenie w sprawie BDOT10k, BDOO oraz standardowych opracowań kartograficznych — Załącznik nr 5: *Standardy techniczne tworzenia cyfrowych map topograficznych i map ogólnogeograficznych* (*Technical standards for producing digital topographic maps and general-geographic maps*) _(Minister Rozwoju, Pracy i Technologii, on the basis of art.  | **statute-level symbology + layout stand | signed 27 July 2021, promulgated 4 August 2021, )_ [6 inks]
   - http://data.sejm.gov.pl/eli/DU/2021/1412`
   - https://dziennikustaw.gov.pl/D2021000141201.pdf
+  - draws: yes — a two-panel figure. (a) The Polish colour *system* as a CMYK ink ladder: the fourteen leading quads as swatches (c
 
 ## PT (2)
 
-- **PT-DGT-0001** - *Cartografia e ortofotocartografia à escala 1:10 000 — Normas técnicas de produção e reprodução* — Portugal's DGT specification, and the 255-number colour index its object catalogues are painted with [12 inks]
+- **PT-DGT-0001** - *Cartografia e ortofotocartografia à escala 1:10 000 — Normas técnicas de produção e reprodução* — Portugal's DGT specification, and the 255-number colour index its object catalogues are painted with _(**DGT — Direção-Geral do Território**, printed as the runnin | **a production-and-reproduction regulati | cover line "**DGT, 2013‐06‐01**"; the PDF was di)_ [12 inks]
   - https://mapas.dgterritorio.pt/Openviewer/cos2007/*.sld`
   - https://www.dgterritorio.gov.pt/atividades/cartografia/cartografia-topografica/scn10k
-- **PT-DGT-0002** - *Norma Técnica sobre o modelo de dados e sistematização da informação gráfica dos PDM* — Portugal's planning-map catalogue, the one standard in this dossier whose symbology is explicitly advisory [12 inks]
+  - draws: **partly**. The colour index, the object catalogues and the 2 416-sheet grid are now CSV / shapefile and can be plotted 
+- **PT-DGT-0002** - *Norma Técnica sobre o modelo de dados e sistematização da informação gráfica dos PDM* — Portugal's planning-map catalogue, the one standard in this dossier whose symbology is explicitly advisory _(**DGT — Direção-Geral do Território**, which publishes it in | **a data-model standard with an attached | 18-02-2021 (both volumes in one PDF); Anexo III )_ [12 inks]
   - https://www.dgterritorio.gov.pt/sites/default/files/publicacoes/Modelodados_PDM_18022021_Vol1_e_Vol2.pdf
+  - draws: **yes, completely, in the vector sense**. Every one of the 152 objects has geometry kind, style name, millimetre weight,
 
 ## People's Democratic Republic of Algeria — the co… (1)
 
@@ -800,6 +871,15 @@ of these entries document standards that publish no machine-readable colour.
   - http://faolex.fao.org/docs/pdf/ken106547.pdf
   - http://faolex.fao.org/docs/pdf/ken198133.pdf
   - draws: the whole display code is in the text layer (`pdftotext -layout`, 44 pp.); transcribed with verbatim quotations into **`
+
+## Republic of South Africa (2)
+
+- **ZA-NGI-0004** - Standard for the 1:250 000 Topographical Map Series — QLAS.SD.11 TOPO 250K, Version 4 (2017), with its style chart _(Chief Directorate: National Geo-spatial Information | cartographic production standard, 37 pp. | 2017 (file date 22 March 2017); status: listed a)_ [0 inks]
+  - https://ngi.dlrrd.gov.za/documents/standards/topographical-250k
+  - draws: yes, palette `za_sd6_250k`: every sign of the chart that has a class in this report, the altitude tints and the margin.
+- **ZA-NGI-0005** - Standard for the 1:500 000 Topographical Map Series — QLAS.SD.12 TOPO 500K, Version 3 (2017), with its style chart _(Chief Directorate: National Geo-spatial Information | cartographic production standard, 37 pp. | 2017 (file date 22 March 2017); status: listed a)_ [0 inks]
+  - https://ngi.dlrrd.gov.za/documents/standards/topographical-500k
+  - draws: yes, palette `za_sd6_500k`: every sign of the chart that has a class in this report, the altitude tints and the margin.
 
 ## Republic of South Africa — "status is **mandator… (1)
 
@@ -841,11 +921,26 @@ of these entries document standards that publish no machine-readable colour.
   - https://www.tkgm.gov.tr/media-library/573b79b0df564cf595fb9ce184a31455.pdf
   - draws: yes — two panels. (1) **The colour-as-status legend**: five sample boundary treatments (green pen = verified, red pen = 
 
+## Republic of the Philippines — the web base map (… (1)
+
+- **PH-NAMRIA-0001** - NAMRIA's live cartography: the Geoportal GeoServer's default SLDs (3 524 layers, re-read today), the agency bulletin *Infomapper 2020* in colour *words*, and published sheet 2511 "City of Manila" in pixels — what the Philippine topographic style actually is once the 2008 print legend stops being downloadable _(National Mapping and Resource Information Authority | style file (machine-readable, live) + de | SLDs as served on 2026-12-21 (GeoServer, workspa)_ [25 inks]
+  - https://geoserver.geoportal.gov.ph/geoserver/geoportal/ows?service=WMS&version=1.1.1&request=GetStyles&layers=geoportal:
+  - https://geoserver.geoportal.gov.ph/geoserver/ows?service=WMS&version=1.3.0&request=GetCapabilities`
+  - draws: yes — a three-register comparison plate for the Philippine hypsometric and hydrographic families: print ink (PMS50K "Bro
+
+## Republic of the Philippines, 1:50,000 topographi… (1)
+
+- **PH-JICA-0002** - Manual IV-9 — *Map Symbolization for 1:50,000 Topographic Map Using Illustrator CS2* (Volume IV of the same JICA project, March 2008): the only place in the whole Philippine standard set where an ink is given as numbers — "green" as a spot colour C = 55, M = 0, Y = 85, K = 0 — and where the 1:50,000 sheet is reduced to a five-plate, 23-level Illustrator stack _(the same JICA Project for Topographic Mapping for NAMRIA | normative production manual — the "how t | EDITION 1, March 2008; 32 pp (folios IV-9-i … IV)_ [6 inks]
+  - https://openjicareport.jica.go.jp/548/548/548_118_11878485.html`
+  - https://openjicareport.jica.go.jp/pdf/11878485_06.pdf`
+  - draws: yes — the five-plate diagram: one row per plate (white mask, K100, C100 process; green spot 55/0/85/0; brown spot, value
+
 ## SE (1)
 
-- **SE-LM-0001** - HMK — Kartografi 2025. Kartografi för primärkarta och registerkarta (*Handbook of surveying and cartography issues — Cartography*) [0 inks]
+- **SE-LM-0001** - HMK — Kartografi 2025. Kartografi för primärkarta och registerkarta (*Handbook of surveying and cartography issues — Cartography*) _(Lantmäteriet | normative agency spec — the HMK series i | dated Gävle 2025-04-28; PDF created 2025-06-25, )_ [0 inks]
   - https://www.lantmateriet.se/globalassets/om-lantmateriet/var-samverkan-med-andra/hmk/handbocker/hmk-kartografi_2025.pdf
   - https://www.lantmateriet.se/sv/geodata/hmk---handbok-i-mat--och-kartfragor/
+  - draws: yes — Bilaga B is a complete, numerically specified symbol set. A specimen plate can be redrawn from the RGB + mm data a
 
 ## Singapore — cadastral survey practice, executed… (1)
 
@@ -899,6 +994,13 @@ of these entries document standards that publish no machine-readable colour.
   - https://www.dol.go.th/media/813280638332440576/migration/2025/10/Fzt1eM84b7JRDcZEwNmQXK5P.pdf`
   - https://www.dol.go.th`
   - draws: yes — a Thai cadastral sheet frame from the fig. ๑ specimen (grid crosses with ม.น./ม.อ. labels every 400 m and a light 
+
+## Thailand — the statutory ผังเมืองรวม (structure… (1)
+
+- **TH-DPT-0001** - มาตรฐานการวางและจัดทำผังเมืองรวม พ.ศ. 2566 — Standard for the preparation of structure plans, BE 2566 (2023), กรมโยธาธิการและผังเมือง: the only Thai national standard that assigns colour to area — 24 land-use classes by named hue plus hatch, and a colour-ordered Thai-alphabet road-reserve code, with zero numeric colour values in 176 pages _(กรมโยธาธิการและผังเมือง | national standard (มาตรฐาน) made under t | BE 2566 (2023), current; it replaces the earlier)_ [0 inks]
+  - https://nongyalad-local.go.th/wp-content/uploads/2024/09/มาตรฐานการวางและจัดทำผังเมืองรวมพ.ศ.2566.pdf`
+  - https://nongyalad-local.go.th/มาตรฐานการวางและจัดทำผ/`
+  - draws: yes — a 24-cell Thai land-use plate in the standard's exact assignment (hue + frame + diagonal-hatch + Thai abbreviation
 
 ## US (86)
 
@@ -1175,6 +1277,12 @@ of these entries document standards that publish no machine-readable colour.
   - https://gki.com.ua/files/uploads/documents/Norms/Ukrgeodesykart_norms/umovni_znaky_500-5000.pdf
   - draws: yes — three plates. (1) the note-19 ink schema as a **UA-vs-RU diff diagram** (same five inks, one removed class: glacie
 
+## Vietnam, national topographic maps at 1:25 000 (1)
+
+- **VN-BTNMT-0004** - QCVN 87:2025/BNNMT — *Bản đồ địa hình quốc gia tỷ lệ 1:25.000* (national technical regulation on national topographic maps at 1:25 000): frame and margin prescribed item by item in annex D _(Bộ Nông nghiệp và Môi trường | QCVN — mandatory national technical regu | Hà Nội 2025; 52 pp)_ [0 inks]
+  - https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/8/48-bnnmt-kem.pdf`
+  - draws: yes, used for the furniture of the `vn_qcvn88` sheets
+
 ## WMO (2)
 
 - **WMO-306** - WMO-No. 306 Manual on Codes, Volume I.1 — including the *only* international standard for plotting a weather map _(code manual + normative graphic plotting | **Volume I.1 (alphanumeric codes), 2019 edition*)_ [0 inks]
@@ -1185,6 +1293,12 @@ of these entries document standards that publish no machine-readable colour.
   - https://cloudatlas.wmo.int/en/home.html
   - https://library.wmo.int/idurl/4/66297
   - draws: yes — original plate of the meteor taxonomy (four meteor classes + cloud genera) as a legend, and a cloud-symbol table
+
+## cadastral survey and the *Pelan Akui* (PA, "Admi… (1)
+
+- **MY-JUPEM-0002** - Pekeliling KPUP Bil. 3 Tahun 2003 (*Garis Panduan Amalan Kerja Ukur Kadaster*, 99 pp): the one Malaysian instrument that regulates how a state drawing must look — red lot boundaries, blue water, permanent black ink, solid/dashed/dotted for boundary/traverse/offset, a graticule ticked every 10 cm, and a symbol annex that keeps the old and the new symbol side by side in two labelled columns _(Jabatan Ukur dan Pemetaan Malaysia | Director-General's circular with 29 anne | dated 22 Oktober 2003, reference `JUPEM 18/7/2.1)_ [0 inks]
+  - https://jupem.gov.my/storage/upload/pekeliling/da25f-6.-pek-3-2003.pdf`
+  - draws: yes — a facsimile-free plate. Panel 1 redraws the three-line hierarchy (malar / putus / bertitik) at the sizes the circu
 
 ## every "ส่วนราชการ" (state agency) whose duties f… (1)
 
@@ -1199,6 +1313,26 @@ of these entries document standards that publish no machine-readable colour.
   - https://commission.europa.eu/system/files/2023-03/Graphic-charter_NOV_2017_web.pdf
   - draws: yes — a small but very recognisable plate: the EU emblem constructed to the standard (12 five-pointed stars on a circle 
 
+## federal data-sharing under MS 1759 (Malaysian ge… (1)
+
+- **MY-NSDI-0001** - MyGDI/NSDI symbol specification via MyGeoTranslator: 278 feature codes each given an RGB *and* a CMYK value — the only dual-register numeric colour table in the Malaysian record, where 138 of 205 codes are given two inks that cannot both be true, 36 codes are given none, and 13 rows state out loud that the colour is "only used for on-screen map display" _(the Malaysian NSDI/MyGDI | symbol specification tables (7 PDFs) + m | no edition statement on any of the seven; PDF cr)_ [21 inks]
+  - https://mygeotranslator.mygeoportal.gov.my/geotranslator/images/site/Lampiran%201%20-%20Dokumen%20MS1759.pdf`
+  - https://www.mygeoportal.gov.my/ms/applications/mygeotranslator`
+  - draws: yes — the "two columns, one colour" figure: six codes rendered three ways (published RGB swatch, published CMYK swatch, 
+
+## local-authority statutory development plans (*Ra… (1)
+
+- **MY-JPBD-0001** - JPBD *Kod Warna Klasifikasi Guna Tanah Rancangan Tempatan* (Jun 2007, "Versi 8.0") — the oldest Malaysian numeric ink table in this dossier, and the only one whose printed swatch and printed numbers agree: 33 RGB triplets for a 239-code classification, plus a fourth dimension of arithmetic the document itself cannot do _(Jabatan Perancangan Bandar dan Desa Semenanjung Malaysia | binding colour annex of a planning manua | cover reads "- Jun 2007 -"; the document states )_ [34 inks]
+  - https://mdjelebu.gov.my/sites/default/files/v._kod_warna_klasifikasi_guna_tanah_jpbd.pdf`
+  - draws: yes — the *dual-notation* plate: `TRM106` on the left as its printed RGB (`#FF8000`) and printed HSV (`H 255 S 153 V 0` 
+
+## national topographic base map series of the Czec… (1)
+
+- **CZ-CUZK-0003** - Značkový klíč Základních topografických map ČR 1 : 5 000 — 1 : 250 000, stav k 1. 1. _(Český úřad zeměměřický a katastrální | normative agency symbol key (legend stan | "Stav k 1. 1. 2026"; the PDF was produced 2025-1)_ [82 inks]
+  - https://geoportal.cuzk.cz/Default.aspx?mode=TextMeta&side=mapy_tiskZTM&text=mapy_tiskZTM
+  - https://geoportal.cuzk.gov.cz/Dokumenty/Znackovy_klic_ZTM_CR.pdf
+  - draws: yes — a Czech national colour chart from `cuzk-ztm-barevnost.csv`: 39 swatches with name, CMYK % and the published RGB, 
+
 ## nearly **800 Functional Urban Areas (FUAs)** wit… (1)
 
 - **EU-COP-0001** - Copernicus Urban Atlas — LU/LC Mapping Guide v6.3 (the EU's very-high-resolution urban cartographic specification) _(European Commission / DG REGIO | production mapping guide — *de facto* EU | **v6.3** (2018 reference-year production cycle; )_ [1 inks]
@@ -1211,6 +1345,25 @@ of these entries document standards that publish no machine-readable colour.
   - https://mapref.org/LinkedDocuments/MapProjectionsForEurope-EUR-20120.pdf
   - draws: yes — plate "Which projection for Europe": a 3-panel comparison (ETRS-LAEA with its 52 N/10 E centre and the FE/FN offse
 
+## statutory structure and local plans of Peninsula… (1)
+
+- **MY-PLANMY-0001** - PLANMalaysia *Manual GIS Rencana Pemajuan* — Bab 4 (Versi 2, 2021) and Bab 3 (Versi 3, 2025): the same 12-way land-use classification re-coded from 448 to 358 classes and from 43 to 56 RGB inks, while the words "RGB", "CMYK", "symbol" and every `mm`/`pt` value disappear from the text — and the painted swatches in both editions refuse to match the numbers printed next to them _(Jabatan Perancangan Bandar dan Desa / Town and Country Plann | chapter of a GIS manual, in two editions | Versi 2, Bab 4, `MY05`, publication date in the )_ [40 inks]
+  - https://myplan.planmalaysia.gov.my/admin/uploads_publication/manual-sistem-maklumat-geografi-gis-rancangan-pemajuan-versi-20-bab-4--klasifikasi-guna-tanah-dan-kod-warna-my-05082021.pdf`
+  - https://myplan.planmalaysia.gov.my/admin/uploads_publication/pdf_20250704105141_8.pdf`
+  - draws: yes — a four-panel audit. (1) `TRM107`: printed triplet `#FFA17A`, naive CMYK, the CMYK actually in the chip, and the 30
+
+## the Democratic Republic of Vietnam — the nationa… (1)
+
+- **VN-BTNMT-0003** - QCVN 88:2025/BNNMT — *Cơ sở dữ liệu nền địa lý quốc gia* (national fundamental geographic database, 1:25 000 / 1:50 000 / 1:100 000), annexes D and E "Trình bày" (Presentation): a mandatory regulation that *is* a stylesheet — 821 feature-to-ink rows, 15 distinct CMYK quadruples, in a 322-page document that contains no millimetre, no point size and no picture of a symbol _(Bộ Nông nghiệp và Môi trường | QCVN — mandatory national technical regu | Hà Nội 2025; 322 pp; English title on the cover:)_ [18 inks]
+  - https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/9/59-bnnmt-kem.pdf`
+  - draws: yes — the frequency plate: fifteen CMYK swatches sized by how many of the 821 rows wear them (black at 585, cyan at 84, 
+
+## the Democratic Republic of Vietnam — the nationa… (1)
+
+- **VN-BTNMT-0001** - QCVN 72:2023/BTNMT — *Quy chuẩn kỹ thuật quốc gia về bản đồ địa hình quốc gia tỷ lệ 1:2.000, 1:5.000* (National technical regulation on national topographic maps at scales 1:2 000 and 1:5 000): a 16-row CMYK colour table read straight off the text layer, a symbol catalogue dimensioned in millimetres, and a seventeen-item lettering schedule in four typefaces _(Bộ Tài nguyên và Môi trường | **QCVN — mandatory national technical re | Hà Nội, 2023; 51 pp. Current, and consolidated i)_ [22 inks]
+  - https://datafiles.chinhphu.vn/cpp/files/vbpq/2023/7/03-btnmt-kem.pdf`
+  - draws: yes — Vietnam's ink plate: the sixteen quadruples as swatches with their feature groups, showing the K-100/60/30/15 blac
+
 ## the European Union as an institution, and every… (1)
 
 - **EU-VIS-0002** - The official EU emblem artwork — `Flag_2colors.eps`, the master vector file the Commission still serves, with its two separable colour plates and its own drawing of the twelve-star geometry _(European Commission | **master artwork as style file** (Encaps | `%%Title: (Flag_2colors.eps)`, `%%Creator: Adobe)_ [29 inks]
@@ -1220,10 +1373,38 @@ of these entries document standards that publish no machine-readable colour.
 
 ## the Republic of Indonesia; the *peta rupa bumi*… (1)
 
-- **ID-BIG-0001** - SNI 6502.2:2010, SNI 6502.3:2010, SNI 6502.4:2010 — *Spesifikasi penyajian peta rupa bumi* (Specification for the presentation of the topographic base map of Indonesia), Parts 2/3/4 for 1:25 000, 1:50 000 and 1:250 000: a national standard that prints a CMYK percentage **and** an RGB triple beside every symbol — and the RGB is derived from the CMYK by one arithmetic formula _(**Badan Standardisasi Nasional | **national standard, in three parts**, w | **2010**, all three parts issued together. Each )_ [2 inks]
+- **ID-BIG-0001** - SNI 6502.2:2010, SNI 6502.3:2010, SNI 6502.4:2010 — *Spesifikasi penyajian peta rupa bumi* (Specification for the presentation of the topographic base map of Indonesia), Parts 2/3/4 for 1:25 000, 1:50 000 and 1:250 000: a national standard that prints a CMYK percentage **and** an RGB triple beside every symbol — and the RGB is derived from the CMYK by one arithmetic formula _(**Badan Standardisasi Nasional | **national standard, in three parts**, w | **2010**, all three parts issued together. Each )_ [6 inks]
   - https://big.go.id/assets/download/sni/SNI/18.%20SNI%206502.2-2010%20Spesifikasi%20penyajian%20peta%20rupa%20bumi%2025.000.pdf
   - https://big.go.id/assets/download/sni/SNI/19.%20SNI%206502.3-2010%20Spesifikasi%20penyajian%20peta%20rupa%20bumi%2050.000.pdf
   - draws: yes — three plates, all built from `data/styles/e3/id/id-big-sni6502-ink-summary.csv` and the identity CSV. (1) **"The i
+
+## the Republic of the Philippines, 1:50,000 topogr… (1)
+
+- **PH-JICA-0001** - Specifications for Topographic Mapping at Scale of 1:50,000, EDITION 1 (March 2008), Volume III — *Specifications*, containing the map-symbol catalogue **PMS50K**: the Philippines' complete graphic law for its national topographic map, written in named inks (K100, C100, Brown40, Green80, "CMYK 0") and millimetres, with 452 mm tokens and not one numeric colour value _(prepared by the JICA Project for Topographic Mapping | normative agency specification, drafted  | EDITION 1, March 2008; still the specification b)_ [2 inks]
+  - https://openjicareport.jica.go.jp/548/548/548_118_11878477.html`
+  - https://openjicareport.jica.go.jp/pdf/11878477.pdf`
+  - draws: yes — a Philippine 1:50,000 specimen plate: the brown hypsometric family (index vs intermediate contours at the retentio
+
+## the national topographic and thematic map series… (1)
+
+- **MY-JUPEM-0001** - JUPEM: binding *Peraturan Ukur Geomatik 2021* §17.2, two 2026 quality-manual procedures and the 512-page 1:5,000 digitising guide name one colour in law ("merah") and publish no millimetre of cartography — while the agency's live 1:10,000 web map service carries, in JSON, the entire style the paper standard refuses to print _(Jabatan Ukur dan Pemetaan Malaysia | binding regulation + the department's wh | PKPUP 12/2021, `Peraturan-Peraturan Ukur Geomati)_ [20 inks]
+  - https://ebiz.jupem.gov.my/PetaInteraktif`
+  - https://ebiz.jupem.gov.my/arcgis/rest/services/Digital/MY701T/MapServer`
+  - draws: yes — a *law of metres vs service of points* plate. Left: a 1:10,000 MY701 sheet frame drawn to the regulation (5 km × 5
+
+## the national topographic series at 1:50,000 and… (1)
+
+- **VN-BTNMT-0002** - QCVN 70:2022/BTNMT — *bản đồ địa hình quốc gia tỷ lệ 1:50.000, 1:100.000*, and the QCVN scale family as a whole: the same mm-and-CMYK law at six scales, but published as *images* at the two middle scales and as *text* at the others — measured, with the raster palette recovered by pixel position against its own text-layer siblings _(Bộ Tài nguyên và Môi trường | QCVN — mandatory national technical regu | 2022 original (52 pp, signed) + 2025 amendment i)_ [28 inks]
+  - https://cdn.haiphong.gov.vn/gov-hpg/6781/tintuc/2026/2/96-vbhn-bnnmt639065056987039320.pdf`
+  - https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/96-vbhn-bnnmt.pdf`
+  - draws: yes — the family matrix: 24 inks × the six scale bands, cells filled where the annex is text and marked "image" where it
+
+## the same state-land estate as TH-PMO-0001, plus… (1)
+
+- **TH-KMR-0001** - กมร. 103-2551 มาตรฐานระวางแผนที่ — "Map sheet standard", the technical annex authorised by the BE 2550 regulation: Thailand's only numeric graphic ladder for official maps (Cordia New 14–48, grid frame 5.0 / 2.0 pts, parcel line 0.2 mm, markers 2 and 6 mm, black and blue ink) — plus its BE 2563 working rulebook that adds red ink and hands every unspecified symbol to the Army's 1:50,000 map _(คณะกรรมการกำหนดมาตรฐานระวางแผนที่และแผนที่รูปแปลงที่ดินในที่ | national standard (มาตรฐาน) issued under | BE 2551 (2008). Still operative: the DoL's live )_ [4 inks]
+  - https://alro.go.th/uploads/org/mapping_land/article_attach/article_attach_201806251529898717.pdf`
+  - https://alro.go.th/uploads/org/mapping_land/article_attach/article_attach_202008101597031199.pdf`
+  - draws: yes — the กมร. key plate: the twenty marginal elements redrawn at their stated sizes (a 48/36/28/25/24/22/20/14 Cordia N
 
 ## the whole village territory of Indonesia; the *P… (1)
 

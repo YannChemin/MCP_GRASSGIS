@@ -1,0 +1,342 @@
+# =====================================================================
+# CD:NGI (QLAS) SD.6 PRINT B.5.3.4 -- the colour code table as published
+# =====================================================================
+#
+# South Africa's printing specification numbers its colours rather than
+# naming them: a colour is "colour 23", and every sheet in the series draws
+# with that number. The table publishes RGB (0-255), RGB (percent), the CMYK
+# quadruplet and CIELAB for the same colour -- four views of one swatch, all
+# normative, which is unusual and worth reproducing in full.
+#
+# INFERRED ASSIGNMENT. SD.6 fixes the inks of this aeronautical chart, but no
+# document that names a feature per colour was found. The table repeats the
+# colours of the 1:500 000 one, so every colour that is identical there keeps
+# the feature it has in SD.12. Colours 22-24 prolong the
+# brown ramp of the altitude tints; 30, 31 and 33 stay unexplained.
+#
+# The hex is the published RGB. `hex_from_cmyk` is a plain conversion of the
+# published CMYK, without ICC profile or paper gain, kept so that the distance
+# between the two stays visible.
+
+meta:
+  id: za_sd6_1000k
+  title: "South Africa -- CD:NGI colours, 1:1 000 000 aeronautical chart series (B.5.3.4)"
+  standard: ZA-NGI-0002
+  origin: "published: colour numbers and CMYK/RGB/Lab as printed, hex from the RGB"
+  provenance: >
+    Appendix B, table B.5.3.4 of QLAS.SD.6_PRINT_v4 (2024-02-28), the mandatory
+    CD:NGI printing specification, as extracted to data/styles/e4/za-ngi-qlas-sd6-colour-code-tables.csv.
+    32 colours.
+    Signs: inferred from SD.12 (ZA-NGI-0005) by equal colour, not published.
+  source: "data/styles/e4/za-ngi-qlas-sd6-printing-v4-2024.pdf"
+  ink_model: "RGB, CMYK and CIELAB, all three as published; RGB is drawn"
+  paper: "#FFFFFF"
+  max_inks: 4
+
+inks:
+  2:
+    cmyk: [0, 0, 0, 100]
+    rgb: [0, 0, 0]
+    rgb_pct: [0, 0, 0]
+    lab: [0, 0, 0]
+    hex: "#000000"
+    hex_from_cmyk: "#000000"
+  3:
+    cmyk: [71, 15, 0, 11]
+    rgb: [105, 152, 201]
+    rgb_pct: [41, 59, 79]
+    lab: [60, -13, -34]
+    hex: "#6998C9"
+    hex_from_cmyk: "#42C1E3"
+  4:
+    cmyk: [24, 1, 3, 1]
+    rgb: [211, 229, 243]
+    rgb_pct: [82, 89, 95]
+    lab: [90, -7, -10]
+    hex: "#D3E5F3"
+    hex_from_cmyk: "#C0FAF5"
+  5:
+    cmyk: [40, 34, 0, 7]
+    rgb: [155, 152, 190]
+    rgb_pct: [61, 59, 74]
+    lab: [65, 8, -20]
+    hex: "#9B98BE"
+    hex_from_cmyk: "#8E9DED"
+  6:
+    cmyk: [92, 64, 0, 14]
+    rgb: [60, 77, 142]
+    rgb_pct: [23, 30, 55]
+    lab: [33, 8, -42]
+    hex: "#3C4D8E"
+    hex_from_cmyk: "#124FDB"
+  7:
+    cmyk: [33, 0, 31, 10]
+    rgb: [177, 204, 180]
+    rgb_pct: [69, 80, 70]
+    lab: [79, -17, 8]
+    hex: "#B1CCB4"
+    hex_from_cmyk: "#9AE69E"
+  8:
+    cmyk: [23, 0, 21, 7]
+    rgb: [200, 219, 202]
+    rgb_pct: [78, 86, 79]
+    lab: [85, -12, 5]
+    hex: "#C8DBCA"
+    hex_from_cmyk: "#B7EDBB"
+  9:
+    cmyk: [0, 46, 68, 25]
+    rgb: [176, 129, 75]
+    rgb_pct: [69, 50, 29]
+    lab: [60, 21, 42]
+    hex: "#B0814B"
+    hex_from_cmyk: "#BF673D"
+  10:
+    cmyk: [0, 93, 61, 4]
+    rgb: [189, 38, 73]
+    rgb_pct: [74, 15, 29]
+    lab: [49, 70, 29]
+    hex: "#BD2649"
+    hex_from_cmyk: "#F5115F"
+  11:
+    cmyk: [0, 71, 58, 1]
+    rgb: [206, 109, 92]
+    rgb_pct: [80, 43, 36]
+    lab: [62, 48, 35]
+    hex: "#CE6D5C"
+    hex_from_cmyk: "#FC496A"
+  12:
+    cmyk: [0, 13, 99, 0]
+    rgb: [240, 221, 29]
+    rgb_pct: [94, 86, 11]
+    lab: [89, -5, 93]
+    hex: "#F0DD1D"
+    hex_from_cmyk: "#FFDE03"
+  13:
+    cmyk: [1, 2, 7, 1]
+    rgb: [251, 247, 237]
+    rgb_pct: [98, 96, 93]
+    lab: [98, 0, 6]
+    hex: "#FBF7ED"
+    hex_from_cmyk: "#FAF7EB"
+  14:
+    cmyk: [0, 5, 13, 4]
+    rgb: [245, 238, 220]
+    rgb_pct: [96, 93, 86]
+    lab: [95, 1, 10]
+    hex: "#F5EEDC"
+    hex_from_cmyk: "#F5E9D5"
+  15:
+    cmyk: [0, 8, 18, 5]
+    rgb: [238, 227, 204]
+    rgb_pct: [93, 89, 80]
+    lab: [91, 2, 13]
+    hex: "#EEE3CC"
+    hex_from_cmyk: "#F2DFC7"
+  16:
+    cmyk: [0, 11, 23, 8]
+    rgb: [231, 218, 188]
+    rgb_pct: [90, 85, 73]
+    lab: [88, 3, 17]
+    hex: "#E7DABC"
+    hex_from_cmyk: "#EBD1B5"
+  17:
+    cmyk: [0, 16, 28, 10]
+    rgb: [226, 206, 171]
+    rgb_pct: [88, 80, 67]
+    lab: [85, 6, 22]
+    hex: "#E2CEAB"
+    hex_from_cmyk: "#E6C1A5"
+  18:
+    cmyk: [0, 20, 35, 12]
+    rgb: [219, 194, 154]
+    rgb_pct: [86, 76, 60]
+    lab: [81, 8, 26]
+    hex: "#DBC29A"
+    hex_from_cmyk: "#E0B492"
+  19:
+    cmyk: [0, 25, 43, 14]
+    rgb: [211, 181, 135]
+    rgb_pct: [82, 71, 53]
+    lab: [77, 10, 31]
+    hex: "#D3B587"
+    hex_from_cmyk: "#DBA47D"
+  20:
+    cmyk: [0, 29, 53, 16]
+    rgb: [204, 170, 114]
+    rgb_pct: [80, 66, 45]
+    lab: [74, 12, 38]
+    hex: "#CCAA72"
+    hex_from_cmyk: "#D69865"
+  21:
+    cmyk: [0, 36, 63, 18]
+    rgb: [197, 156, 94]
+    rgb_pct: [77, 61, 37]
+    lab: [69, 15, 43]
+    hex: "#C59C5E"
+    hex_from_cmyk: "#D1864D"
+  22:
+    cmyk: [0, 47, 76, 12]
+    rgb: [200, 145, 74]
+    rgb_pct: [78, 57, 29]
+    lab: [67, 23, 52]
+    hex: "#C8914A"
+    hex_from_cmyk: "#E07736"
+  23:
+    cmyk: [0, 54, 89, 7]
+    rgb: [203, 138, 54]
+    rgb_pct: [79, 54, 21]
+    lab: [66, 28, 62]
+    hex: "#CB8A36"
+    hex_from_cmyk: "#ED6D1A"
+  24:
+    cmyk: [0, 59, 97, 3]
+    rgb: [207, 132, 39]
+    rgb_pct: [81, 52, 15]
+    lab: [65, 33, 68]
+    hex: "#CF8427"
+    hex_from_cmyk: "#F76507"
+  25:
+    cmyk: [92, 64, 0, 14]
+    rgb: [60, 77, 142]
+    rgb_pct: [23, 30, 55]
+    lab: [33, 8, -42]
+    hex: "#3C4D8E"
+    hex_from_cmyk: "#124FDB"
+  26:
+    cmyk: [0, 20, 29, 7]
+    rgb: [229, 203, 171]
+    rgb_pct: [89, 79, 67]
+    lab: [84, 9, 22]
+    hex: "#E5CBAB"
+    hex_from_cmyk: "#EDBEA8"
+  27:
+    cmyk: [61, 0, 64, 14]
+    rgb: [119, 168, 118]
+    rgb_pct: [46, 66, 46]
+    lab: [63, -35, 20]
+    hex: "#77A876"
+    hex_from_cmyk: "#56DB4F"
+  28:
+    cmyk: [0, 0, 0, 100]
+    rgb: [0, 0, 0]
+    rgb_pct: [0, 0, 0]
+    lab: [0, 0, 0]
+    hex: "#000000"
+    hex_from_cmyk: "#000000"
+  29:
+    cmyk: [0, 0, 0, 25]
+    rgb: [203, 203, 203]
+    rgb_pct: [79, 79, 79]
+    lab: [82, 0, 0]
+    hex: "#CBCBCB"
+    hex_from_cmyk: "#BFBFBF"
+  30:
+    cmyk: [0, 93, 88, 35]
+    rgb: [139, 33, 37]
+    rgb_pct: [54, 13, 14]
+    lab: [36, 54, 36]
+    hex: "#8B2125"
+    hex_from_cmyk: "#A60C14"
+  31:
+    cmyk: [0, 76, 88, 39]
+    rgb: [138, 66, 37]
+    rgb_pct: [54, 26, 14]
+    lab: [40, 39, 40]
+    hex: "#8A4225"
+    hex_from_cmyk: "#9C2513"
+  32:
+    cmyk: [0, 0, 0, 48]
+    rgb: [152, 152, 152]
+    rgb_pct: [59, 59, 59]
+    lab: [64, 0, 0]
+    hex: "#989898"
+    hex_from_cmyk: "#858585"
+  33:
+    cmyk: [0, 28, 47, 15]
+    rgb: [208, 175, 126]
+    rgb_pct: [81, 68, 49]
+    lab: [75, 12, 33]
+    hex: "#D0AF7E"
+    hex_from_cmyk: "#D99C73"
+
+assign:
+  road.motorway: {ink: 3, width_pt: 2.47, dash: null, casing: null, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, national freeway'}
+  road.dual: {ink: 10, width_pt: 2.47, dash: null, casing: null, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, national route'}
+  road.main: {ink: 10, width_pt: 1.7, dash: null, casing: null, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, arterial route'}
+  road.regional: {ink: 10, width_pt: 1.16, dash: null, casing: null, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, main road'}
+  road.local: {ink: 10, width_pt: 0.65, dash: null, casing: null, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, secondary road'}
+  road.other: {ink: 10, width_pt: 0.43, dash: null, casing: null, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, other road'}
+  road.track: {ink: 10, width_pt: 0.65, dash: [2.83, 1.42], casing: null, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, hiking trail'}
+  road.path: {ink: 10, width_pt: 0.65, dash: [2.83, 1.42], casing: null, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, hiking trail'}
+  rail.double: {ink: 2, width_pt: 0.85, dash: null, casing: null, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, standard gauge railway'}
+  rail.narrow: {ink: 2, width_pt: 0.65, dash: null, casing: null, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, other railway'}
+  rail.disused: {ink: 2, width_pt: 0.65, dash: [11.34, 2.83], casing: null, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, old railway route'}
+  cable.car: {ink: 2, width_pt: 0.28, dash: null, casing: null, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, aerial cableway'}
+  line.power: {ink: 2, width_pt: 0.28, dash: null, casing: null, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, power line'}
+  stream.river: {ink: 3, width_pt: 0.28, dash: null, casing: null, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, perennial river'}
+  stream.canal: {ink: 3, width_pt: 0.28, dash: null, casing: null, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, canal'}
+  boundary.state: {ink: 2, width_pt: 0.85, dash: [11.34, 1.98, 1.3, 1.98, 1.3, 1.98], casing: {ink: 11, width_pt: 4.25}, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, international boundary'}
+  boundary.region: {ink: 2, width_pt: 0.85, dash: [11.34, 3.4, 1.3, 3.4], casing: {ink: 11, width_pt: 2.83}, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, provincial boundary'}
+  boundary.arrondissement: {ink: 5, width_pt: 2.83, dash: null, casing: null, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, magisterial district: a band without a line'}
+  area.park: {ink: 2, width_pt: 0.28, dash: null, casing: {ink: 27, width_pt: 2.83}, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, nature conservation area'}
+  area.reserve: {ink: 2, width_pt: 0.28, dash: null, casing: {ink: 27, width_pt: 2.83}, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, nature conservation area'}
+  hydro.area: {fill: 4, outline: {ink: 3, width_pt: 0.28}, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, dam, lake, perennial pan, ocean'}
+  cover.marsh: {fill: paper, outline: null, no_fill: true, ink: 3, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, marsh and vlei'}
+  cover.wet: {fill: paper, outline: null, no_fill: true, ink: 3, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, marsh and vlei'}
+  cover.tidal: {fill: paper, outline: null, no_fill: true, ink: 9, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, mud flat'}
+  cover.sand: {fill: 26, outline: null, pattern: null, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, sandy area, sand bank'}
+  cover.wood.broadleaf: {fill: 8, outline: null, symbol_area: null, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, woodland'}
+  cover.wood.conifer: {fill: 8, outline: null, symbol_area: null, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, plantation'}
+  cover.wood.mixed: {fill: 8, outline: null, symbol_area: null, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, woodland'}
+  cover.wood.open: {fill: 8, outline: null, symbol_area: null, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, woodland'}
+  place.city: {fill: 12, outline: {ink: 2, width_pt: 0.28}, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, built-up area, high density'}
+  place.town: {fill: 12, outline: {ink: 2, width_pt: 0.28}, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, built-up area, high density'}
+  structure.building: {fill: 2, outline: null, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, building'}
+  relief.contour: {ink: 9, width_pt: 0.43, dash: null, casing: null, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, index contour, every 400 m'}
+  relief.contour.normal: {ink: 9, width_pt: 0.22, dash: null, casing: null, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, contour, every 200 m'}
+  relief.contour.depression: {ink: 9, width_pt: 0.22, dash: null, casing: null, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, depression contour'}
+  relief.sandpit: {fill: paper, outline: {ink: 2, width_pt: 0.28}, no_fill: true, ink: 2, pattern: null, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, opencast mine'}
+  pub.school: {ink: 2, glyph: square, size_pt: 1.45, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, black square of 0.51 mm'}
+  pub.hospital: {ink: 2, glyph: square, size_pt: 1.45, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, black square of 0.51 mm'}
+  pub.church: {ink: 2, glyph: square, size_pt: 1.45, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, black square of 0.51 mm'}
+  pub.chapel: {ink: 2, glyph: square, size_pt: 1.45, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, black square of 0.51 mm'}
+  pub.moslem: {ink: 2, glyph: square, size_pt: 1.45, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, black square of 0.51 mm'}
+  pub.jewish: {ink: 2, glyph: square, size_pt: 1.45, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, black square of 0.51 mm'}
+  pub.police: {ink: 2, glyph: square, size_pt: 1.45, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, black square of 0.51 mm'}
+  pub.post: {ink: 2, glyph: square, size_pt: 1.45, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, black square of 0.51 mm'}
+  pub.archaeologic: {ink: 2, size_pt: 4.25, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, monument'}
+  pub.mast: {ink: 2, size_pt: 5.47, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, telecommunication tower'}
+  pub.windturbine: {ink: 2, size_pt: 5.67, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, wind turbine'}
+  pub.lighthouse: {ink: 10, size_pt: 4.39, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, lighthouse'}
+  pub.station: {ink: 2, size_pt: 2.27, glyph: circle, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, railway station'}
+  pub.aerodrome: {ink: 2, size_pt: 8.5, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, aerodrome'}
+  relief.spot: {ink: 2, size_pt: 0.71, glyph: disc, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, spot height'}
+  structure.dam: {ink: 2, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, dam wall'}
+  structure.toll: {ink: 2, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, toll plaza'}
+  structure.pier: {ink: 2, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, pier'}
+  structure.tunnel: {ink: 2, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, tunnel'}
+
+label_kinds:
+  city: {family: sans, case: upper, ink: 2, size_pt: 12, halo: paper, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, Grotesque MT Condensed capitals, 8 to 16 pt'}
+  town: {family: sans, case: as-is, ink: 2, size_pt: 7.5, halo: paper, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, small town, 6 to 9 pt'}
+  village: {family: sans, case: as-is, ink: 2, size_pt: 6, halo: paper, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, small town, 6 to 9 pt'}
+  locality: {family: sans, case: as-is, ink: 2, size_pt: 8, halo: paper, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, Gill Sans, 8 to 10 pt'}
+  hydro: {family: sans, case: as-is, ink: 3, size_pt: 6, halo: paper, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, Univers 55 Oblique, blue, 5 to 6 pt', italic: true}
+  oronym: {family: sans, case: as-is, ink: 2, size_pt: 5.5, halo: paper, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, Grotesque, 5 to 6 pt'}
+  forest: {family: serif, case: as-is, ink: 27, size_pt: 7, halo: paper, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, Memphis Medium, green, 4 to 14 pt'}
+  area: {family: serif, case: as-is, ink: 27, size_pt: 8, halo: paper, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, Memphis Medium, green, 4 to 14 pt'}
+  poi: {family: sans, case: as-is, ink: 2, size_pt: 5, halo: paper, provenance: 'inferred from the 1:500 000 chart (same colour): ZA-NGI-0005 style chart, Gill Sans'}
+
+hypsometry:
+  - {name: 0 to 400 m, stop_m: 0, ink: 13, opacity: 1.0, provenance: 'inferred from ZA-NGI-0005 style chart, hypsometric tint'}
+  - {name: 400 to 800 m, stop_m: 400, ink: 14, opacity: 1.0, provenance: 'inferred from ZA-NGI-0005 style chart, hypsometric tint'}
+  - {name: 800 to 1200 m, stop_m: 800, ink: 15, opacity: 1.0, provenance: 'inferred from ZA-NGI-0005 style chart, hypsometric tint'}
+  - {name: 1200 to 1600 m, stop_m: 1200, ink: 16, opacity: 1.0, provenance: 'inferred from ZA-NGI-0005 style chart, hypsometric tint'}
+  - {name: 1600 to 2000 m, stop_m: 1600, ink: 17, opacity: 1.0, provenance: 'inferred from ZA-NGI-0005 style chart, hypsometric tint'}
+  - {name: 2000 to 2400 m, stop_m: 2000, ink: 18, opacity: 1.0, provenance: 'inferred from ZA-NGI-0005 style chart, hypsometric tint'}
+  - {name: 2400 to 2800 m, stop_m: 2400, ink: 19, opacity: 1.0, provenance: 'inferred from ZA-NGI-0005 style chart, hypsometric tint'}
+  - {name: 2800 to 3200 m, stop_m: 2800, ink: 20, opacity: 1.0, provenance: 'inferred from ZA-NGI-0005 style chart, hypsometric tint'}
+  - {name: 3200 to 3600 m, stop_m: 3200, ink: 21, opacity: 1.0, provenance: 'inferred from ZA-NGI-0005 style chart, hypsometric tint'}
+  - {name: 3600 to 4000 m, stop_m: 3600, ink: 22, opacity: 1.0, provenance: 'inferred from ZA-NGI-0005 style chart, hypsometric tint'}
+  - {name: 4000 to 4400 m, stop_m: 4000, ink: 23, opacity: 1.0, provenance: 'inferred from ZA-NGI-0005 style chart, hypsometric tint'}
+  - {name: above 4400 m, stop_m: 4400, ink: 24, opacity: 1.0, provenance: 'inferred from ZA-NGI-0005 style chart, hypsometric tint'}

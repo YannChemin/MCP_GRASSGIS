@@ -9,17 +9,40 @@ ICC profile is a translation, and says so.
 
 | palette | standard | coverage | inks | inks<3:1 | hypsometry from | ink model |
 |---|---|---|---|---|---|---|
+| **at_km50** | AT-BEV-0001 | 41.6% | 23 | 15 | - m | CMYK percent (from the file) -> sRGB (converted, unprofiled) |
 | **atkis_sk25** | EU-DE-0002 | 66.4% | 24 | 18 | - m | CMYK percent (normative) -> sRGB (converted) |
+| **be_top25** | BE-NGI-0002 | 45.6% | 27 | 19 | - m | CMYK percent (published raster) -> sRGB (converted, unprofil |
+| **be_top50** | BE-NGI-0002 | 45.6% | 28 | 21 | - m | CMYK percent (published raster) -> sRGB (converted, unprofil |
 | **ca_nts50** | CA-NRCAN-0001 | 97.3% | 13 | 9 | - m | CMYK percent (normative) -> sRGB (converted, unprofiled) |
-| **eu_clc** | EU-CLC-COLOURS | 15.4% | 20 | 15 | - m | sRGB decimal triplets |
+| **ch_basemap** | EU-CH-0004 | 32.2% | 32 | 19 | - m | RGB (published) |
+| **cz_ztm25** | CZ-CUZK-0003 | 57.7% | 25 | 14 | - m | published RGB, with the published CMYK beside it |
+| **es_mtn25** | EU-ES-0006 | 46.3% | 21 | 17 | - m | CMYK percent (published) -> sRGB (converted, unprofiled) |
+| **eu_clc** | EU-CLC-COLOURS | 18.8% | 27 | 20 | - m | sRGB decimal triplets |
+| **fi_m100** | FI-MAV-0001 | 38.3% | 29 | 18 | - m | CMYK percent (from the file) -> sRGB (converted, unprofiled) |
 | **fr_ign25** | FR-IGN-0001 | 97.3% | 13 | 6 | - m | six separations, each with one full-strength value and one s |
+| **id_sni25** | ID-BIG-0001 | 46.3% | 14 | 12 | - m | CMYK percent and RGB, both normative |
+| **ie_disc50** | IE-TE-0002 | 36.9% | 23 | 19 | 0 m | CMYK percent (published raster) -> sRGB (converted, unprofil |
 | **ign_attenue** | FR-IGN-0004 | 81.9% | 51 | 48 | 1500 m | hex sRGB, as published |
 | **ign_classique** | FR-IGN-0004 | 81.9% | 50 | 28 | 1500 m | hex sRGB, as published |
 | **ign_gris** | FR-IGN-0004 | 81.9% | 44 | 29 | 1000 m | hex sRGB, as published |
 | **ign_planign** | FR-IGN-0004 | 81.9% | 53 | 36 | 1500 m | hex sRGB, as published |
 | **ign_transparent** | FR-IGN-0004 | 81.9% | 50 | 34 | 1500 m | hex sRGB, as published |
+| **jp_dtk25** | JP-GSI-0001 | 45.0% | 17 | 11 | - m | RGB, 0 to 255 (normative) |
+| **no_n50** | EU-NO-0001 | 49.0% | 31 | 15 | - m | RGB (published) |
+| **nz_topo50** | NZ-LINZ-0002 | 47.7% | 15 | 10 | - m | RGB as shipped, with the CMYK of the project palette where g |
+| **ph_pms50k** | PH-JICA-0001 | 50.3% | 13 | 12 | - m | named plates with screens; green and black, cyan, white have |
+| **pl_mt25** | PL-GUGIK-0002 | 56.4% | 32 | 19 | - m | CMYK percent (normative) -> sRGB (converted, unprofiled) |
 | **ppr_hazard** | FR-ENV-0001 | 18.8% | 9 | 5 | - m | sRGB, thematic overlay over a neutralised base |
+| **pt_et10k** | PT-DGT-0001 | 47.7% | 7 | 3 | - m | RGB (published) |
+| **sg_onemap** | SG-SLA-0003 | 13.4% | 11 | 8 | - m | RGB (measured) |
+| **uk_osmm** | EU-UK-0002 | 30.2% | 33 | 22 | - m | RGB hexadecimal (published) |
 | **us_usgs_tm** | US-USGS-0008 | 97.3% | 13 | 7 | - m | five numbered separations plus screens; ink values reconstru |
+| **vn_qcvn88** | VN-BTNMT-0003 | 20.1% | 16 | 11 | - m | CMYK percent (normative) -> sRGB (converted) |
+| **za_sd20_provincial** | ZA-NGI-0003 | 14.8% | 15 | 9 | - m | screen RGB (normative), 0-255 and percent in lamps |
+| **za_sd6_1000k** | ZA-NGI-0002 | 36.9% | 13 | 8 | 0 m | RGB, CMYK and CIELAB, all three as published; RGB is drawn |
+| **za_sd6_250k** | ZA-NGI-0004 | 41.6% | 14 | 9 | 0 m | RGB, CMYK and CIELAB, all three as published; RGB is drawn |
+| **za_sd6_500k** | ZA-NGI-0005 | 38.9% | 14 | 9 | 0 m | RGB, CMYK and CIELAB, all three as published; RGB is drawn |
+| **za_sd6_50k** | ZA-NGI-0002 | 59.1% | 17 | 10 | - m | RGB, CMYK and CIELAB, all three as published; RGB is drawn |
 
 ## Applying a style in GRASS
 
@@ -43,6 +66,39 @@ r.colors map=dem rules=$GRASSGIS/corpus/cartography/assets/colors/ign_classique_
 > Four things a standard prescribes that GRASS cannot do, and what to do instead, are in
 > `grass-styling.md`: no dashes, no casings, no fill patterns, no vector transparency.
 
+## at_km50 - Austria: cartographic model 1:50 000, symbol key of 2021
+
+- **standard**: `AT-BEV-0001` - **origin**: measured: CMYK, widths and dashes read from the vector comparison sheet
+- **ink model**: CMYK percent (from the file) -> sRGB (converted, unprofiled)
+- **classes**: 62 named / 148 styled of 149 (41.6%), 87 substituted
+- **contrast**: min 1.05:1, max 21.00:1, 15 inks below 3:1
+- **provenance**: BEV, comparison of the symbol keys of the ÖK50 raster (to 2020) and vector (from 2021), pages 2 and 3. The document prints no figure; each value is that of the path in the row, at the size of the sheet. Tints of the land use table and the lettering are pictures in the file and were sampled.
+
+**Assets**:
+
+- `corpus/cartography/assets/colors/at_km50.rules` - r.colors rules (`r.colors` check: ok)
+- `corpus/cartography/assets/colors/at_km50_class.csv` - class table (cat -> ink/width/casing)
+- `corpus/cartography/assets/render/render_at_km50.sh` - d.vect render script
+
+From the generated script's own header:
+
+```
+ingest note: render_at_km50.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+=====================================================================
+Austria: cartographic model 1:50 000, symbol key of 2021
+standard AT-BEV-0001 (measured: CMYK, widths and dashes read from the vector comparison sheet)
+=====================================================================
+GENERATED by scripts/compile_scheme.py on 2026-12-31 from scheme/palettes/at_km50.yaml
+
+A GRASS GIS 8 template: one d.vect call per class and per pass, in the order
+of scheme/draw_order.yaml. Run it inside a GRASS session whose mapset holds
+one vector map per class, named <SPEC>_<class with dots as _>, plus the
+derived layers of scripts/derive_engraving.py (dashes, hatches, patterns,
+repeated signs). scripts/render_engines.sh grass prepares all of it.
+
+SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
+```
+
 ## atkis_sk25 - ATKIS-SK25 Signaturkatalog, ColorTable-SYCAT025
 
 - **standard**: `EU-DE-0002` - **origin**: measured
@@ -61,7 +117,86 @@ r.colors map=dem rules=$GRASSGIS/corpus/cartography/assets/colors/ign_classique_
 From the generated script's own header:
 
 ```
-ingest note: 141 paper-unit value(s) wrapped in px_pt()/px_cm(): this d.vect takes device pixels, so run the script with DPI=<the resolution you render at> (default 150)
+ingest note: render_atkis_sk25.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+=====================================================================
+ATKIS-SK25 Signaturkatalog, ColorTable-SYCAT025
+standard EU-DE-0002 (measured)
+=====================================================================
+GENERATED by scripts/compile_scheme.py on 2026-12-31 from scheme/palettes/eu_de_atkis.yaml
+
+A GRASS GIS 8 template: one d.vect call per class and per pass, in the order
+of scheme/draw_order.yaml. Run it inside a GRASS session whose mapset holds
+one vector map per class, named <SPEC>_<class with dots as _>, plus the
+derived layers of scripts/derive_engraving.py (dashes, hatches, patterns,
+repeated signs). scripts/render_engines.sh grass prepares all of it.
+
+SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
+```
+
+## be_top25 - Belgium: topographic map 1:25 000
+
+- **standard**: `BE-NGI-0002` - **origin**: published legend: CMYK of its plates and sizes measured at 600 dpi
+- **ink model**: CMYK percent (published raster) -> sRGB (converted, unprofiled)
+- **classes**: 68 named / 148 styled of 149 (45.6%), 81 substituted
+- **contrast**: min 1.03:1, max 21.00:1, 19 inks below 3:1
+- **provenance**: National Geographic Institute, legend sheet. The PDF holds the four printing plates as one CMYK raster, so inks are exact and widths are good to 0.04 mm. Double carriageways are one fill here. The institute asks that reuse of its legend be agreed beforehand.
+
+**Assets**:
+
+- `corpus/cartography/assets/colors/be_top25.rules` - r.colors rules (`r.colors` check: ok)
+- `corpus/cartography/assets/colors/be_top25_class.csv` - class table (cat -> ink/width/casing)
+- `corpus/cartography/assets/render/render_be_top25.sh` - d.vect render script
+
+From the generated script's own header:
+
+```
+ingest note: render_be_top25.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+=====================================================================
+Belgium: topographic map 1:25 000
+standard BE-NGI-0002 (published legend: CMYK of its plates and sizes measured at 600 dpi)
+=====================================================================
+GENERATED by scripts/compile_scheme.py on 2026-12-31 from scheme/palettes/be_top25.yaml
+
+A GRASS GIS 8 template: one d.vect call per class and per pass, in the order
+of scheme/draw_order.yaml. Run it inside a GRASS session whose mapset holds
+one vector map per class, named <SPEC>_<class with dots as _>, plus the
+derived layers of scripts/derive_engraving.py (dashes, hatches, patterns,
+repeated signs). scripts/render_engines.sh grass prepares all of it.
+
+SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
+```
+
+## be_top50 - Belgium: topographic map 1:50 000
+
+- **standard**: `BE-NGI-0002` - **origin**: published legend: CMYK of its plates and sizes measured at 600 dpi
+- **ink model**: CMYK percent (published raster) -> sRGB (converted, unprofiled)
+- **classes**: 68 named / 148 styled of 149 (45.6%), 81 substituted
+- **contrast**: min 1.06:1, max 21.00:1, 21 inks below 3:1
+- **provenance**: National Geographic Institute, legend sheet. The PDF holds the four printing plates as one CMYK raster, so inks are exact and widths are good to 0.04 mm. Double carriageways are one fill here. The institute asks that reuse of its legend be agreed beforehand.
+
+**Assets**:
+
+- `corpus/cartography/assets/colors/be_top50.rules` - r.colors rules (`r.colors` check: ok)
+- `corpus/cartography/assets/colors/be_top50_class.csv` - class table (cat -> ink/width/casing)
+- `corpus/cartography/assets/render/render_be_top50.sh` - d.vect render script
+
+From the generated script's own header:
+
+```
+ingest note: render_be_top50.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+=====================================================================
+Belgium: topographic map 1:50 000
+standard BE-NGI-0002 (published legend: CMYK of its plates and sizes measured at 600 dpi)
+=====================================================================
+GENERATED by scripts/compile_scheme.py on 2026-12-31 from scheme/palettes/be_top50.yaml
+
+A GRASS GIS 8 template: one d.vect call per class and per pass, in the order
+of scheme/draw_order.yaml. Run it inside a GRASS session whose mapset holds
+one vector map per class, named <SPEC>_<class with dots as _>, plus the
+derived layers of scripts/derive_engraving.py (dashes, hatches, patterns,
+repeated signs). scripts/render_engines.sh grass prepares all of it.
+
+SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
 ```
 
 ## ca_nts50 - National Topographic System, polychrome 1:50 000
@@ -82,16 +217,128 @@ ingest note: 141 paper-unit value(s) wrapped in px_pt()/px_cm(): this d.vect tak
 From the generated script's own header:
 
 ```
-ingest note: 156 paper-unit value(s) wrapped in px_pt()/px_cm(): this d.vect takes device pixels, so run the script with DPI=<the resolution you render at> (default 150)
+ingest note: render_ca_nts50.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+=====================================================================
+National Topographic System, polychrome 1:50 000
+standard CA-NRCAN-0001 (converted: CMYK recipes as published, hex by synthetic conversion (no ICC))
+=====================================================================
+GENERATED by scripts/compile_scheme.py on 2026-12-31 from scheme/palettes/ca_nts50.yaml
+
+A GRASS GIS 8 template: one d.vect call per class and per pass, in the order
+of scheme/draw_order.yaml. Run it inside a GRASS session whose mapset holds
+one vector map per class, named <SPEC>_<class with dots as _>, plus the
+derived layers of scripts/derive_engraving.py (dashes, hatches, patterns,
+repeated signs). scripts/render_engines.sh grass prepares all of it.
+
+SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
 ```
 
-## eu_clc - Corine Land Cover, légende colorée officielle
+## ch_basemap - Switzerland: light base map vector style (screen)
+
+- **standard**: `EU-CH-0004` - **origin**: published style: colours as written, widths near zoom 15 to 16
+- **ink model**: RGB (published)
+- **classes**: 48 named / 148 styled of 149 (32.2%), 101 substituted
+- **contrast**: min 1.09:1, max 21.00:1, 19 inks below 3:1
+- **provenance**: Federal Office of Topography swisstopo, style of the vector tiles ch.swisstopo.basemap.vt. Colours with an opacity are flattened on white. Widths are the style's pixels at 1/96 inch. The printed national maps have another design, whose colours are not published.
+
+**Assets**:
+
+- `corpus/cartography/assets/colors/ch_basemap.rules` - r.colors rules (`r.colors` check: ok)
+- `corpus/cartography/assets/colors/ch_basemap_class.csv` - class table (cat -> ink/width/casing)
+- `corpus/cartography/assets/render/render_ch_basemap.sh` - d.vect render script
+
+From the generated script's own header:
+
+```
+ingest note: render_ch_basemap.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+=====================================================================
+Switzerland: light base map vector style (screen)
+standard EU-CH-0004 (published style: colours as written, widths near zoom 15 to 16)
+=====================================================================
+GENERATED by scripts/compile_scheme.py on 2026-12-31 from scheme/palettes/ch_basemap.yaml
+
+A GRASS GIS 8 template: one d.vect call per class and per pass, in the order
+of scheme/draw_order.yaml. Run it inside a GRASS session whose mapset holds
+one vector map per class, named <SPEC>_<class with dots as _>, plus the
+derived layers of scripts/derive_engraving.py (dashes, hatches, patterns,
+repeated signs). scripts/render_engines.sh grass prepares all of it.
+
+SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
+```
+
+## cz_ztm25 - Czechia: basic topographic map ZTM 25, symbol key 2026
+
+- **standard**: `CZ-CUZK-0003` - **origin**: published: CMYK and RGB of each colour, sizes in mm per sign
+- **ink model**: published RGB, with the published CMYK beside it
+- **classes**: 86 named / 148 styled of 149 (57.7%), 62 substituted
+- **contrast**: min 1.07:1, max 20.87:1, 14 inks below 3:1
+- **provenance**: Symbol key of the basic topographic maps of the Czech Republic, state of 1 January 2026: colour table (pp. 54-55, CMYK and RGB both printed; the RGB is used) and the ZTM25 column of the sign tables. Where the sign table shows a colour without naming it, the uses listed in the colour table settle it.
+
+**Assets**:
+
+- `corpus/cartography/assets/colors/cz_ztm25.rules` - r.colors rules (`r.colors` check: ok)
+- `corpus/cartography/assets/colors/cz_ztm25_class.csv` - class table (cat -> ink/width/casing)
+- `corpus/cartography/assets/render/render_cz_ztm25.sh` - d.vect render script
+
+From the generated script's own header:
+
+```
+ingest note: render_cz_ztm25.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+=====================================================================
+Czechia: basic topographic map ZTM 25, symbol key 2026
+standard CZ-CUZK-0003 (published: CMYK and RGB of each colour, sizes in mm per sign)
+=====================================================================
+GENERATED by scripts/compile_scheme.py on 2026-12-31 from scheme/palettes/cz_ztm25.yaml
+
+A GRASS GIS 8 template: one d.vect call per class and per pass, in the order
+of scheme/draw_order.yaml. Run it inside a GRASS session whose mapset holds
+one vector map per class, named <SPEC>_<class with dots as _>, plus the
+derived layers of scripts/derive_engraving.py (dashes, hatches, patterns,
+repeated signs). scripts/render_engines.sh grass prepares all of it.
+
+SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
+```
+
+## es_mtn25 - Spain: Mapa Topográfico Nacional, 1:25 000
+
+- **standard**: `EU-ES-0006` - **origin**: published: CMYK and mm, read from the vector drawing of each sign
+- **ink model**: CMYK percent (published) -> sRGB (converted, unprofiled)
+- **classes**: 69 named / 148 styled of 149 (46.3%), 80 substituted
+- **contrast**: min 1.03:1, max 21.00:1, 17 inks below 3:1
+- **provenance**: Instituto Geográfico Nacional, sign catalogue of the MTN25. Inks and widths are the vector paths of the catalogue itself. The motorway axis (0.1 mm, red) is not drawn. Letter sizes are those of the printed specimens.
+
+**Assets**:
+
+- `corpus/cartography/assets/colors/es_mtn25.rules` - r.colors rules (`r.colors` check: ok)
+- `corpus/cartography/assets/colors/es_mtn25_class.csv` - class table (cat -> ink/width/casing)
+- `corpus/cartography/assets/render/render_es_mtn25.sh` - d.vect render script
+
+From the generated script's own header:
+
+```
+ingest note: render_es_mtn25.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+=====================================================================
+Spain: Mapa Topográfico Nacional, 1:25 000
+standard EU-ES-0006 (published: CMYK and mm, read from the vector drawing of each sign)
+=====================================================================
+GENERATED by scripts/compile_scheme.py on 2026-12-31 from scheme/palettes/es_mtn25.yaml
+
+A GRASS GIS 8 template: one d.vect call per class and per pass, in the order
+of scheme/draw_order.yaml. Run it inside a GRASS session whose mapset holds
+one vector map per class, named <SPEC>_<class with dots as _>, plus the
+derived layers of scripts/derive_engraving.py (dashes, hatches, patterns,
+repeated signs). scripts/render_engines.sh grass prepares all of it.
+
+SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
+```
+
+## eu_clc - Corine Land Cover, official colour legend
 
 - **standard**: `EU-CLC-COLOURS` - **origin**: measured (as shipped by an engine)
 - **ink model**: sRGB decimal triplets
-- **classes**: 23 named / 147 styled of 149 (15.4%), 124 substituted
-- **contrast**: min 1.04:1, max 21.00:1, 15 inks below 3:1
-- **provenance**: Read from the colour rules file installed by GRASS GIS (/usr/local/grass86/etc/colors/corine), which is a verbatim implementation of the EEA CLC legend: `r.color -c corine` applies it. Chosen over a transcription of the EEA document because the report is about how a standard reaches the plate, and this is the transmission observed in situ. The palette is bound to the 5-digit CLC code, never to the class name, which i
+- **classes**: 28 named / 147 styled of 149 (18.8%), 119 substituted
+- **contrast**: min 1.04:1, max 21.00:1, 20 inks below 3:1
+- **provenance**: Read from the colour rules file installed by GRASS GIS (/usr/local/grass86/etc/colors/corine), which is a verbatim implementation of the EEA CLC legend: `r.color -c corine` applies it. Chosen over a transcription of the EEA document because the report is about how a standard reaches the plate, and this is the transmission observed in situ. The palette is bound to the 3-digit CLC code, never to the class name, which i
 
 **Assets**:
 
@@ -102,7 +349,53 @@ ingest note: 156 paper-unit value(s) wrapped in px_pt()/px_cm(): this d.vect tak
 From the generated script's own header:
 
 ```
-ingest note: 151 paper-unit value(s) wrapped in px_pt()/px_cm(): this d.vect takes device pixels, so run the script with DPI=<the resolution you render at> (default 150)
+ingest note: render_eu_clc.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+=====================================================================
+Corine Land Cover, official colour legend
+standard EU-CLC-COLOURS (measured (as shipped by an engine))
+=====================================================================
+GENERATED by scripts/compile_scheme.py on 2026-12-31 from scheme/palettes/eu_clc.yaml
+
+A GRASS GIS 8 template: one d.vect call per class and per pass, in the order
+of scheme/draw_order.yaml. Run it inside a GRASS session whose mapset holds
+one vector map per class, named <SPEC>_<class with dots as _>, plus the
+derived layers of scripts/derive_engraving.py (dashes, hatches, patterns,
+repeated signs). scripts/render_engines.sh grass prepares all of it.
+
+SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
+```
+
+## fi_m100 - Finland: topographic map 1:100 000 (legend sheet of the raster)
+
+- **standard**: `FI-MAV-0001` - **origin**: measured: CMYK, widths and dashes read from the vector legend sheet
+- **ink model**: CMYK percent (from the file) -> sRGB (converted, unprofiled)
+- **classes**: 57 named / 148 styled of 149 (38.3%), 92 substituted
+- **contrast**: min 1.02:1, max 21.00:1, 18 inks below 3:1
+- **provenance**: Legend sheet of the 1:100 000 topographic map raster, 8 May 2012. The document prints no figure for colour or width; each value is that of the path drawn in the row, at the size of the sheet. The state boundary also has a hatched band, left out here.
+
+**Assets**:
+
+- `corpus/cartography/assets/colors/fi_m100.rules` - r.colors rules (`r.colors` check: ok)
+- `corpus/cartography/assets/colors/fi_m100_class.csv` - class table (cat -> ink/width/casing)
+- `corpus/cartography/assets/render/render_fi_m100.sh` - d.vect render script
+
+From the generated script's own header:
+
+```
+ingest note: render_fi_m100.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+=====================================================================
+Finland: topographic map 1:100 000 (legend sheet of the raster)
+standard FI-MAV-0001 (measured: CMYK, widths and dashes read from the vector legend sheet)
+=====================================================================
+GENERATED by scripts/compile_scheme.py on 2026-12-31 from scheme/palettes/fi_m100.yaml
+
+A GRASS GIS 8 template: one d.vect call per class and per pass, in the order
+of scheme/draw_order.yaml. Run it inside a GRASS session whose mapset holds
+one vector map per class, named <SPEC>_<class with dots as _>, plus the
+derived layers of scripts/derive_engraving.py (dashes, hatches, patterns,
+repeated signs). scripts/render_engines.sh grass prepares all of it.
+
+SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
 ```
 
 ## fr_ign25 - Carte IGN 1:25 000 Type 2010 — séparation en six encres
@@ -122,7 +415,88 @@ ingest note: 151 paper-unit value(s) wrapped in px_pt()/px_cm(): this d.vect tak
 From the generated script's own header:
 
 ```
-ingest note: 155 paper-unit value(s) wrapped in px_pt()/px_cm(): this d.vect takes device pixels, so run the script with DPI=<the resolution you render at> (default 150)
+ingest note: render_fr_ign25.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+=====================================================================
+Carte IGN 1:25 000 Type 2010 — séparation en six encres
+standard FR-IGN-0001 (reconstructed: six ink families of the printed sheet, anchored on the inks measured in FR-IGN-0004)
+=====================================================================
+GENERATED by scripts/compile_scheme.py on 2026-12-31 from scheme/palettes/fr_ign25.yaml
+
+A GRASS GIS 8 template: one d.vect call per class and per pass, in the order
+of scheme/draw_order.yaml. Run it inside a GRASS session whose mapset holds
+one vector map per class, named <SPEC>_<class with dots as _>, plus the
+derived layers of scripts/derive_engraving.py (dashes, hatches, patterns,
+repeated signs). scripts/render_engines.sh grass prepares all of it.
+
+SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
+```
+
+## id_sni25 - Indonesia: rupa bumi map, 1:25 000 (SNI 6502.2:2010)
+
+- **standard**: `ID-BIG-0001` - **origin**: published: CMYK and RGB per sign; no line width
+- **ink model**: CMYK percent and RGB, both normative
+- **classes**: 69 named / 148 styled of 149 (46.3%), 82 substituted
+- **contrast**: min 1.05:1, max 21.00:1, 12 inks below 3:1
+- **provenance**: Annex A of SNI 6502.2:2010 gives name, drawing, CMYK and RGB for every sign, as extracted to data/styles/e3/id/id-big-sni6502-lampiranA-cmyk-rgb.csv. Its RGB is the arithmetic conversion of its CMYK, so the hex is both. The drawings carry no dimensions: line widths are those of the report's scheme. Letter heights are those of annex B.
+
+**Assets**:
+
+- `corpus/cartography/assets/colors/id_sni25.rules` - r.colors rules (`r.colors` check: ok)
+- `corpus/cartography/assets/colors/id_sni25_class.csv` - class table (cat -> ink/width/casing)
+- `corpus/cartography/assets/render/render_id_sni25.sh` - d.vect render script
+
+From the generated script's own header:
+
+```
+ingest note: render_id_sni25.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+=====================================================================
+Indonesia: rupa bumi map, 1:25 000 (SNI 6502.2:2010)
+standard ID-BIG-0001 (published: CMYK and RGB per sign; no line width)
+=====================================================================
+GENERATED by scripts/compile_scheme.py on 2026-12-31 from scheme/palettes/id_sni25.yaml
+
+A GRASS GIS 8 template: one d.vect call per class and per pass, in the order
+of scheme/draw_order.yaml. Run it inside a GRASS session whose mapset holds
+one vector map per class, named <SPEC>_<class with dots as _>, plus the
+derived layers of scripts/derive_engraving.py (dashes, hatches, patterns,
+repeated signs). scripts/render_engines.sh grass prepares all of it.
+
+SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
+```
+
+## ie_disc50 - Ireland: Discovery Series 1:50 000
+
+- **standard**: `IE-TE-0002` - **origin**: published legend: CMYK of its plates and sizes measured at 300 dpi
+- **ink model**: CMYK percent (published raster) -> sRGB (converted, unprofiled)
+- **classes**: 55 named / 148 styled of 149 (36.9%), 94 substituted
+- **contrast**: min 1.04:1, max 20.70:1, 19 inks below 3:1
+- **hypsometry**: 11 bands, lowest at 0 m
+- **provenance**: Ordnance Survey Ireland (Tailte Éireann), legend of the Discovery Series. The PDF holds the printing plates as one CMYK raster, so inks are exact and widths are good to 0.08 mm. Woods are screens; their mean colour is used.
+
+**Assets**:
+
+- `corpus/cartography/assets/colors/ie_disc50.rules` - r.colors rules (`r.colors` check: ok)
+- `corpus/cartography/assets/colors/ie_disc50_hypsometry.rules` - hypsometric rules (`r.colors` check: ok)
+- `corpus/cartography/assets/colors/ie_disc50_class.csv` - class table (cat -> ink/width/casing)
+- `corpus/cartography/assets/render/render_ie_disc50.sh` - d.vect render script
+
+From the generated script's own header:
+
+```
+ingest note: render_ie_disc50.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+=====================================================================
+Ireland: Discovery Series 1:50 000
+standard IE-TE-0002 (published legend: CMYK of its plates and sizes measured at 300 dpi)
+=====================================================================
+GENERATED by scripts/compile_scheme.py on 2026-12-31 from scheme/palettes/ie_disc50.yaml
+
+A GRASS GIS 8 template: one d.vect call per class and per pass, in the order
+of scheme/draw_order.yaml. Run it inside a GRASS session whose mapset holds
+one vector map per class, named <SPEC>_<class with dots as _>, plus the
+derived layers of scripts/derive_engraving.py (dashes, hatches, patterns,
+repeated signs). scripts/render_engines.sh grass prepares all of it.
+
+SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
 ```
 
 ## ign_attenue - Plan IGN (BD TOPO), style «attenue»
@@ -145,7 +519,20 @@ ingest note: 155 paper-unit value(s) wrapped in px_pt()/px_cm(): this d.vect tak
 From the generated script's own header:
 
 ```
-ingest note: 142 paper-unit value(s) wrapped in px_pt()/px_cm(): this d.vect takes device pixels, so run the script with DPI=<the resolution you render at> (default 150)
+ingest note: render_ign_attenue.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+=====================================================================
+Plan IGN (BD TOPO), style «attenue»
+standard FR-IGN-0004 (measured)
+=====================================================================
+GENERATED by scripts/compile_scheme.py on 2026-12-31 from scheme/palettes/ign_attenue.yaml
+
+A GRASS GIS 8 template: one d.vect call per class and per pass, in the order
+of scheme/draw_order.yaml. Run it inside a GRASS session whose mapset holds
+one vector map per class, named <SPEC>_<class with dots as _>, plus the
+derived layers of scripts/derive_engraving.py (dashes, hatches, patterns,
+repeated signs). scripts/render_engines.sh grass prepares all of it.
+
+SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
 ```
 
 ## ign_classique - Plan IGN (BD TOPO), style «classique»
@@ -168,7 +555,20 @@ ingest note: 142 paper-unit value(s) wrapped in px_pt()/px_cm(): this d.vect tak
 From the generated script's own header:
 
 ```
-ingest note: 142 paper-unit value(s) wrapped in px_pt()/px_cm(): this d.vect takes device pixels, so run the script with DPI=<the resolution you render at> (default 150)
+ingest note: render_ign_classique.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+=====================================================================
+Plan IGN (BD TOPO), style «classique»
+standard FR-IGN-0004 (measured)
+=====================================================================
+GENERATED by scripts/compile_scheme.py on 2026-12-31 from scheme/palettes/ign_classique.yaml
+
+A GRASS GIS 8 template: one d.vect call per class and per pass, in the order
+of scheme/draw_order.yaml. Run it inside a GRASS session whose mapset holds
+one vector map per class, named <SPEC>_<class with dots as _>, plus the
+derived layers of scripts/derive_engraving.py (dashes, hatches, patterns,
+repeated signs). scripts/render_engines.sh grass prepares all of it.
+
+SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
 ```
 
 ## ign_gris - Plan IGN (BD TOPO), style «gris»
@@ -191,7 +591,20 @@ ingest note: 142 paper-unit value(s) wrapped in px_pt()/px_cm(): this d.vect tak
 From the generated script's own header:
 
 ```
-ingest note: 142 paper-unit value(s) wrapped in px_pt()/px_cm(): this d.vect takes device pixels, so run the script with DPI=<the resolution you render at> (default 150)
+ingest note: render_ign_gris.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+=====================================================================
+Plan IGN (BD TOPO), style «gris»
+standard FR-IGN-0004 (measured)
+=====================================================================
+GENERATED by scripts/compile_scheme.py on 2026-12-31 from scheme/palettes/ign_gris.yaml
+
+A GRASS GIS 8 template: one d.vect call per class and per pass, in the order
+of scheme/draw_order.yaml. Run it inside a GRASS session whose mapset holds
+one vector map per class, named <SPEC>_<class with dots as _>, plus the
+derived layers of scripts/derive_engraving.py (dashes, hatches, patterns,
+repeated signs). scripts/render_engines.sh grass prepares all of it.
+
+SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
 ```
 
 ## ign_planign - Plan IGN (BD TOPO), style «standard»
@@ -214,7 +627,20 @@ ingest note: 142 paper-unit value(s) wrapped in px_pt()/px_cm(): this d.vect tak
 From the generated script's own header:
 
 ```
-ingest note: 142 paper-unit value(s) wrapped in px_pt()/px_cm(): this d.vect takes device pixels, so run the script with DPI=<the resolution you render at> (default 150)
+ingest note: render_ign_planign.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+=====================================================================
+Plan IGN (BD TOPO), style «standard»
+standard FR-IGN-0004 (measured)
+=====================================================================
+GENERATED by scripts/compile_scheme.py on 2026-12-31 from scheme/palettes/ign_planign.yaml
+
+A GRASS GIS 8 template: one d.vect call per class and per pass, in the order
+of scheme/draw_order.yaml. Run it inside a GRASS session whose mapset holds
+one vector map per class, named <SPEC>_<class with dots as _>, plus the
+derived layers of scripts/derive_engraving.py (dashes, hatches, patterns,
+repeated signs). scripts/render_engines.sh grass prepares all of it.
+
+SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
 ```
 
 ## ign_transparent - Plan IGN (BD TOPO), style «transparent»
@@ -237,7 +663,185 @@ ingest note: 142 paper-unit value(s) wrapped in px_pt()/px_cm(): this d.vect tak
 From the generated script's own header:
 
 ```
-ingest note: 142 paper-unit value(s) wrapped in px_pt()/px_cm(): this d.vect takes device pixels, so run the script with DPI=<the resolution you render at> (default 150)
+ingest note: render_ign_transparent.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+=====================================================================
+Plan IGN (BD TOPO), style «transparent»
+standard FR-IGN-0004 (measured)
+=====================================================================
+GENERATED by scripts/compile_scheme.py on 2026-12-31 from scheme/palettes/ign_transparent.yaml
+
+A GRASS GIS 8 template: one d.vect call per class and per pass, in the order
+of scheme/draw_order.yaml. Run it inside a GRASS session whose mapset holds
+one vector map per class, named <SPEC>_<class with dots as _>, plus the
+derived layers of scripts/derive_engraving.py (dashes, hatches, patterns,
+repeated signs). scripts/render_engines.sh grass prepares all of it.
+
+SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
+```
+
+## jp_dtk25 - Japan: electronic topographic map, 1:25 000 (display standard)
+
+- **standard**: `JP-GSI-0001` - **origin**: published: RGB and width in mm per sign
+- **ink model**: RGB, 0 to 255 (normative)
+- **classes**: 67 named / 148 styled of 149 (45.0%), 82 substituted
+- **contrast**: min 1.01:1, max 21.00:1, 11 inks below 3:1
+- **provenance**: Display standard of the electronic topographic map 25000, 2012, as amended on 30 March 2026. The width of a road is that of its width class and its colour that of its administrative class; one of each is combined here for every road class of the scheme. The boundary signs are read on the drawings: a stroke of 2.0 or 3.0 mm, then dots.
+
+**Assets**:
+
+- `corpus/cartography/assets/colors/jp_dtk25.rules` - r.colors rules (`r.colors` check: ok)
+- `corpus/cartography/assets/colors/jp_dtk25_class.csv` - class table (cat -> ink/width/casing)
+- `corpus/cartography/assets/render/render_jp_dtk25.sh` - d.vect render script
+
+From the generated script's own header:
+
+```
+ingest note: render_jp_dtk25.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+=====================================================================
+Japan: electronic topographic map, 1:25 000 (display standard)
+standard JP-GSI-0001 (published: RGB and width in mm per sign)
+=====================================================================
+GENERATED by scripts/compile_scheme.py on 2026-12-31 from scheme/palettes/jp_dtk25.yaml
+
+A GRASS GIS 8 template: one d.vect call per class and per pass, in the order
+of scheme/draw_order.yaml. Run it inside a GRASS session whose mapset holds
+one vector map per class, named <SPEC>_<class with dots as _>, plus the
+derived layers of scripts/derive_engraving.py (dashes, hatches, patterns,
+repeated signs). scripts/render_engines.sh grass prepares all of it.
+
+SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
+```
+
+## no_n50 - Norway: N50 map data, screen cartography at 1:42 000 to 1:12 000
+
+- **standard**: `EU-NO-0001` - **origin**: published: RGB and mm per object type
+- **ink model**: RGB (published)
+- **classes**: 73 named / 148 styled of 149 (49.0%), 76 substituted
+- **contrast**: min 1.01:1, max 21.00:1, 15 inks below 3:1
+- **provenance**: Kartverket, Spesifikasjon for skjermkartografi, version 2.0 of 1 January 2023: the rules of the data set N50 for the scale band that holds 1:25 000. Each rule states RGB, hexadecimal, width in pixels, points and millimetres, and the dash in points.
+
+**Assets**:
+
+- `corpus/cartography/assets/colors/no_n50.rules` - r.colors rules (`r.colors` check: ok)
+- `corpus/cartography/assets/colors/no_n50_class.csv` - class table (cat -> ink/width/casing)
+- `corpus/cartography/assets/render/render_no_n50.sh` - d.vect render script
+
+From the generated script's own header:
+
+```
+ingest note: render_no_n50.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+=====================================================================
+Norway: N50 map data, screen cartography at 1:42 000 to 1:12 000
+standard EU-NO-0001 (published: RGB and mm per object type)
+=====================================================================
+GENERATED by scripts/compile_scheme.py on 2026-12-31 from scheme/palettes/no_n50.yaml
+
+A GRASS GIS 8 template: one d.vect call per class and per pass, in the order
+of scheme/draw_order.yaml. Run it inside a GRASS session whose mapset holds
+one vector map per class, named <SPEC>_<class with dots as _>, plus the
+derived layers of scripts/derive_engraving.py (dashes, hatches, patterns,
+repeated signs). scripts/render_engines.sh grass prepares all of it.
+
+SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
+```
+
+## nz_topo50 - New Zealand: Topo50, the published QGIS map style
+
+- **standard**: `NZ-LINZ-0002` - **origin**: published as code: QML and QGIS project, RGB with CMYK beside it
+- **ink model**: RGB as shipped, with the CMYK of the project palette where given
+- **classes**: 71 named / 148 styled of 149 (47.7%), 79 substituted
+- **contrast**: min 1.08:1, max 21.00:1, 10 inks below 3:1
+- **provenance**: Map-side layers (*_map.qml and the inline styles of nztopo50.qgs) of the public linz/topographic-qgis repository, reference scale 1:50 000. The style reaches its tints by transparency (alpha 51 and 64 of 255); they are printed here as the equivalent opaque tint on white. The project has no administrative boundary layer, hence no boundary sign.
+
+**Assets**:
+
+- `corpus/cartography/assets/colors/nz_topo50.rules` - r.colors rules (`r.colors` check: ok)
+- `corpus/cartography/assets/colors/nz_topo50_class.csv` - class table (cat -> ink/width/casing)
+- `corpus/cartography/assets/render/render_nz_topo50.sh` - d.vect render script
+
+From the generated script's own header:
+
+```
+ingest note: render_nz_topo50.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+=====================================================================
+New Zealand: Topo50, the published QGIS map style
+standard NZ-LINZ-0002 (published as code: QML and QGIS project, RGB with CMYK beside it)
+=====================================================================
+GENERATED by scripts/compile_scheme.py on 2026-12-31 from scheme/palettes/nz_topo50.yaml
+
+A GRASS GIS 8 template: one d.vect call per class and per pass, in the order
+of scheme/draw_order.yaml. Run it inside a GRASS session whose mapset holds
+one vector map per class, named <SPEC>_<class with dots as _>, plus the
+derived layers of scripts/derive_engraving.py (dashes, hatches, patterns,
+repeated signs). scripts/render_engines.sh grass prepares all of it.
+
+SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
+```
+
+## ph_pms50k - Philippines: topographic map 1:50 000, symbol catalogue PMS50K
+
+- **standard**: `PH-JICA-0001` - **origin**: published: ink names with screen percentages and sizes in mm
+- **ink model**: named plates with screens; green and black, cyan, white have numbers
+- **classes**: 75 named / 148 styled of 149 (50.3%), 76 substituted
+- **contrast**: min 1.11:1, max 21.00:1, 12 inks below 3:1
+- **provenance**: JICA and NAMRIA, Specifications for Topographic Mapping at Scale of 1:50,000, Volume III, March 2008 (catalogue PMS50K). Green is the spot colour of Manual IV-9, C 55 M 0 Y 85 K 0 (PH-JICA-0002). Neither document gives a value for brown: the contour colour of the agency's web service, #A8946C, is a stand-in, and its screens follow from it.
+
+**Assets**:
+
+- `corpus/cartography/assets/colors/ph_pms50k.rules` - r.colors rules (`r.colors` check: ok)
+- `corpus/cartography/assets/colors/ph_pms50k_class.csv` - class table (cat -> ink/width/casing)
+- `corpus/cartography/assets/render/render_ph_pms50k.sh` - d.vect render script
+
+From the generated script's own header:
+
+```
+ingest note: render_ph_pms50k.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+=====================================================================
+Philippines: topographic map 1:50 000, symbol catalogue PMS50K
+standard PH-JICA-0001 (published: ink names with screen percentages and sizes in mm)
+=====================================================================
+GENERATED by scripts/compile_scheme.py on 2026-12-31 from scheme/palettes/ph_pms50k.yaml
+
+A GRASS GIS 8 template: one d.vect call per class and per pass, in the order
+of scheme/draw_order.yaml. Run it inside a GRASS session whose mapset holds
+one vector map per class, named <SPEC>_<class with dots as _>, plus the
+derived layers of scripts/derive_engraving.py (dashes, hatches, patterns,
+repeated signs). scripts/render_engines.sh grass prepares all of it.
+
+SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
+```
+
+## pl_mt25 - Poland: digital topographic map, 1:25 000 (annex 5)
+
+- **standard**: `PL-GUGIK-0002` - **origin**: published: CMYK per sign element and sizes in mm; hex by synthetic conversion
+- **ink model**: CMYK percent (normative) -> sRGB (converted, unprofiled)
+- **classes**: 84 named / 148 styled of 149 (56.4%), 65 substituted
+- **contrast**: min 1.03:1, max 21.00:1, 19 inks below 3:1
+- **provenance**: Regulation of 27 July 2021 (Dz.U. 2021 poz. 1412), annex 5, chapter 2, Dziennik Ustaw pp. 118-160. Colours are the CMYK of each row, widths are read on the dimensioned drawings. Dual carriageways are drawn in the document as two fills with a 0.2 mm gap; they are one fill here. Letter heights are in Didot points, with a floor of 5 pt body size here.
+
+**Assets**:
+
+- `corpus/cartography/assets/colors/pl_mt25.rules` - r.colors rules (`r.colors` check: ok)
+- `corpus/cartography/assets/colors/pl_mt25_class.csv` - class table (cat -> ink/width/casing)
+- `corpus/cartography/assets/render/render_pl_mt25.sh` - d.vect render script
+
+From the generated script's own header:
+
+```
+ingest note: render_pl_mt25.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+=====================================================================
+Poland: digital topographic map, 1:25 000 (annex 5)
+standard PL-GUGIK-0002 (published: CMYK per sign element and sizes in mm; hex by synthetic conversion)
+=====================================================================
+GENERATED by scripts/compile_scheme.py on 2026-12-31 from scheme/palettes/pl_mt25.yaml
+
+A GRASS GIS 8 template: one d.vect call per class and per pass, in the order
+of scheme/draw_order.yaml. Run it inside a GRASS session whose mapset holds
+one vector map per class, named <SPEC>_<class with dots as _>, plus the
+derived layers of scripts/derive_engraving.py (dashes, hatches, patterns,
+repeated signs). scripts/render_engines.sh grass prepares all of it.
+
+SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
 ```
 
 ## ppr_hazard - Plans de prévention des risques et aléas nationaux
@@ -257,10 +861,122 @@ ingest note: 142 paper-unit value(s) wrapped in px_pt()/px_cm(): this d.vect tak
 From the generated script's own header:
 
 ```
-ingest note: 142 paper-unit value(s) wrapped in px_pt()/px_cm(): this d.vect takes device pixels, so run the script with DPI=<the resolution you render at> (default 150)
+ingest note: render_ppr_hazard.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+=====================================================================
+Plans de prévention des risques et aléas nationaux
+standard FR-ENV-0001 (de-facto: the code prescribes the document, not the ink; orange/yellow for clay hazard are published values)
+=====================================================================
+GENERATED by scripts/compile_scheme.py on 2026-12-31 from scheme/palettes/ppr_hazard.yaml
+
+A GRASS GIS 8 template: one d.vect call per class and per pass, in the order
+of scheme/draw_order.yaml. Run it inside a GRASS session whose mapset holds
+one vector map per class, named <SPEC>_<class with dots as _>, plus the
+derived layers of scripts/derive_engraving.py (dashes, hatches, patterns,
+repeated signs). scripts/render_engines.sh grass prepares all of it.
+
+SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
 ```
 
-## us_usgs_tm - USGS topographic quadrangle, modèle à cinq séparations
+## pt_et10k - Portugal: topographic cartography 1:10 000, output model
+
+- **standard**: `PT-DGT-0001` - **origin**: published: RGB table and colour number per object; pen numbers, not mm
+- **ink model**: RGB (published)
+- **classes**: 71 named / 148 styled of 149 (47.7%), 78 substituted
+- **contrast**: min 1.30:1, max 21.00:1, 3 inks below 3:1
+- **provenance**: Direção-Geral do Território, technical specifications of the 1:10 000 cartography, table I (colours) and annex (objects), output model MNC. Where the annex gives two colours, e.g. 3/31, the first is used. Line widths are pen numbers 0 to 2; 0.10, 0.20 and 0.30 mm are chosen here.
+
+**Assets**:
+
+- `corpus/cartography/assets/colors/pt_et10k.rules` - r.colors rules (`r.colors` check: ok)
+- `corpus/cartography/assets/colors/pt_et10k_class.csv` - class table (cat -> ink/width/casing)
+- `corpus/cartography/assets/render/render_pt_et10k.sh` - d.vect render script
+
+From the generated script's own header:
+
+```
+ingest note: render_pt_et10k.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+=====================================================================
+Portugal: topographic cartography 1:10 000, output model
+standard PT-DGT-0001 (published: RGB table and colour number per object; pen numbers, not mm)
+=====================================================================
+GENERATED by scripts/compile_scheme.py on 2026-12-31 from scheme/palettes/pt_et10k.yaml
+
+A GRASS GIS 8 template: one d.vect call per class and per pass, in the order
+of scheme/draw_order.yaml. Run it inside a GRASS session whose mapset holds
+one vector map per class, named <SPEC>_<class with dots as _>, plus the
+derived layers of scripts/derive_engraving.py (dashes, hatches, patterns,
+repeated signs). scripts/render_engines.sh grass prepares all of it.
+
+SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
+```
+
+## sg_onemap - Singapore: OneMap default style (measured on the screen)
+
+- **standard**: `SG-SLA-0003` - **origin**: measured: no colour specification is published
+- **ink model**: RGB (measured)
+- **classes**: 20 named / 147 styled of 149 (13.4%), 132 substituted
+- **contrast**: min 1.06:1, max 19.82:1, 8 inks below 3:1
+- **provenance**: Singapore Land Authority, OneMap, default raster tiles. The published style file names the tiles and no colour, so the values are the most frequent pixel colours of a sample of tiles. A record of what the map looks like, not of a rule.
+
+**Assets**:
+
+- `corpus/cartography/assets/colors/sg_onemap.rules` - r.colors rules (`r.colors` check: ok)
+- `corpus/cartography/assets/colors/sg_onemap_class.csv` - class table (cat -> ink/width/casing)
+- `corpus/cartography/assets/render/render_sg_onemap.sh` - d.vect render script
+
+From the generated script's own header:
+
+```
+ingest note: render_sg_onemap.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+=====================================================================
+Singapore: OneMap default style (measured on the screen)
+standard SG-SLA-0003 (measured: no colour specification is published)
+=====================================================================
+GENERATED by scripts/compile_scheme.py on 2026-12-31 from scheme/palettes/sg_onemap.yaml
+
+A GRASS GIS 8 template: one d.vect call per class and per pass, in the order
+of scheme/draw_order.yaml. Run it inside a GRASS session whose mapset holds
+one vector map per class, named <SPEC>_<class with dots as _>, plus the
+derived layers of scripts/derive_engraving.py (dashes, hatches, patterns,
+repeated signs). scripts/render_engines.sh grass prepares all of it.
+
+SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
+```
+
+## uk_osmm - Great Britain: OS MasterMap Topography Layer, outdoor style
+
+- **standard**: `EU-UK-0002` - **origin**: published: hexadecimal colours and widths per feature description
+- **ink model**: RGB hexadecimal (published)
+- **classes**: 45 named / 148 styled of 149 (30.2%), 104 substituted
+- **contrast**: min 1.07:1, max 21.00:1, 22 inks below 3:1
+- **provenance**: Ordnance Survey stylesheets, schema version 9, outdoor style v2, under the Open Government Licence. Made for 1:4 000 and larger. Widths are metres on the ground, converted for a sheet at 1:2 500. The data set holds a road as an area without a class, so no class of road is named.
+
+**Assets**:
+
+- `corpus/cartography/assets/colors/uk_osmm.rules` - r.colors rules (`r.colors` check: ok)
+- `corpus/cartography/assets/colors/uk_osmm_class.csv` - class table (cat -> ink/width/casing)
+- `corpus/cartography/assets/render/render_uk_osmm.sh` - d.vect render script
+
+From the generated script's own header:
+
+```
+ingest note: render_uk_osmm.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+=====================================================================
+Great Britain: OS MasterMap Topography Layer, outdoor style
+standard EU-UK-0002 (published: hexadecimal colours and widths per feature description)
+=====================================================================
+GENERATED by scripts/compile_scheme.py on 2026-12-31 from scheme/palettes/uk_osmm.yaml
+
+A GRASS GIS 8 template: one d.vect call per class and per pass, in the order
+of scheme/draw_order.yaml. Run it inside a GRASS session whose mapset holds
+one vector map per class, named <SPEC>_<class with dots as _>, plus the
+derived layers of scripts/derive_engraving.py (dashes, hatches, patterns,
+repeated signs). scripts/render_engines.sh grass prepares all of it.
+
+SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
+```
+
+## us_usgs_tm - USGS topographic quadrangle, model of five separations
 
 - **standard**: `US-USGS-0008` - **origin**: reconstructed: plate assignment measured from Table 5-1, ink values ours
 - **ink model**: five numbered separations plus screens; ink values reconstructed
@@ -277,7 +993,225 @@ ingest note: 142 paper-unit value(s) wrapped in px_pt()/px_cm(): this d.vect tak
 From the generated script's own header:
 
 ```
-ingest note: 156 paper-unit value(s) wrapped in px_pt()/px_cm(): this d.vect takes device pixels, so run the script with DPI=<the resolution you render at> (default 150)
+ingest note: render_us_usgs_tm.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+=====================================================================
+USGS topographic quadrangle, model of five separations
+standard US-USGS-0008 (reconstructed: plate assignment measured from Table 5-1, ink values ours)
+=====================================================================
+GENERATED by scripts/compile_scheme.py on 2026-12-31 from scheme/palettes/us_usgs_tm.yaml
+
+A GRASS GIS 8 template: one d.vect call per class and per pass, in the order
+of scheme/draw_order.yaml. Run it inside a GRASS session whose mapset holds
+one vector map per class, named <SPEC>_<class with dots as _>, plus the
+derived layers of scripts/derive_engraving.py (dashes, hatches, patterns,
+repeated signs). scripts/render_engines.sh grass prepares all of it.
+
+SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
+```
+
+## vn_qcvn88 - QCVN 88:2025/BNNMT — presentation colours, annex D
+
+- **standard**: `VN-BTNMT-0003` - **origin**: measured
+- **ink model**: CMYK percent (normative) -> sRGB (converted)
+- **classes**: 30 named / 149 styled of 149 (20.1%), 121 substituted
+- **contrast**: min 1.07:1, max 21.00:1, 11 inks below 3:1
+- **source**: https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/9/59-bnnmt-kem.pdf (accessed 2026-12-20)
+- **provenance**: Parsed from the colour-roles table of QCVN 88:2025/BNNMT annex D (national fundamental geographic database, presentation annex), 1:25 000 column, as extracted to data/styles/e3/vn/vn-qcvn-colour-roles-by-scale.csv. The regulation is mandatory (QCVN) and gives CMYK only; the hex values are a synthetic conversion without ICC profile or paper gain. The regulation fixes no line weight and no point size: widths below are 
+
+**Assets**:
+
+- `corpus/cartography/assets/colors/vn_qcvn88.rules` - r.colors rules (`r.colors` check: ok)
+- `corpus/cartography/assets/colors/vn_qcvn88_class.csv` - class table (cat -> ink/width/casing)
+- `corpus/cartography/assets/render/render_vn_qcvn88.sh` - d.vect render script
+
+From the generated script's own header:
+
+```
+ingest note: render_vn_qcvn88.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+=====================================================================
+QCVN 88:2025/BNNMT — presentation colours, annex D
+standard VN-BTNMT-0003 (measured)
+=====================================================================
+GENERATED by scripts/compile_scheme.py on 2026-12-31 from scheme/palettes/vn_qcvn88.yaml
+
+A GRASS GIS 8 template: one d.vect call per class and per pass, in the order
+of scheme/draw_order.yaml. Run it inside a GRASS session whose mapset holds
+one vector map per class, named <SPEC>_<class with dots as _>, plus the
+derived layers of scripts/derive_engraving.py (dashes, hatches, patterns,
+repeated signs). scripts/render_engines.sh grass prepares all of it.
+
+SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
+```
+
+## za_sd20_provincial - South Africa -- provincial map series colour palette (SD.20)
+
+- **standard**: `ZA-NGI-0003` - **origin**: published: RGB (0-255) and screen percentages as printed, hex from RGB
+- **ink model**: screen RGB (normative), 0-255 and percent in lamps
+- **classes**: 22 named / 147 styled of 149 (14.8%), 131 substituted
+- **contrast**: min 1.13:1, max 21.00:1, 9 inks below 3:1
+- **provenance**: QLAS.SD.20_PROV_v3 (2023-03-24), provincial map series specification, colour pallet section, as extracted to data/styles/e4/za-ngi-qlas-sd20-provincial-pallet.csv. 34 entries, including entry 1 as paper white. No CMYK is published; none is invented.
+
+**Assets**:
+
+- `corpus/cartography/assets/colors/za_sd20_provincial.rules` - r.colors rules (`r.colors` check: ok)
+- `corpus/cartography/assets/colors/za_sd20_provincial_class.csv` - class table (cat -> ink/width/casing)
+- `corpus/cartography/assets/render/render_za_sd20_provincial.sh` - d.vect render script
+
+From the generated script's own header:
+
+```
+ingest note: render_za_sd20_provincial.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+=====================================================================
+South Africa -- provincial map series colour palette (SD.20)
+standard ZA-NGI-0003 (published: RGB (0-255) and screen percentages as printed, hex from RGB)
+=====================================================================
+GENERATED by scripts/compile_scheme.py on 2026-12-31 from scheme/palettes/za_sd20_provincial.yaml
+
+A GRASS GIS 8 template: one d.vect call per class and per pass, in the order
+of scheme/draw_order.yaml. Run it inside a GRASS session whose mapset holds
+one vector map per class, named <SPEC>_<class with dots as _>, plus the
+derived layers of scripts/derive_engraving.py (dashes, hatches, patterns,
+repeated signs). scripts/render_engines.sh grass prepares all of it.
+
+SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
+```
+
+## za_sd6_1000k - South Africa -- CD:NGI colours, 1:1 000 000 aeronautical chart series (B.5.3.4)
+
+- **standard**: `ZA-NGI-0002` - **origin**: published: colour numbers and CMYK/RGB/Lab as printed, hex from the RGB
+- **ink model**: RGB, CMYK and CIELAB, all three as published; RGB is drawn
+- **classes**: 55 named / 148 styled of 149 (36.9%), 96 substituted
+- **contrast**: min 1.29:1, max 21.00:1, 8 inks below 3:1
+- **hypsometry**: 12 bands, lowest at 0 m
+- **provenance**: Appendix B, table B.5.3.4 of QLAS.SD.6_PRINT_v4 (2024-02-28), the mandatory CD:NGI printing specification, as extracted to data/styles/e4/za-ngi-qlas-sd6-colour-code-tables.csv. 32 colours. Signs: inferred from SD.12 (ZA-NGI-0005) by equal colour, not published.
+
+**Assets**:
+
+- `corpus/cartography/assets/colors/za_sd6_1000k.rules` - r.colors rules (`r.colors` check: ok)
+- `corpus/cartography/assets/colors/za_sd6_1000k_hypsometry.rules` - hypsometric rules (`r.colors` check: ok)
+- `corpus/cartography/assets/colors/za_sd6_1000k_class.csv` - class table (cat -> ink/width/casing)
+- `corpus/cartography/assets/render/render_za_sd6_1000k.sh` - d.vect render script
+
+From the generated script's own header:
+
+```
+ingest note: render_za_sd6_1000k.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+=====================================================================
+South Africa -- CD:NGI colours, 1:1 000 000 aeronautical chart series (B.5.3.4)
+standard ZA-NGI-0002 (published: colour numbers and CMYK/RGB/Lab as printed, hex from the RGB)
+=====================================================================
+GENERATED by scripts/compile_scheme.py on 2026-12-31 from scheme/palettes/za_sd6_1000k.yaml
+
+A GRASS GIS 8 template: one d.vect call per class and per pass, in the order
+of scheme/draw_order.yaml. Run it inside a GRASS session whose mapset holds
+one vector map per class, named <SPEC>_<class with dots as _>, plus the
+derived layers of scripts/derive_engraving.py (dashes, hatches, patterns,
+repeated signs). scripts/render_engines.sh grass prepares all of it.
+
+SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
+```
+
+## za_sd6_250k - South Africa -- CD:NGI colours, 1:250 000 topographical map series (B.5.3.2)
+
+- **standard**: `ZA-NGI-0004` - **origin**: published: colour numbers and CMYK/RGB/Lab as printed, hex from the RGB
+- **ink model**: RGB, CMYK and CIELAB, all three as published; RGB is drawn
+- **classes**: 62 named / 148 styled of 149 (41.6%), 89 substituted
+- **contrast**: min 1.24:1, max 21.00:1, 9 inks below 3:1
+- **hypsometry**: 14 bands, lowest at 0 m
+- **provenance**: Appendix B, table B.5.3.2 of QLAS.SD.6_PRINT_v4 (2024-02-28), the mandatory CD:NGI printing specification, as extracted to data/styles/e4/za-ngi-qlas-sd6-colour-code-tables.csv. 32 colours. Signs, widths and tints: QLAS.SD.11 TOPO 250K v4, style chart (ZA-NGI-0004).
+
+**Assets**:
+
+- `corpus/cartography/assets/colors/za_sd6_250k.rules` - r.colors rules (`r.colors` check: ok)
+- `corpus/cartography/assets/colors/za_sd6_250k_hypsometry.rules` - hypsometric rules (`r.colors` check: ok)
+- `corpus/cartography/assets/colors/za_sd6_250k_class.csv` - class table (cat -> ink/width/casing)
+- `corpus/cartography/assets/render/render_za_sd6_250k.sh` - d.vect render script
+
+From the generated script's own header:
+
+```
+ingest note: render_za_sd6_250k.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+=====================================================================
+South Africa -- CD:NGI colours, 1:250 000 topographical map series (B.5.3.2)
+standard ZA-NGI-0004 (published: colour numbers and CMYK/RGB/Lab as printed, hex from the RGB)
+=====================================================================
+GENERATED by scripts/compile_scheme.py on 2026-12-31 from scheme/palettes/za_sd6_250k.yaml
+
+A GRASS GIS 8 template: one d.vect call per class and per pass, in the order
+of scheme/draw_order.yaml. Run it inside a GRASS session whose mapset holds
+one vector map per class, named <SPEC>_<class with dots as _>, plus the
+derived layers of scripts/derive_engraving.py (dashes, hatches, patterns,
+repeated signs). scripts/render_engines.sh grass prepares all of it.
+
+SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
+```
+
+## za_sd6_500k - South Africa -- CD:NGI colours, 1:500 000 topographic / aeronautical chart series (B.5.3.3)
+
+- **standard**: `ZA-NGI-0005` - **origin**: published: colour numbers and CMYK/RGB/Lab as printed, hex from the RGB
+- **ink model**: RGB, CMYK and CIELAB, all three as published; RGB is drawn
+- **classes**: 58 named / 148 styled of 149 (38.9%), 93 substituted
+- **contrast**: min 1.24:1, max 21.00:1, 9 inks below 3:1
+- **hypsometry**: 9 bands, lowest at 0 m
+- **provenance**: Appendix B, table B.5.3.3 of QLAS.SD.6_PRINT_v4 (2024-02-28), the mandatory CD:NGI printing specification, as extracted to data/styles/e4/za-ngi-qlas-sd6-colour-code-tables.csv. 30 colours. Signs, widths and tints: QLAS.SD.12 TOPO 500K v3, style chart (ZA-NGI-0005).
+
+**Assets**:
+
+- `corpus/cartography/assets/colors/za_sd6_500k.rules` - r.colors rules (`r.colors` check: ok)
+- `corpus/cartography/assets/colors/za_sd6_500k_hypsometry.rules` - hypsometric rules (`r.colors` check: ok)
+- `corpus/cartography/assets/colors/za_sd6_500k_class.csv` - class table (cat -> ink/width/casing)
+- `corpus/cartography/assets/render/render_za_sd6_500k.sh` - d.vect render script
+
+From the generated script's own header:
+
+```
+ingest note: render_za_sd6_500k.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+=====================================================================
+South Africa -- CD:NGI colours, 1:500 000 topographic / aeronautical chart series (B.5.3.3)
+standard ZA-NGI-0005 (published: colour numbers and CMYK/RGB/Lab as printed, hex from the RGB)
+=====================================================================
+GENERATED by scripts/compile_scheme.py on 2026-12-31 from scheme/palettes/za_sd6_500k.yaml
+
+A GRASS GIS 8 template: one d.vect call per class and per pass, in the order
+of scheme/draw_order.yaml. Run it inside a GRASS session whose mapset holds
+one vector map per class, named <SPEC>_<class with dots as _>, plus the
+derived layers of scripts/derive_engraving.py (dashes, hatches, patterns,
+repeated signs). scripts/render_engines.sh grass prepares all of it.
+
+SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
+```
+
+## za_sd6_50k - South Africa -- CD:NGI colours, 1:50 000 topographic map series (B.5.3.1)
+
+- **standard**: `ZA-NGI-0002` - **origin**: published: colour numbers and CMYK/RGB/Lab as printed, hex from the RGB
+- **ink model**: RGB, CMYK and CIELAB, all three as published; RGB is drawn
+- **classes**: 88 named / 147 styled of 149 (59.1%), 61 substituted
+- **contrast**: min 1.29:1, max 21.00:1, 10 inks below 3:1
+- **provenance**: Appendix B, table B.5.3.1 of QLAS.SD.6_PRINT_v4 (2024-02-28), the mandatory CD:NGI printing specification, as extracted to data/styles/e4/za-ngi-qlas-sd6-colour-code-tables.csv. 21 colours. Signs, widths and lettering: QLAS.SD.10 TOPO 50K v4 (ZA-NGI-0001), B 3 and C 2.
+
+**Assets**:
+
+- `corpus/cartography/assets/colors/za_sd6_50k.rules` - r.colors rules (`r.colors` check: ok)
+- `corpus/cartography/assets/colors/za_sd6_50k_class.csv` - class table (cat -> ink/width/casing)
+- `corpus/cartography/assets/render/render_za_sd6_50k.sh` - d.vect render script
+
+From the generated script's own header:
+
+```
+ingest note: render_za_sd6_50k.legend written with 1 legend row(s) and passed to d.legend.vect input=: without a legend file that module stops with 'No legend file defined'. The file holds only 9-field rows - a comment line, a blank line or a short row segfaults d.legend.vect, so never add one
+=====================================================================
+South Africa -- CD:NGI colours, 1:50 000 topographic map series (B.5.3.1)
+standard ZA-NGI-0002 (published: colour numbers and CMYK/RGB/Lab as printed, hex from the RGB)
+=====================================================================
+GENERATED by scripts/compile_scheme.py on 2026-12-31 from scheme/palettes/za_sd6_50k.yaml
+
+A GRASS GIS 8 template: one d.vect call per class and per pass, in the order
+of scheme/draw_order.yaml. Run it inside a GRASS session whose mapset holds
+one vector map per class, named <SPEC>_<class with dots as _>, plus the
+derived layers of scripts/derive_engraving.py (dashes, hatches, patterns,
+repeated signs). scripts/render_engines.sh grass prepares all of it.
+
+SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
 ```
 
 ## Machine-checked against this build
@@ -286,38 +1220,38 @@ Every `d.*` call in the render scripts was checked option-by-option against the 
 `src/grassgis/data/modules.json` (this machine's GRASS), and every `.rules` file was applied to
 a scratch raster with `r.colors` by `scripts/build_cartography.py` at build time:
 
-- 11 `d.legend.vect` calls, 1729 `d.vect` calls - all options exist here
+- 34 `d.labels` calls, 102 `d.vect` calls - all options exist here
 - no unknown module, option or flag in any script
-- 16 rules file(s) applied without error by `r.colors`
+- 43 rules file(s) applied without error by `r.colors`
 
 Applied at ingest by `scripts/build_cartography.py` (visible in each script's header notes),
 because the report's GRASS backend was written against a different GRASS build:
 
-- 1143 option name(s) renamed (`icon_size`→`size`, `label_column`→`attribute_column`, `labl_*`→`label_*`/`font`);
-- 1611 paper-unit value(s) wrapped in `$(px_pt …)`/`$(px_cm …)` - `width`, `label_size`
+- 0 option name(s) renamed (`icon_size`→`size`, `label_column`→`attribute_column`, `labl_*`→`label_*`/`font`);
+- 0 paper-unit value(s) wrapped in `$(px_pt …)`/`$(px_cm …)` - `width`, `label_size`
   and `fontsize` are device pixels here while the standards state pt at print scale, so run
   a script with `DPI=<the resolution you render at>` (default 150);
-- 8 sub-millimetre `size=` values turned into `size=0`, which is how this `d.vect`
+- 0 sub-millimetre `size=` values turned into `size=0`, which is how this `d.vect`
   says `no glyph, label only`;
-- 1729 themed `layer=<name>` value(s) turned into `layer=$L_<name>` (default 1) -
+- 0 themed `layer=<name>` value(s) turned into `layer=$L_<name>` (default 1) -
   `layer=` is numeric here and a name parses as 0 and aborts;
-- 440 `type=boundary+centroid` turned into `type=area` - the compound is not one
+- 0 `type=boundary+centroid` turned into `type=area` - the compound is not one
   of this `d.vect`'s types, while `type=area` fills with `fill_color` and outlines with `color`
   (`color=none` leaves it unstroked; `type=boundary,centroid` strokes and draws centroid symbols);
-- 440 `alpha=` removed - this `d.vect` has no transparency option;
+- 0 `alpha=` removed - this `d.vect` has no transparency option;
 - 0 glyph file(s) rewritten onto the grammar lib/symbol/read.c parses
   (`COLOR r g b`, not `COLOR r:g:b`; a `RING` holds `LINE` elements, so a bare coordinate
   list has to be wrapped) - as generated, those glyphs did not load at all;
-- 1959 legend rows written into one `.legend` file per style and passed to
+- 34 legend rows written into one `.legend` file per style and passed to
   `d.legend.vect input=` - without a legend file that module stops with
   `No legend file defined`, and `d.vect` appends to `$GRASS_LEGEND_FILE` on every run;
-- 11 glyph director(ies) linked into `$GISBASE/etc/symbol` by the scripts (and unlinked on exit)
+- 0 glyph director(ies) linked into `$GISBASE/etc/symbol` by the scripts (and unlinked on exit)
   themselves - `d.vect` builds its `icon=` value list by scanning that one directory,
   so a symbol shipped anywhere else is refused at parse time;
-- 1342 `icon_area=0`/`icon_line=0` removed - those are legend symbol
+- 0 `icon_area=0`/`icon_line=0` removed - those are legend symbol
   names here and `0` aborts the call; use `-s` to keep a layer out of the legend;
-- 36 hypsometric bands rewritten as pinned point rules;
-- 8 comment(s) about label haloes corrected - this `d.vect` does draw one
+- 6 hypsometric bands rewritten as pinned point rules;
+- 0 comment(s) about label haloes corrected - this `d.vect` does draw one
   with `label_bgcolor=`/`label_bcolor=`, and `d.text -b` is bold, not a background;
 - the claim that GRASS takes no hex colour corrected in the headers (hex is accepted).
 

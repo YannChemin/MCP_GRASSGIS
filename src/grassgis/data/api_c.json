@@ -7233,13 +7233,13 @@
   "sig": "const char *G_home(void)",
   "brief": "",
   "header": "defs/gis.h",
-  "origin": "$GISBASE/include/grass/defs/gis.h:451  def: ~/dev/gis/home.c:30"
+  "origin": "$GISBASE/include/grass/defs/gis.h:451  def: ~/dev/gis/home.c:29"
  },
  "G_config_path": {
   "sig": "const char *G_config_path(void)",
   "brief": "",
   "header": "defs/gis.h",
-  "origin": "$GISBASE/include/grass/defs/gis.h:452  def: ~/dev/gis/home.c:97"
+  "origin": "$GISBASE/include/grass/defs/gis.h:452  def: ~/dev/gis/home.c:98"
  },
  "G_init_ilist": {
   "sig": "void G_init_ilist(struct ilist *)",
@@ -7851,7 +7851,7 @@
   "sig": "int G_set_omp_num_threads(struct Option *)",
   "brief": "",
   "header": "defs/gis.h",
-  "origin": "$GISBASE/include/grass/defs/gis.h:626  def: ~/dev/gis/omp_threads.c:26"
+  "origin": "$GISBASE/include/grass/defs/gis.h:626  def: ~/dev/gis/omp_threads.c:79"
  },
  "G_open_new": {
   "sig": "int G_open_new(const char *, const char *)",
@@ -8421,7 +8421,7 @@
   "sig": "int G_rename(const char *, const char *, const char *)",
   "brief": "",
   "header": "defs/gis.h",
-  "origin": "$GISBASE/include/grass/defs/gis.h:764  def: ~/dev/gis/rename.c:67"
+  "origin": "$GISBASE/include/grass/defs/gis.h:764  def: ~/dev/gis/rename.c:68"
  },
  "G_begin_rhumbline_equation": {
   "sig": "int G_begin_rhumbline_equation(double, double, double, double)",
@@ -21585,7 +21585,7 @@
   "sig": "void Vect_snap_lines(struct Map_info *, int, double, struct Map_info *)",
   "brief": "",
   "header": "defs/vector.h",
-  "origin": "$GISBASE/include/grass/defs/vector.h:378  def: ~/dev/vector/Vlib/snap.c:907"
+  "origin": "$GISBASE/include/grass/defs/vector.h:378  def: ~/dev/vector/Vlib/snap.c:941"
  },
  "Vect_snap_lines_list": {
   "sig": "void Vect_snap_lines_list(struct Map_info *, const struct ilist *, double, struct Map_info *)",
@@ -21597,7 +21597,7 @@
   "sig": "int Vect_snap_line(struct Map_info *, struct ilist *, struct line_pnts *, double, int, int *, int *)",
   "brief": "",
   "header": "defs/vector.h",
-  "origin": "$GISBASE/include/grass/defs/vector.h:381  def: ~/dev/vector/Vlib/snap.c:960"
+  "origin": "$GISBASE/include/grass/defs/vector.h:381  def: ~/dev/vector/Vlib/snap.c:994"
  },
  "Vect_remove_dangles": {
   "sig": "void Vect_remove_dangles(struct Map_info *, int, double, struct Map_info *)",
@@ -24693,67 +24693,67 @@
   "sig": "struct kdtree *kdtree_create(char ndims, /*!< number of dimensions */ int *btol /*!< optional balancing tolerance */ )",
   "brief": "k-d tree traversal",
   "header": "kdtree.h",
-  "origin": "$GISBASE/include/grass/kdtree.h:99  def: ~/dev/btree2/kdtree.c:109"
+  "origin": "$GISBASE/include/grass/kdtree.h:99  def: ~/dev/btree2/kdtree.c:156"
  },
  "kdtree_destroy": {
   "sig": "void kdtree_destroy(struct kdtree *t)",
   "brief": "",
   "header": "kdtree.h",
-  "origin": "$GISBASE/include/grass/kdtree.h:104  def: ~/dev/btree2/kdtree.c:165"
+  "origin": "$GISBASE/include/grass/kdtree.h:104  def: ~/dev/btree2/kdtree.c:226"
  },
  "kdtree_clear": {
   "sig": "void kdtree_clear(struct kdtree *t)",
   "brief": "",
   "header": "kdtree.h",
-  "origin": "$GISBASE/include/grass/kdtree.h:107  def: ~/dev/btree2/kdtree.c:137"
+  "origin": "$GISBASE/include/grass/kdtree.h:107  def: ~/dev/btree2/kdtree.c:187"
  },
  "kdtree_insert": {
   "sig": "int kdtree_insert(struct kdtree *t, /*!< k-d tree */ double *c, /*!< coordinates */ int uid, /*!< the point's unique id */ int dc /*!< allow duplicate coordinates */ )",
   "brief": "",
   "header": "kdtree.h",
-  "origin": "$GISBASE/include/grass/kdtree.h:110  def: ~/dev/btree2/kdtree.c:177"
+  "origin": "$GISBASE/include/grass/kdtree.h:110  def: ~/dev/btree2/kdtree.c:239"
  },
  "kdtree_remove": {
   "sig": "int kdtree_remove(struct kdtree *t, /*!< k-d tree */ double *c, /*!< coordinates */ int uid /*!< the point's unique id */ )",
   "brief": "",
   "header": "kdtree.h",
-  "origin": "$GISBASE/include/grass/kdtree.h:118  def: ~/dev/btree2/kdtree.c:200"
+  "origin": "$GISBASE/include/grass/kdtree.h:118  def: ~/dev/btree2/kdtree.c:353"
  },
  "kdtree_knn": {
   "sig": "int kdtree_knn(struct kdtree *t, /*!< k-d tree */ double *c, /*!< coordinates */ int *uid, /*!< unique ids of the neighbors */ double *d, /*!< squared distances to the neighbors */ int k, /*!< number of neighbors to find */ int *skip /*!< unique id to skip */ )",
   "brief": "",
   "header": "kdtree.h",
-  "origin": "$GISBASE/include/grass/kdtree.h:128  def: ~/dev/btree2/kdtree.c:510"
+  "origin": "$GISBASE/include/grass/kdtree.h:128  def: ~/dev/btree2/kdtree.c:672"
  },
  "kdtree_dnn": {
   "sig": "int kdtree_dnn( struct kdtree *t, /*!< k-d tree */ double *c, /*!< coordinates */ int **puid, /*!< unique ids of the neighbors */ double **pd, /*!< squared distances to the neighbors */ double maxdist, /*!< radius to search around the given coordinates */ int *skip /*!< unique id to skip */ )",
   "brief": "",
   "header": "kdtree.h",
-  "origin": "$GISBASE/include/grass/kdtree.h:140  def: ~/dev/btree2/kdtree.c:634"
+  "origin": "$GISBASE/include/grass/kdtree.h:140  def: ~/dev/btree2/kdtree.c:796"
  },
  "kdtree_rnn": {
   "sig": "int kdtree_rnn(struct kdtree *t, /*!< k-d tree */ double *c, /*!< coordinates for range */ int **puid, /*!< unique ids of the neighbors */ int *skip /*!< unique id to skip */ )",
   "brief": "",
   "header": "kdtree.h",
-  "origin": "$GISBASE/include/grass/kdtree.h:155  def: ~/dev/btree2/kdtree.c:749"
+  "origin": "$GISBASE/include/grass/kdtree.h:155  def: ~/dev/btree2/kdtree.c:911"
  },
  "kdtree_optimize": {
   "sig": "void kdtree_optimize(struct kdtree *t, /*!< k-d tree */ int level /*!< optimization level */ )",
   "brief": "",
   "header": "kdtree.h",
-  "origin": "$GISBASE/include/grass/kdtree.h:164  def: ~/dev/btree2/kdtree.c:332"
+  "origin": "$GISBASE/include/grass/kdtree.h:164  def: ~/dev/btree2/kdtree.c:494"
  },
  "kdtree_init_trav": {
   "sig": "int kdtree_init_trav(struct kdtrav *trav, struct kdtree *tree)",
   "brief": "",
   "header": "kdtree.h",
-  "origin": "$GISBASE/include/grass/kdtree.h:172  def: ~/dev/btree2/kdtree.c:845"
+  "origin": "$GISBASE/include/grass/kdtree.h:172  def: ~/dev/btree2/kdtree.c:1007"
  },
  "kdtree_traverse": {
   "sig": "int kdtree_traverse(struct kdtrav *trav, double *c, int *uid)",
   "brief": "",
   "header": "kdtree.h",
-  "origin": "$GISBASE/include/grass/kdtree.h:179  def: ~/dev/btree2/kdtree.c:860"
+  "origin": "$GISBASE/include/grass/kdtree.h:179  def: ~/dev/btree2/kdtree.c:1022"
  },
  "P_zero_dim": {
   "sig": "void P_zero_dim(struct Reg_dimens * /**/)",

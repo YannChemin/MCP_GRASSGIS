@@ -1,0 +1,149 @@
+cls,geom,group,ink_rgb,fill_rgb,width_pt,dash,casing_rgb,casing_pt,glyph,symbol_line,opacity,named_in_standard,provenance
+road.motorway,line,transport_road,249:163:33,,4.11,,83:83:83,5.53,,,,PASS,"CZ-CUZK-0003, sign 240, column ZTM25"
+road.dual,line,transport_road,249:163:33,,4.11,,83:83:83,5.24,,,,PASS,"CZ-CUZK-0003, sign 241, column ZTM25"
+road.main,line,transport_road,249:163:33,,1.7,,83:83:83,2.83,,,,PASS,"CZ-CUZK-0003, sign 242, column ZTM25"
+road.regional,line,transport_road,255:229:17,,1.42,,83:83:83,2.27,,,,PASS,"CZ-CUZK-0003, sign 243, column ZTM25"
+road.local,line,transport_road,255:229:17,,1.13,,83:83:83,1.98,,,,PASS,"CZ-CUZK-0003, sign 244, column ZTM25"
+road.other,line,transport_road,255:255:255,,1.13,,83:83:83,1.98,,,,PASS,"CZ-CUZK-0003, sign 245, column ZTM25"
+road.track,line,transport_road,83:83:83,,0.57,,,,,,,PASS,"CZ-CUZK-0003, sign 247, column ZTM25"
+road.path,line,transport_road,83:83:83,,0.43,2.83 1.42,,,,,,PASS,"CZ-CUZK-0003, sign 249 01, column ZTM25"
+road.cycle,line,transport_road,83:83:83,,1.1,,,,,,,GROUP,
+road.stairs,line,transport_road,83:83:83,,1.6,0.35 1.1,,,,,,GROUP,
+structure.bridge,point,transport_road,102:102:102,,,,,,bridge,,,PASS,"CZ-CUZK-0003, colour table pp. 54-55 (grey dark II: bridge)"
+structure.tunnel,label,transport_road,83:83:83,,,,,,,,,GROUP,
+structure.ford,point,transport_road,83:83:83,,,,,,ford,,,GROUP,
+structure.lock,point,transport_road,83:83:83,,,,,,lock,,,GROUP,
+structure.toll,point,transport_road,83:83:83,,,,,,toll,,,GROUP,
+structure.barrier,point,transport_road,83:83:83,,,,,,barrier,,,GROUP,
+structure.levelcross,point,transport_road,83:83:83,,,,,,levelcross,,,GROUP,
+line.fence,line,transport_road,83:83:83,,0.6,,,,,fence_tick,,GROUP,
+line.wall,line,transport_road,102:102:102,,0.28,,,,,wall_tick,,PASS,"CZ-CUZK-0003, colour table pp. 54-55 (grey dark II: wall)"
+line.hedge,line,transport_road,27:134:59,,0.57,1.13 4.25,,,,,,PASS,"CZ-CUZK-0003, colour table pp. 54-55 (saturated green: hedge)"
+line.layon,line,transport_road,27:134:59,,0.57,2.83 1.42,,,,,,PASS,"CZ-CUZK-0003, sign 414, column ZTM25"
+rail.double,line,transport_rail,50:50:50,,0.99,21.26 7.09,,,,rail_tie,,PASS,"CZ-CUZK-0003, sign 201, column ZTM25"
+rail.narrow,line,transport_rail,50:50:50,,0.43,4.96 4.96,,,,rail_tie,,PASS,"CZ-CUZK-0003, sign 205, column ZTM25"
+rail.disused,line,transport_rail,50:50:50,,0.99,7.09 14.17,,,,,,PASS,"CZ-CUZK-0003, sign 20800 (siding), column ZTM25"
+cable.car,line,transport_rail,50:50:50,,0.9,,,,,cable_support,,GROUP,
+route.ferry,line,transport_rail,50:50:50,,0.9,6 3,,,,,,GROUP,
+structure.pier,point,transport_rail,50:50:50,,,,,,pier,,,GROUP,
+pub.aerodrome,point,transport_rail,1:1:1,,,,,,aerodrome,,,PASS,"CZ-CUZK-0003, sign 142 01, column ZTM25; black: signs"
+admin.area.airport,area,transport_rail,50:50:50,226:226:226,,,,,,,,GROUP,
+stream.river,line,hydrography,0:120:209,,0.28,,,,,,,PASS,"CZ-CUZK-0003, sign 302 01, column ZTM25"
+stream.canal,line,hydrography,0:120:209,,0.28,,,,,,,PASS,"CZ-CUZK-0003, sign 302 01, column ZTM25"
+hydro.area,area,hydrography,0:120:209,181:223:246,,,,,,,,PASS,"CZ-CUZK-0003, sign 302, column ZTM25"
+cover.marsh,area,hydrography,0:120:209,255:255:255,,,,,,,,PASS,"CZ-CUZK-0003, sign 415, column ZTM25"
+cover.tidal,area,hydrography,0:120:209,255:255:255,,,,,,,,GROUP,
+relief.spot,point,hydrography,119:34:23,,,,,,spot_height,,,PASS,"CZ-CUZK-0003, colour table pp. 54-55 (dark brown: heights)"
+line.power,line,energy,102:102:102,,0.28,,,,,pylon,,PASS,"CZ-CUZK-0003, colour table pp. 54-55 (grey dark II: power line)"
+line.pipeline,line,energy,102:102:102,,0.9,10 2 2 2,,,,,,GROUP,
+structure.pylone,point,energy,1:1:1,,,,,,pylon,,,PASS,"CZ-CUZK-0003, sign 128, column ZTM25; black: signs"
+structure.weir,point,energy,102:102:102,,,,,,dam,,,GROUP,
+boundary.state,line,boundaries,223:69:127,,1.7,8.5 4.25 1.7 4.25,,,,,,PASS,"CZ-CUZK-0003, sign 501, column ZTM25"
+boundary.department,line,boundaries,223:69:127,,0.85,7.09 2.83 1.13 2.83,,,,,,PASS,"CZ-CUZK-0003, sign 504, column ZTM25"
+boundary.region,line,boundaries,223:69:127,,1.7,8.5 5.67,,,,,,PASS,"CZ-CUZK-0003, sign 503, column ZTM25"
+boundary.arrondissement,line,boundaries,223:69:127,,1.0,5 3,,,,,,GROUP,
+boundary.canton,line,boundaries,223:69:127,,0.9,4 2.5,,,,,,GROUP,
+boundary.commune,line,boundaries,223:69:127,,0.71,4.25 1.42,,,,,,PASS,"CZ-CUZK-0003, sign 505, column ZTM25"
+parcellaire.parcel,line,boundaries,223:69:127,,0.4,,,,,,,GROUP,
+parcellaire.section,line,boundaries,223:69:127,,1.13,1.13 3.4,,,,,,PASS,"CZ-CUZK-0003, sign 506, column ZTM25"
+area.forest,line,boundaries,223:69:127,,1.3,4 2 1 2,,,,,,GROUP,
+area.park,line,boundaries,143:113:21,,1.13,,,,,,,PASS,"CZ-CUZK-0003, colour table pp. 54-55 (khaki: protected areas); width of the scheme"
+area.reserve,line,boundaries,143:113:21,,1.13,1.98 1.98,,,,,,PASS,"CZ-CUZK-0003, colour table pp. 54-55 (khaki: protected areas); width of the scheme"
+area.regulated,line,boundaries,223:69:127,,1.4,6 3,,,,,,GROUP,
+area.military,area,boundaries,223:69:127,226:226:226,,,,,,,,GROUP,
+area.firing,area,boundaries,223:69:127,226:226:226,,,,,,,,GROUP,
+place.city,area,settlement,83:83:83,202:202:202,,,,,,,,PASS,"CZ-CUZK-0003, colour table pp. 54-55 (blocks of buildings)"
+place.town,area,settlement,83:83:83,202:202:202,,,,,,,,PASS,"CZ-CUZK-0003, colour table pp. 54-55 (blocks of buildings)"
+place.village,area,settlement,83:83:83,202:202:202,,,,,,,,PASS,"CZ-CUZK-0003, colour table pp. 54-55 (blocks of buildings)"
+place.hamlet,area,settlement,83:83:83,202:202:202,,,,,,,,PASS,"CZ-CUZK-0003, colour table pp. 54-55 (blocks of buildings)"
+admin.area.industrial,area,settlement,83:83:83,243:234:231,,,,,,,,PASS,"CZ-CUZK-0003, colour table pp. 54-55 (grey for industrial sites)"
+admin.area.commercial,area,settlement,83:83:83,255:255:255,,,,,,,,PASS,"CZ-CUZK-0003, colour table pp. 54-55 (white for special built-up sites)"
+admin.area.residential,area,settlement,83:83:83,226:226:226,,,,,,,,GROUP,
+admin.area.sports,area,settlement,83:83:83,255:247:186,,,,,,,,PASS,"CZ-CUZK-0003, colour table pp. 54-55 (light yellow I)"
+admin.area.cemetery,area,settlement,83:83:83,238:241:193,,,,,,,,PASS,"CZ-CUZK-0003, colour table pp. 54-55 (orchard green: cemetery)"
+admin.area.park,area,settlement,83:83:83,238:241:193,,,,,,,,PASS,"CZ-CUZK-0003, sign 402 04, column ZTM25"
+structure.building,area,settlement,83:83:83,202:202:202,,,,,,,,PASS,"CZ-CUZK-0003, colour table pp. 54-55 (grey for buildings)"
+structure.greenhouse,area,settlement,83:83:83,253:229:191,,,,,,,,PASS,"CZ-CUZK-0003, colour table pp. 54-55 (ochre: groups of greenhouses)"
+structure.dam,point,settlement,83:83:83,,,,,,dam,,,GROUP,
+relief.embankment,line,relief,226:170:126,,0.28,,,,,talus,,PASS,"CZ-CUZK-0003, sign 606 01, column ZTM25"
+relief.cut,line,relief,226:170:126,,0.28,,,,,talus_down,,PASS,"CZ-CUZK-0003, sign 606 01, column ZTM25"
+relief.retaining,line,relief,226:170:126,,1.1,,,,,retaining,,GROUP,
+structure.ruins,area,settlement,83:83:83,255:255:255,,,,,,,,GROUP,
+cover.wood.broadleaf,area,vegetation,27:134:59,195:222:189,,,,,,,,PASS,"CZ-CUZK-0003, sign 404, column ZTM25"
+cover.wood.conifer,area,vegetation,27:134:59,195:222:189,,,,,,,,PASS,"CZ-CUZK-0003, sign 404, column ZTM25"
+cover.wood.mixed,area,vegetation,27:134:59,195:222:189,,,,,,,,PASS,"CZ-CUZK-0003, sign 404, column ZTM25"
+cover.wood.open,area,vegetation,27:134:59,225:235:192,,,,,,,,PASS,"CZ-CUZK-0003, sign 404 03, column ZTM25"
+cover.heath,area,vegetation,27:134:59,225:235:192,,,,,,,,PASS,"CZ-CUZK-0003, sign 404 03, column ZTM25"
+cover.vine,area,vegetation,27:134:59,238:241:193,,,,,,,,PASS,"CZ-CUZK-0003, sign 402 02, column ZTM25"
+cover.orchard,area,vegetation,27:134:59,238:241:193,,,,,,,,PASS,"CZ-CUZK-0003, sign 402 03, column ZTM25"
+cover.grass,area,vegetation,27:134:59,255:247:186,,,,,,,,PASS,"CZ-CUZK-0003, sign 403, column ZTM25"
+cover.crop,area,vegetation,27:134:59,255:255:255,,,,,,,,PASS,"CZ-CUZK-0003, sign 401 01, column ZTM25"
+cover.sand,area,vegetation,27:134:59,255:255:255,,,,,,,,GROUP,
+cover.scree,area,vegetation,226:170:126,255:255:255,,,,,,,,PASS,"CZ-CUZK-0003, sign 612, column ZTM25"
+cover.rock,area,vegetation,226:170:126,255:255:255,,,,,,,,PASS,"CZ-CUZK-0003, sign 616, column ZTM25"
+cover.glacier,area,vegetation,27:134:59,255:255:255,,,,,,,,GROUP,
+cover.wet,area,vegetation,0:120:209,255:255:255,,,,,,,,PASS,"CZ-CUZK-0003, sign 415, column ZTM25"
+cover.tree.remarkable,point,vegetation,27:134:59,,,,,,tree,,,PASS,"CZ-CUZK-0003, sign 410, column ZTM25"
+relief.contour,line,relief,226:170:126,,0.57,,,,,,,PASS,"CZ-CUZK-0003, sign 602, column ZTM25"
+relief.contour.normal,line,relief,226:170:126,,0.34,,,,,,,PASS,"CZ-CUZK-0003, sign 601, column ZTM25"
+relief.contour.intermediate,line,relief,226:170:126,,0.34,14.17 2.83,,,,,,PASS,"CZ-CUZK-0003, sign 603, column ZTM25"
+relief.contour.depression,line,relief,226:170:126,,0.34,,,,,,,PASS,"CZ-CUZK-0003, sign 605, column ZTM25"
+relief.crag,line,relief,226:170:126,,0.28,,,,,crag,,PASS,"CZ-CUZK-0003, sign 616, column ZTM25"
+relief.cliff,line,relief,226:170:126,,0.28,,,,,crag,,PASS,"CZ-CUZK-0003, sign 616, column ZTM25"
+relief.block,point,relief,226:170:126,,,,,,boulder,,,GROUP,
+relief.hole,point,relief,226:170:126,,,,,,sinkhole,,,GROUP,
+relief.sandpit,area,relief,226:170:126,253:246:234,,,,,,,,PASS,"CZ-CUZK-0003, colour table pp. 54-55 (quarry brown)"
+relief.crevasse,line,relief,226:170:126,,0.6,,,,,,,GROUP,
+pub.mark.geodetic,point,relief,119:34:23,,,,,,triangulation,,,PASS,"CZ-CUZK-0003, colour table pp. 54-55 (dark brown: heights)"
+pub.church,point,services,1:1:1,,,,,,church,,,PASS,"CZ-CUZK-0003, sign 105, column ZTM25; black: signs"
+pub.chapel,point,services,1:1:1,,,,,,chapel,,,PASS,"CZ-CUZK-0003, sign 106, column ZTM25; black: signs"
+pub.moslem,point,services,1:1:1,,,,,,mosque,,,GROUP,
+pub.jewish,point,services,1:1:1,,,,,,synagogue,,,PASS,"CZ-CUZK-0003, sign 113, column ZTM25; black: signs"
+pub.cemetery,point,services,1:1:1,,,,,,cemetery,,,PASS,"CZ-CUZK-0003, sign 127, column ZTM25; black: signs"
+pub.townhall,point,services,152:42:10,,,,,,townhall,,,PASS,"CZ-CUZK-0003, colour table pp. 54-55 (administrative red)"
+pub.school,point,services,1:1:1,,,,,,school,,,GROUP,
+pub.hospital,point,services,255:0:0,,,,,,hospital,,,PASS,"CZ-CUZK-0003, colour table pp. 54-55 (red: hospital)"
+pub.pharmacy,point,services,1:1:1,,,,,,pharmacy,,,GROUP,
+pub.doctor,point,services,1:1:1,,,,,,doctor,,,GROUP,
+pub.police,point,services,1:1:1,,,,,,police,,,GROUP,
+pub.post,point,services,1:1:1,,,,,,post,,,PASS,"CZ-CUZK-0003, sign 137, column ZTM25; black: signs"
+pub.fuel,point,services,1:1:1,,,,,,fuel,,,PASS,"CZ-CUZK-0003, sign 136, column ZTM25; black: signs"
+pub.parking,point,services,1:1:1,,,,,,parking,,,PASS,"CZ-CUZK-0003, sign 138 01, column ZTM25; black: signs"
+pub.station,point,services,50:50:50,,,,,,station,,,PASS,"CZ-CUZK-0003, colour table pp. 54-55 (railway grey: station)"
+pub.cablecar,point,services,1:1:1,,,,,,cablecar,,,GROUP,
+pub.industry,point,services,1:1:1,,,,,,industry,,,PASS,"CZ-CUZK-0003, sign 107, column ZTM25; black: signs"
+pub.silo,point,services,1:1:1,,,,,,silo,,,PASS,"CZ-CUZK-0003, sign 119, column ZTM25; black: signs"
+pub.mast,point,services,1:1:1,,,,,,mast,,,PASS,"CZ-CUZK-0003, sign 150, column ZTM25; black: signs"
+pub.windturbine,point,services,1:1:1,,,,,,windturbine,,,PASS,"CZ-CUZK-0003, sign 116, column ZTM25; black: signs"
+pub.windmill,point,services,1:1:1,,,,,,windmill,,,PASS,"CZ-CUZK-0003, sign 117, column ZTM25; black: signs"
+pub.tower,point,services,1:1:1,,,,,,tower,,,PASS,"CZ-CUZK-0003, sign 120, column ZTM25; black: signs"
+pub.fort,point,services,1:1:1,,,,,,castle,,,PASS,"CZ-CUZK-0003, sign 145, column ZTM25; black: signs"
+pub.blockhouse,point,services,1:1:1,,,,,,bunker,,,PASS,"CZ-CUZK-0003, sign 147 01, column ZTM25; black: signs"
+pub.ruins,point,services,1:1:1,,,,,,ruins,,,GROUP,
+pub.archaeologic,point,services,1:1:1,,,,,,monument,,,PASS,"CZ-CUZK-0003, sign 125, column ZTM25; black: signs"
+pub.menhir,point,services,1:1:1,,,,,,menhir,,,GROUP,
+pub.information,point,services,1:1:1,,,,,,information,,,GROUP,
+pub.viewpoint,point,services,1:1:1,,,,,,viewpoint,,,PASS,"CZ-CUZK-0003, sign 149, column ZTM25; black: signs"
+pub.picnic,point,services,1:1:1,,,,,,picnic,,,GROUP,
+pub.camping,point,services,1:1:1,,,,,,camping,,,GROUP,
+pub.hostel,point,services,1:1:1,,,,,,hostel,,,GROUP,
+pub.hut,point,services,1:1:1,,,,,,hut,,,GROUP,
+pub.shelter,point,services,1:1:1,,,,,,shelter,,,GROUP,
+pub.sports,point,services,1:1:1,,,,,,sports,,,GROUP,
+pub.pool,point,services,1:1:1,,,,,,pool,,,GROUP,
+pub.golf,point,services,1:1:1,,,,,,golf,,,GROUP,
+pub.hiking,point,services,1:1:1,,,,,,hiking,,,GROUP,
+pub.climbing,point,services,1:1:1,,,,,,climbing,,,GROUP,
+pub.port,point,services,0:120:209,,,,,,port,,,PASS,"CZ-CUZK-0003, sign 139, column ZTM25"
+pub.layby,point,services,1:1:1,,,,,,picnic,,,PASS,"CZ-CUZK-0003, sign 138 02, column ZTM25; black: signs"
+pub.radioalt,point,services,1:1:1,,,,,,radio_alt,,,GROUP,
+pub.lighthouse,point,marks,1:1:1,,,,,,lighthouse,,,GROUP,
+pub.beacon,point,marks,1:1:1,,,,,,beacon,,,GROUP,
+pub.light,point,marks,1:1:1,,,,,,light,,,GROUP,
+hazard.flood,area,risk,,226:226:226,,,,,,,0.55,FALL,
+ppr.zone,area,risk,,226:226:226,,,,,,,0.75,FALL,
+hazard.clay,area,risk,,226:226:226,,,,,,,0.6,FALL,
+hazard.slide,area,risk,,226:226:226,,,,,,,0.6,FALL,
+hazard.erosion,line,risk,158:158:158,,1.0,2 2,,,,,,FALL,
+hazard.submersion,area,risk,,226:226:226,,,,,,,0.55,FALL,
+clc,area,vegetation,27:134:59,226:226:226,,,,,,,,GROUP,

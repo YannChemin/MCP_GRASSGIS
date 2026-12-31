@@ -1,0 +1,21 @@
+# Indonesia: rupa bumi map, 1:25 000 (SNI 6502.2:2010)
+# standard ID-BIG-0001  compiled 2026-12-31
+# r.color map=<dem> rules=<this file>
+# The classes of a topographic standard are not ordered; the ramp
+# below sorts them by ink, which is an ordering the standard does not
+# define. Use the class table, not this file, for vector styling.
+1 0:0:0
+2 0:255:255
+3 158:158:158
+4 178:255:255
+5 191:255:153
+6 204:255:255
+7 226:226:226
+8 230:255:217
+9 255:0:255
+10 255:102:255
+11 255:128:0
+12 255:153:255
+13 255:217:178
+14 255:255:153
+15 255:255:255

@@ -1,0 +1,102 @@
+# =====================================================================
+# Draw order: the planes of the sheet, bottom to top
+# =====================================================================
+# One order for every engine (Python, QGIS, GMT, GRASS GIS, MapLibre). It
+# follows the superposition of the French 1:25 000 specification
+# (FR-IGN-0001): terrain, cover, water, relief lines, transport, limits,
+# works, marks, text. `z` is the plane's level; classes inside a plane are
+# listed bottom to top. In a plane with `ranked: true` each class sits
+# 0.01 above the one before it, so casings of one class never cover the
+# line of the next.
+#
+# Inside one plane the passes are: fills (0), outlines and line inks (1),
+# hatches (2), engraved patterns (3), repeated signs (4).
+# =====================================================================
+planes:
+  - id: hypsometry
+    z: 0.5
+    title: "Altitude tints, from the `hypsometry` block of the palette"
+    classes: []
+  - id: vegetation
+    z: 1.0
+    title: "Ground cover"
+    classes: [clc, cover.crop, cover.glacier, cover.grass, cover.heath,
+      cover.orchard, cover.rock, cover.sand, cover.scree, cover.vine,
+      cover.wet, cover.wood.broadleaf, cover.wood.conifer, cover.wood.mixed,
+      cover.wood.open]
+  - id: water_bodies
+    z: 1.1
+    title: "Water bodies and wetland"
+    classes: [cover.marsh, cover.tidal, hydro.area]
+  - id: settlement
+    z: 1.2
+    title: "Settlement and land-use tints"
+    classes: [admin.area.airport, admin.area.cemetery, admin.area.commercial,
+      admin.area.industrial, admin.area.park, admin.area.residential,
+      admin.area.sports, place.city, place.hamlet, place.town, place.village]
+  - id: risk
+    z: 1.3
+    title: "Risk and planning overlays: read on the map, so above the ground"
+    classes: [hazard.clay, hazard.erosion, hazard.flood, hazard.slide,
+      hazard.submersion, ppr.zone]
+  - id: contours
+    z: 2.0
+    title: "Contour lines"
+    classes: [relief.contour, relief.contour.depression,
+      relief.contour.intermediate, relief.contour.normal]
+  - id: landform
+    z: 2.2
+    title: "Landform strokes over the contours"
+    classes: [relief.cliff, relief.crag, relief.cut, relief.embankment,
+      relief.retaining]
+  - id: watercourses
+    z: 3.0
+    title: "Watercourses"
+    classes: [stream.canal, stream.river]
+  - id: transport
+    z: 4.0
+    title: "Transport and conveyance lines, one step of 0.01 per rank"
+    ranked: true
+    classes: [road.motorway, road.dual, road.main, road.regional, rail.double,
+      road.local, rail.narrow, road.other, rail.disused, road.track,
+      cable.car, road.cycle, road.path, route.ferry, line.power, road.stairs,
+      line.pipeline]
+  - id: cadastre
+    z: 4.8
+    title: "Cadastral grid, under the buildings that hide it"
+    classes: [parcellaire.parcel, parcellaire.section]
+  - id: limits
+    z: 5.0
+    title: "Administrative limits, fences and walls"
+    classes: [line.fence, line.hedge, line.layon, line.wall, area.firing,
+      area.forest, area.military, area.park, area.regulated, area.reserve,
+      boundary.arrondissement, boundary.canton, boundary.commune,
+      boundary.department, boundary.region, boundary.state]
+  - id: buildings
+    z: 5.6
+    title: "Buildings"
+    classes: [structure.building, structure.greenhouse, structure.ruins]
+  - id: landform_areas
+    z: 5.9
+    title: "Pits and crevasses carried by the relief marks layer"
+    classes: [relief.crevasse, relief.sandpit]
+  - id: marks
+    z: 6.0
+    title: "Point signs"
+    classes: [structure.barrier, structure.bridge, structure.ford,
+      structure.levelcross, structure.lock, structure.toll, structure.tunnel,
+      structure.pier, structure.pylone, structure.weir, structure.dam,
+      pub.layby, pub.aerodrome, pub.archaeologic, pub.blockhouse,
+      pub.cablecar, pub.camping, pub.cemetery, pub.chapel, pub.church,
+      pub.climbing, pub.doctor, pub.fort, pub.fuel, pub.golf, pub.hiking,
+      pub.hospital, pub.hostel, pub.hut, pub.industry, pub.information,
+      pub.jewish, pub.mast, pub.menhir, pub.moslem, pub.parking, pub.pharmacy,
+      pub.picnic, pub.police, pub.pool, pub.port, pub.post, pub.radioalt,
+      pub.ruins, pub.school, pub.shelter, pub.silo, pub.sports, pub.station,
+      pub.tower, pub.townhall, pub.viewpoint, pub.windmill, pub.windturbine,
+      pub.beacon, pub.light, pub.lighthouse, relief.spot, pub.mark.geodetic,
+      relief.block, relief.hole, cover.tree.remarkable]
+  - id: lettering
+    z: 9.0
+    title: "Lettering, last: it is what must stay legible"
+    classes: [label]

@@ -6,7 +6,7 @@ class **Bbox**(north=0, south=0, east=0, west=0, top=0, bottom=0)
 
 Instantiate a Bounding Box class that contains
 
-Source: `/usr/local/grass86/etc/python/grass/pygrass/vector/basic.py:16`
+Source: `/usr/local/grass87/etc/python/grass/pygrass/vector/basic.py:16`
 
 - **_get_b**(self) - Private method to obtain the bottom value
 - **_get_e**(self) - Private method to obtain the east value
@@ -36,7 +36,7 @@ class **Cats**(c_cats=None)
 
 Instantiate a Category class that contains a ctypes pointer
 
-Source: `/usr/local/grass86/etc/python/grass/pygrass/vector/basic.py:516`
+Source: `/usr/local/grass87/etc/python/grass/pygrass/vector/basic.py:516`
 
 - **cat**(property) - property
 - **check_cats_constraints**(self, cats_list, layer=1) - Check if categories match with category constraints
@@ -52,7 +52,7 @@ class **Ilist**(integer_list=None)
 
 Instantiate a list of integer using the C GRASS struct ``ilist``,
 
-Source: `/usr/local/grass86/etc/python/grass/pygrass/vector/basic.py:433`
+Source: `/usr/local/grass87/etc/python/grass/pygrass/vector/basic.py:433`
 
 - **append**(self, value) - Append an integer to the list
 - **contains**(self, value) - Check if value is in the list
@@ -64,7 +64,7 @@ class **Info**(name, mapset='', *aopen, **kwopen)
 
 Basic vector info.
 
-Source: `/usr/local/grass86/etc/python/grass/pygrass/vector/abstract.py:31`
+Source: `/usr/local/grass87/etc/python/grass/pygrass/vector/abstract.py:31`
 
 - **_get_comment**(self) - Private method to obtain the Vector comment
 - **_get_date**(self) - Private method to obtain the Vector date
@@ -122,7 +122,7 @@ class **Vector**(name, mapset='', *args, **kwargs)
 
 Vector class is the grass vector format without topology
 
-Source: `/usr/local/grass86/etc/python/grass/pygrass/vector/__init__.py:51`
+Source: `/usr/local/grass87/etc/python/grass/pygrass/vector/__init__.py:51`
 
 - **has_color_table**(self) - Return if vector has color table associated in file system;
 - **next**(self) - 
@@ -133,7 +133,7 @@ class **VectorTopo**(name, mapset='', *args, **kwargs)
 
 Vector class with the support of the GRASS topology.
 
-Source: `/usr/local/grass86/etc/python/grass/pygrass/vector/__init__.py:260`
+Source: `/usr/local/grass87/etc/python/grass/pygrass/vector/__init__.py:260`
 
 - **areas_to_wkb_list**(self, bbox=None, field=1) - Return all features of type point, line, boundary or centroid
 - **bbox**(self) - Return the BBox of the vector map
@@ -156,13 +156,13 @@ Source: `/usr/local/grass86/etc/python/grass/pygrass/vector/__init__.py:260`
 
 Return a geometry object given the feature id and the c_mapinfo.
 
-Source: `/usr/local/grass86/etc/python/grass/pygrass/vector/geometry.py:1943`
+Source: `/usr/local/grass87/etc/python/grass/pygrass/vector/geometry.py:1943`
 
 ## read_next_line(c_mapinfo, table=None, writeable=False, c_points=None, c_cats=None, is2D=True)
 
 Return the next geometry feature of a vector map.
 
-Source: `/usr/local/grass86/etc/python/grass/pygrass/vector/geometry.py:1899`
+Source: `/usr/local/grass87/etc/python/grass/pygrass/vector/geometry.py:1899`
 
 - **test_vector_name** = `'vector_doctest_map'` 
 

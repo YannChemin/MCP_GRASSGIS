@@ -8,7 +8,7 @@
 void kdtree_clear(struct kdtree *t)
 ```
 
-$GISBASE/include/grass/kdtree.h:107  def: ~/dev/btree2/kdtree.c:137
+$GISBASE/include/grass/kdtree.h:107  def: ~/dev/btree2/kdtree.c:187
 
 ## kdtree_create
 
@@ -18,7 +18,7 @@ struct kdtree *kdtree_create(char ndims, /*!< number of dimensions */ int *btol 
 
 k-d tree traversal
 
-$GISBASE/include/grass/kdtree.h:99  def: ~/dev/btree2/kdtree.c:109
+$GISBASE/include/grass/kdtree.h:99  def: ~/dev/btree2/kdtree.c:156
 
 ## kdtree_destroy
 
@@ -26,7 +26,7 @@ $GISBASE/include/grass/kdtree.h:99  def: ~/dev/btree2/kdtree.c:109
 void kdtree_destroy(struct kdtree *t)
 ```
 
-$GISBASE/include/grass/kdtree.h:104  def: ~/dev/btree2/kdtree.c:165
+$GISBASE/include/grass/kdtree.h:104  def: ~/dev/btree2/kdtree.c:226
 
 ## kdtree_dnn
 
@@ -34,7 +34,7 @@ $GISBASE/include/grass/kdtree.h:104  def: ~/dev/btree2/kdtree.c:165
 int kdtree_dnn( struct kdtree *t, /*!< k-d tree */ double *c, /*!< coordinates */ int **puid, /*!< unique ids of the neighbors */ double **pd, /*!< squared distances to the neighbors */ double maxdist, /*!< radius to search around the given coordinates */ int *skip /*!< unique id to skip */ )
 ```
 
-$GISBASE/include/grass/kdtree.h:140  def: ~/dev/btree2/kdtree.c:634
+$GISBASE/include/grass/kdtree.h:140  def: ~/dev/btree2/kdtree.c:796
 
 ## kdtree_init_trav
 
@@ -42,7 +42,7 @@ $GISBASE/include/grass/kdtree.h:140  def: ~/dev/btree2/kdtree.c:634
 int kdtree_init_trav(struct kdtrav *trav, struct kdtree *tree)
 ```
 
-$GISBASE/include/grass/kdtree.h:172  def: ~/dev/btree2/kdtree.c:845
+$GISBASE/include/grass/kdtree.h:172  def: ~/dev/btree2/kdtree.c:1007
 
 ## kdtree_insert
 
@@ -50,7 +50,7 @@ $GISBASE/include/grass/kdtree.h:172  def: ~/dev/btree2/kdtree.c:845
 int kdtree_insert(struct kdtree *t, /*!< k-d tree */ double *c, /*!< coordinates */ int uid, /*!< the point's unique id */ int dc /*!< allow duplicate coordinates */ )
 ```
 
-$GISBASE/include/grass/kdtree.h:110  def: ~/dev/btree2/kdtree.c:177
+$GISBASE/include/grass/kdtree.h:110  def: ~/dev/btree2/kdtree.c:239
 
 ## kdtree_knn
 
@@ -58,7 +58,7 @@ $GISBASE/include/grass/kdtree.h:110  def: ~/dev/btree2/kdtree.c:177
 int kdtree_knn(struct kdtree *t, /*!< k-d tree */ double *c, /*!< coordinates */ int *uid, /*!< unique ids of the neighbors */ double *d, /*!< squared distances to the neighbors */ int k, /*!< number of neighbors to find */ int *skip /*!< unique id to skip */ )
 ```
 
-$GISBASE/include/grass/kdtree.h:128  def: ~/dev/btree2/kdtree.c:510
+$GISBASE/include/grass/kdtree.h:128  def: ~/dev/btree2/kdtree.c:672
 
 ## kdtree_optimize
 
@@ -66,7 +66,7 @@ $GISBASE/include/grass/kdtree.h:128  def: ~/dev/btree2/kdtree.c:510
 void kdtree_optimize(struct kdtree *t, /*!< k-d tree */ int level /*!< optimization level */ )
 ```
 
-$GISBASE/include/grass/kdtree.h:164  def: ~/dev/btree2/kdtree.c:332
+$GISBASE/include/grass/kdtree.h:164  def: ~/dev/btree2/kdtree.c:494
 
 ## kdtree_remove
 
@@ -74,7 +74,7 @@ $GISBASE/include/grass/kdtree.h:164  def: ~/dev/btree2/kdtree.c:332
 int kdtree_remove(struct kdtree *t, /*!< k-d tree */ double *c, /*!< coordinates */ int uid /*!< the point's unique id */ )
 ```
 
-$GISBASE/include/grass/kdtree.h:118  def: ~/dev/btree2/kdtree.c:200
+$GISBASE/include/grass/kdtree.h:118  def: ~/dev/btree2/kdtree.c:353
 
 ## kdtree_rnn
 
@@ -82,7 +82,7 @@ $GISBASE/include/grass/kdtree.h:118  def: ~/dev/btree2/kdtree.c:200
 int kdtree_rnn(struct kdtree *t, /*!< k-d tree */ double *c, /*!< coordinates for range */ int **puid, /*!< unique ids of the neighbors */ int *skip /*!< unique id to skip */ )
 ```
 
-$GISBASE/include/grass/kdtree.h:155  def: ~/dev/btree2/kdtree.c:749
+$GISBASE/include/grass/kdtree.h:155  def: ~/dev/btree2/kdtree.c:911
 
 ## kdtree_traverse
 
@@ -90,5 +90,5 @@ $GISBASE/include/grass/kdtree.h:155  def: ~/dev/btree2/kdtree.c:749
 int kdtree_traverse(struct kdtrav *trav, double *c, int *uid)
 ```
 
-$GISBASE/include/grass/kdtree.h:179  def: ~/dev/btree2/kdtree.c:860
+$GISBASE/include/grass/kdtree.h:179  def: ~/dev/btree2/kdtree.c:1022
 

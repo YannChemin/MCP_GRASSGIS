@@ -1,0 +1,76 @@
+# =====================================================================
+# Printing scales
+# =====================================================================
+# Every sheet is drawn at a scale its standard publishes. `sets` are the data
+# sets that scripts/make_scale_data.py builds, one per scale and contour
+# interval; `palettes` gives each palette its set and the scales of its series.
+#
+# sets
+#   denom     denominator of the scale
+#   base      commune (12 x 12 km, data/specimen) or region (190 x 160 km,
+#             data/region): a commune does not fill a sheet beyond 1:50 000
+#   contour   heights between index, normal and intermediate contours, in
+#             `unit` (m or ft); intermediate ones are drawn on flat ground only
+#   grid_m    step of the metric grid
+#   minutes   step of the divisions of the frame, minutes of arc
+# palettes
+#   set       the data set drawn
+#   scales    denominators the document covers, or the published series has
+#   also      other sets worth drawing, because the same signs serve there
+#   basis     text     the document states the scale
+#             adapted  the nearest set to what the document says (see `where`)
+#             screen   a screen style: it has zoom levels and no printing scale
+#   ref, where   the document and the place in it
+# =====================================================================
+
+sets:
+  c2500: {denom: 2500, base: commune, contour: [10, 2, null], grid_m: 100, minutes: 1}
+  c5000: {denom: 5000, base: commune, contour: [10, 5, null], grid_m: 200, minutes: 1}
+  c10000: {denom: 10000, base: commune, contour: [25, 5, 2.5], grid_m: 500, minutes: 1}
+  c24000: {denom: 24000, base: commune, contour: [100, 20, 10], unit: ft, grid_m: 1000, minutes: 1}
+  c25000: {denom: 25000, base: commune, contour: [20, 10, 5], grid_m: 1000, minutes: 1}
+  c25000i50: {denom: 25000, base: commune, contour: [50, 10, 5], grid_m: 1000, minutes: 1}
+  c25000i5: {denom: 25000, base: commune, contour: [25, 5, 2.5], grid_m: 1000, minutes: 1}
+  c25000i12: {denom: 25000, base: commune, contour: [50, 12.5, 6.25], grid_m: 1000, minutes: 1}
+  c50000: {denom: 50000, base: commune, contour: [100, 20, 10], grid_m: 1000, minutes: 1}
+  c50000i10: {denom: 50000, base: commune, contour: [50, 10, 5], grid_m: 1000, minutes: 1}
+  r100000: {denom: 100000, base: region, contour: [100, 20, 10], grid_m: 2000, minutes: 1}
+  r250000: {denom: 250000, base: region, contour: [300, 100, 50], grid_m: 10000, minutes: 5}
+  r500000: {denom: 500000, base: region, contour: [400, 200, 100], grid_m: 20000, minutes: 5}
+  r1000000: {denom: 1000000, base: region, contour: [1000, 500, null], grid_m: 50000, minutes: 10}
+
+palettes:
+  fr_ign25: {set: c25000, scales: [25000], basis: text, ref: FR-IGN-0001, where: "title and contour rules"}
+  atkis_sk25: {set: c25000, scales: [25000], basis: text, ref: EU-DE-0002, where: "title: ATKIS-SK25; ATKIS-SK50 has its own table"}
+  pl_mt25: {set: c25000i5, scales: [25000], basis: text, ref: PL-GUGIK-0002, where: "annex 5; the other scales have chapters of their own"}
+  cz_ztm25: {set: c25000i5, scales: [5000, 10000, 25000, 50000, 100000, 250000], also: [c10000], basis: text, ref: CZ-CUZK-0003, where: "one key for six scales; contour interval 5 m at 1:25 000"}
+  id_sni25: {set: c25000i12, scales: [25000], basis: text, ref: ID-BIG-0001, where: "part 2: contours every 12.5 m, index every 50 m"}
+  jp_dtk25: {set: c25000i50, scales: [25000], basis: text, ref: JP-GSI-0001, where: "title; contours every 10 m, index every 50 m"}
+  es_mtn25: {set: c25000i50, scales: [25000], basis: text, ref: EU-ES-0006, where: "title"}
+  be_top25: {set: c25000, scales: [25000], basis: text, ref: BE-NGI-0002, where: "title of the legend"}
+  vn_qcvn88: {set: c25000, scales: [25000, 50000, 100000], also: [c50000, r100000], basis: text, ref: VN-BTNMT-0003, where: "title: one table of signs for three scales"}
+  us_usgs_tm: {set: c24000, scales: [24000, 25000, 63360, 100000, 250000], basis: text, ref: US-USGS-0008, where: "7.5-minute quadrangles"}
+  ca_nts50: {set: c50000, scales: [50000], basis: text, ref: CA-NRCAN-0001, where: "title"}
+  nz_topo50: {set: c50000, scales: [50000], basis: text, ref: NZ-LINZ-0002, where: "title; contours every 20 m, index every 100 m"}
+  ph_pms50k: {set: c50000, scales: [50000], basis: text, ref: PH-JICA-0001, where: "title"}
+  at_km50: {set: c50000, scales: [50000], basis: text, ref: AT-BEV-0001, where: "title"}
+  be_top50: {set: c50000i10, scales: [50000], basis: text, ref: BE-NGI-0002, where: "title of the legend"}
+  ie_disc50: {set: c50000i10, scales: [50000], basis: text, ref: IE-TE-0002, where: "title; contours every 10 m, index every 50 m"}
+  za_sd6_50k: {set: c50000, scales: [50000], basis: text, ref: ZA-NGI-0001, where: "title"}
+  za_sd6_250k: {set: r250000, scales: [250000], basis: text, ref: ZA-NGI-0004, where: "title"}
+  za_sd6_500k: {set: r500000, scales: [500000], basis: text, ref: ZA-NGI-0005, where: "title"}
+  za_sd6_1000k: {set: r1000000, scales: [1000000], basis: text, ref: ZA-NGI-0002, where: "list of colours 1:1 000 000"}
+  za_sd20_provincial: {set: r1000000, scales: [1000000], basis: adapted, ref: ZA-NGI-0003, where: "each province has its own scale, near 1:1 000 000"}
+  fi_m100: {set: r100000, scales: [100000], basis: text, ref: FI-MAV-0001, where: "title"}
+  eu_clc: {set: r100000, scales: [100000], basis: text, ref: EU-CLC-COLOURS, where: "nominal scale of the inventory"}
+  pt_et10k: {set: c10000, scales: [10000], basis: text, ref: PT-DGT-0001, where: "title"}
+  ppr_hazard: {set: c5000, scales: [5000, 10000], basis: text, ref: FR-ENV-0001, where: "1:5 000 for hazard and zoning maps"}
+  uk_osmm: {set: c2500, scales: [1250, 2500], basis: adapted, ref: EU-UK-0002, where: "style made for 1:4 000 and larger; widths are metres on the ground"}
+  no_n50: {set: c25000, scales: [50000], basis: screen, ref: EU-NO-0001, where: "rules for 1:42 000 to 1:12 001"}
+  ch_basemap: {set: c10000, scales: [], basis: screen, ref: EU-CH-0004, where: "widths of zoom 15 to 16"}
+  sg_onemap: {set: c25000, scales: [], basis: screen, ref: SG-SLA-0003, where: "tiles of zoom 13 to 15"}
+  ign_planign: {set: c25000, scales: [], basis: screen, ref: FR-IGN-0004, where: "vector tile style"}
+  ign_classique: {set: c25000, scales: [], basis: screen, ref: FR-IGN-0004, where: "vector tile style"}
+  ign_attenue: {set: c25000, scales: [], basis: screen, ref: FR-IGN-0004, where: "vector tile style"}
+  ign_gris: {set: c25000, scales: [], basis: screen, ref: FR-IGN-0004, where: "vector tile style"}
+  ign_transparent: {set: c25000, scales: [], basis: screen, ref: FR-IGN-0004, where: "vector tile style"}

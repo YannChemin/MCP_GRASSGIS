@@ -6,7 +6,7 @@ class **Gisdbase**(gisdbase='')
 
 Return Gisdbase object. ::
 
-Source: `/usr/local/grass86/etc/python/grass/pygrass/gis/__init__.py:124`
+Source: `/usr/local/grass87/etc/python/grass/pygrass/gis/__init__.py:124`
 
 - **_get_name**(self) - 
 - **_set_name**(self, name) - 
@@ -18,7 +18,7 @@ class **Location**(location='', gisdbase='')
 
 Location object ::
 
-Source: `/usr/local/grass86/etc/python/grass/pygrass/gis/__init__.py:198`
+Source: `/usr/local/grass87/etc/python/grass/pygrass/gis/__init__.py:198`
 
 - **_get_gisdb**(self) - 
 - **_get_name**(self) - 
@@ -33,7 +33,7 @@ class **Mapset**(mapset='', location='', gisdbase='')
 
 Mapset ::
 
-Source: `/usr/local/grass86/etc/python/grass/pygrass/gis/__init__.py:292`
+Source: `/usr/local/grass87/etc/python/grass/pygrass/gis/__init__.py:292`
 
 - **_get_gisdb**(self) - 
 - **_get_loc**(self) - 
@@ -54,7 +54,7 @@ class **VisibleMapset**(mapset, location='', gisdbase='')
 
 VisibleMapset object
 
-Source: `/usr/local/grass86/etc/python/grass/pygrass/gis/__init__.py:417`
+Source: `/usr/local/grass87/etc/python/grass/pygrass/gis/__init__.py:417`
 
 - **_write**(self, mapsets) - Write to SEARCH_PATH file the changes in the search path
 - **add**(self, mapset) - Add a mapset to the search path
@@ -67,19 +67,19 @@ Source: `/usr/local/grass86/etc/python/grass/pygrass/gis/__init__.py:417`
 
 Private function to check the correctness of a value.
 
-Source: `/usr/local/grass86/etc/python/grass/pygrass/gis/__init__.py:40`
+Source: `/usr/local/grass87/etc/python/grass/pygrass/gis/__init__.py:40`
 
 ## make_mapset(mapset, location=None, gisdbase=None)
 
 Create a new mapset
 
-Source: `/usr/local/grass86/etc/python/grass/pygrass/gis/__init__.py:104`
+Source: `/usr/local/grass87/etc/python/grass/pygrass/gis/__init__.py:104`
 
 ## set_current_mapset(mapset, location=None, gisdbase=None)
 
 Set the current mapset as working area
 
-Source: `/usr/local/grass86/etc/python/grass/pygrass/gis/__init__.py:85`
+Source: `/usr/local/grass87/etc/python/grass/pygrass/gis/__init__.py:85`
 
 - **test_raster_name** = `'Gis_test_raster'` 
 

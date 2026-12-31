@@ -512,7 +512,7 @@ $GISBASE/include/grass/defs/gis.h:233  def: ~/dev/gis/compress.c:97
 const char *G_config_path(void)
 ```
 
-$GISBASE/include/grass/defs/gis.h:452  def: ~/dev/gis/home.c:97
+$GISBASE/include/grass/defs/gis.h:452  def: ~/dev/gis/home.c:98
 
 ## G_convert_dirseps_from_host
 
@@ -1520,7 +1520,7 @@ $GISBASE/include/grass/defs/gis.h:839  def: ~/dev/gis/timestamp.c:420
 const char *G_home(void)
 ```
 
-$GISBASE/include/grass/defs/gis.h:451  def: ~/dev/gis/home.c:30
+$GISBASE/include/grass/defs/gis.h:451  def: ~/dev/gis/home.c:29
 
 ## G_ilist_add
 
@@ -2912,7 +2912,7 @@ $GISBASE/include/grass/defs/gis.h:844  def: ~/dev/gis/timestamp.c:551
 int G_rename(const char *, const char *, const char *)
 ```
 
-$GISBASE/include/grass/defs/gis.h:764  def: ~/dev/gis/rename.c:67
+$GISBASE/include/grass/defs/gis.h:764  def: ~/dev/gis/rename.c:68
 
 ## G_rename_file
 
@@ -3088,7 +3088,7 @@ $GISBASE/include/grass/defs/gis.h:552  def: ~/dev/gis/ls.c:63
 int G_set_omp_num_threads(struct Option *)
 ```
 
-$GISBASE/include/grass/defs/gis.h:626  def: ~/dev/gis/omp_threads.c:26
+$GISBASE/include/grass/defs/gis.h:626  def: ~/dev/gis/omp_threads.c:79
 
 ## G_set_percent_routine
 

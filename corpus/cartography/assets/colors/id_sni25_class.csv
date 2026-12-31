@@ -1,0 +1,149 @@
+cls,geom,group,ink_rgb,fill_rgb,width_pt,dash,casing_rgb,casing_pt,glyph,symbol_line,opacity,named_in_standard,provenance
+road.motorway,line,transport_road,255:102:255,,2.6,,0:0:0,0.3,,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 17, toll road (its yellow centre is not drawn); the drawing carries no size, the width is this report's"
+road.dual,line,transport_road,255:102:255,,2.0,,0:0:0,0.3,,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 18, arterial road, dual; the drawing carries no size, the width is this report's"
+road.main,line,transport_road,255:102:255,,1.5,,0:0:0,0.3,,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 18, arterial road; the drawing carries no size, the width is this report's"
+road.regional,line,transport_road,255:102:255,,1.1,,0:0:0,0.3,,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 18, collector road; the drawing carries no size, the width is this report's"
+road.local,line,transport_road,255:255:255,,0.8,,0:0:0,0.3,,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 18, local road; the drawing carries no size, the width is this report's"
+road.other,line,transport_road,255:153:255,,0.6,,,,,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 18, other road; the drawing carries no size, the width is this report's"
+road.track,line,transport_road,0:0:0,,0.6,3 1.5,,,,,,GROUP,
+road.path,line,transport_road,255:153:255,,0.6,1 1.5,,,,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 18, footpath; the drawing carries no size, the width is this report's"
+road.cycle,line,transport_road,0:0:0,,1.1,,,,,,,GROUP,
+road.stairs,line,transport_road,0:0:0,,1.6,0.35 1.1,,,,,,GROUP,
+structure.bridge,point,transport_road,0:0:0,,,,,,bridge,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 19, bridge"
+structure.tunnel,label,transport_road,0:0:0,,,,,,,,,GROUP,
+structure.ford,point,transport_road,0:0:0,,,,,,ford,,,GROUP,
+structure.lock,point,transport_road,0:0:0,,,,,,lock,,,GROUP,
+structure.toll,point,transport_road,0:0:0,,,,,,toll,,,GROUP,
+structure.barrier,point,transport_road,0:0:0,,,,,,barrier,,,GROUP,
+structure.levelcross,point,transport_road,0:0:0,,,,,,levelcross,,,GROUP,
+line.fence,line,transport_road,0:0:0,,0.6,,,,,fence_tick,,GROUP,
+line.wall,line,transport_road,0:0:0,,1.0,,,,,wall_tick,,GROUP,
+line.hedge,line,transport_road,0:0:0,,0.8,2 1,,,,,,GROUP,
+line.layon,line,transport_road,0:0:0,,0.5,4 2,,,,,,GROUP,
+rail.double,line,transport_rail,0:0:0,,1.4,,,,,rail_tie,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 20, railway, double track; the drawing carries no size, the width is this report's"
+rail.narrow,line,transport_rail,0:0:0,,0.9,,,,,rail_tie,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 20, railway, single track; the drawing carries no size, the width is this report's"
+rail.disused,line,transport_rail,0:0:0,,1.0,3 2,,,,,,GROUP,
+cable.car,line,transport_rail,0:0:0,,0.9,,,,,cable_support,,GROUP,
+route.ferry,line,transport_rail,0:0:0,,0.9,6 3,,,,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 20, crossing; the drawing carries no size, the width is this report's"
+structure.pier,point,transport_rail,0:0:0,,,,,,pier,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 32, jetty"
+pub.aerodrome,point,transport_rail,0:0:0,,,,,,aerodrome,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 21, airport"
+admin.area.airport,area,transport_rail,0:0:0,226:226:226,,,,,,,,GROUP,
+stream.river,line,hydrography,0:255:255,,1.1,,,,,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 30, river; the drawing carries no size, the width is this report's"
+stream.canal,line,hydrography,0:255:255,,1.3,,,,,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 31, canal; the drawing carries no size, the width is this report's"
+hydro.area,area,hydrography,0:255:255,204:255:255,,,,,,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 30, lake"
+cover.marsh,area,hydrography,0:255:255,178:255:255,,,,,,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 23 and 32, swamp"
+cover.tidal,area,hydrography,255:128:0,255:255:255,,,,,,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 26, tidal sand"
+relief.spot,point,hydrography,0:0:0,,,,,,spot_height,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 27, height point"
+line.power,line,energy,0:0:0,,0.7,8 3,,,,pylon,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 16, high-tension line; the drawing carries no size, the width is this report's"
+line.pipeline,line,energy,0:0:0,,0.9,10 2 2 2,,,,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 17, fuel pipeline; the drawing carries no size, the width is this report's"
+structure.pylone,point,energy,0:0:0,,,,,,pylon,,,GROUP,
+structure.weir,point,energy,0:0:0,,,,,,dam,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 32, dam"
+boundary.state,line,boundaries,0:0:0,,1.6,7 2 1.5 2,,,,,,PASS,"ID-BIG-0001, SNI 6502.4:2010, annex A p. 23; the drawing carries no size, the width is this report's"
+boundary.department,line,boundaries,0:0:0,,1.2,8 3,,,,,,PASS,"ID-BIG-0001, SNI 6502.4:2010, annex A p. 23; the drawing carries no size, the width is this report's"
+boundary.region,line,boundaries,0:0:0,,1.4,11 3 1.5 3,,,,,,PASS,"ID-BIG-0001, SNI 6502.4:2010, annex A p. 23; the drawing carries no size, the width is this report's"
+boundary.arrondissement,line,boundaries,0:0:0,,1.0,5 3,,,,,,GROUP,
+boundary.canton,line,boundaries,0:0:0,,0.9,4 2.5,,,,,,GROUP,
+boundary.commune,line,boundaries,0:0:0,,0.9,3 2,,,,,,GROUP,
+parcellaire.parcel,line,boundaries,0:0:0,,0.4,,,,,,,GROUP,
+parcellaire.section,line,boundaries,0:0:0,,1.4,,,,,,,GROUP,
+area.forest,line,boundaries,0:0:0,,1.3,4 2 1 2,,,,,,GROUP,
+area.park,line,boundaries,0:0:0,,1.6,,,,,,,GROUP,
+area.reserve,line,boundaries,0:0:0,,1.6,2 2,,,,,,GROUP,
+area.regulated,line,boundaries,0:0:0,,1.4,6 3,,,,,,GROUP,
+area.military,area,boundaries,0:0:0,226:226:226,,,,,,,,GROUP,
+area.firing,area,boundaries,0:0:0,226:226:226,,,,,,,,GROUP,
+place.city,area,settlement,0:0:0,255:217:178,,,,,,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 12, settlement"
+place.town,area,settlement,0:0:0,255:217:178,,,,,,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 12, settlement"
+place.village,area,settlement,0:0:0,255:217:178,,,,,,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 12, settlement"
+place.hamlet,area,settlement,0:0:0,255:217:178,,,,,,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 12, settlement"
+admin.area.industrial,area,settlement,0:0:0,226:226:226,,,,,,,,GROUP,
+admin.area.commercial,area,settlement,0:0:0,226:226:226,,,,,,,,GROUP,
+admin.area.residential,area,settlement,0:0:0,255:217:178,,,,,,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 12, settlement"
+admin.area.sports,area,settlement,0:0:0,226:226:226,,,,,,,,GROUP,
+admin.area.cemetery,area,settlement,0:0:0,255:255:255,,,,,,,,GROUP,
+admin.area.park,area,settlement,0:0:0,226:226:226,,,,,,,,GROUP,
+structure.building,area,settlement,0:0:0,0:0:0,,,,,,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 12, building"
+structure.greenhouse,area,settlement,0:0:0,226:226:226,,,,,,,,GROUP,
+structure.dam,point,settlement,0:0:0,,,,,,dam,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 32, dam"
+relief.embankment,line,relief,255:128:0,,1.0,,,,,talus,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 25, embankment of earth; the drawing carries no size, the width is this report's"
+relief.cut,line,relief,255:128:0,,1.0,,,,,talus_down,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 26, cutting in earth; the drawing carries no size, the width is this report's"
+relief.retaining,line,relief,0:0:0,,1.1,,,,,retaining,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 25, embankment, hardened; the drawing carries no size, the width is this report's"
+structure.ruins,area,settlement,0:0:0,255:255:255,,,,,,,,GROUP,
+cover.wood.broadleaf,area,vegetation,191:255:153,191:255:153,,,,,,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 22, forest"
+cover.wood.conifer,area,vegetation,191:255:153,191:255:153,,,,,,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 22, forest"
+cover.wood.mixed,area,vegetation,191:255:153,191:255:153,,,,,,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 22, forest"
+cover.wood.open,area,vegetation,191:255:153,191:255:153,,,,,,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 22, shrub"
+cover.heath,area,vegetation,191:255:153,191:255:153,,,,,,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 22, shrub"
+cover.vine,area,vegetation,191:255:153,230:255:217,,,,,,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 22, plantation"
+cover.orchard,area,vegetation,191:255:153,230:255:217,,,,,,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 22, plantation"
+cover.grass,area,vegetation,191:255:153,255:255:255,,,,,,,,GROUP,
+cover.crop,area,vegetation,191:255:153,255:255:153,,,,,,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 23, dry field"
+cover.sand,area,vegetation,255:128:0,255:255:255,,,,,,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 26, sand"
+cover.scree,area,vegetation,191:255:153,255:255:255,,,,,,,,GROUP,
+cover.rock,area,vegetation,191:255:153,255:255:255,,,,,,,,GROUP,
+cover.glacier,area,vegetation,191:255:153,255:255:255,,,,,,,,GROUP,
+cover.wet,area,vegetation,0:255:255,178:255:255,,,,,,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 21, irrigated rice field"
+cover.tree.remarkable,point,vegetation,191:255:153,,,,,,tree,,,GROUP,
+relief.contour,line,relief,255:128:0,,0.9,,,,,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 24, index contour; the drawing carries no size, the width is this report's"
+relief.contour.normal,line,relief,255:128:0,,0.45,,,,,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 24, contour; the drawing carries no size, the width is this report's"
+relief.contour.intermediate,line,relief,255:128:0,,0.3,3 1.5,,,,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 24, auxiliary contour, dashed; the drawing carries no size, the width is this report's"
+relief.contour.depression,line,relief,255:128:0,,0.6,,,,,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 25, depression; the drawing carries no size, the width is this report's"
+relief.crag,line,relief,255:128:0,,1.2,,,,,crag,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 25, cliff; the drawing carries no size, the width is this report's"
+relief.cliff,line,relief,255:128:0,,1.0,,,,,crag,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 25, cliff; the drawing carries no size, the width is this report's"
+relief.block,point,relief,255:128:0,,,,,,boulder,,,GROUP,
+relief.hole,point,relief,255:128:0,,,,,,sinkhole,,,GROUP,
+relief.sandpit,area,relief,255:128:0,255:255:255,,,,,,,,GROUP,
+relief.crevasse,line,relief,255:128:0,,0.6,,,,,,,GROUP,
+pub.mark.geodetic,point,relief,0:0:0,,,,,,triangulation,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 27, height point"
+pub.church,point,services,0:0:0,,,,,,church,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 14, place of worship"
+pub.chapel,point,services,0:0:0,,,,,,chapel,,,GROUP,
+pub.moslem,point,services,0:0:0,,,,,,mosque,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 14, place of worship"
+pub.jewish,point,services,0:0:0,,,,,,synagogue,,,GROUP,
+pub.cemetery,point,services,0:0:0,,,,,,cemetery,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 14, cemetery"
+pub.townhall,point,services,0:0:0,,,,,,townhall,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 13, government office"
+pub.school,point,services,0:0:0,,,,,,school,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 13, public facility"
+pub.hospital,point,services,0:0:0,,,,,,hospital,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 13, public facility"
+pub.pharmacy,point,services,0:0:0,,,,,,pharmacy,,,GROUP,
+pub.doctor,point,services,0:0:0,,,,,,doctor,,,GROUP,
+pub.police,point,services,0:0:0,,,,,,police,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 13, public facility"
+pub.post,point,services,0:0:0,,,,,,post,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 13, public facility"
+pub.fuel,point,services,255:0:255,,,,,,fuel,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 16, fuel tank"
+pub.parking,point,services,0:0:0,,,,,,parking,,,GROUP,
+pub.station,point,services,0:0:0,,,,,,station,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 20, station"
+pub.cablecar,point,services,0:0:0,,,,,,cablecar,,,GROUP,
+pub.industry,point,services,0:0:0,,,,,,industry,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 15, mine"
+pub.silo,point,services,0:0:0,,,,,,silo,,,GROUP,
+pub.mast,point,services,0:0:0,,,,,,mast,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 15, tower"
+pub.windturbine,point,services,0:0:0,,,,,,windturbine,,,GROUP,
+pub.windmill,point,services,0:0:0,,,,,,windmill,,,GROUP,
+pub.tower,point,services,0:0:0,,,,,,tower,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 15, tower"
+pub.fort,point,services,0:0:0,,,,,,castle,,,GROUP,
+pub.blockhouse,point,services,0:0:0,,,,,,bunker,,,GROUP,
+pub.ruins,point,services,0:0:0,,,,,,ruins,,,GROUP,
+pub.archaeologic,point,services,0:0:0,,,,,,monument,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 15, historic place"
+pub.menhir,point,services,0:0:0,,,,,,menhir,,,GROUP,
+pub.information,point,services,0:0:0,,,,,,information,,,GROUP,
+pub.viewpoint,point,services,255:0:255,,,,,,viewpoint,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 15, place of tourist interest"
+pub.picnic,point,services,0:0:0,,,,,,picnic,,,GROUP,
+pub.camping,point,services,0:0:0,,,,,,camping,,,GROUP,
+pub.hostel,point,services,0:0:0,,,,,,hostel,,,GROUP,
+pub.hut,point,services,0:0:0,,,,,,hut,,,GROUP,
+pub.shelter,point,services,0:0:0,,,,,,shelter,,,GROUP,
+pub.sports,point,services,0:0:0,,,,,,sports,,,GROUP,
+pub.pool,point,services,0:0:0,,,,,,pool,,,GROUP,
+pub.golf,point,services,0:0:0,,,,,,golf,,,GROUP,
+pub.hiking,point,services,0:0:0,,,,,,hiking,,,GROUP,
+pub.climbing,point,services,0:0:0,,,,,,climbing,,,GROUP,
+pub.port,point,services,0:0:0,,,,,,port,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 33, harbour"
+pub.layby,point,services,0:0:0,,,,,,picnic,,,GROUP,
+pub.radioalt,point,services,0:0:0,,,,,,radio_alt,,,GROUP,
+pub.lighthouse,point,marks,0:0:0,,,,,,lighthouse,,,PASS,"ID-BIG-0001, SNI 6502.2:2010, annex A p. 33, lighthouse"
+pub.beacon,point,marks,0:0:0,,,,,,beacon,,,GROUP,
+pub.light,point,marks,0:0:0,,,,,,light,,,GROUP,
+hazard.flood,area,risk,,226:226:226,,,,,,,0.55,FALL,
+ppr.zone,area,risk,,226:226:226,,,,,,,0.75,FALL,
+hazard.clay,area,risk,,226:226:226,,,,,,,0.6,FALL,
+hazard.slide,area,risk,,226:226:226,,,,,,,0.6,FALL,
+hazard.erosion,line,risk,158:158:158,,1.0,2 2,,,,,,FALL,
+hazard.submersion,area,risk,,226:226:226,,,,,,,0.55,FALL,
+clc,area,vegetation,191:255:153,226:226:226,,,,,,,,GROUP,

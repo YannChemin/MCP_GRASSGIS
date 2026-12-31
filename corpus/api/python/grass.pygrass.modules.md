@@ -6,7 +6,7 @@ class **Module**(cmd, *args, **kargs)
 
 This class is design to wrap/run/interact with the GRASS modules.
 
-Source: `/usr/local/grass86/etc/python/grass/pygrass/modules/interface/module.py:333`
+Source: `/usr/local/grass87/etc/python/grass/pygrass/modules/interface/module.py:339`
 
 - **check**(self) - Check the correctness of the provide parameters
 - **get_bash**(self) - Return a BASH representation of the Module.
@@ -21,7 +21,7 @@ class **MultiModule**(module_list, sync=True, set_temp_region=False)
 
 This class is designed to run a list of modules in serial in the provided order
 
-Source: `/usr/local/grass86/etc/python/grass/pygrass/modules/interface/module.py:883`
+Source: `/usr/local/grass87/etc/python/grass/pygrass/modules/interface/module.py:889`
 
 - **get_modules**(self) - Return the list of modules that have been run in synchronous mode
 - **run**(self) - Start the modules in the list. If ``self.finished_`` is set True
@@ -31,7 +31,7 @@ class **ParallelModuleQueue**(nprocs=1)
 
 This class is designed to run an arbitrary number of pygrass Module or
 
-Source: `/usr/local/grass86/etc/python/grass/pygrass/modules/interface/module.py:22`
+Source: `/usr/local/grass87/etc/python/grass/pygrass/modules/interface/module.py:26`
 
 - **get**(self, num) - Get a Module object or list of Module objects from the queue
 - **get_finished_modules**(self) - Return all finished processes that were run by this queue

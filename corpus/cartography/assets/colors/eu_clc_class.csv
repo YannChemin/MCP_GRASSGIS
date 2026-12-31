@@ -26,12 +26,12 @@ cable.car,line,transport_rail,158:158:158,,0.9,,,,,cable_support,,FALL,
 route.ferry,line,transport_rail,158:158:158,,0.9,6 3,,,,,,FALL,
 structure.pier,point,transport_rail,158:158:158,,,,,,pier,,,FALL,
 pub.aerodrome,point,transport_rail,158:158:158,,,,,,aerodrome,,,FALL,
-admin.area.airport,area,transport_rail,,226:226:226,,,,,,,,FALL,
+admin.area.airport,area,transport_rail,,230:204:230,,,,,,,,PASS,"CLC code 124, Airports"
 stream.river,line,hydrography,158:158:158,,1.1,,,,,,,FALL,
 stream.canal,line,hydrography,158:158:158,,1.3,,,,,,,FALL,
-hydro.area,area,hydrography,,166:166:255,,,,,,,,PASS,CLC code 411
-cover.marsh,area,hydrography,,0:0:0,,,,,,,,PASS,CLC code 334
-cover.tidal,area,hydrography,,255:255:255,,,,,,,,FALL,
+hydro.area,area,hydrography,,128:242:230,,,,,,,,PASS,"CLC code 512, Water bodies"
+cover.marsh,area,hydrography,,166:166:255,,,,,,,,PASS,"CLC code 411, Inland marshes"
+cover.tidal,area,hydrography,,166:166:230,,,,,,,,PASS,"CLC code 423, Intertidal flats"
 relief.spot,point,hydrography,158:158:158,,,,,,spot_height,,,FALL,
 line.power,line,energy,158:158:158,,0.7,8 3,,,,pylon,,FALL,
 line.pipeline,line,energy,158:158:158,,0.9,10 2 2 2,,,,,,FALL,
@@ -51,16 +51,16 @@ area.reserve,line,boundaries,158:158:158,,1.6,2 2,,,,,,FALL,
 area.regulated,line,boundaries,158:158:158,,1.4,6 3,,,,,,FALL,
 area.military,area,boundaries,,226:226:226,,,,,,,,FALL,
 area.firing,area,boundaries,,226:226:226,,,,,,,,FALL,
-place.city,area,settlement,,230:0:77,,,,,,,,PASS,CLC code 111
-place.town,area,settlement,,230:0:77,,,,,,,,PASS,CLC code 111
-place.village,area,settlement,,255:0:0,,,,,,,,PASS,CLC code 112
-place.hamlet,area,settlement,,255:0:0,,,,,,,,PASS,CLC code 112
-admin.area.industrial,area,settlement,,255:0:0,,,,,,,,PASS,CLC code 112
-admin.area.commercial,area,settlement,,255:0:0,,,,,,,,PASS,CLC code 112
-admin.area.residential,area,settlement,,226:226:226,,,,,,,,FALL,
-admin.area.sports,area,settlement,,226:226:226,,,,,,,,FALL,
+place.city,area,settlement,,230:0:77,,,,,,,,PASS,"CLC code 111, Continuous urban fabric"
+place.town,area,settlement,,230:0:77,,,,,,,,PASS,"CLC code 111, Continuous urban fabric"
+place.village,area,settlement,,255:0:0,,,,,,,,PASS,"CLC code 112, Discontinuous urban fabric"
+place.hamlet,area,settlement,,255:0:0,,,,,,,,PASS,"CLC code 112, Discontinuous urban fabric"
+admin.area.industrial,area,settlement,,204:77:242,,,,,,,,PASS,"CLC code 121, Industrial or commercial units"
+admin.area.commercial,area,settlement,,204:77:242,,,,,,,,PASS,"CLC code 121, Industrial or commercial units"
+admin.area.residential,area,settlement,,255:0:0,,,,,,,,PASS,"CLC code 112, Discontinuous urban fabric"
+admin.area.sports,area,settlement,,255:230:255,,,,,,,,PASS,"CLC code 142, Sport and leisure facilities"
 admin.area.cemetery,area,settlement,,255:255:255,,,,,,,,FALL,
-admin.area.park,area,settlement,,255:0:0,,,,,,,,PASS,CLC code 112
+admin.area.park,area,settlement,,255:166:255,,,,,,,,PASS,"CLC code 141, Green urban areas"
 structure.building,area,settlement,,226:226:226,,,,,,,,FALL,
 structure.greenhouse,area,settlement,,226:226:226,,,,,,,,FALL,
 structure.dam,point,settlement,158:158:158,,,,,,dam,,,FALL,
@@ -68,20 +68,20 @@ relief.embankment,line,relief,158:158:158,,1.0,,,,,talus,,FALL,
 relief.cut,line,relief,158:158:158,,1.0,,,,,talus_down,,FALL,
 relief.retaining,line,relief,158:158:158,,1.1,,,,,retaining,,FALL,
 structure.ruins,area,settlement,,255:255:255,,,,,,,,FALL,
-cover.wood.broadleaf,area,vegetation,,128:255:0,,,,,,,,PASS,CLC code 311
-cover.wood.conifer,area,vegetation,,0:166:0,,,,,,,,PASS,CLC code 312
-cover.wood.mixed,area,vegetation,,77:255:0,,,,,,,,PASS,CLC code 313
-cover.wood.open,area,vegetation,,166:242:0,,,,,,,,PASS,CLC code 324
-cover.heath,area,vegetation,,166:255:128,,,,,,,,PASS,CLC code 322
-cover.vine,area,vegetation,,230:204:204,,,,,,,,PASS,CLC code 123
-cover.orchard,area,vegetation,,230:204:230,,,,,,,,PASS,CLC code 124
-cover.grass,area,vegetation,,204:242:77,,,,,,,,PASS,CLC code 321
-cover.crop,area,vegetation,,255:255:168,,,,,,,,PASS,CLC code 211
-cover.sand,area,vegetation,,230:230:230,,,,,,,,PASS,CLC code 331
-cover.scree,area,vegetation,,204:255:204,,,,,,,,PASS,CLC code 333
-cover.rock,area,vegetation,,204:204:204,,,,,,,,PASS,CLC code 332
-cover.glacier,area,vegetation,,166:230:204,,,,,,,,PASS,CLC code 335
-cover.wet,area,vegetation,,0:0:0,,,,,,,,PASS,CLC code 334
+cover.wood.broadleaf,area,vegetation,,128:255:0,,,,,,,,PASS,"CLC code 311, Broad-leaved forest"
+cover.wood.conifer,area,vegetation,,0:166:0,,,,,,,,PASS,"CLC code 312, Coniferous forest"
+cover.wood.mixed,area,vegetation,,77:255:0,,,,,,,,PASS,"CLC code 313, Mixed forest"
+cover.wood.open,area,vegetation,,166:242:0,,,,,,,,PASS,"CLC code 324, Transitional woodland-shrub"
+cover.heath,area,vegetation,,166:255:128,,,,,,,,PASS,"CLC code 322, Moors and heathland"
+cover.vine,area,vegetation,,230:128:0,,,,,,,,PASS,"CLC code 221, Vineyards"
+cover.orchard,area,vegetation,,242:166:77,,,,,,,,PASS,"CLC code 222, Fruit trees and berry plantations"
+cover.grass,area,vegetation,,204:242:77,,,,,,,,PASS,"CLC code 321, Natural grasslands"
+cover.crop,area,vegetation,,255:255:168,,,,,,,,PASS,"CLC code 211, Non-irrigated arable land"
+cover.sand,area,vegetation,,230:230:230,,,,,,,,PASS,"CLC code 331, Beaches, dunes, sands"
+cover.scree,area,vegetation,,204:204:204,,,,,,,,PASS,"CLC code 332, Bare rocks"
+cover.rock,area,vegetation,,204:204:204,,,,,,,,PASS,"CLC code 332, Bare rocks"
+cover.glacier,area,vegetation,,166:230:204,,,,,,,,PASS,"CLC code 335, Glaciers and perpetual snow"
+cover.wet,area,vegetation,,230:230:77,,,,,,,,PASS,"CLC code 231, Pastures"
 cover.tree.remarkable,point,vegetation,158:158:158,,,,,,tree,,,FALL,
 relief.contour,line,relief,158:158:158,,0.9,,,,,,,FALL,
 relief.contour.normal,line,relief,158:158:158,,0.45,,,,,,,FALL,
@@ -91,7 +91,7 @@ relief.crag,line,relief,158:158:158,,1.2,,,,,crag,,FALL,
 relief.cliff,line,relief,158:158:158,,1.0,,,,,crag,,FALL,
 relief.block,point,relief,158:158:158,,,,,,boulder,,,FALL,
 relief.hole,point,relief,158:158:158,,,,,,sinkhole,,,FALL,
-relief.sandpit,area,relief,,255:255:255,,,,,,,,FALL,
+relief.sandpit,area,relief,,166:0:204,,,,,,,,PASS,"CLC code 131, Mineral extraction sites"
 relief.crevasse,line,relief,158:158:158,,0.6,,,,,,,FALL,
 pub.mark.geodetic,point,relief,158:158:158,,,,,,triangulation,,,FALL,
 pub.church,point,services,158:158:158,,,,,,church,,,FALL,

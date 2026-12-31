@@ -6,7 +6,7 @@ class **TemporalRasterAlgebraParser**(pid: 'int | None' = None, run: 'bool' = Fa
 
 The temporal raster algebra class
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_raster_algebra.py:65`
+Source: `/usr/local/grass87/etc/python/grass/temporal/temporal_raster_algebra.py:65`
 
 - **p_statement_assign**(self, t) -> 'None' - statement : stds EQUALS expr
 - **p_ts_neighbour_operation**(self, t) -> 'None' - expr : stds L_SPAREN number COMMA number R_SPAREN

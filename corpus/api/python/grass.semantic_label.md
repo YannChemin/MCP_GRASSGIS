@@ -6,7 +6,7 @@ class **SemanticLabelReader**()
 
 Semantic label reader
 
-Source: `/usr/local/grass86/etc/python/grass/semantic_label/reader.py:20`
+Source: `/usr/local/grass87/etc/python/grass/semantic_label/reader.py:20`
 
 - **_print_label**(self, semantic_label=None, tag=None) - 
 - **_read_config**(self) - Read configuration
@@ -18,6 +18,6 @@ class **SemanticLabelReaderError**(/, *args, **kwargs)
 
 Common base class for all non-exit exceptions.
 
-Source: `/usr/local/grass86/etc/python/grass/semantic_label/reader.py:16`
+Source: `/usr/local/grass87/etc/python/grass/semantic_label/reader.py:16`
 
 

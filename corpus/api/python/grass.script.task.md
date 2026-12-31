@@ -10,55 +10,55 @@ See the source under the GRASS Python prefix (`etc/python/grass/script/task/`).
 
 Extract a dictionary of parameters from the cmd list.
 
-Source: `/usr/local/grass86/etc/python/grass/script/task.py:728`
+Source: `/usr/local/grass87/etc/python/grass/script/task.py:728`
 
 ## cmd_to_python_args(cmd)
 
 Format parameters for Python calls, handling illegal keywords.
 
-Source: `/usr/local/grass86/etc/python/grass/script/task.py:678`
+Source: `/usr/local/grass87/etc/python/grass/script/task.py:678`
 
 ## cmdlist_to_tuple(cmd)
 
 Convert command list to tuple for run_command() and others
 
-Source: `/usr/local/grass86/etc/python/grass/script/task.py:638`
+Source: `/usr/local/grass87/etc/python/grass/script/task.py:638`
 
 ## cmdstring_to_tuple(cmd)
 
 Convert command string to tuple for run_command() and others
 
-Source: `/usr/local/grass86/etc/python/grass/script/task.py:668`
+Source: `/usr/local/grass87/etc/python/grass/script/task.py:668`
 
 ## cmdtuple_to_list(cmd)
 
 Convert command tuple to list.
 
-Source: `/usr/local/grass86/etc/python/grass/script/task.py:608`
+Source: `/usr/local/grass87/etc/python/grass/script/task.py:608`
 
 ## command_info(cmd)
 
 Returns meta information for any GRASS command as dictionary
 
-Source: `/usr/local/grass86/etc/python/grass/script/task.py:533`
+Source: `/usr/local/grass87/etc/python/grass/script/task.py:533`
 
 ## convert_xml_to_utf8(xml_text)
 
 (no docstring)
 
-Source: `/usr/local/grass86/etc/python/grass/script/task.py:415`
+Source: `/usr/local/grass87/etc/python/grass/script/task.py:415`
 
 ## get_interface_description(cmd)
 
 Returns the XML description for the GRASS cmd (force text encoding to
 
-Source: `/usr/local/grass86/etc/python/grass/script/task.py:438`
+Source: `/usr/local/grass87/etc/python/grass/script/task.py:438`
 
 class **grassTask**(path=None, blackList=None)
 
 This class holds the structures needed for filling by the parser
 
-Source: `/usr/local/grass86/etc/python/grass/script/task.py:35`
+Source: `/usr/local/grass87/etc/python/grass/script/task.py:35`
 
 - **define_first**(self) - Define first parameter
 - **get_cmd**(self, ignoreErrors=False, ignoreRequired=False, ignoreDefault=True) - Produce an array of command name and arguments for feeding
@@ -81,13 +81,13 @@ Source: `/usr/local/grass86/etc/python/grass/script/task.py:35`
 
 Parse interface of given GRASS module
 
-Source: `/usr/local/grass86/etc/python/grass/script/task.py:501`
+Source: `/usr/local/grass87/etc/python/grass/script/task.py:501`
 
 class **processTask**(tree, task=None, blackList=None)
 
 A ElementTree handler for the --interface-description output,
 
-Source: `/usr/local/grass86/etc/python/grass/script/task.py:276`
+Source: `/usr/local/grass87/etc/python/grass/script/task.py:276`
 
 - **_get_node_text**(self, node, tag, default='') - Get node text
 - **_process_flags**(self) -> None - Process flags

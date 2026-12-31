@@ -1,0 +1,27 @@
+# Spain: Mapa Topográfico Nacional, 1:25 000
+# standard EU-ES-0006  compiled 2026-12-31
+# r.color map=<dem> rules=<this file>
+# The classes of a topographic standard are not ordered; the ramp
+# below sorts them by ink, which is an ordering the standard does not
+# define. Use the class table, not this file, for vector styling.
+1 0:0:0
+2 0:153:255
+3 0:255:77
+4 77:255:0
+5 140:89:0
+6 158:158:158
+7 178:255:102
+8 178:255:166
+9 186:255:255
+10 201:255:255
+11 204:115:0
+12 209:255:135
+13 226:226:226
+14 230:255:178
+15 255:0:0
+16 255:115:153
+17 255:128:0
+18 255:230:0
+19 255:255:0
+20 255:255:204
+21 255:255:255

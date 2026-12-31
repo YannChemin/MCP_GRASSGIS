@@ -998,6 +998,6 @@ Latest change: Tuesday Jun 30 15:45:56 2026 in commit: e39a5485de2d93b43bd8ccf68
 
 [Main index](index.html) \| [Paint index](paint.html) \| [Topics index](topics.html) \| [Keywords index](keywords.html) \| [Graphical index](graphical_index.html) \| [Full index](full_index.html)
 
-© 2003-2026 [GRASS Development Team](https://grass.osgeo.org), GRASS 8.6.0dev Reference Manual
+© 2003-2026 [GRASS Development Team](https://grass.osgeo.org), GRASS 8.7.0dev Reference Manual
 
 </div>

@@ -1,5 +1,5 @@
-# USGS topographic quadrangle, modèle à cinq séparations
-# standard US-USGS-0008  compiled 2026-12-20
+# USGS topographic quadrangle, model of five separations
+# standard US-USGS-0008  compiled 2026-12-31
 # r.color map=<dem> rules=<this file>
 # The classes of a topographic standard are not ordered; the ramp
 # below sorts them by ink, which is an ordering the standard does not

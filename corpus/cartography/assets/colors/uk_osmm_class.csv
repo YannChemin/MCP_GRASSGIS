@@ -1,0 +1,149 @@
+cls,geom,group,ink_rgb,fill_rgb,width_pt,dash,casing_rgb,casing_pt,glyph,symbol_line,opacity,named_in_standard,provenance
+road.motorway,line,transport_road,129:126:121,,2.6,,,4.2,,,,GROUP,
+road.dual,line,transport_road,129:126:121,,2.0,,,3.2,,,,GROUP,
+road.main,line,transport_road,129:126:121,,1.5,,,2.4,,,,GROUP,
+road.regional,line,transport_road,129:126:121,,1.1,,,1.9,,,,GROUP,
+road.local,line,transport_road,129:126:121,,0.8,,,1.4,,,,GROUP,
+road.other,line,transport_road,129:126:121,,0.6,,,1.0,,,,GROUP,
+road.track,line,transport_road,129:126:121,,0.6,3 1.5,,,,,,GROUP,
+road.path,line,transport_road,122:121:119,,0.112,0.568 0.568,,,,,,PASS,"EU-UK-0002, outdoor style, Path"
+road.cycle,line,transport_road,129:126:121,,1.1,,,,,,,GROUP,
+road.stairs,line,transport_road,129:126:121,,1.6,0.35 1.1,,,,,,GROUP,
+structure.bridge,point,transport_road,129:126:121,,,,,,bridge,,,GROUP,
+structure.tunnel,label,transport_road,75:68:68,,0.228,3.4 1.132,,,,,,PASS,"EU-UK-0002, outdoor style, Tunnel edge line"
+structure.ford,point,transport_road,129:126:121,,,,,,ford,,,GROUP,
+structure.lock,point,transport_road,140:140:140,,,,,,lock,,,PASS,"EU-UK-0002, outdoor style, Structure point"
+structure.toll,point,transport_road,129:126:121,,,,,,toll,,,GROUP,
+structure.barrier,point,transport_road,129:126:121,,,,,,barrier,,,GROUP,
+structure.levelcross,point,transport_road,129:126:121,,,,,,levelcross,,,GROUP,
+line.fence,line,transport_road,150:150:150,,0.112,,,,,,,PASS,"EU-UK-0002, outdoor style, Default line"
+line.wall,line,transport_road,150:150:150,,0.112,,,,,,,PASS,"EU-UK-0002, outdoor style, Default line"
+line.hedge,line,transport_road,150:150:150,,0.112,,,,,,,PASS,"EU-UK-0002, outdoor style, Default line"
+line.layon,line,transport_road,129:126:121,,0.5,4 2,,,,,,GROUP,
+rail.double,line,transport_rail,148:145:151,,0.172,,,,,rail_tie,,PASS,"EU-UK-0002, outdoor style, Standard gauge track line"
+rail.narrow,line,transport_rail,148:145:151,,0.34,,,,,rail_tie,,PASS,"EU-UK-0002, outdoor style, Narrow gauge railway line"
+rail.disused,line,transport_rail,148:145:151,,1.0,3 2,,,,,,GROUP,
+cable.car,line,transport_rail,148:145:151,,0.9,,,,,cable_support,,GROUP,
+route.ferry,line,transport_rail,148:145:151,,0.9,6 3,,,,,,GROUP,
+structure.pier,point,transport_rail,148:145:151,,,,,,pier,,,GROUP,
+pub.aerodrome,point,transport_rail,148:145:151,,,,,,aerodrome,,,GROUP,
+admin.area.airport,area,transport_rail,148:145:151,226:226:226,,,,,,,,GROUP,
+stream.river,line,hydrography,126:210:224,,0.228,,,,,,,PASS,"EU-UK-0002, outdoor style, Inland water line"
+stream.canal,line,hydrography,126:210:224,,0.112,,,,,,,PASS,"EU-UK-0002, outdoor style, Drain line"
+hydro.area,area,hydrography,126:210:224,170:222:239,,,,,,,,PASS,"EU-UK-0002, outdoor style, Inland water"
+cover.marsh,area,hydrography,126:210:224,228:243:244,,,,,,,,PASS,"EU-UK-0002, outdoor style, Marsh"
+cover.tidal,area,hydrography,126:210:224,234:234:210,,,,,,,,PASS,"EU-UK-0002, outdoor style, Foreshore"
+relief.spot,point,hydrography,133:118:96,,,,,,spot_height,,,PASS,"EU-UK-0002, outdoor style, Spot height point"
+line.power,line,energy,174:180:166,,0.228,2.268 1.132,,,,pylon,,PASS,"EU-UK-0002, outdoor style, Overhead construction line"
+line.pipeline,line,energy,174:180:166,,0.9,10 2 2 2,,,,,,GROUP,
+structure.pylone,point,energy,149:150:143,,,,,,pylon,,,PASS,"EU-UK-0002, outdoor style, Pylon"
+structure.weir,point,energy,140:140:140,,,,,,dam,,,PASS,"EU-UK-0002, outdoor style, Structure point"
+boundary.state,line,boundaries,255:152:255,,1.6,7 2 1.5 2,,,,,,GROUP,
+boundary.department,line,boundaries,255:152:255,,1.2,8 3,,,,,,GROUP,
+boundary.region,line,boundaries,255:152:255,,0.452,2.268 1.132,,,,,,PASS,"EU-UK-0002, outdoor style, County boundary"
+boundary.arrondissement,line,boundaries,255:152:255,,0.34,1.7 0.908,,,,,,PASS,"EU-UK-0002, outdoor style, District boundary"
+boundary.canton,line,boundaries,255:152:255,,0.9,4 2.5,,,,,,GROUP,
+boundary.commune,line,boundaries,255:152:255,,0.452,0.452 0.908,,,,,,PASS,"EU-UK-0002, outdoor style, Parish boundary"
+parcellaire.parcel,line,boundaries,150:150:150,,0.112,0.452 0.452,,,,,,PASS,"EU-UK-0002, outdoor style, Property closing line"
+parcellaire.section,line,boundaries,255:152:255,,1.4,,,,,,,GROUP,
+area.forest,line,boundaries,255:152:255,,1.3,4 2 1 2,,,,,,GROUP,
+area.park,line,boundaries,255:152:255,,1.6,,,,,,,GROUP,
+area.reserve,line,boundaries,255:152:255,,1.6,2 2,,,,,,GROUP,
+area.regulated,line,boundaries,255:152:255,,1.4,6 3,,,,,,GROUP,
+area.military,area,boundaries,255:152:255,226:226:226,,,,,,,,GROUP,
+area.firing,area,boundaries,255:152:255,226:226:226,,,,,,,,GROUP,
+place.city,area,settlement,150:150:150,226:226:226,,,,,,,,GROUP,
+place.town,area,settlement,150:150:150,226:226:226,,,,,,,,GROUP,
+place.village,area,settlement,150:150:150,226:226:226,,,,,,,,GROUP,
+place.hamlet,area,settlement,150:150:150,226:226:226,,,,,,,,GROUP,
+admin.area.industrial,area,settlement,150:150:150,243:243:237,,,,,,,,PASS,"EU-UK-0002, outdoor style, Man-made surface"
+admin.area.commercial,area,settlement,150:150:150,243:243:237,,,,,,,,PASS,"EU-UK-0002, outdoor style, Man-made surface"
+admin.area.residential,area,settlement,150:150:150,226:226:226,,,,,,,,GROUP,
+admin.area.sports,area,settlement,150:150:150,226:226:226,,,,,,,,GROUP,
+admin.area.cemetery,area,settlement,150:150:150,255:255:255,,,,,,,,GROUP,
+admin.area.park,area,settlement,150:150:150,226:226:226,,,,,,,,GROUP,
+structure.building,area,settlement,150:150:150,220:215:198,,,,,,,,PASS,"EU-UK-0002, outdoor style, Building"
+structure.greenhouse,area,settlement,150:171:150,243:249:244,,,,,,,,PASS,"EU-UK-0002, outdoor style, Glasshouse, with a hatch of 0.2"
+structure.dam,point,settlement,140:140:140,,,,,,dam,,,PASS,"EU-UK-0002, outdoor style, Structure point"
+relief.embankment,line,relief,190:190:180,,0.34,0.908 0.908,,,,talus,,PASS,"EU-UK-0002, outdoor style, Top of slope"
+relief.cut,line,relief,190:190:180,,0.34,0.908 0.908,,,,talus_down,,PASS,"EU-UK-0002, outdoor style, Top of slope"
+relief.retaining,line,relief,190:190:180,,1.1,,,,,retaining,,GROUP,
+structure.ruins,area,settlement,150:150:150,255:255:255,,,,,,,,GROUP,
+cover.wood.broadleaf,area,vegetation,41:99:20,209:231:195,,,,,,,,PASS,"EU-UK-0002, outdoor style, woodland"
+cover.wood.conifer,area,vegetation,41:99:20,209:231:195,,,,,,,,PASS,"EU-UK-0002, outdoor style, woodland"
+cover.wood.mixed,area,vegetation,41:99:20,209:231:195,,,,,,,,PASS,"EU-UK-0002, outdoor style, woodland"
+cover.wood.open,area,vegetation,41:99:20,226:226:226,,,,,,,,GROUP,
+cover.heath,area,vegetation,41:99:20,226:239:206,,,,,,,,PASS,"EU-UK-0002, outdoor style, Heath"
+cover.vine,area,vegetation,41:99:20,255:255:255,,,,,,,,GROUP,
+cover.orchard,area,vegetation,41:99:20,209:231:195,,,,,,,,PASS,"EU-UK-0002, outdoor style, Orchard"
+cover.grass,area,vegetation,41:99:20,226:239:206,,,,,,,,PASS,"EU-UK-0002, outdoor style, Rough grassland"
+cover.crop,area,vegetation,41:99:20,245:245:240,,,,,,,,PASS,"EU-UK-0002, outdoor style, Agricultural land"
+cover.sand,area,vegetation,41:99:20,244:240:211,,,,,,,,PASS,"EU-UK-0002, outdoor style, Sand"
+cover.scree,area,vegetation,140:140:140,234:234:228,,,,,,,,PASS,"EU-UK-0002, outdoor style, Scree"
+cover.rock,area,vegetation,140:140:140,234:234:228,,,,,,,,PASS,"EU-UK-0002, outdoor style, Rock"
+cover.glacier,area,vegetation,41:99:20,255:255:255,,,,,,,,GROUP,
+cover.wet,area,vegetation,126:210:224,228:243:244,,,,,,,,PASS,"EU-UK-0002, outdoor style, Saltmarsh"
+cover.tree.remarkable,point,vegetation,41:99:20,,,,,,tree,,,PASS,"EU-UK-0002, outdoor style, Positioned tree"
+relief.contour,line,relief,190:190:180,,0.9,,,,,,,GROUP,
+relief.contour.normal,line,relief,190:190:180,,0.45,,,,,,,GROUP,
+relief.contour.intermediate,line,relief,190:190:180,,0.3,3 1.5,,,,,,GROUP,
+relief.contour.depression,line,relief,190:190:180,,0.6,,,,,,,GROUP,
+relief.crag,line,relief,190:190:180,,0.112,0.908 0.908,,,,crag,,PASS,"EU-UK-0002, outdoor style, Ridge or rock line"
+relief.cliff,line,relief,204:190:180,,0.34,0.908 0.908,,,,crag,,PASS,"EU-UK-0002, outdoor style, Top of cliff"
+relief.block,point,relief,190:190:180,,,,,,boulder,,,GROUP,
+relief.hole,point,relief,190:190:180,,,,,,sinkhole,,,GROUP,
+relief.sandpit,area,relief,190:190:180,255:255:255,,,,,,,,GROUP,
+relief.crevasse,line,relief,190:190:180,,0.6,,,,,,,GROUP,
+pub.mark.geodetic,point,relief,133:118:96,,,,,,triangulation,,,PASS,"EU-UK-0002, outdoor style, Triangulation pillar"
+pub.church,point,services,140:140:140,,,,,,church,,,GROUP,
+pub.chapel,point,services,140:140:140,,,,,,chapel,,,GROUP,
+pub.moslem,point,services,140:140:140,,,,,,mosque,,,GROUP,
+pub.jewish,point,services,140:140:140,,,,,,synagogue,,,GROUP,
+pub.cemetery,point,services,140:140:140,,,,,,cemetery,,,GROUP,
+pub.townhall,point,services,140:140:140,,,,,,townhall,,,GROUP,
+pub.school,point,services,140:140:140,,,,,,school,,,GROUP,
+pub.hospital,point,services,140:140:140,,,,,,hospital,,,GROUP,
+pub.pharmacy,point,services,140:140:140,,,,,,pharmacy,,,GROUP,
+pub.doctor,point,services,140:140:140,,,,,,doctor,,,GROUP,
+pub.police,point,services,140:140:140,,,,,,police,,,GROUP,
+pub.post,point,services,140:140:140,,,,,,post,,,GROUP,
+pub.fuel,point,services,140:140:140,,,,,,fuel,,,GROUP,
+pub.parking,point,services,140:140:140,,,,,,parking,,,GROUP,
+pub.station,point,services,140:140:140,,,,,,station,,,GROUP,
+pub.cablecar,point,services,140:140:140,,,,,,cablecar,,,GROUP,
+pub.industry,point,services,140:140:140,,,,,,industry,,,GROUP,
+pub.silo,point,services,140:140:140,,,,,,silo,,,GROUP,
+pub.mast,point,services,140:140:140,,,,,,mast,,,PASS,"EU-UK-0002, outdoor style, Structure point"
+pub.windturbine,point,services,140:140:140,,,,,,windturbine,,,GROUP,
+pub.windmill,point,services,140:140:140,,,,,,windmill,,,GROUP,
+pub.tower,point,services,140:140:140,,,,,,tower,,,PASS,"EU-UK-0002, outdoor style, Structure point"
+pub.fort,point,services,140:140:140,,,,,,castle,,,GROUP,
+pub.blockhouse,point,services,140:140:140,,,,,,bunker,,,GROUP,
+pub.ruins,point,services,140:140:140,,,,,,ruins,,,GROUP,
+pub.archaeologic,point,services,140:140:140,,,,,,monument,,,GROUP,
+pub.menhir,point,services,140:140:140,,,,,,menhir,,,GROUP,
+pub.information,point,services,140:140:140,,,,,,information,,,GROUP,
+pub.viewpoint,point,services,140:140:140,,,,,,viewpoint,,,GROUP,
+pub.picnic,point,services,140:140:140,,,,,,picnic,,,GROUP,
+pub.camping,point,services,140:140:140,,,,,,camping,,,GROUP,
+pub.hostel,point,services,140:140:140,,,,,,hostel,,,GROUP,
+pub.hut,point,services,140:140:140,,,,,,hut,,,GROUP,
+pub.shelter,point,services,140:140:140,,,,,,shelter,,,GROUP,
+pub.sports,point,services,140:140:140,,,,,,sports,,,GROUP,
+pub.pool,point,services,140:140:140,,,,,,pool,,,GROUP,
+pub.golf,point,services,140:140:140,,,,,,golf,,,GROUP,
+pub.hiking,point,services,140:140:140,,,,,,hiking,,,GROUP,
+pub.climbing,point,services,140:140:140,,,,,,climbing,,,GROUP,
+pub.port,point,services,140:140:140,,,,,,port,,,GROUP,
+pub.layby,point,services,140:140:140,,,,,,picnic,,,GROUP,
+pub.radioalt,point,services,140:140:140,,,,,,radio_alt,,,GROUP,
+pub.lighthouse,point,marks,133:118:96,,,,,,lighthouse,,,GROUP,
+pub.beacon,point,marks,133:118:96,,,,,,beacon,,,GROUP,
+pub.light,point,marks,133:118:96,,,,,,light,,,GROUP,
+hazard.flood,area,risk,,226:226:226,,,,,,,0.55,FALL,
+ppr.zone,area,risk,,226:226:226,,,,,,,0.75,FALL,
+hazard.clay,area,risk,,226:226:226,,,,,,,0.6,FALL,
+hazard.slide,area,risk,,226:226:226,,,,,,,0.6,FALL,
+hazard.erosion,line,risk,158:158:158,,1.0,2 2,,,,,,FALL,
+hazard.submersion,area,risk,,226:226:226,,,,,,,0.55,FALL,
+clc,area,vegetation,41:99:20,226:226:226,,,,,,,,GROUP,

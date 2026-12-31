@@ -1,0 +1,205 @@
+# =====================================================================
+# CD:NGI (QLAS) SD.20 PROV -- provincial map series colour palette
+# =====================================================================
+#
+# SD.20 specifies the provincial map series and closes with a 34-entry colour
+# palette. Its columns are the colour example, RGB on 0-255, and the same colour
+# expressed as percentages "in LAMPS" -- the screen model the mapping system
+# actually uses, which is why entry 3 is R0 G0 B255 rather than a cyan plate
+# recipe: SD.20 is written for displays and for provincial reproduction, not for
+# a four-colour press. Entry 1 is the paper white (255 255 255 / 100 100 100).
+#
+# Because the standard publishes no CMYK for these colours, none is emitted here.
+# Inverting the RGB through the synthetic CMYK converter would give a quadruplet
+# that no printer in South Africa was given and that would then be converted back
+# to a hex we already had; the round trip would only hide the fact that the
+# standard chose a screen model. Hex is taken from the published RGB directly.
+#
+# The pallet table lists no feature per colour, but the symbol tables of section
+# B 3 name an entry for each sign, e.g. "34(Red)" or "31(Green)". `assign` below
+# reads them. The map is drawn at about 1:900 000 and has few signs, so most
+# classes of a 1:25 000 scheme have no answer in it.
+
+meta:
+  id: za_sd20_provincial
+  title: "South Africa -- provincial map series colour palette (SD.20)"
+  standard: ZA-NGI-0003
+  origin: "published: RGB (0-255) and screen percentages as printed, hex from RGB"
+  provenance: >
+    QLAS.SD.20_PROV_v3 (2023-03-24), provincial map series specification, colour
+    pallet section, as extracted to data/styles/e4/za-ngi-qlas-sd20-provincial-pallet.csv.
+    34 entries, including entry 1 as paper white. No CMYK is published; none is invented.
+  source: "data/styles/e4/za-ngi-qlas-sd20-provincial-v3-2023.pdf"
+  ink_model: "screen RGB (normative), 0-255 and percent in lamps"
+  paper: "#FFFFFF"
+  max_inks: 0
+
+inks:
+  1:
+    rgb: [255, 255, 255]
+    rgb_pct: [100, 100, 100]
+    hex: "#FFFFFF"
+  2:
+    rgb: [0, 0, 0]
+    rgb_pct: [0, 0, 0]
+    hex: "#000000"
+  3:
+    rgb: [0, 0, 255]
+    rgb_pct: [0, 0, 100]
+    hex: "#0000FF"
+  4:
+    rgb: [179, 217, 255]
+    rgb_pct: [70, 85, 100]
+    hex: "#B3D9FF"
+  5:
+    rgb: [204, 128, 179]
+    rgb_pct: [80, 50, 70]
+    hex: "#CC80B3"
+  6:
+    rgb: [219, 222, 145]
+    rgb_pct: [86, 87, 57]
+    hex: "#DBDE91"
+  7:
+    rgb: [0, 235, 0]
+    rgb_pct: [0, 92, 0]
+    hex: "#00EB00"
+  8:
+    rgb: [140, 222, 153]
+    rgb_pct: [55, 87, 60]
+    hex: "#8CDE99"
+  9:
+    rgb: [201, 166, 112]
+    rgb_pct: [79, 65, 44]
+    hex: "#C9A670"
+  10:
+    rgb: [255, 0, 0]
+    rgb_pct: [100, 0, 0]
+    hex: "#FF0000"
+  11:
+    rgb: [255, 163, 176]
+    rgb_pct: [100, 64, 69]
+    hex: "#FFA3B0"
+  12:
+    rgb: [255, 245, 120]
+    rgb_pct: [100, 96, 47]
+    hex: "#FFF578"
+  13:
+    rgb: [199, 140, 64]
+    rgb_pct: [78, 55, 25]
+    hex: "#C78C40"
+  14:
+    rgb: [255, 0, 0]
+    rgb_pct: [100, 0, 0]
+    hex: "#FF0000"
+  15:
+    rgb: [0, 184, 0]
+    rgb_pct: [0, 72, 0]
+    hex: "#00B800"
+  16:
+    rgb: [5, 255, 255]
+    rgb_pct: [2, 100, 100]
+    hex: "#05FFFF"
+  17:
+    rgb: [224, 145, 140]
+    rgb_pct: [88, 57, 55]
+    hex: "#E0918C"
+  18:
+    rgb: [230, 204, 166]
+    rgb_pct: [90, 80, 65]
+    hex: "#E6CCA6"
+  19:
+    rgb: [237, 217, 181]
+    rgb_pct: [93, 85, 71]
+    hex: "#EDD9B5"
+  20:
+    rgb: [255, 255, 184]
+    rgb_pct: [100, 100, 72]
+    hex: "#FFFFB8"
+  21:
+    rgb: [255, 214, 204]
+    rgb_pct: [100, 84, 80]
+    hex: "#FFD6CC"
+  22:
+    rgb: [255, 217, 255]
+    rgb_pct: [100, 85, 100]
+    hex: "#FFD9FF"
+  23:
+    rgb: [255, 224, 163]
+    rgb_pct: [100, 88, 64]
+    hex: "#FFE0A3"
+  24:
+    rgb: [199, 255, 219]
+    rgb_pct: [78, 100, 86]
+    hex: "#C7FFDB"
+  25:
+    rgb: [158, 102, 255]
+    rgb_pct: [62, 40, 100]
+    hex: "#9E66FF"
+  26:
+    rgb: [179, 77, 153]
+    rgb_pct: [70, 30, 60]
+    hex: "#B34D99"
+  27:
+    rgb: [230, 128, 26]
+    rgb_pct: [90, 50, 10]
+    hex: "#E6801A"
+  28:
+    rgb: [191, 168, 74]
+    rgb_pct: [75, 66, 29]
+    hex: "#BFA84A"
+  29:
+    rgb: [179, 179, 179]
+    rgb_pct: [70, 70, 70]
+    hex: "#B3B3B3"
+  30:
+    rgb: [196, 217, 166]
+    rgb_pct: [77, 85, 65]
+    hex: "#C4D9A6"
+  31:
+    rgb: [161, 212, 150]
+    rgb_pct: [63, 83, 59]
+    hex: "#A1D496"
+  32:
+    rgb: [102, 196, 255]
+    rgb_pct: [40, 77, 100]
+    hex: "#66C4FF"
+  33:
+    rgb: [224, 232, 224]
+    rgb_pct: [88, 91, 88]
+    hex: "#E0E8E0"
+  34:
+    rgb: [255, 0, 127]
+    rgb_pct: [100, 0, 50]
+    hex: "#FF007F"
+
+assign:
+  road.motorway: {ink: paper, width_pt: 1.13, dash: null, casing: {ink: 3, width_pt: 2.83}, provenance: 'ZA-NGI-0003 B 3, national freeway: two blue lines'}
+  road.dual: {ink: paper, width_pt: 1.13, dash: null, casing: {ink: 34, width_pt: 2.83}, provenance: 'ZA-NGI-0003 B 3, national route: two red lines'}
+  road.main: {ink: 34, width_pt: 1.7, dash: null, casing: null, provenance: 'ZA-NGI-0003 B 3, arterial route'}
+  road.regional: {ink: 34, width_pt: 0.99, dash: null, casing: null, provenance: 'ZA-NGI-0003 B 3, main road'}
+  road.local: {ink: 34, width_pt: 0.28, dash: null, casing: null, provenance: 'ZA-NGI-0003 B 3, secondary road'}
+  rail.double: {ink: 2, width_pt: 1.28, dash: null, casing: null, provenance: 'ZA-NGI-0003 B 3, standard railway'}
+  stream.river: {ink: 16, width_pt: 0.28, dash: null, casing: null, provenance: 'ZA-NGI-0003 B 3, perennial river'}
+  boundary.state: {ink: 2, width_pt: 1.7, dash: [26.93, 10.2, 3.69, 10.2], casing: {ink: 14, width_pt: 4.54}, provenance: 'ZA-NGI-0003 B 3, international boundary'}
+  boundary.region: {ink: 2, width_pt: 1.7, dash: [18.71, 5.95, 3.69, 5.95], casing: null, provenance: 'ZA-NGI-0003 B 3, provincial boundary'}
+  boundary.department: {ink: 26, width_pt: 2.27, dash: null, casing: null, provenance: 'ZA-NGI-0003 B 3, district municipality'}
+  boundary.arrondissement: {ink: 25, width_pt: 1.28, dash: null, casing: null, provenance: 'ZA-NGI-0003 B 3, magisterial district'}
+  boundary.commune: {ink: 27, width_pt: 2.27, dash: null, casing: {ink: 28, width_pt: 4.54}, provenance: 'ZA-NGI-0003 B 3, local municipality'}
+  area.park: {ink: 15, width_pt: 0.28, dash: null, casing: {ink: 31, width_pt: 4.25}, provenance: 'ZA-NGI-0003 B 3, conservation area'}
+  area.reserve: {ink: 15, width_pt: 0.28, dash: null, casing: {ink: 31, width_pt: 4.25}, provenance: 'ZA-NGI-0003 B 3, conservation area'}
+  hydro.area: {fill: 4, outline: {ink: 16, width_pt: 0.28}, provenance: 'ZA-NGI-0003 B 3, dam, lake'}
+  cover.marsh: {fill: paper, no_fill: true, ink: 16, outline: null, provenance: 'ZA-NGI-0003 B 3, marsh and vlei'}
+  cover.wet: {fill: paper, no_fill: true, ink: 16, outline: null, provenance: 'ZA-NGI-0003 B 3, marsh and vlei'}
+  place.city: {fill: 12, outline: {ink: 2, width_pt: 0.43}, provenance: 'ZA-NGI-0003 B 3, city, town'}
+  place.town: {fill: 12, outline: {ink: 2, width_pt: 0.43}, provenance: 'ZA-NGI-0003 B 3, city, town'}
+  place.village: {fill: 12, outline: {ink: 2, width_pt: 0.43}, provenance: 'ZA-NGI-0003 B 3, city, town'}
+  pub.aerodrome: {ink: 2, provenance: 'ZA-NGI-0003 B 3, airport'}
+  structure.toll: {ink: 2, provenance: 'ZA-NGI-0003 B 3, toll plaza'}
+
+label_kinds:
+  city: {family: sans, case: upper, halo: paper, ink: 2, size_pt: 11.5, provenance: 'ZA-NGI-0003 C 2, Helvetica Bold caps, 2.3 to 3.5 mm'}
+  town: {family: sans, case: as-is, halo: paper, ink: 2, size_pt: 7.9, provenance: 'ZA-NGI-0003 C 2, Helvetica Bold, 2 mm'}
+  village: {family: sans, case: as-is, halo: paper, ink: 2, size_pt: 7.1, provenance: 'ZA-NGI-0003 C 2, Helvetica Bold, 1.8 mm'}
+  hydro: {family: sans, case: as-is, halo: paper, ink: 16, size_pt: 7.9, provenance: 'ZA-NGI-0003 C 2, Univers 55 Oblique, 2 mm, blue', italic: true}
+  area: {family: serif, case: as-is, halo: paper, ink: 15, size_pt: 7.1, provenance: 'ZA-NGI-0003 C 2, Memphis Medium, 1.8 to 3 mm, green'}
+  route: {family: sans, case: as-is, halo: paper, ink: 2, size_pt: 7.1, provenance: 'ZA-NGI-0003 C 2, Univers 57, 1.8 mm'}

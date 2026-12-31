@@ -1,0 +1,103 @@
+# The typefaces that the documents name, and the free typefaces that stand in.
+#
+#   faces     what is installed: family, and one file per look. A look that is
+#             missing is an error where a palette asks for it (scripts/faces.py).
+#   names     typeface as a document writes it -> face, and how close it is:
+#               same     the typeface itself
+#               metric   another drawing with the same character widths
+#               clone    a copy of the same design under another name
+#               near     another design of the same kind: the nearest one installed
+#   palettes  typeface per kind of lettering, `all` for the rest, `margin` for
+#             the title, scale and legend, and the source. A palette that is
+#             absent, or a kind without a name, keeps TeX Gyre Heros or Termes:
+#             the document names no typeface.
+#
+# SPDX-License-Identifier: Unlicense
+dirs:
+  gyre: /usr/share/texmf/fonts/opentype/public/tex-gyre
+  adf: /usr/share/fonts/truetype/adf
+  liberation: /usr/share/fonts/truetype/liberation
+  roboto: /usr/share/fonts/truetype/roboto/unhinted
+  slab: /usr/share/fonts/opentype/roboto/slab
+  opensans: /usr/share/fonts/truetype/open-sans
+  crosextra: /usr/share/fonts/truetype/crosextra
+  libertine: /usr/share/fonts/opentype/linux-libertine
+  tex: /usr/share/texlive/texmf-dist/fonts/opentype
+
+faces:
+  heros: {family: TeX Gyre Heros, regular: gyre/texgyreheros-regular.otf, bold: gyre/texgyreheros-bold.otf, italic: gyre/texgyreheros-italic.otf, bolditalic: gyre/texgyreheros-bolditalic.otf}
+  heroscn: {family: TeX Gyre Heros Cn, regular: gyre/texgyreheroscn-regular.otf, bold: gyre/texgyreheroscn-bold.otf, italic: gyre/texgyreheroscn-italic.otf, bolditalic: gyre/texgyreheroscn-bolditalic.otf}
+  termes: {family: TeX Gyre Termes, regular: gyre/texgyretermes-regular.otf, bold: gyre/texgyretermes-bold.otf, italic: gyre/texgyretermes-italic.otf, bolditalic: gyre/texgyretermes-bolditalic.otf}
+  schola: {family: TeX Gyre Schola, regular: gyre/texgyreschola-regular.otf, bold: gyre/texgyreschola-bold.otf, italic: gyre/texgyreschola-italic.otf, bolditalic: gyre/texgyreschola-bolditalic.otf}
+  liberation: {family: Liberation Sans, regular: liberation/LiberationSans-Regular.ttf, bold: liberation/LiberationSans-Bold.ttf, italic: liberation/LiberationSans-Italic.ttf, bolditalic: liberation/LiberationSans-BoldItalic.ttf}
+  liberationcn: {family: Liberation Sans Narrow, regular: liberation/LiberationSansNarrow-Regular.ttf, bold: liberation/LiberationSansNarrow-Bold.ttf, italic: liberation/LiberationSansNarrow-Italic.ttf, bolditalic: liberation/LiberationSansNarrow-BoldItalic.ttf}
+  caladea: {family: Caladea, regular: crosextra/Caladea-Regular.ttf, bold: crosextra/Caladea-Bold.ttf, italic: crosextra/Caladea-Italic.ttf, bolditalic: crosextra/Caladea-BoldItalic.ttf}
+  sourcesans: {family: Source Sans Pro, regular: tex/adobe/sourcesanspro/SourceSansPro-Regular.otf, bold: tex/adobe/sourcesanspro/SourceSansPro-Bold.otf, italic: tex/adobe/sourcesanspro/SourceSansPro-RegularIt.otf, bolditalic: tex/adobe/sourcesanspro/SourceSansPro-BoldIt.otf}
+  opensans: {family: Open Sans, regular: opensans/OpenSans-Regular.ttf, bold: opensans/OpenSans-Bold.ttf, italic: opensans/OpenSans-Italic.ttf, bolditalic: opensans/OpenSans-BoldItalic.ttf}
+  robotolight: {family: Roboto Light, regular: roboto/RobotoTTF/Roboto-Light.ttf, italic: roboto/RobotoTTF/Roboto-LightItalic.ttf}
+  robotocnmedium: {family: Roboto Condensed Medium, regular: roboto/RobotoCondensed-Medium.ttf, italic: roboto/RobotoCondensed-MediumItalic.ttf}
+  robotoslab: {family: Roboto Slab, regular: slab/RobotoSlab-Regular.otf, bold: slab/RobotoSlab-Bold.otf}
+  gillius: {family: Gillius ADF, regular: adf/GilliusADF-Regular.otf, bold: adf/GilliusADF-Bold.otf, italic: adf/GilliusADF-Italic.otf, bolditalic: adf/GilliusADF-BoldItalic.otf}
+  universalis: {family: Universalis ADF Std, regular: adf/UniversalisADFStd-Regular.otf, bold: adf/UniversalisADFStd-Bold.otf, italic: adf/UniversalisADFStd-Italic.otf, bolditalic: adf/UniversalisADFStd-BoldItalic.otf}
+  bodoni: {family: Libre Bodoni, regular: tex/impallari/librebodoni/LibreBodoni-Regular.otf, bold: tex/impallari/librebodoni/LibreBodoni-Bold.otf, italic: tex/impallari/librebodoni/LibreBodoni-Italic.otf, bolditalic: tex/impallari/librebodoni/LibreBodoni-BoldItalic.otf}
+  biolinum: {family: Linux Biolinum O, regular: libertine/LinBiolinum_R.otf, italic: libertine/LinBiolinum_RI.otf}
+  franklin: {family: Libre Franklin, regular: tex/impallari/librefranklin/LibreFranklin-Regular.otf, bold: tex/impallari/librefranklin/LibreFranklin-Bold.otf, italic: tex/impallari/librefranklin/LibreFranklin-Italic.otf, bolditalic: tex/impallari/librefranklin/LibreFranklin-BoldItalic.otf}
+
+names:
+  Source Sans Pro: [sourcesans, same]
+  Open Sans: [opensans, same]
+  Roboto Light: [robotolight, same]
+  Arial: [liberation, metric]
+  Arial Narrow: [liberationcn, metric]
+  Cambria: [caladea, metric]
+  Times New Roman: [termes, metric]
+  Helvetica: [heros, clone]
+  UTM Helve: [heros, clone]
+  Swiss 721: [heros, clone]
+  Swiss 721 Condensed: [heroscn, clone]
+  Nimbus Sans LINZ: [heros, clone]
+  # Univers has no free copy. Universalis ADF is not one, whatever its name
+  # suggests: it follows Futura, with a round one-storey a.
+  Univers: [heros, near]
+  Univers Condensed: [heroscn, near]
+  Zurich Condensed: [heroscn, near]
+  Grotesque MT: [heros, near]
+  Grotesque MT Condensed: [heroscn, near]
+  Futura: [universalis, near]
+  Gill Sans: [gillius, near]
+  Memphis: [robotoslab, near]
+  Century: [schola, near]
+  Trade Gothic: [franklin, near]
+  Trade Gothic Condensed: [heroscn, near]
+  Frutiger Neue: [opensans, near]
+  # Drawn at its normal width: no humanist condensed cut of this weight is installed.
+  Frutiger Neue Condensed: [opensans, near]
+  Barlow Condensed Medium: [robotocnmedium, near]
+  Bodoni: [bodoni, near]
+  Optima: [biolinum, near]
+
+palettes:
+  atkis_sk25: {source: "FontsTable-SYCAT025, FON00001 to FON00005"}   # named kind by kind in the palette
+  ca_nts50: {all: Century, forest: Trade Gothic, vegetation: Trade Gothic, route: Trade Gothic Condensed, source: "CA-NRCAN-0001: Century Text, CG Trade"}
+  ch_basemap: {all: Frutiger Neue Condensed, locality: Frutiger Neue, hydro: Frutiger Neue, forest: Frutiger Neue, oronym: Frutiger Neue, area: Frutiger Neue, source: "EU-CH-0004, text-font of the layers"}
+  cz_ztm25: {margin: Arial, city: Arial Narrow, town: Arial Narrow, village: Arial Narrow, hamlet: Barlow Condensed Medium, locality: Roboto Light, hydro: Arial, forest: Roboto Light, vegetation: Roboto Light, oronym: Arial, poi: Arial, area: Arial, route: Arial, source: "CZ-CUZK-0003, pp. 34-40; signs 741 and 742 for the title"}
+  es_mtn25: {city: Zurich Condensed, town: Zurich Condensed, village: Zurich Condensed, hamlet: Univers Condensed, locality: Univers, hydro: Bodoni, forest: Bodoni, oronym: Futura, poi: Bodoni, area: Optima, source: "EU-ES-0006, pp. 2 to 5, typefaces embedded in the catalogue"}
+  eu_clc: {all: Open Sans, margin: Open Sans, source: "legend of the service, 7 pt"}
+  fi_m100: {all: Arial, source: "FI-MAV-0001, typefaces embedded in the legend sheet"}
+  ign_attenue: {all: Source Sans Pro, source: "text-font of the layers"}
+  ign_classique: {all: Source Sans Pro, source: "text-font of the layers"}
+  ign_gris: {all: Source Sans Pro, source: "text-font of the layers"}
+  ign_planign: {all: Source Sans Pro, source: "text-font of the layers"}
+  ign_transparent: {all: Source Sans Pro, source: "text-font of the layers"}
+  no_n50: {all: Arial, margin: Arial, source: "EU-NO-0001: Arial normal, halvfet, kursiv"}
+  nz_topo50: {all: Nimbus Sans LINZ, margin: Nimbus Sans LINZ, source: "NZ-LINZ-0002"}
+  ph_pms50k: {all: Swiss 721, locality: Swiss 721 Condensed, poi: Swiss 721 Condensed, route: Swiss 721 Condensed, source: "PH-JICA-0001"}
+  pl_mt25: {all: Arial, village: Arial Narrow, hamlet: Arial Narrow, locality: Arial Narrow, hydro: Cambria, forest: Cambria, source: "PL-GUGIK-0002, annex 5, chapter IX"}
+  pt_et10k: {all: Swiss 721, source: "PT-DGT-0001, annex"}
+  uk_osmm: {all: Arial, source: "EU-UK-0002, outdoor style, font-family"}
+  vn_qcvn88: {all: Times New Roman, village: UTM Helve, margin: Times New Roman, source: "QCVN 87:2025; QCVN 88:2025, annex D"}
+  za_sd6_50k: {all: Univers, margin: Univers, hamlet: Gill Sans, locality: Gill Sans, forest: Memphis, area: Memphis, oronym: Grotesque MT, route: Univers Condensed, source: "ZA-NGI-0001, C 2"}
+  za_sd6_250k: {all: Univers, margin: Univers, city: Grotesque MT Condensed, locality: Gill Sans, poi: Gill Sans, oronym: Grotesque MT, forest: Memphis, area: Memphis, source: "ZA-NGI-0004, style chart"}
+  za_sd6_500k: {all: Univers, margin: Univers, city: Grotesque MT Condensed, locality: Gill Sans, poi: Gill Sans, oronym: Grotesque MT, forest: Memphis, area: Memphis, source: "ZA-NGI-0005, style chart"}
+  za_sd6_1000k: {all: Univers, margin: Univers, city: Grotesque MT Condensed, locality: Gill Sans, poi: Gill Sans, oronym: Grotesque MT, forest: Memphis, area: Memphis, source: "inferred from ZA-NGI-0005, as its colours"}
+  za_sd20_provincial: {all: Helvetica, margin: Arial, hydro: Univers, area: Memphis, route: Univers Condensed, source: "ZA-NGI-0003, B 2.1 and C 2"}

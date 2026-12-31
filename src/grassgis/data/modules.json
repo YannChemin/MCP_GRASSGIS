@@ -1,62 +1,59 @@
 {
- "generated": "2026-12-20 12:42:43",
- "grass_version": "8.6.0dev",
- "count": 1264,
+ "generated": "2026-12-31 15:50:10",
+ "grass_version": "8.7.0dev",
+ "count": 1259,
  "skipped": {
   "g.parser": "rc=1 'Unable to open script file: No such file or directory\\n'",
-  "g.version.pre-bzip2": "rc=1 'ERROR: Module built against version a92cbed035 but trying to use version\\n       39d53001a4. You need to rebuild GRASS or'",
-  "i.maestro.opencl.so": "rc=-11 ''",
-  "i.s2_id.download": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass86/scripts/i.s2_id.download\", line 39, in <module>\\n    from e'",
-  "i.s2_id.filter": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass86/scripts/i.s2_id.filter\", line 116, in <module>\\n    from eo'",
-  "i.sentinel_1.forest.mask": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass86/scripts/i.sentinel_1.forest.mask\", line 106, in <module>\\n '",
-  "i.sentinel_1.import": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass86/scripts/i.sentinel_1.import\", line 95, in <module>\\n    imp'",
-  "i.up42.import": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass86/scripts/i.up42.import\", line 148, in <module>\\n    import u'",
+  "i.hyper.smac": "rc=1 'Library path: /usr/local/grass87/etc/i_hyper_lib\\nERROR: Cannot import required modules. Make sure wvc.py and aod.py are '",
+  "i.s2_id.download": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass87/scripts/i.s2_id.download\", line 39, in <module>\\n    from e'",
+  "i.s2_id.filter": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass87/scripts/i.s2_id.filter\", line 116, in <module>\\n    from eo'",
+  "i.sentinel_1.forest.mask": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass87/scripts/i.sentinel_1.forest.mask\", line 106, in <module>\\n '",
+  "i.sentinel_1.import": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass87/scripts/i.sentinel_1.import\", line 95, in <module>\\n    imp'",
+  "i.up42.import": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass87/scripts/i.up42.import\", line 148, in <module>\\n    import u'",
   "m.eigensystem": "rc=1 ' Incomplete input file\\n'",
   "p-landing-qt": "rc=2 'usage: p-landing-qt [-h] [--session SESSION]\\np-landing-qt: error: unrecognized arguments: --interface-description\\n'",
-  "r.dem.wcs.worker": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass86/scripts/r.dem.wcs.worker\", line 91, in <module>\\n    from g'",
-  "r.dop.import": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass86/scripts/r.dop.import\", line 120, in <module>\\n    from gras'",
-  "r.dop.import.bb.be": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass86/scripts/r.dop.import.bb.be\", line 84, in <module>\\n    from'",
-  "r.dop.import.bw": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass86/scripts/r.dop.import.bw\", line 83, in <module>\\n    from gr'",
-  "r.dop.import.by": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass86/scripts/r.dop.import.by\", line 83, in <module>\\n    from gr'",
-  "r.dop.import.hb": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass86/scripts/r.dop.import.hb\", line 83, in <module>\\n    from gr'",
-  "r.dop.import.he": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass86/scripts/r.dop.import.he\", line 83, in <module>\\n    from gr'",
-  "r.dop.import.hh": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass86/scripts/r.dop.import.hh\", line 83, in <module>\\n    from gr'",
-  "r.dop.import.mv": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass86/scripts/r.dop.import.mv\", line 85, in <module>\\n    from gr'",
-  "r.dop.import.ni": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass86/scripts/r.dop.import.ni\", line 84, in <module>\\n    from gr'",
-  "r.dop.import.nw": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass86/scripts/r.dop.import.nw\", line 92, in <module>\\n    from gr'",
-  "r.dop.import.rp": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass86/scripts/r.dop.import.rp\", line 84, in <module>\\n    from gr'",
-  "r.dop.import.sh": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass86/scripts/r.dop.import.sh\", line 84, in <module>\\n    from gr'",
-  "r.dop.import.sl": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass86/scripts/r.dop.import.sl\", line 83, in <module>\\n    from gr'",
-  "r.dop.import.sn": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass86/scripts/r.dop.import.sn\", line 84, in <module>\\n    from gr'",
-  "r.dop.import.st": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass86/scripts/r.dop.import.st\", line 83, in <module>\\n    from gr'",
-  "r.dop.import.th": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass86/scripts/r.dop.import.th\", line 83, in <module>\\n    from gr'",
-  "r.dop.import.worker.bb.be": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass86/scripts/r.dop.import.worker.bb.be\", line 94, in <module>\\n '",
-  "r.dop.import.worker.bw": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass86/scripts/r.dop.import.worker.bw\", line 99, in <module>\\n    '",
-  "r.dop.import.worker.by": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass86/scripts/r.dop.import.worker.by\", line 93, in <module>\\n    '",
-  "r.dop.import.worker.hb": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass86/scripts/r.dop.import.worker.hb\", line 101, in <module>\\n   '",
-  "r.dop.import.worker.he": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass86/scripts/r.dop.import.worker.he\", line 95, in <module>\\n    '",
-  "r.dop.import.worker.hh": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass86/scripts/r.dop.import.worker.hh\", line 95, in <module>\\n    '",
-  "r.dop.import.worker.mv": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass86/scripts/r.dop.import.worker.mv\", line 95, in <module>\\n    '",
-  "r.dop.import.worker.ni": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass86/scripts/r.dop.import.worker.ni\", line 95, in <module>\\n    '",
-  "r.dop.import.worker.nw": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass86/scripts/r.dop.import.worker.nw\", line 94, in <module>\\n    '",
-  "r.dop.import.worker.rp": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass86/scripts/r.dop.import.worker.rp\", line 97, in <module>\\n    '",
-  "r.dop.import.worker.sh": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass86/scripts/r.dop.import.worker.sh\", line 95, in <module>\\n    '",
-  "r.dop.import.worker.sl": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass86/scripts/r.dop.import.worker.sl\", line 93, in <module>\\n    '",
-  "r.dop.import.worker.sn": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass86/scripts/r.dop.import.worker.sn\", line 94, in <module>\\n    '",
-  "r.dop.import.worker.st": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass86/scripts/r.dop.import.worker.st\", line 100, in <module>\\n   '",
-  "r.dop.import.worker.th": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass86/scripts/r.dop.import.worker.th\", line 94, in <module>\\n    '",
-  "r.dsm.import.be": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass86/scripts/r.dsm.import.be\", line 74, in <module>\\n    from gr'",
-  "r.dsm.import.bw": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass86/scripts/r.dsm.import.bw\", line 74, in <module>\\n    from gr'",
-  "r.estimap.recreation": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass86/scripts/r.estimap.recreation\", line 628, in <module>\\n    f'",
-  "r.futures.pga": "rc=1 'ERROR: Module built against version 2f6b31cdc2 but trying to use version\\n       39d53001a4. You need to rebuild GRASS or'",
-  "r.import.probav_lc": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass86/scripts/r.import.probav_lc\", line 150, in <module>\\n    fro'",
-  "r.sim.water.mp": "rc=1 'ERROR: Module built against version e9a34c01e3 but trying to use version\\n       39d53001a4. You need to rebuild GRASS or'",
+  "r.dem.wcs.worker": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass87/scripts/r.dem.wcs.worker\", line 91, in <module>\\n    from g'",
+  "r.dop.import": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass87/scripts/r.dop.import\", line 120, in <module>\\n    from gras'",
+  "r.dop.import.bb.be": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass87/scripts/r.dop.import.bb.be\", line 84, in <module>\\n    from'",
+  "r.dop.import.bw": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass87/scripts/r.dop.import.bw\", line 83, in <module>\\n    from gr'",
+  "r.dop.import.by": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass87/scripts/r.dop.import.by\", line 83, in <module>\\n    from gr'",
+  "r.dop.import.hb": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass87/scripts/r.dop.import.hb\", line 83, in <module>\\n    from gr'",
+  "r.dop.import.he": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass87/scripts/r.dop.import.he\", line 83, in <module>\\n    from gr'",
+  "r.dop.import.hh": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass87/scripts/r.dop.import.hh\", line 83, in <module>\\n    from gr'",
+  "r.dop.import.mv": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass87/scripts/r.dop.import.mv\", line 85, in <module>\\n    from gr'",
+  "r.dop.import.ni": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass87/scripts/r.dop.import.ni\", line 84, in <module>\\n    from gr'",
+  "r.dop.import.nw": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass87/scripts/r.dop.import.nw\", line 92, in <module>\\n    from gr'",
+  "r.dop.import.rp": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass87/scripts/r.dop.import.rp\", line 84, in <module>\\n    from gr'",
+  "r.dop.import.sh": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass87/scripts/r.dop.import.sh\", line 84, in <module>\\n    from gr'",
+  "r.dop.import.sl": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass87/scripts/r.dop.import.sl\", line 83, in <module>\\n    from gr'",
+  "r.dop.import.sn": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass87/scripts/r.dop.import.sn\", line 84, in <module>\\n    from gr'",
+  "r.dop.import.st": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass87/scripts/r.dop.import.st\", line 83, in <module>\\n    from gr'",
+  "r.dop.import.th": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass87/scripts/r.dop.import.th\", line 83, in <module>\\n    from gr'",
+  "r.dop.import.worker.bb.be": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass87/scripts/r.dop.import.worker.bb.be\", line 94, in <module>\\n '",
+  "r.dop.import.worker.bw": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass87/scripts/r.dop.import.worker.bw\", line 99, in <module>\\n    '",
+  "r.dop.import.worker.by": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass87/scripts/r.dop.import.worker.by\", line 93, in <module>\\n    '",
+  "r.dop.import.worker.hb": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass87/scripts/r.dop.import.worker.hb\", line 101, in <module>\\n   '",
+  "r.dop.import.worker.he": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass87/scripts/r.dop.import.worker.he\", line 95, in <module>\\n    '",
+  "r.dop.import.worker.hh": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass87/scripts/r.dop.import.worker.hh\", line 95, in <module>\\n    '",
+  "r.dop.import.worker.mv": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass87/scripts/r.dop.import.worker.mv\", line 95, in <module>\\n    '",
+  "r.dop.import.worker.ni": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass87/scripts/r.dop.import.worker.ni\", line 95, in <module>\\n    '",
+  "r.dop.import.worker.nw": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass87/scripts/r.dop.import.worker.nw\", line 94, in <module>\\n    '",
+  "r.dop.import.worker.rp": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass87/scripts/r.dop.import.worker.rp\", line 97, in <module>\\n    '",
+  "r.dop.import.worker.sh": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass87/scripts/r.dop.import.worker.sh\", line 95, in <module>\\n    '",
+  "r.dop.import.worker.sl": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass87/scripts/r.dop.import.worker.sl\", line 93, in <module>\\n    '",
+  "r.dop.import.worker.sn": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass87/scripts/r.dop.import.worker.sn\", line 94, in <module>\\n    '",
+  "r.dop.import.worker.st": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass87/scripts/r.dop.import.worker.st\", line 100, in <module>\\n   '",
+  "r.dop.import.worker.th": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass87/scripts/r.dop.import.worker.th\", line 94, in <module>\\n    '",
+  "r.dsm.import.be": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass87/scripts/r.dsm.import.be\", line 74, in <module>\\n    from gr'",
+  "r.dsm.import.bw": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass87/scripts/r.dsm.import.bw\", line 74, in <module>\\n    from gr'",
+  "r.estimap.recreation": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass87/scripts/r.estimap.recreation\", line 628, in <module>\\n    f'",
+  "r.import.probav_lc": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass87/scripts/r.import.probav_lc\", line 150, in <module>\\n    fro'",
   "spice-brief": "rc=0 ''",
   "spice-chronos": "rc=1 'Unknown option: --interface-description\\nUsage: spice-chronos -l lsk [-s sclk] [-sc id] -from FMT -to FMT TIME\\n  Formats:'",
   "spice-ckbrief": "rc=0 ''",
   "spice-commnt": "rc=0 '=== --interface-description ===\\n'",
-  "v.check.federal_state": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass86/scripts/v.check.federal_state\", line 72, in <module>\\n    f'",
-  "v.example": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass86/scripts/v.example\", line 70, in <module>\\n    from grass_gi'",
+  "v.check.federal_state": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass87/scripts/v.check.federal_state\", line 72, in <module>\\n    f'",
+  "v.example": "rc=1 'Traceback (most recent call last):\\n  File \"/usr/local/grass87/scripts/v.example\", line 70, in <module>\\n    from grass_gi'",
   "v.feature.algebra": "rc=0 ''"
  },
  "modules": {
@@ -2769,33 +2766,6 @@
      "keydesc": [],
      "default": "basic/circle",
      "options": [
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
       "\n\t\t\t\t",
       "\n\t\t\t\t",
       "\n\t\t\t\t",
@@ -6014,33 +5984,6 @@
       "\n\t\t\t\t",
       "\n\t\t\t\t",
       "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
       "\n\t\t\t\t"
      ],
      "description": "Point and centroid symbol",
@@ -6164,33 +6107,6 @@
       "\n\t\t\t\t",
       "\n\t\t\t\t",
       "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
       "\n\t\t\t\t"
      ],
      "description": "Area/boundary symbol for legend",
@@ -6205,33 +6121,6 @@
      "keydesc": [],
      "default": "legend/line",
      "options": [
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
       "\n\t\t\t\t",
       "\n\t\t\t\t",
       "\n\t\t\t\t",
@@ -6996,33 +6885,6 @@
       "\n\t\t\t\t",
       "\n\t\t\t\t",
       "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
       "\n\t\t\t\t"
      ],
      "description": "Point and centroid symbol",
@@ -7118,33 +6980,6 @@
       "\n\t\t\t\t",
       "\n\t\t\t\t",
       "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
       "\n\t\t\t\t"
      ],
      "description": "Legend symbol for lines",
@@ -7159,33 +6994,6 @@
      "keydesc": [],
      "default": "legend/area",
      "options": [
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
       "\n\t\t\t\t",
       "\n\t\t\t\t",
       "\n\t\t\t\t",
@@ -18794,6 +18602,39 @@
      "description": "Use only OpenCL platforms whose name contains this text (e.g. rusticl, Portable)",
      "prompt": "",
      "guisection": "OpenCL"
+    },
+    {
+     "name": "profile",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "auto",
+     "options": [
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t"
+     ],
+     "description": "Device profile: cpu (host-memory device), igpu (shared memory, mapped transfers), dgpu (own memory, internal link), egpu (slow link, staged transfers); auto lets the runtime take the first device whose kernels build, GPUs first",
+     "prompt": "",
+     "guisection": "OpenCL"
+    },
+    {
+     "name": "precision",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "fp32",
+     "options": [
+      "\n\t\t\t\t",
+      "\n\t\t\t\t"
+     ],
+     "description": "Weight storage: fp16 halves the weight memory and bandwidth, the arithmetic stays fp32",
+     "prompt": "",
+     "guisection": "OpenCL"
     }
    ],
    "family": "imagery",
@@ -24926,7 +24767,7 @@
      "default": "match",
      "options": [],
      "description": "Suffix for output maps",
-     "prompt": null,
+     "prompt": "",
      "guisection": ""
     },
     {
@@ -24966,7 +24807,7 @@
      "default": "255",
      "options": [],
      "description": "Number of the maximum value for raster maps",
-     "prompt": null,
+     "prompt": "",
      "guisection": ""
     },
     {
@@ -31880,365 +31721,6 @@
    "family": "imagery",
    "kind": "core",
    "manual": "manuals/i.hyper.sleuth.md"
-  },
-  "i.hyper.smac": {
-   "name": "i.hyper.smac",
-   "label": "Apply SMAC atmospheric correction to hyperspectral imagery",
-   "description": "Apply SMAC atmospheric correction to hyperspectral imagery",
-   "keywords": [
-    "imagery",
-    "hyperspectral",
-    "atmospheric correction",
-    "SMAC"
-   ],
-   "flags": [
-    {
-     "name": "k",
-     "label": "",
-     "description": "Keep temporary bands",
-     "guisection": "Optional"
-    },
-    {
-     "name": "p",
-     "label": "",
-     "description": "Apply spectral polishing to remove outlier bands",
-     "guisection": "Optional"
-    },
-    {
-     "name": "c",
-     "label": "",
-     "description": "Clear cached LUT and regenerate from libRadtran",
-     "guisection": "Advanced"
-    },
-    {
-     "name": "u",
-     "label": "",
-     "description": "Compute per-band reflectance uncertainty",
-     "guisection": "Advanced"
-    },
-    {
-     "name": "overwrite",
-     "label": "",
-     "description": "Allow output files to overwrite existing files",
-     "guisection": ""
-    },
-    {
-     "name": "help",
-     "label": "",
-     "description": "Print usage summary",
-     "guisection": ""
-    },
-    {
-     "name": "verbose",
-     "label": "",
-     "description": "Verbose module output",
-     "guisection": ""
-    },
-    {
-     "name": "quiet",
-     "label": "",
-     "description": "Quiet module output",
-     "guisection": ""
-    }
-   ],
-   "params": [
-    {
-     "name": "input",
-     "type": "string",
-     "required": true,
-     "multiple": false,
-     "keydesc": [
-      "name"
-     ],
-     "default": "",
-     "options": [],
-     "description": "Input hyperspectral 3D raster map (from i.hyper.import)",
-     "prompt": "raster_3d",
-     "guisection": "Input"
-    },
-    {
-     "name": "output",
-     "type": "string",
-     "required": true,
-     "multiple": false,
-     "keydesc": [
-      "name"
-     ],
-     "default": "",
-     "options": [],
-     "description": "Output atmospherically corrected 3D raster map",
-     "prompt": "raster_3d",
-     "guisection": "Output"
-    },
-    {
-     "name": "dem",
-     "type": "string",
-     "required": true,
-     "multiple": false,
-     "keydesc": [
-      "name"
-     ],
-     "default": "",
-     "options": [],
-     "description": "Digital Elevation Model (DEM) in meters",
-     "prompt": "raster",
-     "guisection": "Input"
-    },
-    {
-     "name": "aod",
-     "type": "float",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "Aerosol Optical Depth at 550nm (if not provided, will be estimated)",
-     "prompt": "",
-     "guisection": "Atmospheric"
-    },
-    {
-     "name": "solar_zenith",
-     "type": "float",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "Solar zenith angle in degrees",
-     "prompt": "",
-     "guisection": "Atmospheric"
-    },
-    {
-     "name": "solar_azimuth",
-     "type": "float",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "0",
-     "options": [],
-     "description": "Solar azimuth angle in degrees",
-     "prompt": "",
-     "guisection": "Atmospheric"
-    },
-    {
-     "name": "view_zenith",
-     "type": "float",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "0",
-     "options": [],
-     "description": "View zenith angle in degrees",
-     "prompt": "",
-     "guisection": "Atmospheric"
-    },
-    {
-     "name": "view_azimuth",
-     "type": "float",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "0",
-     "options": [],
-     "description": "View azimuth angle in degrees",
-     "prompt": "",
-     "guisection": "Atmospheric"
-    },
-    {
-     "name": "water_vapor",
-     "type": "string",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "Water vapor content (g/cm\u00b2) or method (joint,940nm,1130nm,average)",
-     "prompt": "",
-     "guisection": "Atmospheric"
-    },
-    {
-     "name": "sensor",
-     "type": "string",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t"
-     ],
-     "description": "Sensor type for pre-configured parameters",
-     "prompt": "",
-     "guisection": "Sensor"
-    },
-    {
-     "name": "visibility",
-     "type": "float",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "Visibility (km). If not provided, will be estimated from AOD.",
-     "prompt": "",
-     "guisection": "Atmospheric"
-    },
-    {
-     "name": "aerosol_model",
-     "type": "string",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "continental",
-     "options": [
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t"
-     ],
-     "description": "Aerosol model type for atmospheric correction",
-     "prompt": "",
-     "guisection": "Atmospheric"
-    },
-    {
-     "name": "angstrom",
-     "type": "float",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "Angstrom exponent for aerosol wavelength dependence (default: auto from aerosol model)",
-     "prompt": "",
-     "guisection": "Atmospheric"
-    },
-    {
-     "name": "ozone",
-     "type": "float",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "0.3",
-     "options": [],
-     "description": "Ozone content (cm-atm)",
-     "prompt": "",
-     "guisection": "Atmospheric"
-    },
-    {
-     "name": "pressure",
-     "type": "float",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "Atmospheric pressure (hPa)",
-     "prompt": "",
-     "guisection": "Atmospheric"
-    },
-    {
-     "name": "opencl_device",
-     "type": "string",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "auto",
-     "options": [
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t"
-     ],
-     "description": "OpenCL device type for GPU acceleration",
-     "prompt": "",
-     "guisection": "Performance"
-    },
-    {
-     "name": "opencl_memory",
-     "type": "integer",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "1024",
-     "options": [],
-     "description": "OpenCL memory limit in MB (0 = unlimited)",
-     "prompt": "",
-     "guisection": "Performance"
-    },
-    {
-     "name": "parallel_lut",
-     "type": "string",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "auto",
-     "options": [
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t"
-     ],
-     "description": "Enable parallel LUT generation using multiple uvspec processes",
-     "prompt": "",
-     "guisection": "Performance"
-    },
-    {
-     "name": "smart_lut",
-     "type": "string",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "auto",
-     "options": [
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t"
-     ],
-     "description": "Use smart LUT generation with scene-specific AOD optimization",
-     "prompt": "",
-     "guisection": "Performance"
-    },
-    {
-     "name": "adjacency_psf",
-     "type": "float",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "0",
-     "options": [],
-     "description": "Adjacency effect PSF radius in km (0 = disabled, typical 1.0)",
-     "prompt": "",
-     "guisection": "Advanced"
-    },
-    {
-     "name": "output_uncertainty",
-     "type": "string",
-     "required": false,
-     "multiple": false,
-     "keydesc": [
-      "name"
-     ],
-     "default": "",
-     "options": [],
-     "description": "Output uncertainty 3D raster map (requires -u flag)",
-     "prompt": "raster_3d",
-     "guisection": "Output"
-    }
-   ],
-   "family": "imagery",
-   "kind": "core",
-   "manual": "manuals/i.hyper.smac.md"
   },
   "i.hyper.speclookup": {
    "name": "i.hyper.speclookup",
@@ -43002,7 +42484,7 @@
      "default": "",
      "options": [],
      "description": "Name of input raster map",
-     "prompt": null,
+     "prompt": "",
      "guisection": ""
     },
     {
@@ -43016,7 +42498,7 @@
      "default": "",
      "options": [],
      "description": "Suffix of ortophoto map, default is .ortho, use None for no suffix",
-     "prompt": null,
+     "prompt": "",
      "guisection": ""
     },
     {
@@ -43030,7 +42512,7 @@
      "default": "",
      "options": [],
      "description": "Suffix of camera angle map, default is .camera_angle, use None for no suffix",
-     "prompt": null,
+     "prompt": "",
      "guisection": ""
     },
     {
@@ -43044,7 +42526,7 @@
      "default": "",
      "options": [],
      "description": "Name of input vector tiles map create by a list of orthophoto",
-     "prompt": null,
+     "prompt": "",
      "guisection": ""
     },
     {
@@ -43058,7 +42540,7 @@
      "default": "",
      "options": [],
      "description": "Name of location's field in the input vector tiles map",
-     "prompt": null,
+     "prompt": "",
      "guisection": ""
     },
     {
@@ -43072,7 +42554,7 @@
      "default": "",
      "options": [],
      "description": "Pattern to use if you want exclude some tiles",
-     "prompt": null,
+     "prompt": "",
      "guisection": ""
     },
     {
@@ -43086,7 +42568,7 @@
      "default": "",
      "options": [],
      "description": "Name of output raster map",
-     "prompt": null,
+     "prompt": "",
      "guisection": ""
     }
    ],
@@ -44266,1333 +43748,6 @@
    "family": "imagery",
    "kind": "core",
    "manual": "manuals/i.points.auto.md"
-  },
-  "i.pr.blob": {
-   "name": "i.pr.blob",
-   "label": "Module to search for blobs",
-   "description": "Module to search for blobs. i.pr: Pattern Recognition environment for image processing. Includes kNN, Decision Tree and SVM classification techniques. Also includes cross-validation and bagging methods for model validation.",
-   "keywords": [
-    "imagery",
-    "image processing",
-    "pattern recognition"
-   ],
-   "flags": [
-    {
-     "name": "help",
-     "label": "",
-     "description": "Print usage summary",
-     "guisection": ""
-    },
-    {
-     "name": "verbose",
-     "label": "",
-     "description": "Verbose module output",
-     "guisection": ""
-    },
-    {
-     "name": "quiet",
-     "label": "",
-     "description": "Quiet module output",
-     "guisection": ""
-    }
-   ],
-   "params": [
-    {
-     "name": "input_map",
-     "type": "string",
-     "required": true,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "Input raster map for searching for blobs.",
-     "prompt": "raster",
-     "guisection": ""
-    },
-    {
-     "name": "min_pixels",
-     "type": "integer",
-     "required": true,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "minimum number of pixels defining a blob",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "max_pixels",
-     "type": "integer",
-     "required": true,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "maximum number of pixels defining a blob",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "min_value",
-     "type": "float",
-     "required": true,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "minimum value of the map for defining a blob",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "max_value",
-     "type": "float",
-     "required": true,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "maximum value of the map for defining a blob The output is a site file, BUT it will be printed to standard output.",
-     "prompt": "",
-     "guisection": ""
-    }
-   ],
-   "family": "imagery",
-   "kind": "core",
-   "manual": ""
-  },
-  "i.pr.classify": {
-   "name": "i.pr.classify",
-   "label": "Module to classify raster map based on model defined in i.pr.* modules",
-   "description": "Module to classify raster map based on model defined in i.pr.* modules. i.pr: Pattern Recognition environment for image processing. Includes kNN, Decision Tree and SVM classification techniques. Also includes cross-validation and bagging methods for model validation.",
-   "keywords": [
-    "imagery",
-    "image processing",
-    "pattern recognition"
-   ],
-   "flags": [
-    {
-     "name": "overwrite",
-     "label": "",
-     "description": "Allow output files to overwrite existing files",
-     "guisection": ""
-    },
-    {
-     "name": "help",
-     "label": "",
-     "description": "Print usage summary",
-     "guisection": ""
-    },
-    {
-     "name": "verbose",
-     "label": "",
-     "description": "Verbose module output",
-     "guisection": ""
-    },
-    {
-     "name": "quiet",
-     "label": "",
-     "description": "Quiet module output",
-     "guisection": ""
-    }
-   ],
-   "params": [
-    {
-     "name": "input_map",
-     "type": "string",
-     "required": true,
-     "multiple": true,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "Input raster maps to be classified. It is required a number of maps at least equal to the number of maps used for the training. If this number is greater the last maps will be ignored. WARNING: the order in which the maps are given should be compared with that used for the training.",
-     "prompt": "raster",
-     "guisection": ""
-    },
-    {
-     "name": "model",
-     "type": "string",
-     "required": true,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "Input file containing the model (output of i .pr_model). If the data used for model development are not GRASS_data the program will abort.",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "output_map",
-     "type": "string",
-     "required": true,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "Name of the output raster map conaining the resulting classification.",
-     "prompt": "raster",
-     "guisection": ""
-    }
-   ],
-   "family": "imagery",
-   "kind": "core",
-   "manual": ""
-  },
-  "i.pr.features": {
-   "name": "i.pr.features",
-   "label": "Module to process training data for feature extration",
-   "description": "Module to process training data for feature extration. i.pr: Pattern Recognition environment for image processing. Includes kNN, Decision Tree and SVM classification techniques. Also includes cross-validation and bagging methods for model validation.",
-   "keywords": [
-    "imagery",
-    "image processing",
-    "pattern recognition"
-   ],
-   "flags": [
-    {
-     "name": "s",
-     "label": "",
-     "description": "Print site file containing coordinates of examples and class labels (from training data) into features option and exit.",
-     "guisection": ""
-    },
-    {
-     "name": "help",
-     "label": "",
-     "description": "Print usage summary",
-     "guisection": ""
-    },
-    {
-     "name": "verbose",
-     "label": "",
-     "description": "Verbose module output",
-     "guisection": ""
-    },
-    {
-     "name": "quiet",
-     "label": "",
-     "description": "Quiet module output",
-     "guisection": ""
-    }
-   ],
-   "params": [
-    {
-     "name": "training",
-     "type": "string",
-     "required": true,
-     "multiple": true,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "Input files (max 50) containing training data. 2 formats are currently supported: 1) GRASS_data (output of i.pr_training) 2) TABLE_data.",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "features",
-     "type": "string",
-     "required": true,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "Name of the output file containing the features.",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "normalize",
-     "type": "integer",
-     "required": false,
-     "multiple": true,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "Numbers of the layers to be normalized.",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "mean",
-     "type": "integer",
-     "required": false,
-     "multiple": true,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "Numbers of the layers on which to compute the mean value.",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "variance",
-     "type": "integer",
-     "required": false,
-     "multiple": true,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "Numbers of the layers on which to compute the variance.",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "prin_comp",
-     "type": "integer",
-     "required": false,
-     "multiple": true,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "Numbers of the layers on which to compute the principal components.",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "class_pc",
-     "type": "integer",
-     "required": false,
-     "multiple": true,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "Classes of the data to be used for computing the principal components. If not set, all the examples will be used.",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "standardize",
-     "type": "integer",
-     "required": false,
-     "multiple": true,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "Numbers of features to be standardize. WARNING: not related to the number of layers.",
-     "prompt": "",
-     "guisection": ""
-    }
-   ],
-   "family": "imagery",
-   "kind": "core",
-   "manual": ""
-  },
-  "i.pr.features_additional": {
-   "name": "i.pr.features_additional",
-   "label": "Module to add new features to existing feature in i.pr.* modules",
-   "description": "Module to add new features to existing feature in i.pr.* modules. i.pr: Pattern Recognition environment for image processing. Includes kNN, Decision Tree and SVM classification techniques. Also includes cross-validation and bagging methods for model validation.",
-   "keywords": [
-    "imagery",
-    "image processing",
-    "pattern recognition"
-   ],
-   "flags": [
-    {
-     "name": "help",
-     "label": "",
-     "description": "Print usage summary",
-     "guisection": ""
-    },
-    {
-     "name": "verbose",
-     "label": "",
-     "description": "Verbose module output",
-     "guisection": ""
-    },
-    {
-     "name": "quiet",
-     "label": "",
-     "description": "Quiet module output",
-     "guisection": ""
-    }
-   ],
-   "params": [
-    {
-     "name": "training",
-     "type": "string",
-     "required": true,
-     "multiple": true,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "Input files (max 50) containing training data. 2 formats are currently supported: 1) GRASS_data (output of i.pr_training) 2) TABLE_data.",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "features",
-     "type": "string",
-     "required": true,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "Name of the input file containing the features.",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "features_out",
-     "type": "string",
-     "required": true,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "Name of the output file containing the resulting features.",
-     "prompt": "",
-     "guisection": ""
-    }
-   ],
-   "family": "imagery",
-   "kind": "core",
-   "manual": ""
-  },
-  "i.pr.features_extract": {
-   "name": "i.pr.features_extract",
-   "label": "Module for feature extraction",
-   "description": "Module for feature extraction. i.pr: Pattern Recognition environment for image processing. Includes kNN, Decision Tree and SVM classification techniques. Also includes cross-validation and bagging methods for model validation.",
-   "keywords": [
-    "imagery",
-    "image processing",
-    "pattern recognition"
-   ],
-   "flags": [
-    {
-     "name": "help",
-     "label": "",
-     "description": "Print usage summary",
-     "guisection": ""
-    },
-    {
-     "name": "verbose",
-     "label": "",
-     "description": "Verbose module output",
-     "guisection": ""
-    },
-    {
-     "name": "quiet",
-     "label": "",
-     "description": "Quiet module output",
-     "guisection": ""
-    }
-   ],
-   "params": [
-    {
-     "name": "features",
-     "type": "string",
-     "required": true,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "Input file containing the features (output of i.pr_features).",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "selected",
-     "type": "string",
-     "required": true,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "File containing the results of the features selection procedure (output of i.pr_features_selection).",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "nvar",
-     "type": "integer",
-     "required": true,
-     "multiple": true,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "Number of reordered variables to be extracted.",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "output",
-     "type": "string",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "Optionally, creates output features files with output option as root (insteed of the features option).",
-     "prompt": "",
-     "guisection": ""
-    }
-   ],
-   "family": "imagery",
-   "kind": "core",
-   "manual": ""
-  },
-  "i.pr.features_selection": {
-   "name": "i.pr.features_selection",
-   "label": "Module for feature selection",
-   "description": "Module for feature selection. i.pr: Pattern Recognition environment for image processing. Includes kNN, Decision Tree and SVM classification techniques. Also includes cross-validation and bagging methods for model validation.",
-   "keywords": [
-    "imagery",
-    "image processing",
-    "pattern recognition"
-   ],
-   "flags": [
-    {
-     "name": "w",
-     "label": "",
-     "description": "Produce file containing weights at each step.",
-     "guisection": ""
-    },
-    {
-     "name": "help",
-     "label": "",
-     "description": "Print usage summary",
-     "guisection": ""
-    },
-    {
-     "name": "verbose",
-     "label": "",
-     "description": "Verbose module output",
-     "guisection": ""
-    },
-    {
-     "name": "quiet",
-     "label": "",
-     "description": "Quiet module output",
-     "guisection": ""
-    }
-   ],
-   "params": [
-    {
-     "name": "features",
-     "type": "string",
-     "required": true,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "Input file containing the features (output of i.pr_features).",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "output",
-     "type": "string",
-     "required": true,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "Name of the output file containing the selected features.",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "npc",
-     "type": "integer",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "Number of the principal components to be used for the model development. If not set all the principal components will be used. Ignored if features does not contain principal components model.",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "svm_kernel",
-     "type": "string",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "linear",
-     "options": [
-      "\n\t\t\t\t",
-      "\n\t\t\t\t"
-     ],
-     "description": "For svm: type of employed kernel.",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "svm_kp",
-     "type": "float",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "For svm: kernel parameter (Required parameter if you are using gaussian kernel).",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "svm_C",
-     "type": "float",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "For svm: optimization parameter (Required parameter).",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "svm_cost",
-     "type": "float",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "0.0",
-     "options": [],
-     "description": "Cost parameter for the implementation of cost-sensitive procedure(w in [-1,1]). w>0 results higher weight on examples of class 1. w<0 results higher weight on examples of class -1. w=0 corresponds to standard SVM.",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "fs_type",
-     "type": "string",
-     "required": true,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t"
-     ],
-     "description": "Feature selection method.",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "fs_rfe",
-     "type": "integer",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "If you are using the e_rfe method, you have to choose the number of feartures for the classical rfe method to start (fs_rfe>1).",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "svm_tol",
-     "type": "float",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "0.001",
-     "options": [],
-     "description": "For svm: tollerance parameter.",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "svm_eps",
-     "type": "float",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "0.001",
-     "options": [],
-     "description": "For svm: epsilon.",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "svm_maxloops",
-     "type": "integer",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "1000",
-     "options": [],
-     "description": "For svm: maximum number of optimization steps.",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "svm_verbose",
-     "type": "integer",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "0",
-     "options": [
-      "\n\t\t\t\t",
-      "\n\t\t\t\t"
-     ],
-     "description": "For svm: if it is set to 1 the number of loops will be printed.",
-     "prompt": "",
-     "guisection": ""
-    }
-   ],
-   "family": "imagery",
-   "kind": "core",
-   "manual": ""
-  },
-  "i.pr.model": {
-   "name": "i.pr.model",
-   "label": "Module to generate model from features file",
-   "description": "Module to generate model from features file. i.pr: Pattern Recognition environment for image processing. Includes kNN, Decision Tree and SVM classification techniques. Also includes cross-validation and bagging methods for model validation.",
-   "keywords": [
-    "imagery",
-    "image processing",
-    "pattern recognition"
-   ],
-   "flags": [
-    {
-     "name": "g",
-     "label": "",
-     "description": "selected model: gaussian mixture.",
-     "guisection": ""
-    },
-    {
-     "name": "t",
-     "label": "",
-     "description": "selected model: classification trees.",
-     "guisection": ""
-    },
-    {
-     "name": "s",
-     "label": "",
-     "description": "selected model: support vector machines.",
-     "guisection": ""
-    },
-    {
-     "name": "n",
-     "label": "",
-     "description": "selected model: nearest neighbor.",
-     "guisection": ""
-    },
-    {
-     "name": "help",
-     "label": "",
-     "description": "Print usage summary",
-     "guisection": ""
-    },
-    {
-     "name": "verbose",
-     "label": "",
-     "description": "Verbose module output",
-     "guisection": ""
-    },
-    {
-     "name": "quiet",
-     "label": "",
-     "description": "Quiet module output",
-     "guisection": ""
-    }
-   ],
-   "params": [
-    {
-     "name": "features",
-     "type": "string",
-     "required": true,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "Input file containing the features (output of i.pr_features).",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "model",
-     "type": "string",
-     "required": true,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "Name of the output file containing the model.",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "validation",
-     "type": "string",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "Input file containing other features for the training and for the evaluation of the performances of the model on an independent test set (for regularized AdaBoost).",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "test",
-     "type": "string",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "Input file containing other features for the evaluation of the performances of the model on an independent test set.",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "npc",
-     "type": "integer",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "Number of the principal components to be used for the model development. If not set all the principal components will be used. Ignored if features does not contain principal components model.",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "bagging",
-     "type": "integer",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "0",
-     "options": [],
-     "description": "Number of bagging models. If bagging = 0 the classical model will be implemented. Implemented for trees and svm only.",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "boosting",
-     "type": "integer",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "0",
-     "options": [],
-     "description": "Number of boosting models. If boosting = 0 the classical model will be implemented. Implemented for trees and svm only.",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "reg",
-     "type": "integer",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "0",
-     "options": [],
-     "description": "Number of misclassification ratio intervals.",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "misclass_ratio",
-     "type": "float",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "1.00",
-     "options": [],
-     "description": "For regularized AdaBoost: misclassification ratio for hard point shaving and compute the new model.",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "reg_verbose",
-     "type": "integer",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "0",
-     "options": [],
-     "description": "For regularized AdaBoost: - if it is set = 1 the current value of misclassification ratio and the current error will be printed. - if it is set to >1 the number of loops, accuracy and the current value of misclassification ratio will be printed. For shaving and compute: - if it is set >0 the numbers of samples shaved will be printed.",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "progressive_error",
-     "type": "integer",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "0",
-     "options": [
-      "\n\t\t\t\t",
-      "\n\t\t\t\t"
-     ],
-     "description": "Progressive estimate of the model error increasing the number of aggregated models",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "cost_boosting",
-     "type": "float",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "1.0",
-     "options": [],
-     "description": "Cost parameter for the implementation of cost-sensitive procedure(w in [0,2]). w>1 results higher weight on examples of class 1. w<1 results higher weight on examples of class -1. w=1 corresponds to standard Adaboost.",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "weights_boosting",
-     "type": "integer",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "0",
-     "options": [
-      "\n\t\t\t\t",
-      "\n\t\t\t\t"
-     ],
-     "description": "For boosting: if weights_boosting = 1, a file containing the evolution of the weights associated to data points will be produced.",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "parallel_boosting",
-     "type": "integer",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "0",
-     "options": [],
-     "description": "For boosting: number of true boosting steps for parallel boosting. Implemented only for trees!!",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "soft_margin_boosting",
-     "type": "integer",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "0",
-     "options": [
-      "\n\t\t\t\t",
-      "\n\t\t\t\t"
-     ],
-     "description": "For boosting: if soft_margin_boosting = 1, sof margin of Ababoost will bee used. Implemented only with trees. (Sperimental!!!!!!!!!!)",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "tree_stamps",
-     "type": "integer",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "0",
-     "options": [
-      "\n\t\t\t\t",
-      "\n\t\t\t\t"
-     ],
-     "description": "For trees: if tree_stamps = 1, a single split tree will be procuded, if tree_stamps = 0, a classical tree will be procuded.",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "tree_minsize",
-     "type": "integer",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "0",
-     "options": [],
-     "description": "For trees: minimum number of examples containined into a node for splitting the node itself",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "tree_costs",
-     "type": "integer",
-     "required": false,
-     "multiple": true,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "For trees: misclassification costs for each class",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "svm_kernel",
-     "type": "string",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "linear",
-     "options": [
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t"
-     ],
-     "description": "For svm: type of employed kernel.",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "svm_kp",
-     "type": "float",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "For svm: kernel parameter (Required parameter if you are using gaussian kernel).",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "svm_C",
-     "type": "float",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "For svm: optimization parameter (Required parameter).",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "svm_cost",
-     "type": "float",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "0.0",
-     "options": [],
-     "description": "Cost parameter for the implementation of cost-sensitive procedure(w in [-1,1]). w>0 results higher weight on examples of class 1. w<0 results higher weight on examples of class -1. w=0 corresponds to standard SVM. Not yet implemented (and may be it will be never implemented) for bagging and boosting",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "svm_tol",
-     "type": "float",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "0.001",
-     "options": [],
-     "description": "For svm: tollerance parameter.",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "svm_eps",
-     "type": "float",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "0.001",
-     "options": [],
-     "description": "For svm: epsilon.",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "svm_l1o",
-     "type": "integer",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "0",
-     "options": [
-      "\n\t\t\t\t",
-      "\n\t\t\t\t"
-     ],
-     "description": "For svm: leave 1 out error estimate.",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "svm_maxloops",
-     "type": "integer",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "1000",
-     "options": [],
-     "description": "For svm: maximum number of optimization steps.",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "svm_verbose",
-     "type": "integer",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "0",
-     "options": [
-      "\n\t\t\t\t",
-      "\n\t\t\t\t"
-     ],
-     "description": "For svm: if it is set to 1 the number of loops will be printed.",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "nn_k",
-     "type": "integer",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "1",
-     "options": [],
-     "description": "For nn: Number of neighbor to be considered during the test phase.",
-     "prompt": "",
-     "guisection": ""
-    }
-   ],
-   "family": "imagery",
-   "kind": "core",
-   "manual": ""
-  },
-  "i.pr.sites_aggregate": {
-   "name": "i.pr.sites_aggregate",
-   "label": "Module to aggregate sites",
-   "description": "Module to aggregate sites. i.pr: Pattern Recognition environment for image processing. Includes kNN, Decision Tree and SVM classification techniques. Also includes cross-validation and bagging methods for model validation.",
-   "keywords": [
-    "imagery",
-    "image processing",
-    "pattern recognition"
-   ],
-   "flags": [
-    {
-     "name": "overwrite",
-     "label": "",
-     "description": "Allow output files to overwrite existing files",
-     "guisection": ""
-    },
-    {
-     "name": "help",
-     "label": "",
-     "description": "Print usage summary",
-     "guisection": ""
-    },
-    {
-     "name": "verbose",
-     "label": "",
-     "description": "Verbose module output",
-     "guisection": ""
-    },
-    {
-     "name": "quiet",
-     "label": "",
-     "description": "Quiet module output",
-     "guisection": ""
-    }
-   ],
-   "params": [
-    {
-     "name": "sites",
-     "type": "string",
-     "required": true,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "site file",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "max_dist",
-     "type": "float",
-     "required": true,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "count sites distant less than max_dist",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "min_dist",
-     "type": "float",
-     "required": true,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "count sites distant less than min_dist",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "link",
-     "type": "string",
-     "required": true,
-     "multiple": false,
-     "keydesc": [
-      "name"
-     ],
-     "default": "",
-     "options": [],
-     "description": "Output vector with lines",
-     "prompt": "vector",
-     "guisection": ""
-    }
-   ],
-   "family": "imagery",
-   "kind": "core",
-   "manual": ""
-  },
-  "i.pr.subsets": {
-   "name": "i.pr.subsets",
-   "label": "Module to create features file for experiment using a features file and applying cross-validation or bootstrap resampling",
-   "description": "Module to create features file for experiment using a features file and applying cross-validation or bootstrap resampling. i.pr: Pattern Recognition environment for image processing. Includes kNN, Decision Tree and SVM classification techniques. Also includes cross-validation and bagging methods for model validation.",
-   "keywords": [
-    "imagery",
-    "image processing",
-    "pattern recognition"
-   ],
-   "flags": [
-    {
-     "name": "c",
-     "label": "",
-     "description": "selected method: cross-validation.",
-     "guisection": ""
-    },
-    {
-     "name": "b",
-     "label": "",
-     "description": "selected method: bootstrap.",
-     "guisection": ""
-    },
-    {
-     "name": "s",
-     "label": "",
-     "description": "selected method: stratified bootstrap (works only with two classes.",
-     "guisection": ""
-    },
-    {
-     "name": "help",
-     "label": "",
-     "description": "Print usage summary",
-     "guisection": ""
-    },
-    {
-     "name": "verbose",
-     "label": "",
-     "description": "Verbose module output",
-     "guisection": ""
-    },
-    {
-     "name": "quiet",
-     "label": "",
-     "description": "Quiet module output",
-     "guisection": ""
-    }
-   ],
-   "params": [
-    {
-     "name": "features",
-     "type": "string",
-     "required": true,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "Input file containing the features (output of i.pr_features).",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "n_sets",
-     "type": "integer",
-     "required": true,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "Number of subsets (>=1). If you set n_sets=1 and select cross-validation, leave one out cv will be implemented.",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "seed",
-     "type": "integer",
-     "required": true,
-     "multiple": false,
-     "keydesc": [],
-     "default": "0",
-     "options": [],
-     "description": "Seed for the initialization (>=0), which specifies a starting point for the random number sequence. Replicate same experiment.",
-     "prompt": "",
-     "guisection": ""
-    }
-   ],
-   "family": "imagery",
-   "kind": "core",
-   "manual": ""
-  },
-  "i.pr.uxb": {
-   "name": "i.pr.uxb",
-   "label": "Module for detection of unexploded bombs",
-   "description": "Module for detection of unexploded bombs. i.pr: Pattern Recognition environment for image processing. Includes kNN, Decision Tree and SVM classification techniques. Also includes cross-validation and bagging methods for model validation.",
-   "keywords": [
-    "imagery",
-    "image processing",
-    "pattern recognition"
-   ],
-   "flags": [
-    {
-     "name": "help",
-     "label": "",
-     "description": "Print usage summary",
-     "guisection": ""
-    },
-    {
-     "name": "verbose",
-     "label": "",
-     "description": "Verbose module output",
-     "guisection": ""
-    },
-    {
-     "name": "quiet",
-     "label": "",
-     "description": "Quiet module output",
-     "guisection": ""
-    }
-   ],
-   "params": [
-    {
-     "name": "input_map",
-     "type": "string",
-     "required": true,
-     "multiple": true,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "Input raster maps to be classified. It is required a number of maps at least equal to the number of maps used for the training. If this number is greater the last maps will be ignored. WARNING: the order in which the maps are given should be compared with that used for the training.",
-     "prompt": "raster",
-     "guisection": ""
-    },
-    {
-     "name": "model",
-     "type": "string",
-     "required": true,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "Input file containing the model (output of i .pr_model). If the data used for model development are not GRASS_data the program will abort.",
-     "prompt": "",
-     "guisection": ""
-    }
-   ],
-   "family": "imagery",
-   "kind": "core",
-   "manual": ""
   },
   "i.pysptools.unmix": {
    "name": "i.pysptools.unmix",
@@ -73750,286 +71905,6 @@
    "kind": "core",
    "manual": "manuals/r.accumulate.md"
   },
-  "r.accumulate.lessmem": {
-   "name": "r.accumulate.lessmem",
-   "label": "Calculates weighted flow accumulation, stream networks, and the longest flow path using a flow direction map",
-   "description": "Calculates weighted flow accumulation, stream networks, and the longest flow path using a flow direction map.",
-   "keywords": [
-    "raster",
-    "hydrology",
-    "watershed"
-   ],
-   "flags": [
-    {
-     "name": "n",
-     "label": "Use negative flow accumulation for likely underestimates",
-     "description": "",
-     "guisection": ""
-    },
-    {
-     "name": "a",
-     "label": "Calculate accumulated longest flow paths",
-     "description": "",
-     "guisection": ""
-    },
-    {
-     "name": "c",
-     "label": "Delineate streams across confluences",
-     "description": "",
-     "guisection": ""
-    },
-    {
-     "name": "overwrite",
-     "label": "",
-     "description": "Allow output files to overwrite existing files",
-     "guisection": ""
-    },
-    {
-     "name": "help",
-     "label": "",
-     "description": "Print usage summary",
-     "guisection": ""
-    },
-    {
-     "name": "verbose",
-     "label": "",
-     "description": "Verbose module output",
-     "guisection": ""
-    },
-    {
-     "name": "quiet",
-     "label": "",
-     "description": "Quiet module output",
-     "guisection": ""
-    }
-   ],
-   "params": [
-    {
-     "name": "direction",
-     "type": "string",
-     "required": true,
-     "multiple": false,
-     "keydesc": [
-      "name"
-     ],
-     "default": "",
-     "options": [],
-     "description": "Name of input direction map",
-     "prompt": "raster",
-     "guisection": ""
-    },
-    {
-     "name": "format",
-     "type": "string",
-     "required": true,
-     "multiple": false,
-     "keydesc": [],
-     "default": "auto",
-     "options": [
-      "\n\t\t\t\t",
-      "\n\t\t\t\t",
-      "\n\t\t\t\t"
-     ],
-     "description": "",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "weight",
-     "type": "string",
-     "required": false,
-     "multiple": false,
-     "keydesc": [
-      "name"
-     ],
-     "default": "",
-     "options": [],
-     "description": "Name of input flow weight map",
-     "prompt": "raster",
-     "guisection": ""
-    },
-    {
-     "name": "input_accumulation",
-     "type": "string",
-     "required": false,
-     "multiple": false,
-     "keydesc": [
-      "name"
-     ],
-     "default": "",
-     "options": [],
-     "description": "Name of input weighted flow accumulation map",
-     "prompt": "raster",
-     "guisection": ""
-    },
-    {
-     "name": "input_subaccumulation",
-     "type": "string",
-     "required": false,
-     "multiple": false,
-     "keydesc": [
-      "name"
-     ],
-     "default": "",
-     "options": [],
-     "description": "Name of input flow subaccumulation map",
-     "prompt": "raster",
-     "guisection": ""
-    },
-    {
-     "name": "accumulation",
-     "type": "string",
-     "required": false,
-     "multiple": false,
-     "keydesc": [
-      "name"
-     ],
-     "default": "",
-     "options": [],
-     "description": "Name for output weighted flow accumulation map",
-     "prompt": "raster",
-     "guisection": ""
-    },
-    {
-     "name": "subaccumulation",
-     "type": "string",
-     "required": false,
-     "multiple": false,
-     "keydesc": [
-      "name"
-     ],
-     "default": "",
-     "options": [],
-     "description": "Name for output weighted flow subaccumulation map",
-     "prompt": "raster",
-     "guisection": ""
-    },
-    {
-     "name": "threshold",
-     "type": "float",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "stream",
-     "type": "string",
-     "required": false,
-     "multiple": false,
-     "keydesc": [
-      "name"
-     ],
-     "default": "",
-     "options": [],
-     "description": "Name for output stream vector map",
-     "prompt": "vector",
-     "guisection": ""
-    },
-    {
-     "name": "coordinates",
-     "type": "float",
-     "required": false,
-     "multiple": true,
-     "keydesc": [
-      "east",
-      "north"
-     ],
-     "default": "",
-     "options": [],
-     "description": "Coordinates of longest flow path outlet point",
-     "prompt": "coords",
-     "guisection": ""
-    },
-    {
-     "name": "id",
-     "type": "integer",
-     "required": false,
-     "multiple": true,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "ID for longest flow path",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "outlet",
-     "type": "string",
-     "required": false,
-     "multiple": false,
-     "keydesc": [
-      "name"
-     ],
-     "default": "",
-     "options": [],
-     "description": "Or data source for direct OGR access",
-     "prompt": "vector",
-     "guisection": ""
-    },
-    {
-     "name": "outlet_layer",
-     "type": "string",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "1",
-     "options": [],
-     "description": "Vector features can have category values in different layers. This number determines which layer to use. When used with direct OGR access this is the layer name.",
-     "prompt": "layer",
-     "guisection": ""
-    },
-    {
-     "name": "outlet_id_column",
-     "type": "string",
-     "required": false,
-     "multiple": false,
-     "keydesc": [
-      "name"
-     ],
-     "default": "",
-     "options": [],
-     "description": "Name of longest flow path ID column in outlet vector map",
-     "prompt": "dbcolumn",
-     "guisection": ""
-    },
-    {
-     "name": "id_column",
-     "type": "string",
-     "required": false,
-     "multiple": false,
-     "keydesc": [
-      "name"
-     ],
-     "default": "",
-     "options": [],
-     "description": "Name for output longest flow path ID column",
-     "prompt": "dbcolumn",
-     "guisection": ""
-    },
-    {
-     "name": "longest_flow_path",
-     "type": "string",
-     "required": false,
-     "multiple": false,
-     "keydesc": [
-      "name"
-     ],
-     "default": "",
-     "options": [],
-     "description": "Name for output longest flow path vector map",
-     "prompt": "vector",
-     "guisection": ""
-    }
-   ],
-   "family": "raster",
-   "kind": "core",
-   "manual": "manuals/r.accumulate.lessmem.md"
-  },
   "r.agent.aco": {
    "name": "r.agent.aco",
    "label": "Agents wander around on the terrain, marking paths to new locations",
@@ -74145,7 +72020,7 @@
       "\n\t\t\t\t"
      ],
      "description": "Number of iterations/rounds to run",
-     "prompt": null,
+     "prompt": "",
      "guisection": ""
     },
     {
@@ -74159,7 +72034,7 @@
       "\n\t\t\t\t"
      ],
      "description": "Produce output after running this number of iterations/rounds",
-     "prompt": null,
+     "prompt": "",
      "guisection": ""
     },
     {
@@ -74173,7 +72048,7 @@
       "\n\t\t\t\t"
      ],
      "description": "Distance to target from where it might be 'sensed'",
-     "prompt": null,
+     "prompt": "",
      "guisection": ""
     },
     {
@@ -74187,7 +72062,7 @@
       "\n\t\t\t\t"
      ],
      "description": "Penalty values above this point an ant considers as illegal/bogus when in 'costlymarked' modus",
-     "prompt": null,
+     "prompt": "",
      "guisection": ""
     },
     {
@@ -74201,7 +72076,7 @@
       "\n\t\t\t\t"
      ],
      "description": "Penalty values below this point an ant considers as illegal/bogus when in 'costlymarked' modus",
-     "prompt": null,
+     "prompt": "",
      "guisection": ""
     },
     {
@@ -74215,7 +72090,7 @@
       "\n\t\t\t\t"
      ],
      "description": "Absolute maximum of pheromone intensity a position may have",
-     "prompt": null,
+     "prompt": "",
      "guisection": ""
     },
     {
@@ -74229,7 +72104,7 @@
       "\n\t\t\t\t"
      ],
      "description": "Absolute minimum of pheromone intensity to leave on playground",
-     "prompt": null,
+     "prompt": "",
      "guisection": ""
     },
     {
@@ -74243,7 +72118,7 @@
       "\n\t\t\t\t"
      ],
      "description": "Half-life for pheromone to volatize (e.g. =rounds)",
-     "prompt": null,
+     "prompt": "",
      "guisection": ""
     },
     {
@@ -74257,7 +72132,7 @@
       "\n\t\t\t\t"
      ],
      "description": "Pheromone intensity to leave on each step",
-     "prompt": null,
+     "prompt": "",
      "guisection": ""
     },
     {
@@ -74271,7 +72146,7 @@
       "\n\t\t\t\t"
      ],
      "description": "Pheromone intensity to leave on found paths",
-     "prompt": null,
+     "prompt": "",
      "guisection": ""
     },
     {
@@ -74286,7 +72161,7 @@
       "\n\t\t\t\t"
      ],
      "description": "Maximum amount of ants that may live concurrently (x*y)",
-     "prompt": null,
+     "prompt": "",
      "guisection": ""
     },
     {
@@ -74300,7 +72175,7 @@
       "\n\t\t\t\t"
      ],
      "description": "Time to live for an ant (e.g. four times points distance)",
-     "prompt": null,
+     "prompt": "",
      "guisection": ""
     },
     {
@@ -74318,7 +72193,7 @@
       "\n\t\t\t\t"
      ],
      "description": "Algorithm used for walking step",
-     "prompt": null,
+     "prompt": "",
      "guisection": ""
     },
     {
@@ -74335,7 +72210,7 @@
       "\n\t\t\t\t"
      ],
      "description": "Algorithm used for finding and remembering paths",
-     "prompt": null,
+     "prompt": "",
      "guisection": ""
     },
     {
@@ -74350,7 +72225,7 @@
       "\n\t\t\t\t"
      ],
      "description": "Number of possible directions the ant can take (4 or 8)",
-     "prompt": null,
+     "prompt": "",
      "guisection": ""
     },
     {
@@ -74364,7 +72239,7 @@
       "\n\t\t\t\t"
      ],
      "description": "How is the pheromone value (P) weighted when walking (p*P:r*R:c*C)",
-     "prompt": null,
+     "prompt": "",
      "guisection": ""
     },
     {
@@ -74378,7 +72253,7 @@
       "\n\t\t\t\t"
      ],
      "description": "How is the random value (R) weighted when walking (p*P:r*R:c*C)",
-     "prompt": null,
+     "prompt": "",
      "guisection": ""
     },
     {
@@ -74392,7 +72267,7 @@
       "\n\t\t\t\t"
      ],
      "description": "How is the penalty value (C) weighted when walking (p*P:r*R:c*C)",
-     "prompt": null,
+     "prompt": "",
      "guisection": ""
     }
    ],
@@ -74467,7 +72342,7 @@
       "\n\t\t\t\t"
      ],
      "description": "Number of iterations/rounds to run",
-     "prompt": null,
+     "prompt": "",
      "guisection": ""
     },
     {
@@ -74481,7 +72356,7 @@
       "\n\t\t\t\t"
      ],
      "description": "Mark each step an agent takes",
-     "prompt": null,
+     "prompt": "",
      "guisection": ""
     },
     {
@@ -74496,7 +72371,7 @@
       "\n\t\t\t\t"
      ],
      "description": "Maximum amount of agents that may live concurrently (x*y)",
-     "prompt": null,
+     "prompt": "",
      "guisection": ""
     },
     {
@@ -74510,7 +72385,7 @@
       "\n\t\t\t\t"
      ],
      "description": "Time to live for an agent",
-     "prompt": null,
+     "prompt": "",
      "guisection": ""
     },
     {
@@ -74525,13 +72400,370 @@
       "\n\t\t\t\t"
      ],
      "description": "Number of possible directions the ant can take (4 or 8)",
-     "prompt": null,
+     "prompt": "",
      "guisection": ""
     }
    ],
    "family": "raster",
    "kind": "core",
    "manual": "manuals/r.agent.rand.md"
+  },
+  "r.anim.morph": {
+   "name": "r.anim.morph",
+   "label": "Morphs a before raster into an after raster as a spatially aware sequence of animation frames",
+   "description": "Morphs a before raster into an after raster as a spatially aware sequence of animation frames",
+   "keywords": [
+    "raster",
+    "animation",
+    "morph",
+    "temporal",
+    "imagery",
+    "change detection"
+   ],
+   "flags": [
+    {
+     "name": "i",
+     "label": "",
+     "description": "Invert the transition order of the radial, directional, and dem primitives",
+     "guisection": ""
+    },
+    {
+     "name": "c",
+     "label": "",
+     "description": "Match the mean and standard deviation of each before band to its after band",
+     "guisection": ""
+    },
+    {
+     "name": "p",
+     "label": "",
+     "description": "Compute and report the animation plan without writing frames",
+     "guisection": ""
+    },
+    {
+     "name": "overwrite",
+     "label": "",
+     "description": "Allow output files to overwrite existing files",
+     "guisection": ""
+    },
+    {
+     "name": "help",
+     "label": "",
+     "description": "Print usage summary",
+     "guisection": ""
+    },
+    {
+     "name": "verbose",
+     "label": "",
+     "description": "Verbose module output",
+     "guisection": ""
+    },
+    {
+     "name": "quiet",
+     "label": "",
+     "description": "Quiet module output",
+     "guisection": ""
+    }
+   ],
+   "params": [
+    {
+     "name": "before",
+     "type": "string",
+     "required": true,
+     "multiple": true,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "One raster, or one raster per band in the same order as after",
+     "prompt": "raster",
+     "guisection": ""
+    },
+    {
+     "name": "after",
+     "type": "string",
+     "required": true,
+     "multiple": true,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "One raster, or one raster per band in the same order as before",
+     "prompt": "raster",
+     "guisection": ""
+    },
+    {
+     "name": "output",
+     "type": "string",
+     "required": true,
+     "multiple": false,
+     "keydesc": [
+      "basename"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Frames are named <output>_001, <output>_002, ... (or <output>_b<band>_001, ... for multiple bands)",
+     "prompt": "raster",
+     "guisection": ""
+    },
+    {
+     "name": "frames",
+     "type": "integer",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "30",
+     "options": [
+      "\n\t\t\t\t"
+     ],
+     "description": "",
+     "prompt": "",
+     "guisection": ""
+    },
+    {
+     "name": "primitive",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "blend",
+     "options": [
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t"
+     ],
+     "description": "Spatial ordering of the transition inside the region of interest",
+     "prompt": "",
+     "guisection": ""
+    },
+    {
+     "name": "mask_before",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Cells greater than zero belong to the region of interest",
+     "prompt": "raster",
+     "guisection": "Region of interest"
+    },
+    {
+     "name": "mask_after",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Cells greater than zero belong to the region of interest",
+     "prompt": "raster",
+     "guisection": "Region of interest"
+    },
+    {
+     "name": "dem",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Higher cells transition first unless the -i flag is set",
+     "prompt": "raster",
+     "guisection": "Primitive"
+    },
+    {
+     "name": "direction",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "N",
+     "options": [
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t"
+     ],
+     "description": "N means the transition moves from south to north",
+     "prompt": "",
+     "guisection": "Primitive"
+    },
+    {
+     "name": "coordinates",
+     "type": "float",
+     "required": false,
+     "multiple": false,
+     "keydesc": [
+      "east",
+      "north"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Defaults to the center of the computational region",
+     "prompt": "coords",
+     "guisection": "Primitive"
+    },
+    {
+     "name": "plan_start",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Raster of normalized start times in the range 0 to 1",
+     "prompt": "raster",
+     "guisection": "Primitive"
+    },
+    {
+     "name": "plan_end",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Raster of normalized end times in the range 0 to 1",
+     "prompt": "raster",
+     "guisection": "Primitive"
+    },
+    {
+     "name": "roi_start",
+     "type": "float",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "0.0",
+     "options": [
+      "\n\t\t\t\t"
+     ],
+     "description": "Normalized time in the range 0 to 1",
+     "prompt": "",
+     "guisection": "Timing"
+    },
+    {
+     "name": "roi_end",
+     "type": "float",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "1.0",
+     "options": [
+      "\n\t\t\t\t"
+     ],
+     "description": "Normalized time in the range 0 to 1",
+     "prompt": "",
+     "guisection": "Timing"
+    },
+    {
+     "name": "bg_start",
+     "type": "float",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "0.0",
+     "options": [
+      "\n\t\t\t\t"
+     ],
+     "description": "Normalized time in the range 0 to 1",
+     "prompt": "",
+     "guisection": "Timing"
+    },
+    {
+     "name": "bg_end",
+     "type": "float",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "1.0",
+     "options": [
+      "\n\t\t\t\t"
+     ],
+     "description": "Normalized time in the range 0 to 1",
+     "prompt": "",
+     "guisection": "Timing"
+    },
+    {
+     "name": "blend_duration",
+     "type": "float",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "0.3",
+     "options": [
+      "\n\t\t\t\t"
+     ],
+     "description": "Normalized duration in the range 0 to 1, zero for an instant swap",
+     "prompt": "",
+     "guisection": "Timing"
+    },
+    {
+     "name": "stages",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Each stage is an object with the same keys as the tool options; stages are combined into one plan",
+     "prompt": "file",
+     "guisection": ""
+    },
+    {
+     "name": "output_plan",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [
+      "basename"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Saves the start and end times as <output_plan>_S and <output_plan>_E",
+     "prompt": "raster",
+     "guisection": ""
+    },
+    {
+     "name": "nprocs",
+     "type": "integer",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "0",
+     "options": [],
+     "description": "0: use OpenMP default; >0: use nprocs; <0: use MAX-nprocs",
+     "prompt": "",
+     "guisection": ""
+    }
+   ],
+   "family": "raster",
+   "kind": "core",
+   "manual": ""
   },
   "r.area": {
    "name": "r.area",
@@ -85488,7 +83720,7 @@
      "default": "",
      "options": [],
      "description": "Region defining the area to be compared to the reference area",
-     "prompt": null,
+     "prompt": "region",
      "guisection": "Input"
     },
     {
@@ -86278,7 +84510,7 @@
      "default": "fidimo_out",
      "options": [],
      "description": "Base name for output raster",
-     "prompt": null,
+     "prompt": "raster",
      "guisection": "Output"
     },
     {
@@ -88401,7 +86633,7 @@
      "default": "",
      "options": [],
      "description": "Name for indicator n.1 map",
-     "prompt": null,
+     "prompt": "raster",
      "guisection": "Indicators"
     },
     {
@@ -88415,7 +86647,7 @@
      "default": "",
      "options": [],
      "description": "Name for indicator n.2 map",
-     "prompt": null,
+     "prompt": "raster",
      "guisection": "Indicators"
     },
     {
@@ -88429,7 +86661,7 @@
      "default": "",
      "options": [],
      "description": "Name for indicator n.3 map",
-     "prompt": null,
+     "prompt": "raster",
      "guisection": "Indicators"
     },
     {
@@ -88443,7 +86675,7 @@
      "default": "",
      "options": [],
      "description": "Name for indicator n.4 map",
-     "prompt": null,
+     "prompt": "raster",
      "guisection": "Indicators"
     },
     {
@@ -88457,7 +86689,7 @@
      "default": "",
      "options": [],
      "description": "Name for indicator n.5 map",
-     "prompt": null,
+     "prompt": "raster",
      "guisection": "Indicators"
     },
     {
@@ -88471,7 +86703,7 @@
      "default": "",
      "options": [],
      "description": "Name for indicator n.6 map",
-     "prompt": null,
+     "prompt": "raster",
      "guisection": "Indicators"
     },
     {
@@ -88485,7 +86717,7 @@
      "default": "",
      "options": [],
      "description": "Name for indicator n.7 map",
-     "prompt": null,
+     "prompt": "raster",
      "guisection": "Indicators"
     },
     {
@@ -90418,6 +88650,391 @@
    "family": "raster",
    "kind": "core",
    "manual": "manuals/r.futures.parallelpga.md"
+  },
+  "r.futures.pga": {
+   "name": "r.futures.pga",
+   "label": "Wrapper for r.futures.simulation to ensure backwards compatibility.",
+   "description": "Simulates landuse change using FUTure Urban-Regional Environment Simulation (FUTURES).",
+   "keywords": [
+    "raster",
+    "patch growing",
+    "urban",
+    "landscape",
+    "modeling"
+   ],
+   "flags": [
+    {
+     "name": "s",
+     "label": "Generate random seed (result is non-deterministic)",
+     "description": "Automatically generates random seed for random number generator (use when you don't want to provide the seed option)",
+     "guisection": "Random numbers"
+    },
+    {
+     "name": "overwrite",
+     "label": "",
+     "description": "Allow output files to overwrite existing files",
+     "guisection": ""
+    },
+    {
+     "name": "help",
+     "label": "",
+     "description": "Print usage summary",
+     "guisection": ""
+    },
+    {
+     "name": "verbose",
+     "label": "",
+     "description": "Verbose module output",
+     "guisection": ""
+    },
+    {
+     "name": "quiet",
+     "label": "",
+     "description": "Quiet module output",
+     "guisection": ""
+    }
+   ],
+   "params": [
+    {
+     "name": "developed",
+     "type": "string",
+     "required": true,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Raster map of developed areas (=1), undeveloped (=0) and excluded (no data)",
+     "prompt": "raster",
+     "guisection": "Basic input"
+    },
+    {
+     "name": "subregions",
+     "type": "string",
+     "required": true,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Raster map of subregions",
+     "prompt": "raster",
+     "guisection": "Basic input"
+    },
+    {
+     "name": "subregions_potential",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "If not specified, the raster specified in subregions parameter is used",
+     "prompt": "raster",
+     "guisection": "Potential"
+    },
+    {
+     "name": "predictors",
+     "type": "string",
+     "required": true,
+     "multiple": true,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Listed in the same order as in the development potential table",
+     "prompt": "raster",
+     "guisection": "Potential"
+    },
+    {
+     "name": "development_pressure",
+     "type": "string",
+     "required": true,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Raster map of development pressure",
+     "prompt": "raster",
+     "guisection": "Development pressure"
+    },
+    {
+     "name": "n_dev_neighbourhood",
+     "type": "integer",
+     "required": true,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "Size of square used to recalculate development pressure",
+     "prompt": "",
+     "guisection": "Development pressure"
+    },
+    {
+     "name": "development_pressure_approach",
+     "type": "string",
+     "required": true,
+     "multiple": false,
+     "keydesc": [],
+     "default": "gravity",
+     "options": [
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t"
+     ],
+     "description": "Approaches to derive development pressure",
+     "prompt": "",
+     "guisection": "Development pressure"
+    },
+    {
+     "name": "gamma",
+     "type": "float",
+     "required": true,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "Influence of distance between neighboring cells",
+     "prompt": "",
+     "guisection": "Development pressure"
+    },
+    {
+     "name": "scaling_factor",
+     "type": "float",
+     "required": true,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "Scaling factor of development pressure",
+     "prompt": "",
+     "guisection": "Development pressure"
+    },
+    {
+     "name": "output",
+     "type": "string",
+     "required": true,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "State of the development at the end of simulation",
+     "prompt": "raster",
+     "guisection": "Output"
+    },
+    {
+     "name": "output_series",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [
+      "basename"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Name for output basename raster map(s)",
+     "prompt": "raster",
+     "guisection": "Output"
+    },
+    {
+     "name": "devpot_params",
+     "type": "string",
+     "required": true,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Each line should contain region ID followed by parameters (intercepts, development pressure, other predictors). First line is ignored, so it can be used for header",
+     "prompt": "file",
+     "guisection": "Potential"
+    },
+    {
+     "name": "demand",
+     "type": "string",
+     "required": true,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "CSV file with number of cells to convert for each step and subregion",
+     "prompt": "file",
+     "guisection": "Demand"
+    },
+    {
+     "name": "separator",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [
+      "character"
+     ],
+     "default": "comma",
+     "options": [],
+     "description": "Separator used in input CSV files",
+     "prompt": "separator",
+     "guisection": ""
+    },
+    {
+     "name": "patch_sizes",
+     "type": "string",
+     "required": true,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "File containing list of patch sizes to use",
+     "prompt": "file",
+     "guisection": "PGA"
+    },
+    {
+     "name": "num_neighbors",
+     "type": "integer",
+     "required": true,
+     "multiple": false,
+     "keydesc": [],
+     "default": "4",
+     "options": [
+      "\n\t\t\t\t",
+      "\n\t\t\t\t"
+     ],
+     "description": "The number of neighbors to be used for patch generation (4 or 8)",
+     "prompt": "",
+     "guisection": "PGA"
+    },
+    {
+     "name": "discount_factor",
+     "type": "float",
+     "required": true,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "Discount factor of patch size",
+     "prompt": "",
+     "guisection": "PGA"
+    },
+    {
+     "name": "seed_search",
+     "type": "string",
+     "required": true,
+     "multiple": false,
+     "keydesc": [],
+     "default": "probability",
+     "options": [
+      "\n\t\t\t\t",
+      "\n\t\t\t\t"
+     ],
+     "description": "The way location of a seed is determined (1: uniform distribution 2: development probability)",
+     "prompt": "",
+     "guisection": "PGA"
+    },
+    {
+     "name": "compactness_mean",
+     "type": "float",
+     "required": true,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "Mean value of patch compactness to control patch shapes",
+     "prompt": "",
+     "guisection": "PGA"
+    },
+    {
+     "name": "compactness_range",
+     "type": "float",
+     "required": true,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "Range of patch compactness to control patch shapes",
+     "prompt": "",
+     "guisection": "PGA"
+    },
+    {
+     "name": "num_steps",
+     "type": "integer",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "Number of steps to be simulated",
+     "prompt": "",
+     "guisection": "Basic input"
+    },
+    {
+     "name": "potential_weight",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Values need to be between -1 and 1, where negative locally reducesprobability and positive increases probability.",
+     "prompt": "raster",
+     "guisection": "Scenarios"
+    },
+    {
+     "name": "incentive_power",
+     "type": "float",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "1",
+     "options": [
+      "\n\t\t\t\t"
+     ],
+     "description": "Values > 1 encourage infill, < 1 urban sprawl",
+     "prompt": "",
+     "guisection": "Scenarios"
+    },
+    {
+     "name": "random_seed",
+     "type": "integer",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "The same seed can be used to obtain same results or random seed can be generated by other means.",
+     "prompt": "",
+     "guisection": "Random numbers"
+    },
+    {
+     "name": "memory",
+     "type": "float",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "Memory in GB",
+     "prompt": "",
+     "guisection": ""
+    }
+   ],
+   "family": "raster",
+   "kind": "core",
+   "manual": "manuals/r.futures.pga.md"
   },
   "r.futures.potential": {
    "name": "r.futures.potential",
@@ -92610,6 +91227,148 @@
    "kind": "core",
    "manual": "manuals/r.geoserver.publish.md"
   },
+  "r.geoserver.style": {
+   "name": "r.geoserver.style",
+   "label": "Publishes a map style based on GRASS GIS map and attaches it to a layer in GeoServer",
+   "description": "Publishes a map style based on GRASS GIS map and attaches it to a layer in GeoServer.",
+   "keywords": [
+    "geoserver-grass-datastore",
+    "raster",
+    "temporal",
+    "geoserver"
+   ],
+   "flags": [
+    {
+     "name": "n",
+     "label": "",
+     "description": "Prevent to set 0 as nodata value in SLD",
+     "guisection": ""
+    },
+    {
+     "name": "help",
+     "label": "",
+     "description": "Print usage summary",
+     "guisection": ""
+    },
+    {
+     "name": "verbose",
+     "label": "",
+     "description": "Verbose module output",
+     "guisection": ""
+    },
+    {
+     "name": "quiet",
+     "label": "",
+     "description": "Quiet module output",
+     "guisection": ""
+    }
+   ],
+   "params": [
+    {
+     "name": "host",
+     "type": "string",
+     "required": true,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "",
+     "prompt": "",
+     "guisection": ""
+    },
+    {
+     "name": "port",
+     "type": "string",
+     "required": true,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "",
+     "prompt": "",
+     "guisection": ""
+    },
+    {
+     "name": "user",
+     "type": "string",
+     "required": true,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "",
+     "prompt": "",
+     "guisection": ""
+    },
+    {
+     "name": "password",
+     "type": "string",
+     "required": true,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "",
+     "prompt": "",
+     "guisection": ""
+    },
+    {
+     "name": "workspace",
+     "type": "string",
+     "required": true,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "",
+     "prompt": "",
+     "guisection": ""
+    },
+    {
+     "name": "layername",
+     "type": "string",
+     "required": true,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "",
+     "prompt": "",
+     "guisection": ""
+    },
+    {
+     "name": "grassmap",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "",
+     "prompt": "",
+     "guisection": ""
+    },
+    {
+     "name": "type",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "auto",
+     "options": [
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t"
+     ],
+     "description": "",
+     "prompt": "",
+     "guisection": ""
+    }
+   ],
+   "family": "raster",
+   "kind": "core",
+   "manual": ""
+  },
   "r.gradient": {
    "name": "r.gradient",
    "label": "Create a gradient map",
@@ -93086,7 +91845,7 @@
      "default": "",
      "options": [],
      "description": "Name for output CO2 emissions map",
-     "prompt": null,
+     "prompt": "raster",
      "guisection": "CO2 Emission"
     },
     {
@@ -93100,7 +91859,7 @@
      "default": "",
      "options": [],
      "description": "Name for output avoided CO2 emissions map",
-     "prompt": null,
+     "prompt": "raster",
      "guisection": "CO2 Emission"
     },
     {
@@ -93114,7 +91873,7 @@
      "default": "",
      "options": [],
      "description": "Name for output net CO2 emissions map",
-     "prompt": null,
+     "prompt": "raster",
      "guisection": "CO2 Emission"
     },
     {
@@ -94548,7 +93307,7 @@
      "default": "",
      "options": [],
      "description": "TEV result",
-     "prompt": null,
+     "prompt": "raster",
      "guisection": "TEV"
     },
     {
@@ -94730,7 +93489,7 @@
      "default": "biomassfor",
      "options": [],
      "description": "Basename for potential bioenergy (HF,CC and total)",
-     "prompt": null,
+     "prompt": "raster",
      "guisection": "Base"
     },
     {
@@ -94836,7 +93595,7 @@
      "default": "",
      "options": [],
      "description": "Basename for final recommended maps of bioenergy (HF,CC and total)",
-     "prompt": null,
+     "prompt": "raster",
      "guisection": ""
     },
     {
@@ -95118,7 +93877,7 @@
      "default": "",
      "options": [],
      "description": "Basename for technical bioenergy (HF,CC and total)",
-     "prompt": null,
+     "prompt": "raster",
      "guisection": ""
     },
     {
@@ -95420,7 +94179,7 @@
      "default": "biomassfor",
      "options": [],
      "description": "Basename for potential bioenergy (HF,CC and total)",
-     "prompt": null,
+     "prompt": "raster",
      "guisection": "Base"
     },
     {
@@ -114935,6 +113694,399 @@
    "kind": "core",
    "manual": "manuals/r.latlong.md"
   },
+  "r.learn.assembly": {
+   "name": "r.learn.assembly",
+   "label": "Train a voting or stacking ensemble of scikit-learn estimators on GRASS rasters",
+   "description": "Train a voting or stacking ensemble of scikit-learn estimators on GRASS rasters.",
+   "keywords": [
+    "raster",
+    "classification",
+    "regression",
+    "machine learning",
+    "scikit-learn",
+    "ensemble",
+    "parallel"
+   ],
+   "flags": [
+    {
+     "name": "s",
+     "label": "Standardization preprocessing",
+     "description": "Standardize feature variables (zero mean and unit variance)",
+     "guisection": "Optional"
+    },
+    {
+     "name": "f",
+     "label": "Compute feature importances",
+     "description": "Compute permutation-based feature importances of the fitted ensemble",
+     "guisection": "Optional"
+    },
+    {
+     "name": "b",
+     "label": "Balance training data using class weights",
+     "description": "Weight samples inversely proportional to class frequencies (classification only; every base model must support sample weights)",
+     "guisection": "Optional"
+    },
+    {
+     "name": "overwrite",
+     "label": "",
+     "description": "Allow output files to overwrite existing files",
+     "guisection": ""
+    },
+    {
+     "name": "help",
+     "label": "",
+     "description": "Print usage summary",
+     "guisection": ""
+    },
+    {
+     "name": "verbose",
+     "label": "",
+     "description": "Verbose module output",
+     "guisection": ""
+    },
+    {
+     "name": "quiet",
+     "label": "",
+     "description": "Quiet module output",
+     "guisection": ""
+    }
+   ],
+   "params": [
+    {
+     "name": "group",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "GRASS imagery group of raster maps representing predictor variables to be used in the ensemble model",
+     "prompt": "group",
+     "guisection": ""
+    },
+    {
+     "name": "training_map",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Raster map with labelled pixels for training",
+     "prompt": "raster",
+     "guisection": "Required"
+    },
+    {
+     "name": "training_points",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Vector points map where each point is used as training sample",
+     "prompt": "vector",
+     "guisection": "Required"
+    },
+    {
+     "name": "field",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Name of attribute column in training_points table containing response values",
+     "prompt": "dbcolumn",
+     "guisection": "Required"
+    },
+    {
+     "name": "save_model",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Name of file to store the fitted ensemble using python joblib",
+     "prompt": "file",
+     "guisection": "Required"
+    },
+    {
+     "name": "models",
+     "type": "string",
+     "required": false,
+     "multiple": true,
+     "keydesc": [],
+     "default": "",
+     "options": [
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t"
+     ],
+     "description": "Write a JSON configuration template for the selected estimators and exit. Use with write_config.",
+     "prompt": "",
+     "guisection": "Template"
+    },
+    {
+     "name": "write_config",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Path to write a JSON ensemble configuration template for the selected models",
+     "prompt": "file",
+     "guisection": "Template"
+    },
+    {
+     "name": "config",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "JSON file describing the base models, their parameters and (for voting) their weights",
+     "prompt": "file",
+     "guisection": "Ensemble"
+    },
+    {
+     "name": "ensemble_type",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "stacking",
+     "options": [
+      "\n\t\t\t\t",
+      "\n\t\t\t\t"
+     ],
+     "description": "Combine the base models by voting (fixed weights) or stacking (a meta-model learns the combination)",
+     "prompt": "",
+     "guisection": "Ensemble"
+    },
+    {
+     "name": "voting",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "soft",
+     "options": [
+      "\n\t\t\t\t",
+      "\n\t\t\t\t"
+     ],
+     "description": "Hard voting uses predicted class labels, soft voting averages predicted probabilities (classification only, voting ensembles only)",
+     "prompt": "",
+     "guisection": "Ensemble"
+    },
+    {
+     "name": "final_estimator",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "default",
+     "options": [
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t"
+     ],
+     "description": "Estimator that combines the base model predictions (stacking only). It is scaffolded into the template when writing a configuration (write_config) and used as the fallback when the configuration file has no final_estimator entry; its parameters are set in that entry. The default is LogisticRegression for classification and RidgeCV for regression",
+     "prompt": "",
+     "guisection": "Ensemble"
+    },
+    {
+     "name": "cv",
+     "type": "integer",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "1",
+     "options": [],
+     "description": "Number of cross-validation folds used to report the performance of the whole ensemble (1 disables cross-validation)",
+     "prompt": "",
+     "guisection": "Cross validation"
+    },
+    {
+     "name": "inner_cv",
+     "type": "integer",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "5",
+     "options": [],
+     "description": "Number of folds stacking uses internally to generate out-of-fold predictions for the meta-model (ignored for voting)",
+     "prompt": "",
+     "guisection": "Cross validation"
+    },
+    {
+     "name": "classif_file",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Name of output file to save the classification report (requires cv > 1)",
+     "prompt": "file",
+     "guisection": "Cross validation"
+    },
+    {
+     "name": "preds_file",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Name of output file in which to save the cross-validation predictions (requires cv > 1)",
+     "prompt": "file",
+     "guisection": "Cross validation"
+    },
+    {
+     "name": "fimp_file",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Name of file to save the permutation feature importance results (requires the -f flag)",
+     "prompt": "file",
+     "guisection": "Optional"
+    },
+    {
+     "name": "group_raster",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "GRASS raster containing group ids for training samples. Samples with the same group id will not be split between training and test cross-validation folds",
+     "prompt": "raster",
+     "guisection": "Cross validation"
+    },
+    {
+     "name": "category_maps",
+     "type": "string",
+     "required": false,
+     "multiple": true,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Names of categorical rasters within the imagery group that will be one-hot encoded. Leave empty if none.",
+     "prompt": "raster",
+     "guisection": "Optional"
+    },
+    {
+     "name": "save_training",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Name of output file to save training data in comma-delimited format",
+     "prompt": "file",
+     "guisection": "Optional"
+    },
+    {
+     "name": "load_training",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Load previously extracted training data from a csv file",
+     "prompt": "file",
+     "guisection": "Optional"
+    },
+    {
+     "name": "random_state",
+     "type": "integer",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "1",
+     "options": [],
+     "description": "Seed to use for random state to enable reproducible results for estimators that have stochastic components",
+     "prompt": "",
+     "guisection": "Optional"
+    },
+    {
+     "name": "nprocs",
+     "type": "integer",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "-2",
+     "options": [],
+     "description": "Number of cores for multiprocessing, -2 is n_cores-1",
+     "prompt": "",
+     "guisection": "Optional"
+    }
+   ],
+   "family": "raster",
+   "kind": "core",
+   "manual": ""
+  },
   "r.learn.ml": {
    "name": "r.learn.ml",
    "label": "Supervised classification and regression of GRASS rasters using the python scikit-learn package",
@@ -115631,6 +114783,238 @@
    "family": "raster",
    "kind": "core",
    "manual": "manuals/r.learn.predict.md"
+  },
+  "r.learn.report": {
+   "name": "r.learn.report",
+   "label": "Build a readable report from r.learn.train or r.learn.assembly outputs",
+   "description": "Build a readable report from r.learn.train or r.learn.assembly outputs.",
+   "keywords": [
+    "raster",
+    "classification",
+    "regression",
+    "machine learning",
+    "scikit-learn",
+    "report"
+   ],
+   "flags": [
+    {
+     "name": "c",
+     "label": "Also add centered response curves",
+     "description": "Add a second set of centered curves (each shifted to start at zero) alongside the normal ones. Used to show how differently the predictor affects individual samples (interaction). For band and pdp_ice only",
+     "guisection": "Output"
+    },
+    {
+     "name": "help",
+     "label": "",
+     "description": "Print usage summary",
+     "guisection": ""
+    },
+    {
+     "name": "verbose",
+     "label": "",
+     "description": "Verbose module output",
+     "guisection": ""
+    },
+    {
+     "name": "quiet",
+     "label": "",
+     "description": "Quiet module output",
+     "guisection": ""
+    }
+   ],
+   "params": [
+    {
+     "name": "load_model",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Model saved by r.learn.train or r.learn.assembly",
+     "prompt": "file",
+     "guisection": "Inputs"
+    },
+    {
+     "name": "classif_file",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Per-class metrics csv written by r.learn.train or r.learn.assembly",
+     "prompt": "file",
+     "guisection": "Inputs"
+    },
+    {
+     "name": "preds_file",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Cross-validation predictions csv written by r.learn.train or r.learn.assembly",
+     "prompt": "file",
+     "guisection": "Inputs"
+    },
+    {
+     "name": "fimp_file",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Permutation feature importances csv written by r.learn.train",
+     "prompt": "file",
+     "guisection": "Inputs"
+    },
+    {
+     "name": "param_file",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Hyperparameter tuning results csv written by r.learn.train",
+     "prompt": "file",
+     "guisection": "Inputs"
+    },
+    {
+     "name": "training_file",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Extracted training data csv written with the save_training option of r.learn.train or r.learn.assembly. Needed, together with load_model, for the response curves",
+     "prompt": "file",
+     "guisection": "Inputs"
+    },
+    {
+     "name": "output",
+     "type": "string",
+     "required": true,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "Path to write the Markdown report",
+     "prompt": "",
+     "guisection": "Output"
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "Machine learning model report",
+     "options": [],
+     "description": "Title shown at the top of the report",
+     "prompt": "",
+     "guisection": ""
+    },
+    {
+     "name": "mode",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "auto",
+     "options": [
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t"
+     ],
+     "description": "Whether the model is a classification or regression model; 'auto' detects it from the model or, failing that, from the predictions",
+     "prompt": "",
+     "guisection": ""
+    },
+    {
+     "name": "curves",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "band",
+     "options": [
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t"
+     ],
+     "description": "Median with 25-75 and 10-90 percentile bands (band), individual conditional expectation (ICE) curves (pdp_ice), or the mean curve only (pdp)",
+     "prompt": "",
+     "guisection": "Output"
+    },
+    {
+     "name": "color_by",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "Name of a predictor whose value colors each ICE curve, to reveal how it changes the response (curves=pdp_ice only)",
+     "prompt": "",
+     "guisection": "Output"
+    },
+    {
+     "name": "nprocs",
+     "type": "integer",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "-2",
+     "options": [],
+     "description": "Number of cores used to compute the response curves, -2 is n_cores-1",
+     "prompt": "",
+     "guisection": "Output"
+    },
+    {
+     "name": "plot_scale",
+     "type": "float",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "1.0",
+     "options": [],
+     "description": "Scales the physical size of every figure (1.0 is the default size). Increase for larger figures, for example when printing; the figure text stays at body-text size. Combine with a higher dpi for print resolution",
+     "prompt": "",
+     "guisection": "Output"
+    },
+    {
+     "name": "dpi",
+     "type": "integer",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "100",
+     "options": [],
+     "description": "Resolution of the saved figures. Higher values give sharper figures at the same physical size, so setting only dpi keeps the print size unchanged (for example 300 for printing)",
+     "prompt": "",
+     "guisection": "Output"
+    }
+   ],
+   "family": "raster",
+   "kind": "core",
+   "manual": ""
   },
   "r.learn.train": {
    "name": "r.learn.train",
@@ -121346,7 +120730,7 @@
      "default": "",
      "options": [],
      "description": "File contains list of input and output rasters",
-     "prompt": null,
+     "prompt": "",
      "guisection": ""
     },
     {
@@ -121358,7 +120742,7 @@
      "default": "",
      "options": [],
      "description": "Prefix for names of result raster (rasters of regression coefficients)",
-     "prompt": null,
+     "prompt": "",
      "guisection": ""
     },
     {
@@ -121370,7 +120754,7 @@
      "default": "ols",
      "options": [],
      "description": "model type: ols (ordinary least squares), rlm (robust linear model)",
-     "prompt": null,
+     "prompt": "",
      "guisection": ""
     }
    ],
@@ -127037,138 +126421,6 @@
    "family": "raster",
    "kind": "core",
    "manual": "manuals/r.pi.corr.mw.md"
-  },
-  "r.pi.csr.mw": {
-   "name": "r.pi.csr.mw",
-   "label": "Complete Spatial Randomness analysis on moving window",
-   "description": "Complete Spatial Randomness analysis on moving window.",
-   "keywords": [
-    "raster",
-    "landscape structure analysis",
-    "complete spatial randomness"
-   ],
-   "flags": [
-    {
-     "name": "overwrite",
-     "label": "",
-     "description": "Allow output files to overwrite existing files",
-     "guisection": ""
-    },
-    {
-     "name": "help",
-     "label": "",
-     "description": "Print usage summary",
-     "guisection": ""
-    },
-    {
-     "name": "verbose",
-     "label": "",
-     "description": "Verbose module output",
-     "guisection": ""
-    },
-    {
-     "name": "quiet",
-     "label": "",
-     "description": "Quiet module output",
-     "guisection": ""
-    }
-   ],
-   "params": [
-    {
-     "name": "input",
-     "type": "string",
-     "required": true,
-     "multiple": false,
-     "keydesc": [
-      "name"
-     ],
-     "default": "",
-     "options": [],
-     "description": "Name of input raster map",
-     "prompt": "raster",
-     "guisection": ""
-    },
-    {
-     "name": "output",
-     "type": "string",
-     "required": true,
-     "multiple": false,
-     "keydesc": [
-      "name"
-     ],
-     "default": "",
-     "options": [],
-     "description": "Name for output raster map",
-     "prompt": "raster",
-     "guisection": ""
-    },
-    {
-     "name": "mask",
-     "type": "string",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "Name of the mask raster file",
-     "prompt": "raster",
-     "guisection": ""
-    },
-    {
-     "name": "keyval",
-     "type": "integer",
-     "required": true,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "Category value of the patches",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "n",
-     "type": "integer",
-     "required": true,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "Number of repetitions to calculate reference value",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "method",
-     "type": "string",
-     "required": true,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [
-      "\n\t\t\t\t",
-      "\n\t\t\t\t"
-     ],
-     "description": "Method to calculate resulting index",
-     "prompt": "",
-     "guisection": ""
-    },
-    {
-     "name": "size",
-     "type": "integer",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "Size of the output matrix",
-     "prompt": "",
-     "guisection": ""
-    }
-   ],
-   "family": "raster",
-   "kind": "core",
-   "manual": "manuals/r.pi.csr.mw.md"
   },
   "r.pi.energy": {
    "name": "r.pi.energy",
@@ -139823,7 +139075,7 @@
      "default": "",
      "options": [],
      "description": "Raster names of equally spaced time series.",
-     "prompt": null,
+     "prompt": "",
      "guisection": ""
     },
     {
@@ -139835,7 +139087,7 @@
      "default": "",
      "options": [],
      "description": "Prefix for raster names of filterd X(t)",
-     "prompt": null,
+     "prompt": "",
      "guisection": ""
     },
     {
@@ -139847,7 +139099,7 @@
      "default": "",
      "options": [],
      "description": "Prefix for names of result raster (rasters of coefficients)",
-     "prompt": null,
+     "prompt": "",
      "guisection": ""
     },
     {
@@ -139859,7 +139111,7 @@
      "default": "",
      "options": [],
      "description": "Prefix for names of result raster (rasters of time variables)",
-     "prompt": null,
+     "prompt": "",
      "guisection": ""
     },
     {
@@ -139871,7 +139123,7 @@
      "default": "",
      "options": [],
      "description": "List of frequencies for sin and cos functions",
-     "prompt": null,
+     "prompt": "",
      "guisection": ""
     }
    ],
@@ -140100,7 +139352,7 @@
      "default": "",
      "options": [],
      "description": "Raster names of equally spaced time series",
-     "prompt": null,
+     "prompt": "",
      "guisection": ""
     },
     {
@@ -140112,7 +139364,7 @@
      "default": "",
      "options": [],
      "description": "Prefix for raster names of filtered X(t)",
-     "prompt": null,
+     "prompt": "",
      "guisection": ""
     },
     {
@@ -151630,9 +150882,11 @@
      "multiple": false,
      "keydesc": [],
      "default": "90",
-     "options": [],
+     "options": [
+      "\n\t\t\t\t"
+     ],
      "description": "cut the output layers at a given threshold value",
-     "prompt": null,
+     "prompt": "",
      "guisection": ""
     },
     {
@@ -158928,11 +158182,13 @@
      "type": "string",
      "required": true,
      "multiple": false,
-     "keydesc": [],
+     "keydesc": [
+      "name"
+     ],
      "default": "",
      "options": [],
      "description": "Input 3D raster map for cross section",
-     "prompt": "3d-raster",
+     "prompt": "raster_3d",
      "guisection": ""
     },
     {
@@ -160352,8 +159608,8 @@
      ],
      "default": "",
      "options": [],
-     "description": "Name for output raster map",
-     "prompt": "3d-raster",
+     "description": "Name for output 3D raster map",
+     "prompt": "raster_3d",
      "guisection": ""
     },
     {
@@ -160788,11 +160044,13 @@
      "type": "string",
      "required": true,
      "multiple": false,
-     "keydesc": [],
+     "keydesc": [
+      "name"
+     ],
      "default": "",
      "options": [],
      "description": "3D raster map with reference values",
-     "prompt": "3d-raster",
+     "prompt": "raster_3d",
      "guisection": ""
     },
     {
@@ -160867,11 +160125,13 @@
      "type": "string",
      "required": true,
      "multiple": false,
-     "keydesc": [],
+     "keydesc": [
+      "name"
+     ],
      "default": "",
      "options": [],
      "description": "Name of an existing 3D raster map",
-     "prompt": "3d-raster",
+     "prompt": "raster_3d",
      "guisection": ""
     },
     {
@@ -161123,11 +160383,13 @@
      "type": "string",
      "required": true,
      "multiple": false,
-     "keydesc": [],
+     "keydesc": [
+      "name"
+     ],
      "default": "",
      "options": [],
      "description": "3D raster map for which to modify null values",
-     "prompt": "3d-raster",
+     "prompt": "raster_3d",
      "guisection": ""
     },
     {
@@ -161235,11 +160497,13 @@
      "type": "string",
      "required": true,
      "multiple": false,
-     "keydesc": [],
+     "keydesc": [
+      "name"
+     ],
      "default": "",
      "options": [],
      "description": "3D raster map to be converted to ASCII",
-     "prompt": "3d-raster",
+     "prompt": "raster_3d",
      "guisection": ""
     },
     {
@@ -161565,11 +160829,13 @@
      "type": "string",
      "required": true,
      "multiple": false,
-     "keydesc": [],
+     "keydesc": [
+      "name"
+     ],
      "default": "",
      "options": [],
      "description": "3D raster map to be converted to Vis5D (V5D) file",
-     "prompt": "3d-raster",
+     "prompt": "raster_3d",
      "guisection": ""
     },
     {
@@ -162942,11 +162208,13 @@
      "type": "string",
      "required": true,
      "multiple": false,
-     "keydesc": [],
+     "keydesc": [
+      "name"
+     ],
      "default": "",
      "options": [],
      "description": "3D raster map(s) to be converted to 2D raster slices",
-     "prompt": "3d-raster",
+     "prompt": "raster_3d",
      "guisection": ""
     },
     {
@@ -165450,6 +164718,91 @@
    "kind": "core",
    "manual": "manuals/t.drought.md"
   },
+  "t.geoserver.publish": {
+   "name": "t.geoserver.publish",
+   "label": "Exports GRASS GIS STRDS to GeoServer and styles it",
+   "description": "Exports GRASS GIS STRDS to GeoServer and styles it.",
+   "keywords": [
+    "temporal",
+    "export",
+    "OGC"
+   ],
+   "flags": [
+    {
+     "name": "help",
+     "label": "",
+     "description": "Print usage summary",
+     "guisection": ""
+    },
+    {
+     "name": "verbose",
+     "label": "",
+     "description": "Verbose module output",
+     "guisection": ""
+    },
+    {
+     "name": "quiet",
+     "label": "",
+     "description": "Quiet module output",
+     "guisection": ""
+    }
+   ],
+   "params": [
+    {
+     "name": "input",
+     "type": "string",
+     "required": true,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Name of the input space time raster dataset",
+     "prompt": "strds",
+     "guisection": ""
+    },
+    {
+     "name": "layername_prefix",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "",
+     "prompt": "",
+     "guisection": ""
+    },
+    {
+     "name": "color",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "",
+     "prompt": "",
+     "guisection": ""
+    },
+    {
+     "name": "mosaic_layername",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "",
+     "prompt": "",
+     "guisection": ""
+    }
+   ],
+   "family": "temporal",
+   "kind": "core",
+   "manual": ""
+  },
   "t.graminr": {
    "name": "t.graminr",
    "label": "Runs the GraMinR grassland growth models over every grassland pixel of a region and writes one space-time raster dataset per output variable",
@@ -167183,14 +166536,14 @@
    "flags": [
     {
      "name": "g",
-     "label": "",
-     "description": "Print in shell script style",
+     "label": "Print in shell script style (deprecated)",
+     "description": "This flag is deprecated and will be removed in a future release. Use format=shell instead.",
      "guisection": ""
     },
     {
      "name": "h",
      "label": "",
-     "description": "Print history information in human readable shell style for space time datasets",
+     "description": "Print history information in human readable or shell style for space time datasets",
      "guisection": ""
     },
     {
@@ -167222,7 +166575,7 @@
     {
      "name": "input",
      "type": "string",
-     "required": true,
+     "required": false,
      "multiple": false,
      "keydesc": [
       "name"
@@ -167253,6 +166606,24 @@
      "description": "Type of the input space time dataset",
      "prompt": "",
      "guisection": "Required"
+    },
+    {
+     "name": "format",
+     "type": "string",
+     "required": true,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "plain",
+     "options": [
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t"
+     ],
+     "description": "",
+     "prompt": "",
+     "guisection": "Print"
     }
    ],
    "family": "temporal",
@@ -169120,7 +168491,7 @@
      "default": "",
      "options": [],
      "description": "A numerical suffix separated by an underscore will be attached to create a unique identifier",
-     "prompt": null,
+     "prompt": "",
      "guisection": ""
     },
     {
@@ -169691,7 +169062,7 @@
      "default": "",
      "options": [],
      "description": "Either a numerical suffix or the start time (s-flag) separated by an underscore will be attached to create a unique identifier",
-     "prompt": null,
+     "prompt": "",
      "guisection": ""
     },
     {
@@ -173168,8 +172539,8 @@
   },
   "t.rast.stl": {
    "name": "t.rast.stl",
-   "label": "STL decomposition (seasonal/trend/remainder) of time series of selected point",
-   "description": "STL decomposition (seasonal/trend/remainder) of time series of selected point",
+   "label": "STL decomposition (seasonal/trend/remainder) of the time series of a point or an area",
+   "description": "STL decomposition (seasonal/trend/remainder) of the time series of a point or an area",
    "keywords": [
     "temporal",
     "raster",
@@ -173201,13 +172572,13 @@
     {
      "name": "g",
      "label": "GAM trend curve",
-     "description": "Add a shape-constrained (monotone) Generalized Additive Model trend curve (pyGAM) to the trend panel. Requires the 'pygam' package.",
+     "description": "Add a Generalized Additive Model trend curve (pyGAM) to the trend panel, shape-constrained (monotone) unless gam_direction=none. Requires the 'pygam' package.",
      "guisection": "Trend line"
     },
     {
      "name": "b",
      "label": "GAM confidence band",
-     "description": "Shade the 95% confidence band of the monotone GAM curve (only used together with -g).",
+     "description": "Shade the 95% confidence band of the GAM curve (only used together with -g).",
      "guisection": "Trend line"
     },
     {
@@ -173220,7 +172591,19 @@
      "name": "y",
      "label": "Use a common y-axis scale for both datasets",
      "description": "When two datasets are plotted, force both to share the same y-axis range on each panel instead of giving 'strds2' its own (right) axis. Only meaningful with strds2; most useful when the two datasets are in comparable units.",
-     "guisection": "Optional"
+     "guisection": "Plotting"
+    },
+    {
+     "name": "d",
+     "label": "Show pixel-value spread band",
+     "description": "Shade a band around the Observed series showing the spread of pixel values within 'zone'/'raster' at each timestep: +/-1 standard deviation for the 'mean' statistic, or the interquartile range (25th-75th percentile) for the 'median' statistic. Only valid with 'statistic=mean' or 'statistic=median'; only meaningful with 'zone' or 'raster'.",
+     "guisection": "Plotting"
+    },
+    {
+     "name": "e",
+     "label": "Hide outlier markers",
+     "description": "Do not draw the markers for values excluded by 'temporal_outliers'/'temporal_outliers2' on the Observed panel (no effect if neither option is set, or none were excluded). The Observed panel's y-axis is then left to autoscale to the plotted (gap-filled) series only, instead of being stretched to also fit the hidden outlier values.",
+     "guisection": "Plotting"
     },
     {
      "name": "overwrite",
@@ -173279,7 +172662,7 @@
     {
      "name": "coordinates",
      "type": "float",
-     "required": true,
+     "required": false,
      "multiple": false,
      "keydesc": [
       "east",
@@ -173287,8 +172670,68 @@
      ],
      "default": "",
      "options": [],
-     "description": "Comma separated pair of map coordinates of the point to extract. In the GUI (launched from a Map Display) the value can be filled by clicking in the display.",
+     "description": "Comma separated pair of map coordinates of the point to extract. In the GUI (launched from a Map Display) the value can be filled by clicking in the display. Mutually exclusive with 'zone' and 'raster'.",
      "prompt": "coords",
+     "guisection": "Input"
+    },
+    {
+     "name": "zone",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Vector map (points, lines or polygons) defining the sampling area. All features in the map are rasterized and pooled into a single sample; use v.extract beforehand to pre-select a subset of features. Mutually exclusive with 'coordinates' and 'raster'.",
+     "prompt": "vector",
+     "guisection": "Input"
+    },
+    {
+     "name": "raster",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Raster map whose non-null cells define the sampling area; cell values are ignored. All non-null cells are pooled into a single sample. Mutually exclusive with 'coordinates' and 'zone'.",
+     "prompt": "raster",
+     "guisection": "Input"
+    },
+    {
+     "name": "statistic",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "mean",
+     "options": [
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t"
+     ],
+     "description": "Statistic used to summarize the pixels within 'zone'/'raster' at each timestep. 'mean', 'min' and 'max' use a single, cheap t.rast.univar call. 'median' and 'percentile' are more robust to outlier/contaminated pixels but require t.rast.univar's extended-statistics mode, which sorts all cell values in memory for each map; this is a real memory cost on very large rasters.",
+     "prompt": "",
+     "guisection": "Input"
+    },
+    {
+     "name": "percentile_value",
+     "type": "float",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [
+      "\n\t\t\t\t"
+     ],
+     "description": "Percentile (0-100) summarizing the pixels within 'zone'/'raster' at each timestep. Only used when 'statistic' is 'percentile'.",
+     "prompt": "",
      "guisection": "Input"
     },
     {
@@ -173348,6 +172791,42 @@
      "default": "",
      "options": [],
      "description": "Order for the spline/polynomial interpolation methods (ignored otherwise).",
+     "prompt": "",
+     "guisection": "Regularization"
+    },
+    {
+     "name": "max_gap",
+     "type": "integer",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "Longest run of consecutive missing steps on the regularized time axis that may be interpolated. A longer gap stops the module. By default there is no limit.",
+     "prompt": "",
+     "guisection": "Regularization"
+    },
+    {
+     "name": "temporal_outliers",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "'threshold,window' flags and excludes isolated, transient excursions before the analysis, tracking a running peak (or trough) and following the signal away from it. A descent (or ascent) is confirmed, and its entire span excluded, once it has moved at least 'threshold' away from that running reference in the data's own units and the series is then seen to come back close to the reference again, within 'window' of leaving it (calendar days for absolute time, time steps for relative time). The removed values are filled by linear interpolation in time before STL/trend, and still marked on the Observed panel.",
+     "prompt": "",
+     "guisection": "Regularization"
+    },
+    {
+     "name": "temporal_outliers2",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "Same as 'temporal_outliers', applied to 'strds2'.",
      "prompt": "",
      "guisection": "Regularization"
     },
@@ -173490,9 +172969,10 @@
      "options": [
       "\n\t\t\t\t",
       "\n\t\t\t\t",
+      "\n\t\t\t\t",
       "\n\t\t\t\t"
      ],
-     "description": "Direction of the monotonicity constraint for the GAM trend curve. 'auto' picks increasing or decreasing from the sign of the Theil-Sen slope.",
+     "description": "Direction of the monotonicity constraint for the GAM trend curve. 'auto' picks increasing or decreasing from the sign of the Theil-Sen slope. 'none' fits an unconstrained smooth curve instead.",
      "prompt": "",
      "guisection": "Trend line"
     },
@@ -173511,7 +172991,24 @@
       "\n\t\t\t\t",
       "\n\t\t\t\t"
      ],
-     "description": "Time unit the reported OLS/Theil-Sen slopes and the GAM net change are expressed per (value change per unit). 'auto' picks a readable calendar unit (day/week/month/year) from the series span for absolute-time data; 'step' keeps the value change per observation step (per frequency/step). For relative-time data only 'auto' and 'step' apply.",
+     "description": "Time unit the reported OLS/Theil-Sen slopes are expressed per (value change per unit). 'auto' picks the largest of day/week/month/year that the series spans at least three times; 'step' keeps the value change per observation step (per frequency/step). For relative-time data, the calendar units apply only when the dataset's time unit is days, weeks, months or years; otherwise slopes are reported per step. The GAM net change is a total change over the fitted span and is not affected.",
+     "prompt": "",
+     "guisection": "Trend line"
+    },
+    {
+     "name": "mk_test",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "kendall",
+     "options": [
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t"
+     ],
+     "description": "Test used for the monotonic-trend p-value reported with the Theil-Sen slope. All options except 'kendall' correct for serial autocorrelation and require the 'pymannkendall' package.",
      "prompt": "",
      "guisection": "Trend line"
     },
@@ -173531,7 +173028,160 @@
      ],
      "description": "How much of each end of the trend component to drop before fitting the trend regression, expressed as a fraction of the STL trend-smoother window. See below for more details.",
      "prompt": "",
-     "guisection": "STL"
+     "guisection": "Trend line"
+    },
+    {
+     "name": "breakpoints",
+     "type": "string",
+     "required": false,
+     "multiple": true,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "Date(s) (absolute-time strds) or time step(s) (relative-time strds) splitting the trend regression into separate segments, e.g. to report the slope before and after a known change rather than one slope that averages over it. Each value starts a new segment; the series' own start and end always count as the outer segment boundaries. Comma separated for multiple breakpoints. Only the OLS/Theil-Sen lines (-o/-s) are fit per segment; the GAM curve (-g), if requested, is still fit on the whole series. Combine with 'vlines' (same dates/steps) to also mark the breakpoints on the plot.",
+     "prompt": "",
+     "guisection": "Trend line"
+    },
+    {
+     "name": "plots",
+     "type": "string",
+     "required": false,
+     "multiple": true,
+     "keydesc": [],
+     "default": "observed,trend,seasonal,residual",
+     "options": [
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t"
+     ],
+     "description": "Which decomposition panels to draw, as a comma separated subset of observed, trend, seasonal and residual. Omitted panels are left out of the figure; at least one panel is required. The trend regression lines are only drawn when the trend panel is included.",
+     "prompt": "",
+     "guisection": "Plotting"
+    },
+    {
+     "name": "style",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "Name of a built-in Matplotlib style (see https://matplotlib.org/stable/gallery/style_sheets/style_sheets_reference.html), or the path to a custom .mplstyle file (see https://matplotlib.org/stable/tutorials/introductory/customizing.html#defining-your-own-style).",
+     "prompt": "",
+     "guisection": "Plotting"
+    },
+    {
+     "name": "fontsize",
+     "type": "float",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "Base font size of plot text. Defaults to the Matplotlib/style default.",
+     "prompt": "",
+     "guisection": "Plotting"
+    },
+    {
+     "name": "line_width",
+     "type": "float",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "Width of the series lines. Defaults to the Matplotlib default.",
+     "prompt": "",
+     "guisection": "Plotting"
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "The title of the plot. If left empty, no title is drawn.",
+     "prompt": "",
+     "guisection": "Plotting"
+    },
+    {
+     "name": "min_pixels",
+     "type": "integer",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "At timesteps where fewer than this many non-null pixels contributed to the 'zone'/'raster' statistic, the spread band (-d) is left out and interpolated like any other gap, instead of plotting it. A standard deviation or interquartile range estimated from very few pixels is unreliable and can spike far beyond the genuine spread, most visibly on near-total-cloud timesteps where only a handful of pixels survive. Only meaningful with -d.",
+     "prompt": "",
+     "guisection": "Plotting"
+    },
+    {
+     "name": "seasonal_envelope",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "Draw a rolling envelope of the seasonal component (a centered window one seasonal period wide) on the Seasonal panel, showing how the seasonal amplitude changes over time. The value is the fraction trimmed from each end of the window before taking the envelope, e.g. '0.1' uses the 10th/90th percentile instead of the min/max, to avoid outliers dominating the envelope; '0' uses the plain min/max. Independent of 'coordinates'/'zone'/'raster'. Unset disables the envelope.",
+     "prompt": "",
+     "guisection": "Plotting"
+    },
+    {
+     "name": "color",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Color of the 'strds' series lines. Accepts a GRASS color name (e.g. 'blue'), an R:G:B triplet (e.g. '0:0:255'), or any matplotlib color such as a hex code ('#1f77b4') or 'tab:' name. The trend-regression lines for this dataset are drawn in a matching darker/lighter family. Defaults to the Matplotlib default.",
+     "prompt": "color",
+     "guisection": "Plotting"
+    },
+    {
+     "name": "color2",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Color of the 'strds2' series lines. Accepts a GRASS color name, an R:G:B triplet, or any matplotlib color (hex code or 'tab:' name). Used only when strds2 is given. Its trend-regression lines use a matching family. Defaults to the Matplotlib default.",
+     "prompt": "color",
+     "guisection": "Plotting"
+    },
+    {
+     "name": "vlines",
+     "type": "string",
+     "required": false,
+     "multiple": true,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "Date(s) (absolute-time strds, e.g. '2019-08-15') or time step(s) (relative-time strds, integer) at which to draw a dashed vertical reference line across all panels, e.g. to mark a known event. Comma separated for multiple lines.",
+     "prompt": "",
+     "guisection": "Plotting"
+    },
+    {
+     "name": "vlines_labels",
+     "type": "string",
+     "required": false,
+     "multiple": true,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "Optional label(s) for the 'vlines' dates, in the same order. When given, the number of labels must match the number of 'vlines' values. Shown rotated above the top panel.",
+     "prompt": "",
+     "guisection": "Plotting"
     },
     {
      "name": "output",
@@ -173575,7 +173225,7 @@
      ],
      "default": "",
      "options": [],
-     "description": "Optional CSV file with the observed, trend, seasonal and residual components per date.",
+     "description": "Optional CSV file with the observed, trend, seasonal and residual components per date for each dataset, and whether the value was interpolated. When 'breakpoints' is given, a second file with the trend statistics of each segment, one row per dataset and segment, is written alongside it, named after this file with suffix '_segment'.",
      "prompt": "file",
      "guisection": "Output"
     },
@@ -173589,7 +173239,7 @@
      ],
      "default": "",
      "options": [],
-     "description": "Optional name of a point vector layer to create at the selected location.",
+     "description": "Optional name of a point vector layer to create at the selected location, with one point per dataset and the whole-series trend statistics as attributes.",
      "prompt": "vector",
      "guisection": "Output"
     },
@@ -173618,82 +173268,6 @@
      "guisection": "Output"
     },
     {
-     "name": "style",
-     "type": "string",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "Matplotlib style sheet, see https://matplotlib.org/stable/gallery/style_sheets/style_sheets_reference.html",
-     "prompt": "",
-     "guisection": "Output"
-    },
-    {
-     "name": "fontsize",
-     "type": "float",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "Base font size of plot text. Defaults to the Matplotlib/style default.",
-     "prompt": "",
-     "guisection": "Output"
-    },
-    {
-     "name": "line_width",
-     "type": "float",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "Width of the series lines. Defaults to the Matplotlib default.",
-     "prompt": "",
-     "guisection": "Output"
-    },
-    {
-     "name": "title",
-     "type": "string",
-     "required": false,
-     "multiple": false,
-     "keydesc": [],
-     "default": "",
-     "options": [],
-     "description": "The title of the plot. If left empty, no title is drawn.",
-     "prompt": "",
-     "guisection": "Aesthetics"
-    },
-    {
-     "name": "color",
-     "type": "string",
-     "required": false,
-     "multiple": false,
-     "keydesc": [
-      "name"
-     ],
-     "default": "",
-     "options": [],
-     "description": "Color of the 'strds' series lines. Accepts a GRASS color name (e.g. 'blue'), an R:G:B triplet (e.g. '0:0:255'), or any matplotlib color such as a hex code ('#1f77b4') or 'tab:' name. The trend-regression lines for this dataset are drawn in a matching darker/lighter family. Defaults to the Matplotlib default.",
-     "prompt": "color",
-     "guisection": "Optional"
-    },
-    {
-     "name": "color2",
-     "type": "string",
-     "required": false,
-     "multiple": false,
-     "keydesc": [
-      "name"
-     ],
-     "default": "",
-     "options": [],
-     "description": "Color of the 'strds2' series lines. Accepts a GRASS color name, an R:G:B triplet, or any matplotlib color (hex code or 'tab:' name). Used only when strds2 is given. Its trend-regression lines use a matching family. Defaults to the Matplotlib default.",
-     "prompt": "color",
-     "guisection": "Optional"
-    },
-    {
      "name": "nprocs",
      "type": "integer",
      "required": false,
@@ -173701,7 +173275,7 @@
      "keydesc": [],
      "default": "0",
      "options": [],
-     "description": "0: use OpenMP default; >0: use nprocs; <0: use MAX-nprocs",
+     "description": "Number of parallel processes.",
      "prompt": "",
      "guisection": ""
     },
@@ -173723,6 +173297,675 @@
    "family": "temporal",
    "kind": "core",
    "manual": "manuals/t.rast.stl.md"
+  },
+  "t.rast.stl.zonal": {
+   "name": "t.rast.stl.zonal",
+   "label": "STL decomposition (seasonal/trend/remainder) of a strds for every category of a classification raster or vector",
+   "description": "STL decomposition (seasonal/trend/remainder) of a strds for every category of a classification raster or vector",
+   "keywords": [
+    "temporal",
+    "raster",
+    "time series",
+    "decomposition",
+    "STL",
+    "plot",
+    "display"
+   ],
+   "flags": [
+    {
+     "name": "r",
+     "label": "Robust STL fitting",
+     "description": "Use robust (data-dependent) weighting in the STL fit (statsmodels STL robust=True).",
+     "guisection": "STL"
+    },
+    {
+     "name": "s",
+     "label": "Theil-Sen trend line",
+     "description": "Draw the robust Theil-Sen regression line on the Trend panel, in each category's own color. Its slope/Mann-Kendall p-value are always available via 'stats_output' regardless of this flag.",
+     "guisection": "Trend line"
+    },
+    {
+     "name": "d",
+     "label": "Show pixel-value spread band",
+     "description": "Shade a band around each category's Observed series showing the spread of pixel values within it at each timestep: +/-1 standard deviation for the 'mean' statistic, or the interquartile range (25th-75th percentile) for the 'median' statistic. Only valid with 'statistic=mean'/'statistic=median'.",
+     "guisection": "Plotting"
+    },
+    {
+     "name": "i",
+     "label": "Interactive HTML plot",
+     "description": "Write an interactive Plotly HTML plot instead of a static image. 'output' must then end in '.html' (or be omitted, opening the plot in a browser tab instead). 'backend', 'dpi', 'plot_dimensions' and 'style' do not apply here and are ignored. Click a category's legend entry to highlight it (click more entries to highlight several; click them again to go back to all categories shown normally); drag across any panel to zoom into a time range (all panels zoom together, since 'plots' still chooses which ones are drawn).",
+     "guisection": "Output"
+    },
+    {
+     "name": "overwrite",
+     "label": "",
+     "description": "Allow output files to overwrite existing files",
+     "guisection": ""
+    },
+    {
+     "name": "help",
+     "label": "",
+     "description": "Print usage summary",
+     "guisection": ""
+    },
+    {
+     "name": "verbose",
+     "label": "",
+     "description": "Verbose module output",
+     "guisection": ""
+    },
+    {
+     "name": "quiet",
+     "label": "",
+     "description": "Quiet module output",
+     "guisection": ""
+    }
+   ],
+   "params": [
+    {
+     "name": "strds",
+     "type": "string",
+     "required": true,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Name of the input space time raster dataset",
+     "prompt": "strds",
+     "guisection": "Input"
+    },
+    {
+     "name": "raster",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "CELL raster whose distinct cell values define the categories; each is sampled as its own zone. Mutually exclusive with 'map'.",
+     "prompt": "raster",
+     "guisection": "Input"
+    },
+    {
+     "name": "map",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Vector map whose features define the categories, grouped by 'column'. Mutually exclusive with 'raster'.",
+     "prompt": "vector",
+     "guisection": "Input"
+    },
+    {
+     "name": "layer",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "1",
+     "options": [],
+     "description": "Vector features can have category values in different layers. This number determines which layer to use. When used with direct OGR access this is the layer name.",
+     "prompt": "layer",
+     "guisection": "Input"
+    },
+    {
+     "name": "column",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Attribute column (of 'map', given 'layer') grouping features into categories; features sharing a value become one category, labelled with that value. Defaults to 'cat', i.e. one category per feature. Ignored when 'raster' is used.",
+     "prompt": "dbcolumn",
+     "guisection": "Input"
+    },
+    {
+     "name": "categories",
+     "type": "string",
+     "required": false,
+     "multiple": true,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "Category value(s) or label(s) to restrict processing to (comma separated). Unset processes every distinct category found.",
+     "prompt": "",
+     "guisection": "Input"
+    },
+    {
+     "name": "statistic",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "mean",
+     "options": [
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t"
+     ],
+     "description": "Statistic used to summarize the pixels within each category at each timestep. 'mean', 'min' and 'max' use a single, cheap t.rast.univar call. 'median' and 'percentile' are more robust to outlier/contaminated pixels but require t.rast.univar's extended-statistics mode, which sorts all cell values in memory for each map; this is a real memory cost on very large rasters.",
+     "prompt": "",
+     "guisection": "Input"
+    },
+    {
+     "name": "percentile_value",
+     "type": "float",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [
+      "\n\t\t\t\t"
+     ],
+     "description": "Percentile (0-100) summarizing the pixels within each category at each timestep. Only used when 'statistic' is 'percentile'.",
+     "prompt": "",
+     "guisection": "Input"
+    },
+    {
+     "name": "frequency",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "Pandas offset alias for the regular time axis the series is resampled onto, e.g. D (day), W (week), MS (month start), 16D (16 days). Required for absolute-time strds.",
+     "prompt": "",
+     "guisection": "Regularization"
+    },
+    {
+     "name": "step",
+     "type": "integer",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "Integer spacing of the regular axis for relative-time STRDS, in the dataset's own time unit. If omitted, the dataset granularity (from t.info) is used and the extent is taken from the data. Ignored for absolute-time STRDS (use 'frequency' instead).",
+     "prompt": "",
+     "guisection": "Regularization"
+    },
+    {
+     "name": "interpolation",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "linear",
+     "options": [
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t"
+     ],
+     "description": "Method passed to pandas Series.interpolate() to fill gaps after resampling.",
+     "prompt": "",
+     "guisection": "Regularization"
+    },
+    {
+     "name": "order",
+     "type": "integer",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "Order for the spline/polynomial interpolation methods (ignored otherwise).",
+     "prompt": "",
+     "guisection": "Regularization"
+    },
+    {
+     "name": "max_gap",
+     "type": "integer",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "Longest run of consecutive missing steps on the regularized time axis that may be interpolated. A longer gap stops the module. Unset for no limit.",
+     "prompt": "",
+     "guisection": "Regularization"
+    },
+    {
+     "name": "period",
+     "type": "integer",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "Number of observations per seasonal cycle (statsmodels STL 'period'). If not set, inferred from the resampled DatetimeIndex frequency.",
+     "prompt": "",
+     "guisection": "STL"
+    },
+    {
+     "name": "seasonal",
+     "type": "integer",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "Length of the seasonal LOESS smoother (statsmodels STL 'seasonal'). Must be an odd integer >= 7. If not set, inferred from data.",
+     "prompt": "",
+     "guisection": "STL"
+    },
+    {
+     "name": "trend",
+     "type": "integer",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "Length of the trend LOESS smoother (statsmodels STL 'trend'). Must be an odd integer. If not set, inferred from data.",
+     "prompt": "",
+     "guisection": "STL"
+    },
+    {
+     "name": "low_pass",
+     "type": "integer",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "Length of the low-pass LOESS smoother (statsmodels STL 'low_pass'). Must be an odd integer >= 3. Defaults to the smallest odd integer > period.",
+     "prompt": "",
+     "guisection": "STL"
+    },
+    {
+     "name": "seasonal_degree",
+     "type": "integer",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "1",
+     "options": [
+      "\n\t\t\t\t",
+      "\n\t\t\t\t"
+     ],
+     "description": "Degree of the seasonal LOESS polynomial (statsmodels STL 'seasonal_deg'). Default is 1.",
+     "prompt": "",
+     "guisection": "STL"
+    },
+    {
+     "name": "trend_degree",
+     "type": "integer",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "1",
+     "options": [
+      "\n\t\t\t\t",
+      "\n\t\t\t\t"
+     ],
+     "description": "Degree of the trend LOESS polynomial (statsmodels STL 'trend_deg'). Default is 1.",
+     "prompt": "",
+     "guisection": "STL"
+    },
+    {
+     "name": "low_pass_degree",
+     "type": "integer",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "1",
+     "options": [
+      "\n\t\t\t\t",
+      "\n\t\t\t\t"
+     ],
+     "description": "Degree of the low-pass LOESS polynomial (statsmodels STL 'low_pass_deg'). Default is 1.",
+     "prompt": "",
+     "guisection": "STL"
+    },
+    {
+     "name": "seasonal_jump",
+     "type": "integer",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "1",
+     "options": [],
+     "description": "Positive integer step the seasonal LOESS is evaluated at, interpolating in between (statsmodels STL 'seasonal_jump'). Higher is faster, less exact. Default is 1.",
+     "prompt": "",
+     "guisection": "STL"
+    },
+    {
+     "name": "trend_jump",
+     "type": "integer",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "1",
+     "options": [],
+     "description": "Positive integer step the trend LOESS is evaluated at (statsmodels STL 'trend_jump'). Default is 1.",
+     "prompt": "",
+     "guisection": "STL"
+    },
+    {
+     "name": "low_pass_jump",
+     "type": "integer",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "1",
+     "options": [],
+     "description": "Positive integer step the low-pass LOESS is evaluated at (statsmodels STL 'low_pass_jump'). Default is 1.",
+     "prompt": "",
+     "guisection": "STL"
+    },
+    {
+     "name": "slope_unit",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "auto",
+     "options": [
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t"
+     ],
+     "description": "Time unit the slopes reported in 'stats_output' are expressed per (value change per unit). 'auto' picks the largest of day/week/month/year that the series spans at least three times; 'step' keeps the value change per observation step (per frequency/step). For relative-time data, the calendar units apply only when the dataset's time unit is days, weeks, months or years; otherwise slopes are reported per step.",
+     "prompt": "",
+     "guisection": "Trend line"
+    },
+    {
+     "name": "mk_test",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "kendall",
+     "options": [
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t"
+     ],
+     "description": "Test used for the monotonic-trend p-value reported with the Theil-Sen slope in 'stats_output'. All options except 'kendall' correct for serial autocorrelation and require the 'pymannkendall' package.",
+     "prompt": "",
+     "guisection": "Trend line"
+    },
+    {
+     "name": "trend_trim",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "none",
+     "options": [
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t"
+     ],
+     "description": "How much of each end of the trend component to drop before fitting the trend regression, expressed as a fraction of the STL trend-smoother window. See below for more details.",
+     "prompt": "",
+     "guisection": "Trend line"
+    },
+    {
+     "name": "breakpoints",
+     "type": "string",
+     "required": false,
+     "multiple": true,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "Date(s) (absolute-time strds) or time step(s) (relative-time strds) splitting the trend regression into separate segments, e.g. to report the slope before and after a known change rather than one slope that averages over it. Each value starts a new segment; the series' own start and end always count as the outer segment boundaries. Comma separated for multiple breakpoints. 'trend_trim' only trims the series' true start/end, not an interior breakpoint (which is not a LOESS edge). Combine with 'vlines' (same dates/steps) to also mark the breakpoints on the plot.",
+     "prompt": "",
+     "guisection": "Trend line"
+    },
+    {
+     "name": "plots",
+     "type": "string",
+     "required": false,
+     "multiple": true,
+     "keydesc": [],
+     "default": "observed,trend,seasonal,residual",
+     "options": [
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t"
+     ],
+     "description": "Which decomposition panels to draw, as a comma separated subset of observed, trend, seasonal and residual. Omitted panels are left out of the figure; at least one panel is required. The Theil-Sen trend line is only drawn when the trend panel is included.",
+     "prompt": "",
+     "guisection": "Plotting"
+    },
+    {
+     "name": "colormap",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "tab10",
+     "options": [],
+     "description": "Matplotlib colormap assigning each category its own color. Falls back to sampling the continuous 'viridis' colormap once there are more categories than the chosen colormap has distinct colors. The reserved value 'raster' instead colors each category from the 'raster' option's own GRASS color table (read via r.what.color); only valid with 'raster' (not 'map'), and a category value with no color rule falls back to black.",
+     "prompt": "",
+     "guisection": "Plotting"
+    },
+    {
+     "name": "style",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "Name of a built-in Matplotlib style (see https://matplotlib.org/stable/gallery/style_sheets/style_sheets_reference.html), or the path to a custom .mplstyle file (see https://matplotlib.org/stable/tutorials/introductory/customizing.html#defining-your-own-style).",
+     "prompt": "",
+     "guisection": "Plotting"
+    },
+    {
+     "name": "fontsize",
+     "type": "float",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "Base font size of plot text. Defaults to the Matplotlib/style default.",
+     "prompt": "",
+     "guisection": "Plotting"
+    },
+    {
+     "name": "line_width",
+     "type": "float",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "Width of the series lines. Defaults to the Matplotlib default.",
+     "prompt": "",
+     "guisection": "Plotting"
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "The title of the plot. If left empty, no title is drawn.",
+     "prompt": "",
+     "guisection": "Plotting"
+    },
+    {
+     "name": "min_pixels",
+     "type": "integer",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "At timesteps where fewer than this many non-null pixels contributed to a category's statistic, the spread band (-d) is left out and interpolated like any other gap, instead of plotting it. A standard deviation or interquartile range estimated from very few pixels is unreliable and can spike far beyond the genuine spread, most visibly on near-total-cloud timesteps where only a handful of pixels survive. Only meaningful with -d.",
+     "prompt": "",
+     "guisection": "Plotting"
+    },
+    {
+     "name": "seasonal_envelope",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "Draw a rolling envelope of the seasonal component (a centered window one seasonal period wide) on the Seasonal panel, showing how the seasonal amplitude changes over time. The value is the fraction trimmed from each end of the window before taking the envelope, e.g. '0.1' uses the 10th/90th percentile instead of the min/max, to avoid outliers dominating the envelope; '0' uses the plain min/max. Unset disables the envelope.",
+     "prompt": "",
+     "guisection": "Plotting"
+    },
+    {
+     "name": "vlines",
+     "type": "string",
+     "required": false,
+     "multiple": true,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "Date(s) (absolute-time strds, e.g. '2019-08-15') or time step(s) (relative-time strds, integer) at which to draw a dashed vertical reference line across all panels, e.g. to mark a known event. Comma separated for multiple lines.",
+     "prompt": "",
+     "guisection": "Plotting"
+    },
+    {
+     "name": "vlines_labels",
+     "type": "string",
+     "required": false,
+     "multiple": true,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "Optional label(s) for the 'vlines' dates, in the same order. When given, the number of labels must match the number of 'vlines' values. Shown rotated above the top panel.",
+     "prompt": "",
+     "guisection": "Plotting"
+    },
+    {
+     "name": "output",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Output image file. The format is taken from the extension (e.g. .png, .pdf, .svg; .html with '-i'). If omitted, the plot is shown in an interactive window (a browser tab with '-i').",
+     "prompt": "file",
+     "guisection": "Output"
+    },
+    {
+     "name": "backend",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t",
+      "\n\t\t\t\t"
+     ],
+     "description": "Matplotlib rendering backend. WXAgg (default) opens an interactive window. Agg is non-interactive and used automatically when saving to a file.",
+     "prompt": "",
+     "guisection": "Output"
+    },
+    {
+     "name": "dpi",
+     "type": "integer",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "300",
+     "options": [],
+     "description": "Plot resolution in DPI.",
+     "prompt": "",
+     "guisection": "Output"
+    },
+    {
+     "name": "plot_dimensions",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "",
+     "options": [],
+     "description": "Dimensions (width,height) of the figure in inches.",
+     "prompt": "",
+     "guisection": "Output"
+    },
+    {
+     "name": "stats_output",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Writes the Theil-Sen/Mann-Kendall trend statistics (slope, tau, p-value) to this CSV file, one row per category (one row per 'breakpoints' segment too, when given). If omitted, these statistics are not written anywhere.",
+     "prompt": "file",
+     "guisection": "Output"
+    },
+    {
+     "name": "nprocs",
+     "type": "integer",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "0",
+     "options": [],
+     "description": "Number of parallel processes, forwarded to t.rast.univar's zonal extraction.",
+     "prompt": "",
+     "guisection": ""
+    },
+    {
+     "name": "where",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [
+      "sql_query"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Example: start_time > '2001-01-01 12:30:00'",
+     "prompt": "",
+     "guisection": ""
+    }
+   ],
+   "family": "temporal",
+   "kind": "core",
+   "manual": ""
   },
   "t.rast.to.rast3": {
    "name": "t.rast.to.rast3",
@@ -201368,7 +201611,7 @@
      "default": "",
      "options": [],
      "description": "vector map(s) of species occurence",
-     "prompt": null,
+     "prompt": "vector",
      "guisection": "point data"
     },
     {
@@ -201454,7 +201697,7 @@
      "default": "",
      "options": [],
      "description": "Vector layer with background / absence points",
-     "prompt": null,
+     "prompt": "vector",
      "guisection": "point data"
     },
     {
@@ -201617,6 +201860,193 @@
    "family": "vector",
    "kind": "core",
    "manual": "manuals/v.median.md"
+  },
+  "v.mgwr": {
+   "name": "v.mgwr",
+   "label": "Multiscale Geographically Weighted Regression (MGWR) and Geographically Weighted Regression (GWR)",
+   "description": "Multiscale Geographically Weighted Regression (MGWR) and Geographically Weighted Regression (GWR)",
+   "keywords": [
+    "vector",
+    "spatial statistics",
+    "regression",
+    "MGWR",
+    "GWR"
+   ],
+   "flags": [
+    {
+     "name": "z",
+     "label": "",
+     "description": "Standardize the predictors and the dependent variable internally",
+     "guisection": ""
+    },
+    {
+     "name": "overwrite",
+     "label": "",
+     "description": "Allow output files to overwrite existing files",
+     "guisection": ""
+    },
+    {
+     "name": "help",
+     "label": "",
+     "description": "Print usage summary",
+     "guisection": ""
+    },
+    {
+     "name": "verbose",
+     "label": "",
+     "description": "Verbose module output",
+     "guisection": ""
+    },
+    {
+     "name": "quiet",
+     "label": "",
+     "description": "Quiet module output",
+     "guisection": ""
+    }
+   ],
+   "params": [
+    {
+     "name": "input",
+     "type": "string",
+     "required": true,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Name of input vector map with attribute table",
+     "prompt": "vector",
+     "guisection": ""
+    },
+    {
+     "name": "dependent_column",
+     "type": "string",
+     "required": true,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Dependent variable (numeric attribute column)",
+     "prompt": "dbcolumn",
+     "guisection": ""
+    },
+    {
+     "name": "independent_columns",
+     "type": "string",
+     "required": true,
+     "multiple": true,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Independent variables (two or more numeric attribute columns)",
+     "prompt": "dbcolumn",
+     "guisection": ""
+    },
+    {
+     "name": "output",
+     "type": "string",
+     "required": true,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Output vector map (a copy of the input map) with local regression results",
+     "prompt": "vector",
+     "guisection": ""
+    },
+    {
+     "name": "model",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "mgwr",
+     "options": [
+      "\n\t\t\t\t",
+      "\n\t\t\t\t"
+     ],
+     "description": "Model type: multiscale GWR or standard GWR",
+     "prompt": "",
+     "guisection": ""
+    },
+    {
+     "name": "x_column",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Column holding the X coordinate (if omitted, centroids are used)",
+     "prompt": "dbcolumn",
+     "guisection": ""
+    },
+    {
+     "name": "y_column",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [
+      "name"
+     ],
+     "default": "",
+     "options": [],
+     "description": "Column holding the Y coordinate (if omitted, centroids are used)",
+     "prompt": "dbcolumn",
+     "guisection": ""
+    },
+    {
+     "name": "nprocs",
+     "type": "integer",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "0",
+     "options": [],
+     "description": "Number of processing units to use",
+     "prompt": "",
+     "guisection": ""
+    },
+    {
+     "name": "coefficient_prefix",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "coef_",
+     "options": [],
+     "description": "Prefix for coefficient, standard error and t-value columns",
+     "prompt": "",
+     "guisection": ""
+    },
+    {
+     "name": "format",
+     "type": "string",
+     "required": false,
+     "multiple": false,
+     "keydesc": [],
+     "default": "plain",
+     "options": [
+      "\n\t\t\t\t",
+      "\n\t\t\t\t"
+     ],
+     "description": "Output format for model diagnostics",
+     "prompt": "",
+     "guisection": ""
+    }
+   ],
+   "family": "vector",
+   "kind": "core",
+   "manual": ""
   },
   "v.mkgrid": {
    "name": "v.mkgrid",

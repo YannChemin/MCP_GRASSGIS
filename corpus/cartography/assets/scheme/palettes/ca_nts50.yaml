@@ -220,9 +220,9 @@ label_kinds:
   hamlet:     {family: serif, case: as-is, ink: black, size_pt: 6, halo: paper, provenance: "CA-NRCAN-0001"}
   locality:   {family: italic, case: as-is, ink: black, size_pt: 6, halo: paper, provenance: "CA-NRCAN-0001: 'M/m Century Text Roman/Italic'"}
   hydro:      {family: italic, case: as-is, ink: blue, size_pt: 7, halo: paper, provenance: "CA-NRCAN-0001"}
-  forest:     {family: italic, case: as-is, ink: green, size_pt: 7, halo: paper, provenance: "CA-NRCAN-0001: 'CG Trade Light Roman' for vegetation"}
-  vegetation: {family: italic, case: as-is, ink: green, size_pt: 6, halo: paper, provenance: "CA-NRCAN-0001"}
+  forest:     {family: sans, case: as-is, ink: black, size_pt: 7, halo: paper, provenance: "CA-NRCAN-0001: 'CG Trade Light Roman' for vegetation; black is the ink of text, the only green is an area screen"}
+  vegetation: {family: sans, case: as-is, ink: black, size_pt: 6, halo: paper, provenance: "CA-NRCAN-0001; black is the ink of text, the only green is an area screen"}
   oronym:     {family: serif, case: as-is, ink: brown, size_pt: 7, halo: paper, provenance: "CA-NRCAN-0001"}
   poi:        {family: sans, case: as-is, ink: black, size_pt: 6, halo: paper, provenance: "CA-NRCAN-0001"}
-  area:       {family: italic, case: as-is, ink: green, size_pt: 6, halo: paper, provenance: "CA-NRCAN-0001"}
+  area:       {family: italic, case: as-is, ink: black, size_pt: 6, halo: paper, provenance: "CA-NRCAN-0001; black is the ink of text, the only green is an area screen"}
   route:      {family: sans, case: upper, ink: black, size_pt: 6, halo: paper, provenance: "CA-NRCAN-0001: 'CG Trade Condensed = FT 37'"}

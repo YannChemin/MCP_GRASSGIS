@@ -27,8 +27,11 @@ Options:
 - `r.accumulate/main.c`: `main@34`
 - `r.accumulate/point_list.c`: `init_point_list@5`, `reset_point_list@11`, `free_point_list@16`, `add_point@26`
 - `r.accumulate/raster.c`: `set@4`, `get@19`, `is_null@38`, `set_null@57`
-- `r.agent/r.agent.aco/r.agent.aco.py`: `setmaps@238`, `letantsdance@280`, `main@325`
-- `r.agent/r.agent.rand/r.agent.rand.py`: `setmaps@97`, `run@122`, `main@138`
+- `r.agent/r.agent.aco/r.agent.aco.py`: `setmaps@220`, `letantsdance@262`, `main@307`
+- `r.agent/r.agent.rand/r.agent.rand.py`: `setmaps@92`, `run@117`, `main@133`
+- `r.anim/r.anim.morph/r.anim.morph.py`: `cleanup@230`, `tmp_raster@240`, `mapcalc@246`, `raster_range@251`, `binary_mask@259`, `mask_is_empty@268`, `no_cells@272`, `distance_to@278`, `normalized@287`, `edge_order@296`, `plan_zones@302`, `build_plan@425`, `match_statistics@467`, `frame_names@484`, `check_outputs@499`, `report_plan@512`, `main@522`
+- `r.anim/r.anim.morph/tests/conftest.py`: `session@10`
+- `r.anim/r.anim.morph/tests/r_anim_morph_test.py`: `univar@16`, `as_array@20`, `raster_names@24`, `test_blend_endpoints_and_nulls@28`, `test_existing_frames_need_overwrite@42`, `test_multiband_frame_names@52`, `test_band_count_mismatch_fails@63`, `test_contraction_plan_order@69`, `test_appearance_edge_first_and_plan_only@101`, `test_expansion_near_old_contour_first@119`, `test_dem_high_first_and_invert@137`, `test_directional_north_sweeps_from_south@168`, `test_radial_from_coordinates@185`, `test_plan_primitive_renders_saved_plan@202`, `test_stages_compose_min_start_max_end@234`, `test_missing_mask_fails@266`, `test_blend_duration_exceeding_window_fails@274`, `test_statistics_matching_flag@287`
 - `r.area.createweight/r.area.createweight.py`: `lazy_import@215`, `cleanup@238`, `check_no_missing_zones@261`, `create_clumped_grid@286`, `clip_basemaps@308`, `extract_raster_categories@336`, `category_list_check@353`, `spatial_boundaries@378`, `compute_proportion_csv@455`, `atoi@472`, `natural_keys@482`, `join_2csv@490`, `join_multiplecsv@558`, `labels_from_csv@608`, `RandomForest@677`, `main@957`
 - `r.area/main.c`: `main@24`
 - `r.barplot/r.barplot.py`: `create_temporary_name@252`, `cleanup@259`, `lazy_import_py_modules@268`, `strip_mapset@284`, `check_map_exists@289`, `check_integer@298`, `get_valid_color@317`, `get_labels@331`, `get_zonal_colors@351`, `univar_table@373`, `count_table@403`, `apply_unit@422`, `format_value@446`, `main@453`
@@ -211,7 +214,7 @@ Options:
 - `r.green/r.green.biomassfor/libforest/harvesting.py`: `combination@25`, `slope_computation@69`, `yield_pix_process@85`
 - `r.green/r.green.biomassfor/r.green.biomassfor.co2/r.green.biomassfor.co2.py`: `yield_pix_process@266`, `avoided_CO2_emission@287`, `main@875`
 - `r.green/r.green.biomassfor/r.green.biomassfor.financial/r.green.biomassfor.financial.py`: `main@372`
-- `r.green/r.green.biomassfor/r.green.biomassfor.impact/r.green.biomassfor.impact.py`: `remove_map@390`, `yield_pix_process@440`, `fertility_maintenance@475`, `soil_water_protection@542`, `biodiversity_maintenance@751`, `sustainable_bioenergy@761`, `avoided_CO2_emission@770`, `fire_risk_reduction@1358`, `recreational_improvement@1374`, `tev@1394`, `main@1476`
+- `r.green/r.green.biomassfor/r.green.biomassfor.impact/r.green.biomassfor.impact.py`: `remove_map@389`, `yield_pix_process@439`, `fertility_maintenance@474`, `soil_water_protection@541`, `biodiversity_maintenance@750`, `sustainable_bioenergy@760`, `avoided_CO2_emission@769`, `fire_risk_reduction@1357`, `recreational_improvement@1373`, `tev@1393`, `main@1475`
 - `r.green/r.green.biomassfor/r.green.biomassfor.legal/r.green.biomassfor.legal.py`: `main@102`
 - `r.green/r.green.biomassfor/r.green.biomassfor.recommended/r.green.biomassfor.recommended.py`: `main@115`
 - `r.green/r.green.biomassfor/r.green.biomassfor.technical/biomasfor.technical.py`: `main@123`
@@ -285,10 +288,12 @@ Options:
 - `r.landscape.evol.old/r.landscape.evol.old.py`: `main@293`
 - `r.landscape.evol/r.landscape.evol.py`: `main@235`, `landscapeEvol@320`, `climfile@913`, `samplePoints@949`
 - `r.learn.ml/r.learn.ml.py`: `model_classifiers@425`, `save_training_data@605`, `load_training_data@627`, `save_model@662`, `load_model@668`, `extract_pixels@676`, `extract_points@790`, `predict@866`, `__predict_parallel2@987`, `specificity_score@1067`, `varimp_permutation@1090`, `__permute@1138`, `__parallel_fit@1175`, `cross_val_scores@1225`, `cleanup@1489`, `warn@1494`, `main@1503`
+- `r.learn.ml2/r.learn.assembly/r.learn.assembly.py`: `cleanup@285`, `json_safe@291`, `restore_param_types@300`, `template_params@310`, `write_template@321`, `load_config@378`, `parse_final_entry@445`, `build_base_estimator@463`, `final_estimator_classes@496`, `resolve_final_estimator@517`, `final_estimator_defaults@533`, `build_final_estimator@539`, `build_ensemble@568`, `build_preprocessor@634`, `unsupported_sample_weight@680`, `unsupported_predict_proba@695`, `sklearn_version@710`, `cv_fit_params@719`, `main@731`
 - `r.learn.ml2/r.learn.predict/r.learn.predict.py`: `string_to_rules@80`, `main@89`
+- `r.learn.ml2/r.learn.report/r.learn.report.py`: `md_table@192`, `table_caption@215`, `info_callout@220`, `unwrap_estimator@234`, `_join_types@248`, `model_overview@259`, `infer_mode_from_preds@386`, `cv_performance@396`, `_cv_figure@517`, `_confusion_cmap@532`, `_build_cv_figure@542`, `classification_table@583`, `feature_importances@667`, `_importance_figure@712`, `_build_importance_figure@727`, `_feature_order@745`, `_categorical_columns@769`, `response_curves@788`, `_compute_pd@1035`, `_render_response_figure@1063`, `hyperparameter_search@1213`, `main@1256`
 - `r.learn.ml2/r.learn.train/r.learn.train.py`: `cleanup@354`, `warn@360`, `wrap_named_step@368`, `process_hidden@383`, `process_param_grid@391`, `main@433`
 - `r.learn.ml2/rlearnlib/raster.py`: `import_pandas@27`
-- `r.learn.ml2/rlearnlib/utils.py`: `get_fullname@12`, `option_to_list@34`, `predefined_estimators@70`, `check_class_weights@275`, `scoring_metrics@295`, `save_training_data@340`, `load_training_data@401`
+- `r.learn.ml2/rlearnlib/utils.py`: `get_fullname@33`, `option_to_list@55`, `predefined_estimators@91`, `estimator_classes@274`, `estimator_family@340`, `check_class_weights@357`, `scoring_metrics@377`, `save_training_data@422`, `load_training_data@483`
 - `r.lfp/direction.c`: `read_direction@19`, `free_raster_map@114`, `recode_encoding@120`
 - `r.lfp/gettimeofday.c`: `gettimeofday@6`
 - `r.lfp/lfp_funcs.h`: `init_up_stack@578`, `free_up_stack@584`, `push_up@591`, `pop_up@601`
@@ -316,7 +321,7 @@ Options:
 - `r.mcda.topsis/r.mcda.topsis.py`: `standardizedNormalizedMatrix@59`, `idealPoints@77`, `worstPoints@92`, `idealPointDistance@107`, `worstPointDistance@127`, `relativeCloseness@146`, `main@154`
 - `r.meb/r.meb.py`: `cleanup@141`, `create_unique_name@149`, `create_temporary_name@154`, `raster_exists@164`, `EB@173`, `main@213`
 - `r.mess/r.mess.py`: `cleanup@163`, `raster_exists@170`, `create_unique_name@178`, `create_temporary_name@190`, `compute_ies@202`, `check_layer_type@230`, `create_reference_layer@259`, `recode_reference_vector@270`, `recode_reference_rasters@402`, `main@515`
-- `r.mregression.series/r.mregression.series.py`: `get_val_or_null@75`, `fit@85`, `get_sample_names@121`, `main@258`
+- `r.mregression.series/r.mregression.series.py`: `get_val_or_null@72`, `fit@82`, `get_sample_names@118`, `main@255`
 - `r.mwprecip/r.mwprecip.py`: `intrpolatePoints@263`, `destinationPointWGS@404`, `bearing@470`, `isTimeValid@488`, `print_message@493`, `randomWord@498`, `st@502`, `getFilesInFoldr@512`, `removeTemp@526`, `printTime@534`, `firstRun@556`, `dbConnGrass@632`, `dbConnPy@675`, `isAttributExist@706`, `isTableExist@717`, `removeLines@729`, `readRaingauge@736`, `isCurrSetT@836`, `isCurrSetP@869`, `getBaselDict@904`, `computeBaselinFromMode@926`, `computeBaselineFromTime@965`, `computeBaselineFromQuentile@1157`, `readBaselineFromText@1197`, `grassWork@1208`, `precipInterpolationCustom@1317`, `precipInterpolationDefault@1327`, `computePrecip@1371`, `makeTimeWin@1455`, `computeAlphaK@1685`, `main@1766`
 - `r.neighborhoodmatrix/main.c`: `cmp_nbp@32`, `free_pavl_item@45`, `cmp_cells@52`, `main@57`
 - `r.neighborhoodmatrix/pavl.c`: `pavl_find@61`, `pavl_probe@84`, `pavl_insert@230`, `pavl_replace@241`, `pavl_delete@258`, `pavl_t_init@450`, `pavl_t_first@459`, `pavl_t_last@478`, `pavl_t_copy@557`, `pavl_t_next@570`, `pavl_t_prev@600`, `pavl_t_cur@628`, `pavl_t_replace@638`, `pavl_destroy@773`, `pavl_malloc@800`, `pavl_free@809`
@@ -426,7 +431,7 @@ Options:
 - `r.pops.spread/pops-core/tests/test_treatments.cpp`: `test_application_ratio@34`, `test_application_all_inf@60`, `test_application_ratio_pesticide@87`, `test_application_all_inf_pesticide@141`, `test_combination@198`, `test_pesticide_temporal_overlap@266`, `test_steering@343`, `test_clear@412`, `test_treat_app_from_string@471`, `main@493`
 - `r.prominence/main.c`: `main@27`
 - `r.quantile.ref/main.c`: `cmp_dcell@33`, `bsearch_refidx@44`, `main@91`
-- `r.random.walk/r.random.walk.py`: `cleanup@105`, `take_step@121`, `cell_visited@177`, `walker_is_stuck@189`, `find_new_path@199`, `avoid_boundary@225`, `random_walk@253`, `starting_position@332`, `out_of_bounds@344`, `run_parallel@354`, `get_chunks@380`, `main@386`
+- `r.random.walk/r.random.walk.py`: `cleanup@107`, `take_step@123`, `cell_visited@179`, `walker_is_stuck@191`, `find_new_path@201`, `avoid_boundary@227`, `random_walk@255`, `starting_position@334`, `out_of_bounds@346`, `run_parallel@356`, `get_chunks@382`, `open_file_limit@388`, `series_settings@402`, `main@421`
 - `r.random.weight/r.random.weight.py`: `cleanup@105`, `tmpname@113`, `main@125`
 - `r.recode.attr/r.recode.attr.py`: `get_delimiter@73`, `main@90`
 - `r.regression.series/main.c`: `reg@48`, `build_method_list@109`, `find_method@128`, `main@141`
@@ -454,9 +459,9 @@ Options:
 - `r.scatterplot/vector_mask.c`: `VectorMask_destroy@57`, `VectorMask_point_in@72`
 - `r.seasons/main.c`: `cmp_dbl_lo@33`, `cmp_dbl_hi@41`, `main@167`
 - `r.series.boxplot/r.series.boxplot.py`: `create_unique_name@231`, `create_temporary_name@238`, `cleanup@245`, `strip_mapset@273`, `lazy_import_py_modules@283`, `apply_style@298`, `main@313`
-- `r.series.decompose/r.series.decompose.py`: `get_time@85`, `_freq_to_name@97`, `_time_to_name@101`, `_generate_time@105`, `_generate_harmonics@128`, `_generate_const@169`, `generate_vars@175`, `_generate_sample_descr@184`, `regression@207`, `inverse_transform@216`, `main@232`
+- `r.series.decompose/r.series.decompose.py`: `get_time@80`, `_freq_to_name@92`, `_time_to_name@96`, `_generate_time@100`, `_generate_harmonics@123`, `_generate_const@164`, `generate_vars@170`, `_generate_sample_descr@179`, `regression@202`, `inverse_transform@211`, `main@227`
 - `r.series.diversity/r.series.diversity.py`: `mapcalc@145`, `cleanup@156`, `CheckLayer@164`, `tmpname@172`, `main@182`
-- `r.series.filter/r.series.filter.py`: `init_rasters@133`, `open_rasters@144`, `close_rasters@158`, `_filter_up@164`, `_filter@210`, `_non_zero@233`, `_fill_nulls@237`, `fitting_quality@248`, `optimize_params@261`, `_optimize_savgol@311`, `_optimize_median@335`, `filter@354`, `get_val_or_nan@380`, `_get_row_or_nan@390`, `main@400`
+- `r.series.filter/r.series.filter.py`: `init_rasters@131`, `open_rasters@142`, `close_rasters@156`, `_filter_up@162`, `_filter@208`, `_non_zero@231`, `_fill_nulls@235`, `fitting_quality@246`, `optimize_params@259`, `_optimize_savgol@309`, `_optimize_median@333`, `filter@352`, `get_val_or_nan@378`, `_get_row_or_nan@388`, `main@398`
 - `r.series.lwr/main.c`: `uniform@39`, `triangular@49`, `epanechnikov@62`, `quartic@75`, `tricube@91`, `cosine@107`, `solvemat@120`, `term@193`, `main@209`
 - `r.shaded.pca/r.shaded.pca.py`: `cleanup@103`, `is_grass_7@114`, `create_tmp_map_name@120`, `run_r_shaded_relief@127`, `set_color_table@154`, `check_map_names@162`, `frange@175`, `main@182`
 - `r.shalstab/r.shalstab.py`: `main@112`

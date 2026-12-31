@@ -263,12 +263,12 @@ Yann Chemin
 
 Available at: [p.stereo source code](https://github.com/OSGeo/grass-addons/tree/Planetary/planetary/p.stereo) ([history](https://github.com/OSGeo/grass-addons/commits/Planetary/planetary/p.stereo))
 
-Latest change: Tuesday Jun 30 08:41:34 2026 in commit: 80a0a68add8835c10b94c01c0f4ab7aa488c2d26
+Latest change: Wednesday Dec 02 18:36:42 2026 in commit: 80dd16a76cacb7f786d8d809112a9539692ee185
 
 ------------------------------------------------------------------------
 
 [Main index](index.html) \| [Paint index](paint.html) \| [Topics index](topics.html) \| [Keywords index](keywords.html) \| [Graphical index](graphical_index.html) \| [Full index](full_index.html)
 
-© 2003-2026 [GRASS Development Team](https://grass.osgeo.org), GRASS 8.6.0dev Reference Manual
+© 2003-2026 [GRASS Development Team](https://grass.osgeo.org), GRASS 8.7.0dev Reference Manual
 
 </div>

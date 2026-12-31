@@ -1,0 +1,22 @@
+# New Zealand: Topo50, the published QGIS map style
+# standard NZ-LINZ-0002  compiled 2026-12-31
+# r.color map=<dem> rules=<this file>
+# The classes of a topographic standard are not ordered; the ramp
+# below sorts them by ink, which is an ordering the standard does not
+# define. Use the class table, not this file, for vector styling.
+1 0:0:0
+2 0:0:188
+3 0:158:255
+4 148:255:59
+5 152:125:183
+6 158:158:158
+7 190:178:151
+8 191:191:191
+9 204:236:255
+10 226:226:226
+11 227:26:28
+12 228:255:206
+13 229:182:54
+14 255:69:56
+15 255:127:0
+16 255:255:255

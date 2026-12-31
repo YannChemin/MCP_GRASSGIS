@@ -1,0 +1,149 @@
+cls,geom,group,ink_rgb,fill_rgb,width_pt,dash,casing_rgb,casing_pt,glyph,symbol_line,opacity,named_in_standard,provenance
+road.motorway,line,transport_road,255:0:0,,1.59,,0:0:0,2.41,,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Autobahn"
+road.dual,line,transport_road,255:0:0,,1.59,,0:0:0,2.41,,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Autobahn"
+road.main,line,transport_road,255:128:102,,1.08,,0:0:0,1.87,,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Straße 1. Ordnung"
+road.regional,line,transport_road,255:255:0,,1.08,,0:0:0,1.87,,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Straße 2. Ordnung"
+road.local,line,transport_road,255:255:255,,1.08,,0:0:0,1.87,,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Straße 3. Ordnung"
+road.other,line,transport_road,255:255:255,,0.54,,0:0:0,1.08,,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Ortsgasse"
+road.track,line,transport_road,0:0:0,,0.54,,,,,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Fahrweg"
+road.path,line,transport_road,0:0:0,,0.54,1.08 0.54,,,,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Fußweg"
+road.cycle,line,transport_road,0:0:0,,1.1,,,,,,,GROUP,
+road.stairs,line,transport_road,0:0:0,,1.6,0.35 1.1,,,,,,GROUP,
+structure.bridge,point,transport_road,0:0:0,,,,,,bridge,,,GROUP,
+structure.tunnel,label,transport_road,0:0:0,,1.08,1.08 0.54,,,,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Tunnel"
+structure.ford,point,transport_road,0:0:0,,,,,,ford,,,GROUP,
+structure.lock,point,transport_road,0:0:0,,,,,,lock,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Schleuse, Wehr"
+structure.toll,point,transport_road,0:0:0,,,,,,toll,,,GROUP,
+structure.barrier,point,transport_road,0:0:0,,,,,,barrier,,,GROUP,
+structure.levelcross,point,transport_road,0:0:0,,,,,,levelcross,,,GROUP,
+line.fence,line,transport_road,0:0:0,,0.6,,,,,fence_tick,,GROUP,
+line.wall,line,transport_road,0:0:0,,1.0,,,,,wall_tick,,GROUP,
+line.hedge,line,transport_road,0:0:0,,0.8,2 1,,,,,,GROUP,
+line.layon,line,transport_road,0:0:0,,0.5,4 2,,,,,,GROUP,
+rail.double,line,transport_rail,255:0:0,,0.94,,,,,rail_tie,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Normalspurbahn"
+rail.narrow,line,transport_rail,255:0:0,,0.54,,,,,rail_tie,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Schmalspurbahn"
+rail.disused,line,transport_rail,255:0:0,,1.0,3 2,,,,,,GROUP,
+cable.car,line,transport_rail,255:0:0,,0.4,2.32 1.13,,,,cable_support,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Schlepplift"
+route.ferry,line,transport_rail,255:0:0,,0.9,6 3,,,,,,GROUP,
+structure.pier,point,transport_rail,255:0:0,,,,,,pier,,,GROUP,
+pub.aerodrome,point,transport_rail,255:0:0,,,,,,aerodrome,,,GROUP,
+admin.area.airport,area,transport_rail,255:0:0,226:226:226,,,,,,,,GROUP,
+stream.river,line,hydrography,224:255:255,,0.54,,0:255:255,1.08,,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Fluss 5-20 m"
+stream.canal,line,hydrography,0:255:255,,0.4,,,,,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Bach < 5 m"
+hydro.area,area,hydrography,0:255:255,224:255:255,,,,,,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Fluss > 20 m"
+cover.marsh,area,hydrography,0:255:255,255:255:255,,,,,,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Schilf"
+cover.tidal,area,hydrography,0:255:255,255:255:255,,,,,,,,GROUP,
+relief.spot,point,hydrography,128:51:0,,,,,,spot_height,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Höhenpunkte"
+line.power,line,energy,0:0:0,,0.26,,,,,pylon,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Hochspannungsleitung"
+line.pipeline,line,energy,0:255:255,,0.4,3.88 0.65,,,,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Druckrohrleitung"
+structure.pylone,point,energy,0:0:0,,,,,,pylon,,,GROUP,
+structure.weir,point,energy,0:0:0,,,,,,dam,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Schleuse, Wehr"
+boundary.state,line,boundaries,102:102:255,,0.79,,178:178:255,9.64,,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Staatsgrenze"
+boundary.department,line,boundaries,102:102:255,,1.2,8 3,,,,,,GROUP,
+boundary.region,line,boundaries,178:178:255,,5.39,,,,,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Landesgrenze: a band"
+boundary.arrondissement,line,boundaries,178:178:255,,2.55,,,,,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Verwaltungsbezirksgrenze: a band"
+boundary.canton,line,boundaries,102:102:255,,0.9,4 2.5,,,,,,GROUP,
+boundary.commune,line,boundaries,102:102:255,,0.9,3 2,,,,,,GROUP,
+parcellaire.parcel,line,boundaries,102:102:255,,0.4,,,,,,,GROUP,
+parcellaire.section,line,boundaries,102:102:255,,1.4,,,,,,,GROUP,
+area.forest,line,boundaries,102:102:255,,1.3,4 2 1 2,,,,,,GROUP,
+area.park,line,boundaries,51:255:25,,0.94,,186:255:166,3.69,,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Nationalparkgrenze"
+area.reserve,line,boundaries,102:102:255,,1.6,2 2,,,,,,GROUP,
+area.regulated,line,boundaries,102:102:255,,1.4,6 3,,,,,,GROUP,
+area.military,area,boundaries,102:102:255,255:255:255,,,,,,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Militärisches Sperrgebiet"
+area.firing,area,boundaries,102:102:255,226:226:226,,,,,,,,GROUP,
+place.city,area,settlement,0:0:0,226:226:226,,,,,,,,GROUP,
+place.town,area,settlement,0:0:0,226:226:226,,,,,,,,GROUP,
+place.village,area,settlement,0:0:0,226:226:226,,,,,,,,GROUP,
+place.hamlet,area,settlement,0:0:0,226:226:226,,,,,,,,GROUP,
+admin.area.industrial,area,settlement,0:0:0,226:226:226,,,,,,,,GROUP,
+admin.area.commercial,area,settlement,0:0:0,226:226:226,,,,,,,,GROUP,
+admin.area.residential,area,settlement,0:0:0,226:226:226,,,,,,,,GROUP,
+admin.area.sports,area,settlement,0:0:0,251:249:176,,,,,,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Sportanlage"
+admin.area.cemetery,area,settlement,0:0:0,255:255:255,,,,,,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Friedhof"
+admin.area.park,area,settlement,0:0:0,226:226:226,,,,,,,,GROUP,
+structure.building,area,settlement,0:0:0,51:51:51,,,,,,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Gebäude"
+structure.greenhouse,area,settlement,0:0:0,226:226:226,,,,,,,,GROUP,
+structure.dam,point,settlement,0:0:0,,,,,,dam,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Staumauer"
+relief.embankment,line,relief,0:0:0,,0.26,,,,,talus,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Damm"
+relief.cut,line,relief,0:0:0,,0.26,,,,,talus_down,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, künstlicher Graben"
+relief.retaining,line,relief,230:102:25,,1.1,,,,,retaining,,GROUP,
+structure.ruins,area,settlement,0:0:0,255:255:255,,,,,,,,GROUP,
+cover.wood.broadleaf,area,vegetation,0:255:51,235:255:217,,,,,,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Wald, Gebüsch"
+cover.wood.conifer,area,vegetation,0:255:51,235:255:217,,,,,,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Wald, Gebüsch"
+cover.wood.mixed,area,vegetation,0:255:51,235:255:217,,,,,,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Wald, Gebüsch"
+cover.wood.open,area,vegetation,0:255:51,235:255:217,,,,,,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Wald, Gebüsch"
+cover.heath,area,vegetation,0:255:51,204:255:178,,,,,,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Latschen"
+cover.vine,area,vegetation,0:255:51,255:255:255,,,,,,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Weinanbaufläche"
+cover.orchard,area,vegetation,0:255:51,255:255:255,,,,,,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Dauerkulturanlage"
+cover.grass,area,vegetation,0:255:51,255:255:255,,,,,,,,GROUP,
+cover.crop,area,vegetation,0:255:51,226:226:226,,,,,,,,GROUP,
+cover.sand,area,vegetation,0:255:51,255:255:255,,,,,,,,GROUP,
+cover.scree,area,vegetation,0:0:0,255:255:255,,,,,,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Geröll"
+cover.rock,area,vegetation,0:0:0,255:255:255,,,,,,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Felsen"
+cover.glacier,area,vegetation,0:255:51,255:255:255,,,,,,,,GROUP,
+cover.wet,area,vegetation,0:255:255,255:255:255,,,,,,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Schilf"
+cover.tree.remarkable,point,vegetation,0:255:51,,,,,,tree,,,GROUP,
+relief.contour,line,relief,230:102:25,,0.34,,,,,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Haupthöhenlinie"
+relief.contour.normal,line,relief,230:102:25,,0.23,,,,,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Höhenlinie"
+relief.contour.intermediate,line,relief,230:102:25,,0.23,5.1 0.85,,,,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Zwischenhöhenlinie; dash read on the drawing"
+relief.contour.depression,line,relief,230:102:25,,0.6,,,,,,,GROUP,
+relief.crag,line,relief,230:102:25,,1.2,,,,,crag,,GROUP,
+relief.cliff,line,relief,230:102:25,,1.0,,,,,crag,,GROUP,
+relief.block,point,relief,230:102:25,,,,,,boulder,,,GROUP,
+relief.hole,point,relief,230:102:25,,,,,,sinkhole,,,GROUP,
+relief.sandpit,area,relief,230:102:25,183:179:164,,,,,,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Abbaufläche"
+relief.crevasse,line,relief,230:102:25,,0.6,,,,,,,GROUP,
+pub.mark.geodetic,point,relief,230:102:25,,,,,,triangulation,,,GROUP,
+pub.church,point,services,0:0:0,,,,,,church,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Kirche"
+pub.chapel,point,services,0:0:0,,,,,,chapel,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Kapelle"
+pub.moslem,point,services,0:0:0,,,,,,mosque,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, nichtchristlicher Versammlungsort"
+pub.jewish,point,services,0:0:0,,,,,,synagogue,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, nichtchristlicher Versammlungsort"
+pub.cemetery,point,services,0:0:0,,,,,,cemetery,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, kleiner Friedhof"
+pub.townhall,point,services,0:0:0,,,,,,townhall,,,GROUP,
+pub.school,point,services,0:0:0,,,,,,school,,,GROUP,
+pub.hospital,point,services,0:255:255,,,,,,hospital,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, thematic overprint, Krankenhaus"
+pub.pharmacy,point,services,0:0:0,,,,,,pharmacy,,,GROUP,
+pub.doctor,point,services,0:0:0,,,,,,doctor,,,GROUP,
+pub.police,point,services,0:0:0,,,,,,police,,,GROUP,
+pub.post,point,services,0:0:0,,,,,,post,,,GROUP,
+pub.fuel,point,services,0:0:0,,,,,,fuel,,,GROUP,
+pub.parking,point,services,0:0:0,,,,,,parking,,,GROUP,
+pub.station,point,services,255:0:0,,,,,,station,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Bahnhof"
+pub.cablecar,point,services,0:0:0,,,,,,cablecar,,,GROUP,
+pub.industry,point,services,0:0:0,,,,,,industry,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Kraftwerk"
+pub.silo,point,services,0:0:0,,,,,,silo,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, hoher Silo"
+pub.mast,point,services,0:0:0,,,,,,mast,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Sender"
+pub.windturbine,point,services,0:0:0,,,,,,windturbine,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Windkraftwerk"
+pub.windmill,point,services,0:0:0,,,,,,windmill,,,GROUP,
+pub.tower,point,services,0:0:0,,,,,,tower,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Turm, Warte"
+pub.fort,point,services,128:51:25,,,,,,castle,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Schloss, Burg"
+pub.blockhouse,point,services,0:0:0,,,,,,bunker,,,GROUP,
+pub.ruins,point,services,128:51:25,,,,,,ruins,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Ruine"
+pub.archaeologic,point,services,0:0:0,,,,,,monument,,,GROUP,
+pub.menhir,point,services,0:0:0,,,,,,menhir,,,GROUP,
+pub.information,point,services,0:0:0,,,,,,information,,,GROUP,
+pub.viewpoint,point,services,0:0:0,,,,,,viewpoint,,,GROUP,
+pub.picnic,point,services,0:0:0,,,,,,picnic,,,GROUP,
+pub.camping,point,services,0:0:0,,,,,,camping,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, kleiner Campingplatz"
+pub.hostel,point,services,255:0:0,,,,,,hostel,,,PASS,"AT-BEV-0001, comparison sheet, column of 2021, Schutzhütte"
+pub.hut,point,services,0:0:0,,,,,,hut,,,GROUP,
+pub.shelter,point,services,0:0:0,,,,,,shelter,,,GROUP,
+pub.sports,point,services,0:0:0,,,,,,sports,,,GROUP,
+pub.pool,point,services,0:0:0,,,,,,pool,,,GROUP,
+pub.golf,point,services,0:0:0,,,,,,golf,,,GROUP,
+pub.hiking,point,services,0:0:0,,,,,,hiking,,,GROUP,
+pub.climbing,point,services,0:0:0,,,,,,climbing,,,GROUP,
+pub.port,point,services,0:0:0,,,,,,port,,,GROUP,
+pub.layby,point,services,0:0:0,,,,,,picnic,,,GROUP,
+pub.radioalt,point,services,0:0:0,,,,,,radio_alt,,,GROUP,
+pub.lighthouse,point,marks,0:0:0,,,,,,lighthouse,,,GROUP,
+pub.beacon,point,marks,0:0:0,,,,,,beacon,,,GROUP,
+pub.light,point,marks,0:0:0,,,,,,light,,,GROUP,
+hazard.flood,area,risk,,226:226:226,,,,,,,0.55,FALL,
+ppr.zone,area,risk,,226:226:226,,,,,,,0.75,FALL,
+hazard.clay,area,risk,,226:226:226,,,,,,,0.6,FALL,
+hazard.slide,area,risk,,226:226:226,,,,,,,0.6,FALL,
+hazard.erosion,line,risk,158:158:158,,1.0,2 2,,,,,,FALL,
+hazard.submersion,area,risk,,226:226:226,,,,,,,0.55,FALL,
+clc,area,vegetation,0:255:51,226:226:226,,,,,,,,GROUP,

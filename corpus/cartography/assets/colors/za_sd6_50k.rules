@@ -1,0 +1,22 @@
+# South Africa -- CD:NGI colours, 1:50 000 topographic map series (B.5.3.1)
+# standard ZA-NGI-0002  compiled 2026-12-31
+# r.color map=<dem> rules=<this file>
+# The classes of a topographic standard are not ordered; the ramp
+# below sorts them by ink, which is an ordering the standard does not
+# define. Use the class table, not this file, for vector styling.
+1 0:0:0
+2 39:119:64
+3 105:151:200
+4 105:152:201
+5 158:158:158
+6 165:165:165
+7 177:204:180
+8 189:38:73
+9 199:155:137
+10 202:177:168
+11 203:203:203
+12 207:110:93
+13 211:229:243
+14 224:204:192
+15 226:226:226
+16 255:255:255

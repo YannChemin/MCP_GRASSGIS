@@ -44,7 +44,7 @@ boundary.arrondissement,line,boundaries,126:119:184,,1.0,4 2 1 1 1 1 1 2,,,,,,PA
 boundary.canton,line,boundaries,126:119:184,,0.9,4 2 1 1 1 1 1 2,,,,,,PASS,limite admin - limite de commune
 boundary.commune,line,boundaries,126:119:184,,0.9,4 2 1 1 1 1 1 2,,,,,,PASS,limite admin - limite de commune
 parcellaire.parcel,line,boundaries,153:51:255,,0.4,,,,,,,PASS,parcellaire - parcelle bordure
-parcellaire.section,line,boundaries,40:123:0,,1.4,2 4 2,,,,,,PASS,parcellaire - section
+parcellaire.section,line,boundaries,40:123:0,,1.4,2 4 2 2 4 2,,,,,,PASS,parcellaire - section
 area.forest,line,boundaries,158:158:158,,1.3,4 2 1 2,,,,,,PASS,
 area.park,line,boundaries,66:162:102,,1.6,2 1,,,,,,PASS,limite zone naturelle - Parc naturel 10
 area.reserve,line,boundaries,255:194:203,,1.6,2 1,,,,,,PASS,limite zone naturelle

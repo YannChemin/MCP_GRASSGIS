@@ -24,7 +24,7 @@
 
 <div id="synopsis">
 
-**i.coregistration.opencl** \[-**mrsno**\] **group**=*name* \[**subgroup**=*name*\] **reference**=*name* \[**reference_subgroup**=*name*\] \[**points**=*name*\] \[**dense**=*basename*\] \[**matcher**=*string*\] \[**checkpoint**=*name*\] \[**weights_dir**=*name*\] \[**model**=*string*\] \[**features**=*integer*\] \[**tile_size**=*integer*\] \[**tile_overlap**=*integer*\] \[**percentile**=*low,high*\] \[**area_ratio**=*float*\] \[**search_expansion**=*float*\] \[**ransac_iters**=*integer*\] \[**min_inliers**=*integer*\] \[**min_confidence**=*float*\] \[**max_sd**=*float*\] \[**max_cycle**=*float*\] \[**max_shift**=*float*\] \[**tolerance**=*float*\] \[**estimator**=*string*\] \[**tile_model**=*string*\] \[**region_model**=*string*\] \[**threshold**=*float*\] \[**device**=*string*\] \[**platform**=*string*\] \[--**overwrite**\] \[--**help**\] \[--**verbose**\] \[--**quiet**\] \[--**ui**\]
+**i.coregistration.opencl** \[-**mrsno**\] **group**=*name* \[**subgroup**=*name*\] **reference**=*name* \[**reference_subgroup**=*name*\] \[**points**=*name*\] \[**dense**=*basename*\] \[**matcher**=*string*\] \[**checkpoint**=*name*\] \[**weights_dir**=*name*\] \[**model**=*string*\] \[**features**=*integer*\] \[**tile_size**=*integer*\] \[**tile_overlap**=*integer*\] \[**percentile**=*low,high*\] \[**area_ratio**=*float*\] \[**search_expansion**=*float*\] \[**ransac_iters**=*integer*\] \[**min_inliers**=*integer*\] \[**min_confidence**=*float*\] \[**max_sd**=*float*\] \[**max_cycle**=*float*\] \[**max_shift**=*float*\] \[**tolerance**=*float*\] \[**estimator**=*string*\] \[**tile_model**=*string*\] \[**region_model**=*string*\] \[**threshold**=*float*\] \[**device**=*string*\] \[**platform**=*string*\] \[**profile**=*string*\] \[**precision**=*string*\] \[--**overwrite**\] \[--**help**\] \[--**verbose**\] \[--**quiet**\] \[--**ui**\]
 
 </div>
 
@@ -226,6 +226,20 @@ Default: *auto*
 
 **platform**=*string*  
 Use only OpenCL platforms whose name contains this text (e.g. rusticl, Portable)
+
+**profile**=*string*  
+Device profile: cpu (host-memory device), igpu (shared memory, mapped transfers), dgpu (own memory, internal link), egpu (slow link, staged transfers); auto lets the runtime take the first device whose kernels build, GPUs first
+
+Options: *auto, cpu, igpu, dgpu, egpu*
+
+Default: *auto*
+
+**precision**=*string*  
+Weight storage: fp16 halves the weight memory and bandwidth, the arithmetic stays fp32
+
+Options: *fp32, fp16*
+
+Default: *fp32*
 
 </div>
 
@@ -554,7 +568,7 @@ Yann Chemin
 
 Available at: [i.coregistration.opencl source code](https://github.com/OSGeo/grass-addons/tree/yann/dev/i.coregistration.opencl) ([history](https://github.com/OSGeo/grass-addons/commits/yann/dev/i.coregistration.opencl))
 
-Latest change: Thursday Oct 15 13:52:08 2026 in commit: 3832275dc69891318b65cec92d07de70d3e07d36
+Latest change: Wednesday Dec 23 07:43:01 2026 in commit: 45562cad663134ece33ae91d5063e5b2d03b31b0
 
 ------------------------------------------------------------------------
 

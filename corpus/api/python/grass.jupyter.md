@@ -6,7 +6,7 @@ class **InteractiveMap**(width=400, height=400, tiles='Esri.WorldGrayCanvas', AP
 
 This class creates interactive GRASS maps with folium or ipyleaflet.
 
-Source: `/usr/local/grass86/etc/python/grass/jupyter/interactivemap.py:225`
+Source: `/usr/local/grass87/etc/python/grass/jupyter/interactivemap.py:323`
 
 - **_basemap_layer**(self, tiles, api_key) - Create the tile layer of the current backend from a tile provider
 - **_create_toggle_button**(self, icon, tooltip, controller_class) - 
@@ -24,7 +24,7 @@ class **Map**(width=None, height=None, filename=None, env=None, session=None, fo
 
 Map creates and displays GRASS maps in
 
-Source: `/usr/local/grass86/etc/python/grass/jupyter/map.py:26`
+Source: `/usr/local/grass87/etc/python/grass/jupyter/map.py:26`
 
 - **filename**(property) - property
 - **region_manager**(property) - property
@@ -36,7 +36,7 @@ class **Map3D**(width: 'int' = 600, height: 'int' = 400, filename: 'str | None' 
 
 Creates and displays 3D visualization using GRASS 3D rendering engine NVIZ.
 
-Source: `/usr/local/grass86/etc/python/grass/jupyter/map3d.py:26`
+Source: `/usr/local/grass87/etc/python/grass/jupyter/map3d.py:26`
 
 - **filename**(property) - property
 - **region_manager**(property) - property
@@ -48,7 +48,7 @@ class **Raster**(name, title=None, use_region=False, saved_region=None, renderer
 
 Overlays rasters on a folium or ipyleaflet map.
 
-Source: `/usr/local/grass86/etc/python/grass/jupyter/interactivemap.py:110`
+Source: `/usr/local/grass87/etc/python/grass/jupyter/interactivemap.py:110`
 
 - **add_to**(self, interactive_map) - Add raster to map object which is an instance of either
 
@@ -56,7 +56,7 @@ class **SeriesMap**(width=None, height=None, env=None, use_region=False, saved_r
 
 Creates visualizations from a series of rasters or vectors in Jupyter
 
-Source: `/usr/local/grass86/etc/python/grass/jupyter/seriesmap.py:20`
+Source: `/usr/local/grass87/etc/python/grass/jupyter/seriesmap.py:20`
 
 - **add_names**(self, names) - Add list of names associated with layers.
 - **add_rasters**(self, rasters, **kwargs) - :param list rasters: list of raster layers to add to SeriesMap
@@ -66,7 +66,7 @@ class **TimeSeriesMap**(width=None, height=None, env=None, use_region=False, sav
 
 Creates visualizations of time-space raster and vector datasets in Jupyter
 
-Source: `/usr/local/grass86/etc/python/grass/jupyter/timeseriesmap.py:73`
+Source: `/usr/local/grass87/etc/python/grass/jupyter/timeseriesmap.py:84`
 
 - **add_raster_series**(self, baseseries, fill_gaps=False, **kwargs) - :param str baseseries: name of space-time dataset
 - **add_vector_series**(self, baseseries, fill_gaps=False, **kwargs) - :param str baseseries: name of space-time dataset
@@ -76,7 +76,7 @@ class **Vector**(name, title=None, use_region=False, saved_region=None, renderer
 
 Adds vectors to a folium or ipyleaflet map.
 
-Source: `/usr/local/grass86/etc/python/grass/jupyter/interactivemap.py:170`
+Source: `/usr/local/grass87/etc/python/grass/jupyter/interactivemap.py:229`
 
 - **add_to**(self, interactive_map) - Add vector to map
 
@@ -84,5 +84,5 @@ Source: `/usr/local/grass86/etc/python/grass/jupyter/interactivemap.py:170`
 
 Initiates a GRASS session and sets GRASS environment variables.
 
-Source: `/usr/local/grass86/etc/python/grass/jupyter/setup.py:135`
+Source: `/usr/local/grass87/etc/python/grass/jupyter/setup.py:135`
 

@@ -17,7 +17,7 @@
 
 meta:
   id: us_usgs_tm
-  title: "USGS topographic quadrangle, modèle à cinq séparations"
+  title: "USGS topographic quadrangle, model of five separations"
   standard: US-USGS-0008
   origin: "reconstructed: plate assignment measured from Table 5-1, ink values ours"
   provenance: >

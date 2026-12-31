@@ -1,0 +1,149 @@
+cls,geom,group,ink_rgb,fill_rgb,width_pt,dash,casing_rgb,casing_pt,glyph,symbol_line,opacity,named_in_standard,provenance
+road.motorway,line,transport_road,185:169:137,,2.55,,0:0:0,3.12,,,,PASS,"PH-JICA-0001, PMS50K 021000"
+road.dual,line,transport_road,220:212:196,,1.7,,0:0:0,2.27,,,,PASS,"PH-JICA-0001, PMS50K 021100"
+road.main,line,transport_road,220:212:196,,1.42,,0:0:0,2.27,,,,PASS,"PH-JICA-0001, PMS50K 021200"
+road.regional,line,transport_road,220:212:196,,0.85,,0:0:0,1.7,,,,PASS,"PH-JICA-0001, PMS50K 021400"
+road.local,line,transport_road,255:255:255,,0.85,,0:0:0,1.7,,,,PASS,"PH-JICA-0001, PMS50K 021500"
+road.other,line,transport_road,255:255:255,,0.85,,0:0:0,1.42,,,,PASS,"PH-JICA-0001, PMS50K 021600"
+road.track,line,transport_road,0:0:0,,0.71,5.67 1.42,,,,,,PASS,"PH-JICA-0001, PMS50K 021700"
+road.path,line,transport_road,0:0:0,,0.43,5.67 1.42,,,,,,PASS,"PH-JICA-0001, PMS50K 021800"
+road.cycle,line,transport_road,0:0:0,,1.1,,,,,,,GROUP,
+road.stairs,line,transport_road,0:0:0,,1.6,0.35 1.1,,,,,,GROUP,
+structure.bridge,point,transport_road,0:0:0,,,,,,bridge,,,PASS,"PH-JICA-0001, PMS50K 025200"
+structure.tunnel,label,transport_road,0:0:0,,,,,,,,,GROUP,
+structure.ford,point,transport_road,0:0:0,,,,,,ford,,,PASS,"PH-JICA-0001, PMS50K 025400"
+structure.lock,point,transport_road,0:0:0,,,,,,lock,,,GROUP,
+structure.toll,point,transport_road,0:0:0,,,,,,toll,,,GROUP,
+structure.barrier,point,transport_road,0:0:0,,,,,,barrier,,,GROUP,
+structure.levelcross,point,transport_road,0:0:0,,,,,,levelcross,,,GROUP,
+line.fence,line,transport_road,0:0:0,,0.6,,,,,fence_tick,,GROUP,
+line.wall,line,transport_road,0:0:0,,1.0,,,,,wall_tick,,GROUP,
+line.hedge,line,transport_road,0:0:0,,0.8,2 1,,,,,,GROUP,
+line.layon,line,transport_road,0:0:0,,0.5,4 2,,,,,,GROUP,
+rail.double,line,transport_rail,0:0:0,,0.85,,,,,rail_tie,,PASS,"PH-JICA-0001, PMS50K 023200"
+rail.narrow,line,transport_rail,0:0:0,,0.43,,,,,rail_tie,,PASS,"PH-JICA-0001, PMS50K 023300"
+rail.disused,line,transport_rail,0:0:0,,1.0,3 2,,,,,,GROUP,
+cable.car,line,transport_rail,0:0:0,,0.9,,,,,cable_support,,GROUP,
+route.ferry,line,transport_rail,0:0:0,,0.28,2.83 1.42,,,,,,PASS,"PH-JICA-0001, PMS50K 021900"
+structure.pier,point,transport_rail,0:0:0,,,,,,pier,,,PASS,"PH-JICA-0001, PMS50K 025900"
+pub.aerodrome,point,transport_rail,0:0:0,,,,,,aerodrome,,,PASS,"PH-JICA-0001, PMS50K 024400"
+admin.area.airport,area,transport_rail,0:0:0,255:255:255,,,,,,,,PASS,"PH-JICA-0001, PMS50K 024100"
+stream.river,line,hydrography,0:255:255,,0.57,,,,,,,PASS,"PH-JICA-0001, PMS50K 062200"
+stream.canal,line,hydrography,0:255:255,,0.57,,,,,,,PASS,"PH-JICA-0001, PMS50K 062800"
+hydro.area,area,hydrography,0:255:255,178:255:255,,,,,,,,PASS,"PH-JICA-0001, PMS50K 063100"
+cover.marsh,area,hydrography,115:255:38,255:255:255,,,,,,,,PASS,"PH-JICA-0001, PMS50K 073300: pattern"
+cover.tidal,area,hydrography,0:0:0,255:255:255,,,,,,,,PASS,"PH-JICA-0001, PMS50K 061100: pattern"
+relief.spot,point,hydrography,0:0:0,,,,,,spot_height,,,PASS,"PH-JICA-0001, PMS50K 090300"
+line.power,line,energy,0:0:0,,0.28,,,,,pylon,,PASS,"PH-JICA-0001, PMS50K 030100"
+line.pipeline,line,energy,0:0:0,,0.43,8.5 1.42,,,,,,PASS,"PH-JICA-0001, PMS50K 030200"
+structure.pylone,point,energy,0:0:0,,,,,,pylon,,,PASS,"PH-JICA-0001, PMS50K 030100"
+structure.weir,point,energy,0:0:0,,,,,,dam,,,GROUP,
+boundary.state,line,boundaries,0:0:0,,1.13,18.43 2.27 4.25 2.27 4.25 2.27,238:234:226,5.67,,,,PASS,"PH-JICA-0001, PMS50K 010100"
+boundary.department,line,boundaries,0:0:0,,0.71,18.43 2.27 4.25 2.27,,,,,,PASS,"PH-JICA-0001, PMS50K 010300"
+boundary.region,line,boundaries,0:0:0,,0.85,18.43 2.27 4.25 2.27,,,,,,PASS,"PH-JICA-0001, PMS50K 010200"
+boundary.arrondissement,line,boundaries,0:0:0,,1.0,5 3,,,,,,GROUP,
+boundary.canton,line,boundaries,0:0:0,,0.9,4 2.5,,,,,,GROUP,
+boundary.commune,line,boundaries,0:0:0,,0.71,18.43 3.19 0.71 3.19,,,,,,PASS,"PH-JICA-0001, PMS50K 010400"
+parcellaire.parcel,line,boundaries,0:0:0,,0.4,,,,,,,GROUP,
+parcellaire.section,line,boundaries,0:0:0,,1.4,,,,,,,GROUP,
+area.forest,line,boundaries,0:0:0,,1.3,4 2 1 2,,,,,,GROUP,
+area.park,line,boundaries,0:0:0,,1.6,,,,,,,GROUP,
+area.reserve,line,boundaries,0:0:0,,1.6,2 2,,,,,,GROUP,
+area.regulated,line,boundaries,0:0:0,,1.4,6 3,,,,,,GROUP,
+area.military,area,boundaries,0:0:0,226:226:226,,,,,,,,GROUP,
+area.firing,area,boundaries,0:0:0,226:226:226,,,,,,,,GROUP,
+place.city,area,settlement,0:0:0,238:234:226,,,,,,,,PASS,"PH-JICA-0001, PMS50K 041100"
+place.town,area,settlement,0:0:0,238:234:226,,,,,,,,PASS,"PH-JICA-0001, PMS50K 041100"
+place.village,area,settlement,0:0:0,213:255:190,,,,,,,,PASS,"PH-JICA-0001, PMS50K 041200"
+place.hamlet,area,settlement,0:0:0,213:255:190,,,,,,,,PASS,"PH-JICA-0001, PMS50K 041200"
+admin.area.industrial,area,settlement,0:0:0,226:226:226,,,,,,,,GROUP,
+admin.area.commercial,area,settlement,0:0:0,226:226:226,,,,,,,,GROUP,
+admin.area.residential,area,settlement,0:0:0,226:226:226,,,,,,,,GROUP,
+admin.area.sports,area,settlement,0:0:0,226:226:226,,,,,,,,GROUP,
+admin.area.cemetery,area,settlement,0:0:0,255:255:255,,,,,,,,PASS,"PH-JICA-0001, PMS50K 071400"
+admin.area.park,area,settlement,0:0:0,143:255:82,,,,,,,,PASS,"PH-JICA-0001, PMS50K 071600"
+structure.building,area,settlement,0:0:0,0:0:0,,,,,,,,PASS,"PH-JICA-0001, PMS50K 041300"
+structure.greenhouse,area,settlement,0:0:0,226:226:226,,,,,,,,GROUP,
+structure.dam,point,settlement,0:0:0,,,,,,dam,,,PASS,"PH-JICA-0001, PMS50K 063500"
+relief.embankment,line,relief,168:148:108,,0.43,,,,,talus,,PASS,"PH-JICA-0001, PMS50K 082500"
+relief.cut,line,relief,168:148:108,,0.43,,,,,talus_down,,PASS,"PH-JICA-0001, PMS50K 082400"
+relief.retaining,line,relief,168:148:108,,1.1,,,,,retaining,,GROUP,
+structure.ruins,area,settlement,0:0:0,255:255:255,,,,,,,,PASS,"PH-JICA-0001, PMS50K 071800"
+cover.wood.broadleaf,area,vegetation,115:255:38,171:255:125,,,,,,,,PASS,"PH-JICA-0001, PMS50K 072500"
+cover.wood.conifer,area,vegetation,115:255:38,171:255:125,,,,,,,,PASS,"PH-JICA-0001, PMS50K 072500"
+cover.wood.mixed,area,vegetation,115:255:38,171:255:125,,,,,,,,PASS,"PH-JICA-0001, PMS50K 072500"
+cover.wood.open,area,vegetation,115:255:38,255:255:255,,,,,,,,PASS,"PH-JICA-0001, PMS50K 072700, scattered trees: pattern"
+cover.heath,area,vegetation,115:255:38,255:255:255,,,,,,,,PASS,"PH-JICA-0001, PMS50K 072600, scrubland: pattern"
+cover.vine,area,vegetation,115:255:38,255:255:255,,,,,,,,PASS,"PH-JICA-0001, PMS50K 073000: pattern"
+cover.orchard,area,vegetation,115:255:38,255:255:255,,,,,,,,PASS,"PH-JICA-0001, PMS50K 073000: pattern"
+cover.grass,area,vegetation,115:255:38,255:255:255,,,,,,,,PASS,"PH-JICA-0001, PMS50K 072900, tropical grass: pattern"
+cover.crop,area,vegetation,115:255:38,255:255:255,,,,,,,,PASS,"PH-JICA-0001, PMS50K 073200, cultivated land: pattern (not redrawn)"
+cover.sand,area,vegetation,0:0:0,255:255:255,,,,,,,,PASS,"PH-JICA-0001, PMS50K 082600: pattern"
+cover.scree,area,vegetation,115:255:38,255:255:255,,,,,,,,GROUP,
+cover.rock,area,vegetation,115:255:38,255:255:255,,,,,,,,GROUP,
+cover.glacier,area,vegetation,115:255:38,255:255:255,,,,,,,,GROUP,
+cover.wet,area,vegetation,115:255:38,255:255:255,,,,,,,,PASS,"PH-JICA-0001, PMS50K 073100, rice fields: pattern"
+cover.tree.remarkable,point,vegetation,0:0:0,,,,,,tree,,,PASS,"PH-JICA-0001, PMS50K 073600"
+relief.contour,line,relief,168:148:108,,0.57,,,,,,,PASS,"PH-JICA-0001, PMS50K 081200: printed 'Brown00', read as Brown100"
+relief.contour.normal,line,relief,168:148:108,,0.28,,,,,,,PASS,"PH-JICA-0001, PMS50K 081100"
+relief.contour.intermediate,line,relief,168:148:108,,0.28,8.5 1.42,,,,,,PASS,"PH-JICA-0001, PMS50K 081300"
+relief.contour.depression,line,relief,168:148:108,,0.28,,,,,,,PASS,"PH-JICA-0001, PMS50K 081600"
+relief.crag,line,relief,168:148:108,,0.57,,,,,crag,,PASS,"PH-JICA-0001, PMS50K 082200"
+relief.cliff,line,relief,168:148:108,,0.57,,,,,crag,,PASS,"PH-JICA-0001, PMS50K 082100: printed 'Brown00', read as Brown100"
+relief.block,point,relief,168:148:108,,,,,,boulder,,,GROUP,
+relief.hole,point,relief,168:148:108,,,,,,sinkhole,,,PASS,"PH-JICA-0001, PMS50K 082300"
+relief.sandpit,area,relief,168:148:108,255:255:255,,,,,,,,GROUP,
+relief.crevasse,line,relief,168:148:108,,0.6,,,,,,,GROUP,
+pub.mark.geodetic,point,relief,0:0:0,,,,,,triangulation,,,PASS,"PH-JICA-0001, PMS50K 090100"
+pub.church,point,services,0:0:0,,,,,,church,,,PASS,"PH-JICA-0001, PMS50K 043200"
+pub.chapel,point,services,0:0:0,,,,,,chapel,,,PASS,"PH-JICA-0001, PMS50K 043300"
+pub.moslem,point,services,0:0:0,,,,,,mosque,,,PASS,"PH-JICA-0001, PMS50K 043500"
+pub.jewish,point,services,0:0:0,,,,,,synagogue,,,GROUP,
+pub.cemetery,point,services,0:0:0,,,,,,cemetery,,,PASS,"PH-JICA-0001, PMS50K 071500"
+pub.townhall,point,services,0:0:0,,,,,,townhall,,,PASS,"PH-JICA-0001, PMS50K 042600"
+pub.school,point,services,0:0:0,,,,,,school,,,PASS,"PH-JICA-0001, PMS50K 042200"
+pub.hospital,point,services,0:0:0,,,,,,hospital,,,PASS,"PH-JICA-0001, PMS50K 042400"
+pub.pharmacy,point,services,0:0:0,,,,,,pharmacy,,,GROUP,
+pub.doctor,point,services,0:0:0,,,,,,doctor,,,GROUP,
+pub.police,point,services,0:0:0,,,,,,police,,,GROUP,
+pub.post,point,services,0:0:0,,,,,,post,,,GROUP,
+pub.fuel,point,services,0:0:0,,,,,,fuel,,,GROUP,
+pub.parking,point,services,0:0:0,,,,,,parking,,,GROUP,
+pub.station,point,services,0:0:0,,,,,,station,,,PASS,"PH-JICA-0001, PMS50K 025700"
+pub.cablecar,point,services,0:0:0,,,,,,cablecar,,,GROUP,
+pub.industry,point,services,0:0:0,,,,,,industry,,,PASS,"PH-JICA-0001, PMS50K 045100"
+pub.silo,point,services,0:0:0,,,,,,silo,,,GROUP,
+pub.mast,point,services,0:0:0,,,,,,mast,,,PASS,"PH-JICA-0001, PMS50K 045500"
+pub.windturbine,point,services,0:0:0,,,,,,windturbine,,,GROUP,
+pub.windmill,point,services,0:0:0,,,,,,windmill,,,PASS,"PH-JICA-0001, PMS50K 050100"
+pub.tower,point,services,0:0:0,,,,,,tower,,,GROUP,
+pub.fort,point,services,0:0:0,,,,,,castle,,,GROUP,
+pub.blockhouse,point,services,0:0:0,,,,,,bunker,,,GROUP,
+pub.ruins,point,services,0:0:0,,,,,,ruins,,,PASS,"PH-JICA-0001, PMS50K 071900"
+pub.archaeologic,point,services,0:0:0,,,,,,monument,,,PASS,"PH-JICA-0001, PMS50K 050400"
+pub.menhir,point,services,0:0:0,,,,,,menhir,,,GROUP,
+pub.information,point,services,0:0:0,,,,,,information,,,GROUP,
+pub.viewpoint,point,services,0:0:0,,,,,,viewpoint,,,GROUP,
+pub.picnic,point,services,0:0:0,,,,,,picnic,,,GROUP,
+pub.camping,point,services,0:0:0,,,,,,camping,,,GROUP,
+pub.hostel,point,services,0:0:0,,,,,,hostel,,,GROUP,
+pub.hut,point,services,0:0:0,,,,,,hut,,,GROUP,
+pub.shelter,point,services,0:0:0,,,,,,shelter,,,GROUP,
+pub.sports,point,services,0:0:0,,,,,,sports,,,GROUP,
+pub.pool,point,services,0:0:0,,,,,,pool,,,GROUP,
+pub.golf,point,services,0:0:0,,,,,,golf,,,GROUP,
+pub.hiking,point,services,0:0:0,,,,,,hiking,,,GROUP,
+pub.climbing,point,services,0:0:0,,,,,,climbing,,,GROUP,
+pub.port,point,services,0:0:0,,,,,,port,,,PASS,"PH-JICA-0001, PMS50K 026000"
+pub.layby,point,services,0:0:0,,,,,,picnic,,,GROUP,
+pub.radioalt,point,services,0:0:0,,,,,,radio_alt,,,GROUP,
+pub.lighthouse,point,marks,0:0:0,,,,,,lighthouse,,,PASS,"PH-JICA-0001, PMS50K 050300"
+pub.beacon,point,marks,0:0:0,,,,,,beacon,,,GROUP,
+pub.light,point,marks,0:0:0,,,,,,light,,,GROUP,
+hazard.flood,area,risk,,226:226:226,,,,,,,0.55,FALL,
+ppr.zone,area,risk,,226:226:226,,,,,,,0.75,FALL,
+hazard.clay,area,risk,,226:226:226,,,,,,,0.6,FALL,
+hazard.slide,area,risk,,226:226:226,,,,,,,0.6,FALL,
+hazard.erosion,line,risk,158:158:158,,1.0,2 2,,,,,,FALL,
+hazard.submersion,area,risk,,226:226:226,,,,,,,0.55,FALL,
+clc,area,vegetation,115:255:38,226:226:226,,,,,,,,GROUP,

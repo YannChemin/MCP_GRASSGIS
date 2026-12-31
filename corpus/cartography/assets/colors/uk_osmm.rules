@@ -1,0 +1,35 @@
+# Great Britain: OS MasterMap Topography Layer, outdoor style
+# standard EU-UK-0002  compiled 2026-12-31
+# r.color map=<dem> rules=<this file>
+# The classes of a topographic standard are not ordered; the ramp
+# below sorts them by ink, which is an ordering the standard does not
+# define. Use the class table, not this file, for vector styling.
+1 41:99:20
+2 75:68:68
+3 122:121:119
+4 126:210:224
+5 129:126:121
+6 133:118:96
+7 140:140:140
+8 148:145:151
+9 149:150:143
+10 150:150:150
+11 150:171:150
+12 158:158:158
+13 170:222:239
+14 174:180:166
+15 190:190:180
+16 204:190:180
+17 209:231:195
+18 220:215:198
+19 226:226:226
+20 226:239:206
+21 228:243:244
+22 234:234:210
+23 234:234:228
+24 243:243:237
+25 243:249:244
+26 244:240:211
+27 245:245:240
+28 255:152:255
+29 255:255:255

@@ -1064,6 +1064,28 @@ def legend_rows(text: str, names: dict[str, str] | None = None) -> list[str]:
     return lines
 
 
+def _blank_substitutions(code: str) -> str:
+    """Empty every ``$(...)`` in a shell line, nested ones included.
+
+    What stands inside belongs to another command: the ``s=`` of ``$(awk -v s=...)`` is not an
+    option of the ``d.vect`` call around it. The ``$()`` left behind still marks a computed value.
+    """
+    out: list[str] = []
+    depth = 0
+    for i, char in enumerate(code):
+        if depth == 0:
+            out.append(char)
+            if char == "(" and i and code[i - 1] == "$":
+                depth = 1
+        elif char == "(":
+            depth += 1
+        elif char == ")":
+            depth -= 1
+            if depth == 0:
+                out.append(char)
+    return "".join(out)
+
+
 def check_render_scripts(render_dir: Path, modules_json: Path) -> dict:
     """Check every ``d.*`` call in the render scripts against this build's real interfaces.
 
@@ -1097,7 +1119,7 @@ def check_render_scripts(render_dir: Path, modules_json: Path) -> dict:
             pending = ""
             if not line.startswith("d."):
                 continue
-            code = re.split(r"\s{2,}#", line, maxsplit=1)[0]
+            code = _blank_substitutions(re.split(r"\s{2,}#", line, maxsplit=1)[0])
             found = re.match(r"(d\.[\w.]+)", code)
             if not found or found.group(1) not in modules:
                 unknown.setdefault(script.name, []).append(f"unknown module {found and found.group(1)}")

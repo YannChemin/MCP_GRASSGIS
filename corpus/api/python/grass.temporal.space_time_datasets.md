@@ -8,7 +8,7 @@ class **Raster3DDataset**(ident) -> 'None'
 
 Raster3d dataset class
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/space_time_datasets.py:490`
+Source: `/usr/local/grass87/etc/python/grass/temporal/space_time_datasets.py:490`
 
 - **get_new_instance**(self, ident) - Return a new instance with the type of this class
 - **get_new_stds_instance**(self, ident) - Return a new space time dataset instance in which maps
@@ -32,7 +32,7 @@ class **RasterDataset**(ident) -> 'None'
 
 Raster dataset class
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/space_time_datasets.py:67`
+Source: `/usr/local/grass87/etc/python/grass/temporal/space_time_datasets.py:67`
 
 - **get_new_instance**(self, ident) - Return a new instance with the type of this class
 - **get_new_stds_instance**(self, ident) - Return a new space time dataset instance in which maps
@@ -59,7 +59,7 @@ class **SpaceTimeRaster3DDataset**(ident) -> 'None'
 
 Space time raster3d dataset class
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/space_time_datasets.py:1334`
+Source: `/usr/local/grass87/etc/python/grass/temporal/space_time_datasets.py:1334`
 
 - **get_map_register**(self) - Return the name of the map register table
 - **get_new_instance**(self, ident) - Return a new instance with the type of this class
@@ -78,7 +78,7 @@ class **SpaceTimeRasterDataset**(ident) -> 'None'
 
 Space time raster dataset class
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/space_time_datasets.py:1218`
+Source: `/usr/local/grass87/etc/python/grass/temporal/space_time_datasets.py:1218`
 
 - **get_map_register**(self) - Return the name of the map register table
 - **get_new_instance**(self, ident) - Return a new instance with the type of this class
@@ -98,7 +98,7 @@ class **SpaceTimeVectorDataset**(ident) -> 'None'
 
 Space time vector dataset class
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/space_time_datasets.py:1455`
+Source: `/usr/local/grass87/etc/python/grass/temporal/space_time_datasets.py:1455`
 
 - **get_map_register**(self) - Return the name of the map register table
 - **get_new_instance**(self, ident) - Return a new instance with the type of this class
@@ -117,7 +117,7 @@ class **VectorDataset**(ident) -> 'None'
 
 Vector dataset class
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/space_time_datasets.py:879`
+Source: `/usr/local/grass87/etc/python/grass/temporal/space_time_datasets.py:879`
 
 - **get_layer**(self) - Return the layer
 - **get_new_instance**(self, ident) - Return a new instance with the type of this class

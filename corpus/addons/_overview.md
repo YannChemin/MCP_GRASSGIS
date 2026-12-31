@@ -1,6 +1,6 @@
 # Addon overview (local harvest)
 
-891 addon modules harvested from `/home/yann/dev` and installed folders; 378 of them are **local-only** (no grass-addons mirror on this machine, so treat their docs as the authoritative source).
+896 addon modules harvested from `/home/yann/dev` and installed folders; 378 of them are **local-only** (no grass-addons mirror on this machine, so treat their docs as the authoritative source).
 Details per module: `corpus/addons/<name>.md`; registry: `src/grassgis/data/addons.json`.
 
 ## family biomasfor
@@ -360,6 +360,7 @@ Details per module: `corpus/addons/<name>.md`; registry: `src/grassgis/data/addo
 - **r.accumulate.lessmem** [local-only] - Name of input direction map
 - **r.agent.aco** [in grass-addons] - Agents wander around on the terrain, marking paths to new locations.
 - **r.agent.rand** [in grass-addons] - Agents wander around on the terrain, marking paths to new locations.
+- **r.anim.morph** [in grass-addons] - Morphs a before raster into an after raster as a spatially aware sequence of animation frames
 - **r.area** [in grass-addons] - Name of output raster with categories
 - **r.area.createweight** [in grass-addons] - Create a dasymetric weighting layer with Random Forest
 - **r.avaflow** [local-only] - The mass flow simulation tool
@@ -590,10 +591,12 @@ Details per module: `corpus/addons/<name>.md`; registry: `src/grassgis/data/addo
 - **r.lakefill** [local-only] - Script for filling lakes
 - **r.landscape.evol** [in grass-addons] - Simulates the cumulative effect of erosion and deposition on a landscape over time.
 - **r.landscape.evol.old** [in grass-addons] - Simulates the cumulative effect of erosion and deposition on a landscape over time.
+- **r.learn.assembly** [in grass-addons] - Train a voting or stacking ensemble of scikit-learn estimators on GRASS rasters.
 - **r.learn.ml** [in grass-addons] - Supervised classification and regression of GRASS rasters using the python scikit-learn package
 - **r.learn.parallel.predict** [local-only] - Applies a classification model in parallel using r.learn.predict.
 - **r.learn.predict** [in grass-addons] - Apply a fitted scikit-learn estimator to rasters in a GRASS GIS imagery group.
 - **r.learn.predict.worker** [local-only] - Applies a classification model to a region. It is called in parallel by r.learn.parallel.predict.
+- **r.learn.report** [in grass-addons] - Build a readable report from r.learn.train or r.learn.assembly outputs.
 - **r.learn.train** [in grass-addons] - Supervised classification and regression of GRASS rasters using the python scikit-learn package.
 - **r.lfp** [in grass-addons] - Name of input flow direction raster map
 - **r.local.relief** [in grass-addons] - Creates a local relief model from elevation map.
@@ -805,7 +808,8 @@ Details per module: `corpus/addons/<name>.md`; registry: `src/grassgis/data/addo
 - **t.rast.patch** [in grass-addons] - Patches multiple space time raster maps into a single raster map using r.patch.
 - **t.rast.renamelabels** [local-only] - Rename semantic labels in a given STRDS.
 - **t.rast.resample** [local-only] - Applies a resampling method to each map in a space time raster dataset.
-- **t.rast.stl** [in grass-addons] - STL decomposition (seasonal/trend/remainder) of time series of selected point
+- **t.rast.stl** [in grass-addons] - STL decomposition (seasonal/trend/remainder) of the time series of a point or an area
+- **t.rast.stl.zonal** [in grass-addons] - STL decomposition (seasonal/trend/remainder) of a strds for every category of a classification raster or vector
 - **t.rast.udf** [local-only] - Apply a user defined function (UDF) to aggregate a time series into a single output raster map temporal aggregation rast
 - **t.rast.univar.openmp** [local-only] - 
 - **t.rast.vi** [in grass-addons] - Calculate vegetation indices for temporal datasets
@@ -900,6 +904,7 @@ Details per module: `corpus/addons/<name>.md`; registry: `src/grassgis/data/addo
 - **v.mapcalc** [in grass-addons] - Vector map calculator.
 - **v.maxent.swd** [in grass-addons] - Export raster values at given point locations as text file in SWD format for input in Maxent. In addition, the addon can
 - **v.median** [in grass-addons] - Return the barycenter of a cloud of point.
+- **v.mgwr** [in grass-addons] - Multiscale Geographically Weighted Regression (MGWR) and Geographically Weighted Regression (GWR)
 - **v.mrmr** [in grass-addons] - Perform Minimum Redundancy Maximum Relevance Feature Selection on a GRASS Attribute Table
 - **v.multi2singlepart** [in grass-addons] - Split multi-part polygons into single-part polygons.
 - **v.neighborhoodmatrix** [in grass-addons] - Exports the neighborhood matrix of polygons in a vector map

@@ -6,14 +6,14 @@ class **FatalError**(msg) -> 'None'
 
 Common base class for all non-exit exceptions.
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_algebra.py:754`
+Source: `/usr/local/grass87/etc/python/grass/temporal/temporal_algebra.py:754`
 
 
 class **GlobalTemporalVar**() -> 'None'
 
 This class handles global temporal variable conditional expressions,
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_algebra.py:703`
+Source: `/usr/local/grass87/etc/python/grass/temporal/temporal_algebra.py:703`
 
 - **get_type**(self) -> "Literal['global', 'boolean', 'operator', 'timediff'] | None" - 
 - **get_type_value**(self) - 
@@ -22,7 +22,7 @@ class **TemporalAlgebraLexer**(/, *args, **kwargs)
 
 Lexical analyzer for the GRASS temporal algebra
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_algebra.py:479`
+Source: `/usr/local/grass87/etc/python/grass/temporal/temporal_algebra.py:479`
 
 - **build**(self, **kwargs) -> 'None' - 
 - **t_DATE**(self, t) - "\d\d\d\d-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])"
@@ -41,7 +41,7 @@ class **TemporalAlgebraParser**(pid: 'int | None' = None, run: 'bool' = True, de
 
 The temporal algebra class
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_algebra.py:762`
+Source: `/usr/local/grass87/etc/python/grass/temporal/temporal_algebra.py:762`
 
 - **_check_spatial_topology_entries**(self, spatial_topo_list, spatial_relations) - Check the spatial topology entries in the spatial relation list
 - **_check_spatial_topology_relation**(self, spatial_topo_list, map_a, map_b) - Check if map_b has one of the spatial topological relations to map_a that is

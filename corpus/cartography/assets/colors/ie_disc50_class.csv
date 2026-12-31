@@ -1,0 +1,149 @@
+cls,geom,group,ink_rgb,fill_rgb,width_pt,dash,casing_rgb,casing_pt,glyph,symbol_line,opacity,named_in_standard,provenance
+road.motorway,line,transport_road,77:255:255,,2.83,,0:0:0,3.83,,,,PASS,"IE-TE-0002, legend of 2025, motorway, two lanes; measured at 300 dpi"
+road.dual,line,transport_road,0:255:0,,3.12,,0:0:0,3.83,,,,PASS,"IE-TE-0002, legend of 2025, dual carriageway; measured at 300 dpi"
+road.main,line,transport_road,0:255:0,,1.67,,0:0:0,2.41,,,,PASS,"IE-TE-0002, legend of 2025, national primary road; measured at 300 dpi"
+road.regional,line,transport_road,255:102:0,,0.96,,0:0:0,1.98,,,,PASS,"IE-TE-0002, legend of 2025, regional road; measured at 300 dpi"
+road.local,line,transport_road,255:255:0,,1.67,,0:0:0,2.27,,,,PASS,"IE-TE-0002, legend of 2025, third class road, 4 m or more; measured at 300 dpi"
+road.other,line,transport_road,178:178:178,,0.71,,0:0:0,1.56,,,,PASS,"IE-TE-0002, legend of 2025, other road; measured at 300 dpi"
+road.track,line,transport_road,51:51:46,,0.48,4.25 1.28,,,,,,PASS,"IE-TE-0002, legend of 2025, track; measured at 300 dpi"
+road.path,line,transport_road,255:25:25,,0.71,8.5 5.67,,,,,,PASS,"IE-TE-0002, legend of 2025, waymarked walk; measured at 300 dpi"
+road.cycle,line,transport_road,115:38:38,,0.71,8.5 5.67,,,,,,PASS,"IE-TE-0002, legend of 2025, cycle route; measured at 300 dpi"
+road.stairs,line,transport_road,0:0:0,,1.6,0.35 1.1,,,,,,GROUP,
+structure.bridge,point,transport_road,0:0:0,,,,,,bridge,,,GROUP,
+structure.tunnel,label,transport_road,0:0:0,,,,,,,,,PASS,"IE-TE-0002, legend of 2025, tunnel; measured at 300 dpi"
+structure.ford,point,transport_road,0:0:0,,,,,,ford,,,GROUP,
+structure.lock,point,transport_road,0:0:0,,,,,,lock,,,GROUP,
+structure.toll,point,transport_road,0:0:0,,,,,,toll,,,GROUP,
+structure.barrier,point,transport_road,0:0:0,,,,,,barrier,,,GROUP,
+structure.levelcross,point,transport_road,0:0:0,,,,,,levelcross,,,GROUP,
+line.fence,line,transport_road,0:0:0,,0.6,,,,,fence_tick,,GROUP,
+line.wall,line,transport_road,0:0:0,,1.0,,,,,wall_tick,,GROUP,
+line.hedge,line,transport_road,0:0:0,,0.8,2 1,,,,,,GROUP,
+line.layon,line,transport_road,0:0:0,,0.5,4 2,,,,,,GROUP,
+rail.double,line,transport_rail,0:0:0,,0.96,,,,,rail_tie,,PASS,"IE-TE-0002, legend of 2025, railway; measured at 300 dpi"
+rail.narrow,line,transport_rail,0:0:0,,0.34,,,,,rail_tie,,PASS,"IE-TE-0002, legend of 2025, industrial line: ticks across; measured at 300 dpi"
+rail.disused,line,transport_rail,0:0:0,,1.0,3 2,,,,,,GROUP,
+cable.car,line,transport_rail,0:0:0,,0.9,,,,,cable_support,,GROUP,
+route.ferry,line,transport_rail,0:0:0,,0.34,5.67 2.83,,,,,,PASS,"IE-TE-0002, legend of 2025, ferry; measured at 300 dpi"
+structure.pier,point,transport_rail,0:0:0,,,,,,pier,,,GROUP,
+pub.aerodrome,point,transport_rail,0:0:0,,,,,,aerodrome,,,PASS,"IE-TE-0002, legend of 2025, airfield; measured at 300 dpi"
+admin.area.airport,area,transport_rail,0:0:0,226:226:208,,,,,,,,GROUP,
+stream.river,line,hydrography,0:255:255,,0.71,,,,,,,PASS,"IE-TE-0002, legend of 2025, river or stream; measured at 300 dpi"
+stream.canal,line,hydrography,204:255:255,,0.96,,0:255:255,1.7,,,,PASS,"IE-TE-0002, legend of 2025, canal; measured at 300 dpi"
+hydro.area,area,hydrography,0:255:255,204:255:255,,,,,,,,PASS,"IE-TE-0002, legend of 2025, lake; measured at 300 dpi"
+cover.marsh,area,hydrography,0:255:255,255:255:230,,,,,,,,GROUP,
+cover.tidal,area,hydrography,0:255:255,155:222:222,,,,,,,,PASS,"IE-TE-0002, legend of 2025, shingle, mud, sand or loose rock; measured at 300 dpi"
+relief.spot,point,hydrography,0:0:0,,,,,,spot_height,,,PASS,"IE-TE-0002, legend of 2025, spot height; measured at 300 dpi"
+line.power,line,energy,51:51:46,,0.34,,,,,pylon,,PASS,"IE-TE-0002, legend of 2025, electricity transmission line: pylon signs left out; measured at 300 dpi"
+line.pipeline,line,energy,51:51:46,,0.9,10 2 2 2,,,,,,GROUP,
+structure.pylone,point,energy,51:51:46,,,,,,pylon,,,GROUP,
+structure.weir,point,energy,51:51:46,,,,,,dam,,,GROUP,
+boundary.state,line,boundaries,0:0:0,,1.67,17.01 5.67 8.5 5.67,,,,,,PASS,"IE-TE-0002, legend of 2025, international boundary; measured at 300 dpi"
+boundary.department,line,boundaries,0:0:0,,1.93,1.98 3.26,,,,,,PASS,"IE-TE-0002, legend of 2025, county boundary: round dots; measured at 300 dpi"
+boundary.region,line,boundaries,0:0:0,,1.4,11 3 1.5 3,,,,,,GROUP,
+boundary.arrondissement,line,boundaries,0:0:0,,1.0,5 3,,,,,,GROUP,
+boundary.canton,line,boundaries,0:0:0,,0.9,4 2.5,,,,,,GROUP,
+boundary.commune,line,boundaries,0:0:0,,0.9,3 2,,,,,,GROUP,
+parcellaire.parcel,line,boundaries,0:0:0,,0.4,,,,,,,GROUP,
+parcellaire.section,line,boundaries,0:0:0,,1.4,,,,,,,GROUP,
+area.forest,line,boundaries,64:255:38,,0.43,,,,,,,PASS,"IE-TE-0002, legend of 2025, forest park; measured at 300 dpi"
+area.park,line,boundaries,77:255:153,,0.85,,,,,,,PASS,"IE-TE-0002, legend of 2025, national park: star signs inside left out; measured at 300 dpi"
+area.reserve,line,boundaries,255:25:25,,0.34,,,,,,,PASS,"IE-TE-0002, legend of 2025, nature reserve; measured at 300 dpi"
+area.regulated,line,boundaries,0:0:0,,1.4,6 3,,,,,,GROUP,
+area.military,area,boundaries,255:25:25,255:255:230,,,,,,,,PASS,"IE-TE-0002, legend of 2025, Department of Defence property; measured at 300 dpi"
+area.firing,area,boundaries,255:25:25,255:255:230,,,,,,,,PASS,"IE-TE-0002, legend of 2025, Department of Defence property; measured at 300 dpi"
+place.city,area,settlement,204:230:230,204:230:230,,,,,,,,PASS,"IE-TE-0002, legend of 2025, built-up area; measured at 300 dpi"
+place.town,area,settlement,204:230:230,204:230:230,,,,,,,,PASS,"IE-TE-0002, legend of 2025, built-up area; measured at 300 dpi"
+place.village,area,settlement,204:230:230,204:230:230,,,,,,,,PASS,"IE-TE-0002, legend of 2025, built-up area; measured at 300 dpi"
+place.hamlet,area,settlement,204:230:230,226:226:208,,,,,,,,GROUP,
+admin.area.industrial,area,settlement,204:230:230,226:226:208,,,,,,,,GROUP,
+admin.area.commercial,area,settlement,204:230:230,226:226:208,,,,,,,,GROUP,
+admin.area.residential,area,settlement,204:230:230,204:230:230,,,,,,,,PASS,"IE-TE-0002, legend of 2025, built-up area; measured at 300 dpi"
+admin.area.sports,area,settlement,204:230:230,226:226:208,,,,,,,,GROUP,
+admin.area.cemetery,area,settlement,204:230:230,255:255:230,,,,,,,,GROUP,
+admin.area.park,area,settlement,204:230:230,226:226:208,,,,,,,,GROUP,
+structure.building,area,settlement,204:230:230,226:226:208,,,,,,,,GROUP,
+structure.greenhouse,area,settlement,204:230:230,226:226:208,,,,,,,,GROUP,
+structure.dam,point,settlement,204:230:230,,,,,,dam,,,GROUP,
+relief.embankment,line,relief,51:51:46,,1.0,,,,,talus,,GROUP,
+relief.cut,line,relief,51:51:46,,1.0,,,,,talus_down,,GROUP,
+relief.retaining,line,relief,51:51:46,,1.1,,,,,retaining,,GROUP,
+structure.ruins,area,settlement,204:230:230,255:255:230,,,,,,,,GROUP,
+cover.wood.broadleaf,area,vegetation,204:140:64,240:222:178,,,,,,,,PASS,"IE-TE-0002, legend of 2025, natural woodland; measured at 300 dpi"
+cover.wood.conifer,area,vegetation,87:204:140,209:240:199,,,,,,,,PASS,"IE-TE-0002, legend of 2025, coniferous plantation; measured at 300 dpi"
+cover.wood.mixed,area,vegetation,87:204:140,247:232:181,,,,,,,,PASS,"IE-TE-0002, legend of 2025, mixed woodland; measured at 300 dpi"
+cover.wood.open,area,vegetation,87:204:140,226:226:208,,,,,,,,GROUP,
+cover.heath,area,vegetation,87:204:140,255:255:230,,,,,,,,GROUP,
+cover.vine,area,vegetation,87:204:140,255:255:230,,,,,,,,GROUP,
+cover.orchard,area,vegetation,87:204:140,255:255:230,,,,,,,,GROUP,
+cover.grass,area,vegetation,87:204:140,255:255:230,,,,,,,,GROUP,
+cover.crop,area,vegetation,87:204:140,226:226:208,,,,,,,,GROUP,
+cover.sand,area,vegetation,87:204:140,255:255:148,,,,,,,,PASS,"IE-TE-0002, legend of 2025, beach; measured at 300 dpi"
+cover.scree,area,vegetation,87:204:140,255:255:230,,,,,,,,GROUP,
+cover.rock,area,vegetation,87:204:140,255:255:230,,,,,,,,GROUP,
+cover.glacier,area,vegetation,87:204:140,255:255:230,,,,,,,,GROUP,
+cover.wet,area,vegetation,87:204:140,255:255:230,,,,,,,,GROUP,
+cover.tree.remarkable,point,vegetation,87:204:140,,,,,,tree,,,GROUP,
+relief.contour,line,relief,51:51:46,,0.48,,,,,,,PASS,"IE-TE-0002, legend of 2025, contour every 50 m; measured at 300 dpi"
+relief.contour.normal,line,relief,51:51:46,,0.28,,,,,,,PASS,"IE-TE-0002, legend of 2025, contour every 10 m; measured at 300 dpi"
+relief.contour.intermediate,line,relief,51:51:46,,0.3,3 1.5,,,,,,GROUP,
+relief.contour.depression,line,relief,51:51:46,,0.6,,,,,,,GROUP,
+relief.crag,line,relief,51:51:46,,1.2,,,,,crag,,GROUP,
+relief.cliff,line,relief,51:51:46,,1.0,,,,,crag,,GROUP,
+relief.block,point,relief,51:51:46,,,,,,boulder,,,GROUP,
+relief.hole,point,relief,51:51:46,,,,,,sinkhole,,,GROUP,
+relief.sandpit,area,relief,51:51:46,255:255:230,,,,,,,,GROUP,
+relief.crevasse,line,relief,51:51:46,,0.6,,,,,,,GROUP,
+pub.mark.geodetic,point,relief,0:0:0,,,,,,triangulation,,,PASS,"IE-TE-0002, legend of 2025, triangulation pillar; measured at 300 dpi"
+pub.church,point,services,0:0:0,,,,,,church,,,PASS,"IE-TE-0002, legend of 2025, church or chapel; measured at 300 dpi"
+pub.chapel,point,services,0:0:0,,,,,,chapel,,,PASS,"IE-TE-0002, legend of 2025, church or chapel; measured at 300 dpi"
+pub.moslem,point,services,0:0:0,,,,,,mosque,,,GROUP,
+pub.jewish,point,services,0:0:0,,,,,,synagogue,,,GROUP,
+pub.cemetery,point,services,0:0:0,,,,,,cemetery,,,GROUP,
+pub.townhall,point,services,0:0:0,,,,,,townhall,,,GROUP,
+pub.school,point,services,0:0:0,,,,,,school,,,GROUP,
+pub.hospital,point,services,0:0:0,,,,,,hospital,,,GROUP,
+pub.pharmacy,point,services,0:0:0,,,,,,pharmacy,,,GROUP,
+pub.doctor,point,services,0:0:0,,,,,,doctor,,,GROUP,
+pub.police,point,services,0:255:255,,,,,,police,,,PASS,"IE-TE-0002, legend of 2025, police; measured at 300 dpi"
+pub.post,point,services,0:255:0,,,,,,post,,,PASS,"IE-TE-0002, legend of 2025, post office; measured at 300 dpi"
+pub.fuel,point,services,0:0:0,,,,,,fuel,,,GROUP,
+pub.parking,point,services,0:255:255,,,,,,parking,,,PASS,"IE-TE-0002, legend of 2025, parking; measured at 300 dpi"
+pub.station,point,services,255:25:25,,,,,,station,,,PASS,"IE-TE-0002, legend of 2025, railway station; measured at 300 dpi"
+pub.cablecar,point,services,0:0:0,,,,,,cablecar,,,GROUP,
+pub.industry,point,services,0:0:0,,,,,,industry,,,GROUP,
+pub.silo,point,services,0:0:0,,,,,,silo,,,GROUP,
+pub.mast,point,services,0:0:0,,,,,,mast,,,PASS,"IE-TE-0002, legend of 2025, mast; measured at 300 dpi"
+pub.windturbine,point,services,0:0:0,,,,,,windturbine,,,PASS,"IE-TE-0002, legend of 2025, wind farm; measured at 300 dpi"
+pub.windmill,point,services,0:0:0,,,,,,windmill,,,GROUP,
+pub.tower,point,services,0:0:0,,,,,,tower,,,GROUP,
+pub.fort,point,services,0:0:0,,,,,,castle,,,GROUP,
+pub.blockhouse,point,services,0:0:0,,,,,,bunker,,,GROUP,
+pub.ruins,point,services,0:0:0,,,,,,ruins,,,GROUP,
+pub.archaeologic,point,services,255:25:25,,,,,,monument,,,PASS,"IE-TE-0002, legend of 2025, named antiquity; measured at 300 dpi"
+pub.menhir,point,services,0:0:0,,,,,,menhir,,,GROUP,
+pub.information,point,services,0:255:0,,,,,,information,,,PASS,"IE-TE-0002, legend of 2025, tourist information; measured at 300 dpi"
+pub.viewpoint,point,services,0:255:255,,,,,,viewpoint,,,PASS,"IE-TE-0002, legend of 2025, viewpoint; measured at 300 dpi"
+pub.picnic,point,services,0:255:255,,,,,,picnic,,,PASS,"IE-TE-0002, legend of 2025, picnic site; measured at 300 dpi"
+pub.camping,point,services,255:25:25,,,,,,camping,,,PASS,"IE-TE-0002, legend of 2025, camping site; measured at 300 dpi"
+pub.hostel,point,services,255:25:25,,,,,,hostel,,,PASS,"IE-TE-0002, legend of 2025, youth hostel; measured at 300 dpi"
+pub.hut,point,services,0:0:0,,,,,,hut,,,GROUP,
+pub.shelter,point,services,0:0:0,,,,,,shelter,,,GROUP,
+pub.sports,point,services,0:0:0,,,,,,sports,,,GROUP,
+pub.pool,point,services,0:0:0,,,,,,pool,,,GROUP,
+pub.golf,point,services,255:25:25,,,,,,golf,,,PASS,"IE-TE-0002, legend of 2025, golf course or links; measured at 300 dpi"
+pub.hiking,point,services,0:0:0,,,,,,hiking,,,GROUP,
+pub.climbing,point,services,0:0:0,,,,,,climbing,,,GROUP,
+pub.port,point,services,0:255:255,,,,,,port,,,PASS,"IE-TE-0002, legend of 2025, boating activities; measured at 300 dpi"
+pub.layby,point,services,0:0:0,,,,,,picnic,,,GROUP,
+pub.radioalt,point,services,0:0:0,,,,,,radio_alt,,,GROUP,
+pub.lighthouse,point,marks,0:0:0,,,,,,lighthouse,,,PASS,"IE-TE-0002, legend of 2025, lighthouse in use; measured at 300 dpi"
+pub.beacon,point,marks,0:0:0,,,,,,beacon,,,GROUP,
+pub.light,point,marks,0:0:0,,,,,,light,,,GROUP,
+hazard.flood,area,risk,,226:226:208,,,,,,,0.55,FALL,
+ppr.zone,area,risk,,226:226:208,,,,,,,0.75,FALL,
+hazard.clay,area,risk,,226:226:208,,,,,,,0.6,FALL,
+hazard.slide,area,risk,,226:226:208,,,,,,,0.6,FALL,
+hazard.erosion,line,risk,158:158:158,,1.0,2 2,,,,,,FALL,
+hazard.submersion,area,risk,,226:226:208,,,,,,,0.55,FALL,
+clc,area,vegetation,87:204:140,226:226:208,,,,,,,,GROUP,

@@ -6,7 +6,7 @@ class **AbstractSpaceTimeDataset**(ident) -> 'None'
 
 Abstract space time dataset class
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/abstract_space_time_dataset.py:46`
+Source: `/usr/local/grass87/etc/python/grass/temporal/abstract_space_time_dataset.py:49`
 
 - **_update_map_timestamps**(self, maps, date_list, dbif) -> 'None' - Update the timestamps of maps with the start and end time
 - **_update_where_statement_by_semantic_label**(self, where) - Update given SQL WHERE statement by semantic label.
@@ -22,6 +22,7 @@ Source: `/usr/local/grass86/etc/python/grass/temporal/abstract_space_time_datase
 - **get_initial_values**(self) - Return the initial values: temporal_type,
 - **get_map_register**(self) - Return the name of the map register table
 - **get_map_time**(self) - Return the type of the map time, interval, point, mixed or invalid
+- **get_metadata_dict**(self) - Build a dictionary from internal metadata storage for JSON output.
 - **get_name**(self, semantic_label: 'bool' = True) - Get dataset name including semantic label filter if enabled.
 - **get_new_map_instance**(self, ident=None) - Return a new instance of a map which is associated
 - **get_registered_maps**(self, columns=None, where=None, order=None, dbif=None, group=None, spatial_extent=None, spatial_relation=None) - Return SQL rows of the selected registered maps.

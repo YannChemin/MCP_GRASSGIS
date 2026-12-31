@@ -1,0 +1,149 @@
+cls,geom,group,ink_rgb,fill_rgb,width_pt,dash,casing_rgb,casing_pt,glyph,symbol_line,opacity,named_in_standard,provenance
+road.motorway,line,transport_road,255:255:255,,4.54,,204:0:0,6.24,,,,PASS,"PT-DGT-0001, annex, model MNC, 10.01.01.02 IP / AE, two edges; pen number published, its size in mm is this scheme's"
+road.dual,line,transport_road,255:255:255,,3.4,,204:0:0,5.1,,,,PASS,"PT-DGT-0001, annex, model MNC, 10.01.01.01 IP, two edges; pen number published, its size in mm is this scheme's"
+road.main,line,transport_road,255:255:255,,2.55,,204:0:0,3.69,,,,PASS,"PT-DGT-0001, annex, model MNC, 10.01.02.01 IC, two edges; pen number published, its size in mm is this scheme's"
+road.regional,line,transport_road,255:255:255,,2.27,,204:0:0,2.83,,,,PASS,"PT-DGT-0001, annex, model MNC, 10.01.03.01 EN, two edges; pen number published, its size in mm is this scheme's"
+road.local,line,transport_road,255:255:255,,1.7,,204:0:0,2.27,,,,PASS,"PT-DGT-0001, annex, model MNC, 10.01.03.02 estrada municipal, two edges; pen number published, its size in mm is this scheme's"
+road.other,line,transport_road,255:255:255,,1.42,,0:0:0,1.98,,,,PASS,"PT-DGT-0001, annex, model MNC, 10.01.03.03 caminho municipal, two edges; pen number published, its size in mm is this scheme's"
+road.track,line,transport_road,0:0:0,,0.28,,,,,,,PASS,"PT-DGT-0001, annex, model MNC, 10.01.03.04 caminho vicinal; pen number published, its size in mm is this scheme's"
+road.path,line,transport_road,0:0:0,,0.28,2.83 1.7,,,,,,PASS,"PT-DGT-0001, annex, model MNC, 10.01.03.05 vereda; pen number published, its size in mm is this scheme's"
+road.cycle,line,transport_road,204:0:0,,1.1,,,,,,,GROUP,
+road.stairs,line,transport_road,204:0:0,,0.28,,,,,,,PASS,"PT-DGT-0001, annex, model MNC, 10.01.03.08 escadarias; pen number published, its size in mm is this scheme's"
+structure.bridge,point,transport_road,204:0:0,,,,,,bridge,,,PASS,"PT-DGT-0001, annex, model MNC, 10.11.01.02 ponte de cantaria"
+structure.tunnel,label,transport_road,204:0:0,,,,,,,,,GROUP,
+structure.ford,point,transport_road,204:0:0,,,,,,ford,,,GROUP,
+structure.lock,point,transport_road,204:0:0,,,,,,lock,,,GROUP,
+structure.toll,point,transport_road,0:0:0,,,,,,toll,,,PASS,"PT-DGT-0001, annex, model MNC, 06.08.01.10 portagem"
+structure.barrier,point,transport_road,204:0:0,,,,,,barrier,,,GROUP,
+structure.levelcross,point,transport_road,204:0:0,,,,,,levelcross,,,GROUP,
+line.fence,line,transport_road,0:0:0,,0.28,,,,,fence_tick,,PASS,"PT-DGT-0001, annex, model MNC, 02.03.03.01 vedação de arame ou rede; pen number published, its size in mm is this scheme's"
+line.wall,line,transport_road,0:0:0,,0.28,,,,,wall_tick,,PASS,"PT-DGT-0001, annex, model MNC, 02.03.01.01 muro de alvenaria; pen number published, its size in mm is this scheme's"
+line.hedge,line,transport_road,0:204:0,,0.28,,,,,,,PASS,"PT-DGT-0001, annex, model MNC, 02.03.02.01 sebe ou valado; pen number published, its size in mm is this scheme's"
+line.layon,line,transport_road,0:204:0,,0.57,2.83 1.7,,,,,,PASS,"PT-DGT-0001, annex, model MNC, 10.01.05.03 aceiro; pen number published, its size in mm is this scheme's"
+rail.double,line,transport_rail,0:0:0,,0.28,,,,,rail_tie,,PASS,"PT-DGT-0001, annex, model MNC, 10.02.01.02 via dupla electrificada; pen number published, its size in mm is this scheme's"
+rail.narrow,line,transport_rail,0:0:0,,0.28,,,,,rail_tie,,PASS,"PT-DGT-0001, annex, model MNC, 10.02.02.04 via simples não electrificada; pen number published, its size in mm is this scheme's"
+rail.disused,line,transport_rail,0:0:0,,1.0,3 2,,,,,,GROUP,
+cable.car,line,transport_rail,0:0:0,,0.28,,,,,cable_support,,PASS,"PT-DGT-0001, annex, model MNC, 10.05.01.01 linha de teleférico; pen number published, its size in mm is this scheme's"
+route.ferry,line,transport_rail,0:0:0,,0.9,6 3,,,,,,GROUP,
+structure.pier,point,transport_rail,0:0:0,,,,,,pier,,,GROUP,
+pub.aerodrome,point,transport_rail,0:0:0,,,,,,aerodrome,,,GROUP,
+admin.area.airport,area,transport_rail,0:0:0,255:255:255,,,,,,,,PASS,"PT-DGT-0001, annex, model MNC, 10.08.01.01 aeroporto"
+stream.river,line,hydrography,0:0:204,,0.57,,,,,,,PASS,"PT-DGT-0001, annex, model MNC, 12.01.02.01 rio, margens; pen number published, its size in mm is this scheme's"
+stream.canal,line,hydrography,0:0:204,,0.57,,,,,,,PASS,"PT-DGT-0001, annex, model MNC, canal the banks: pen 1; pen number published, its size in mm is this scheme's"
+hydro.area,area,hydrography,0:0:204,255:255:255,,,,,,,,PASS,"PT-DGT-0001, annex, model MNC, 12.04.03.01 lagoa: a limit, no tint"
+cover.marsh,area,hydrography,0:0:204,255:255:255,,,,,,,,GROUP,
+cover.tidal,area,hydrography,0:0:204,255:255:255,,,,,,,,GROUP,
+relief.spot,point,hydrography,225:117:0,,,,,,spot_height,,,PASS,"PT-DGT-0001, annex, model MNC, 03.01.02.01 ponto cotado"
+line.power,line,energy,0:0:0,,0.28,,,,,pylon,,PASS,"PT-DGT-0001, annex, model MNC, 08.01.04.01 cabo de alta tensão; pen number published, its size in mm is this scheme's"
+line.pipeline,line,energy,0:0:0,,0.28,,,,,,,PASS,"PT-DGT-0001, annex, model MNC, 08.01.06.01 gasoduto; pen number published, its size in mm is this scheme's"
+structure.pylone,point,energy,0:0:0,,,,,,pylon,,,PASS,"PT-DGT-0001, annex, model MNC, 08.01.05.01 poste de alta tensão"
+structure.weir,point,energy,0:0:0,,,,,,dam,,,GROUP,
+boundary.state,line,boundaries,0:0:0,,0.28,,,,,,,PASS,"PT-DGT-0001, annex, model MNC, 02.01.01.01 limite de país; pen number published, its size in mm is this scheme's"
+boundary.department,line,boundaries,0:0:0,,0.28,,,,,,,PASS,"PT-DGT-0001, annex, model MNC, 02.01.01.05 limite de distrito; pen number published, its size in mm is this scheme's"
+boundary.region,line,boundaries,0:0:0,,1.4,11 3 1.5 3,,,,,,GROUP,
+boundary.arrondissement,line,boundaries,0:0:0,,1.0,5 3,,,,,,GROUP,
+boundary.canton,line,boundaries,0:0:0,,0.9,4 2.5,,,,,,GROUP,
+boundary.commune,line,boundaries,0:0:0,,0.28,,,,,,,PASS,"PT-DGT-0001, annex, model MNC, 02.01.01.06 limite de concelho; pen number published, its size in mm is this scheme's"
+parcellaire.parcel,line,boundaries,0:0:0,,0.4,,,,,,,GROUP,
+parcellaire.section,line,boundaries,0:0:0,,1.4,,,,,,,GROUP,
+area.forest,line,boundaries,0:0:0,,1.3,4 2 1 2,,,,,,GROUP,
+area.park,line,boundaries,0:0:0,,1.6,,,,,,,GROUP,
+area.reserve,line,boundaries,0:0:0,,1.6,2 2,,,,,,GROUP,
+area.regulated,line,boundaries,0:0:0,,1.4,6 3,,,,,,GROUP,
+area.military,area,boundaries,0:0:0,226:226:226,,,,,,,,GROUP,
+area.firing,area,boundaries,0:0:0,226:226:226,,,,,,,,GROUP,
+place.city,area,settlement,204:0:0,226:226:226,,,,,,,,GROUP,
+place.town,area,settlement,204:0:0,226:226:226,,,,,,,,GROUP,
+place.village,area,settlement,204:0:0,226:226:226,,,,,,,,GROUP,
+place.hamlet,area,settlement,204:0:0,226:226:226,,,,,,,,GROUP,
+admin.area.industrial,area,settlement,204:0:0,255:255:255,,,,,,,,PASS,"PT-DGT-0001, annex, model MNC, 07.00.00.00 áreas industriais"
+admin.area.commercial,area,settlement,204:0:0,226:226:226,,,,,,,,GROUP,
+admin.area.residential,area,settlement,204:0:0,226:226:226,,,,,,,,GROUP,
+admin.area.sports,area,settlement,204:0:0,255:255:255,,,,,,,,PASS,"PT-DGT-0001, annex, model MNC, 09.01.00.00 área desportiva"
+admin.area.cemetery,area,settlement,0:0:0,255:255:255,,,,,,,,PASS,"PT-DGT-0001, annex, model MNC, 13.04.00.00 cemitérios"
+admin.area.park,area,settlement,204:0:0,255:255:255,,,,,,,,PASS,"PT-DGT-0001, annex, model MNC, 09.02.01.00 parques e jardins"
+structure.building,area,settlement,204:0:0,255:255:255,,,,,,,,PASS,"PT-DGT-0001, annex, model MNC, 06.02.01.02 casa: a limit, no tint"
+structure.greenhouse,area,settlement,0:0:0,255:255:255,,,,,,,,PASS,"PT-DGT-0001, annex, model MNC, 06.12.05.02 estufa"
+structure.dam,point,settlement,204:0:0,,,,,,dam,,,GROUP,
+relief.embankment,line,relief,225:117:0,,0.28,,,,,talus,,PASS,"PT-DGT-0001, annex, model MNC, 03.03.02.01 aterro; pen number published, its size in mm is this scheme's"
+relief.cut,line,relief,225:117:0,,0.28,,,,,talus_down,,PASS,"PT-DGT-0001, annex, model MNC, 03.03.02.01 desaterro; pen number published, its size in mm is this scheme's"
+relief.retaining,line,relief,0:0:0,,0.28,,,,,retaining,,PASS,"PT-DGT-0001, annex, model MNC, 02.03.01.04 muro suporte de alvenaria; pen number published, its size in mm is this scheme's"
+structure.ruins,area,settlement,204:0:0,255:255:255,,,,,,,,PASS,"PT-DGT-0001, annex, model MNC, 06.07.02.01 edifício em ruínas"
+cover.wood.broadleaf,area,vegetation,0:204:0,255:255:255,,,,,,,,PASS,"PT-DGT-0001, model MNT, 11.03 to 11.09: signs, greens of table I"
+cover.wood.conifer,area,vegetation,0:204:0,255:255:255,,,,,,,,PASS,"PT-DGT-0001, model MNT, 11.03 to 11.09: signs, greens of table I"
+cover.wood.mixed,area,vegetation,0:204:0,255:255:255,,,,,,,,PASS,"PT-DGT-0001, model MNT, 11.03 to 11.09: signs, greens of table I"
+cover.wood.open,area,vegetation,0:204:0,226:226:226,,,,,,,,GROUP,
+cover.heath,area,vegetation,0:204:0,255:255:255,,,,,,,,PASS,"PT-DGT-0001, annex, model MNC, 11.02.01.01 mato"
+cover.vine,area,vegetation,0:204:0,255:255:255,,,,,,,,PASS,"PT-DGT-0001, model MNT, 11.03 to 11.09: signs, greens of table I"
+cover.orchard,area,vegetation,0:204:0,255:255:255,,,,,,,,PASS,"PT-DGT-0001, model MNT, 11.03 to 11.09: signs, greens of table I"
+cover.grass,area,vegetation,0:204:0,255:255:255,,,,,,,,GROUP,
+cover.crop,area,vegetation,0:204:0,226:226:226,,,,,,,,GROUP,
+cover.sand,area,vegetation,0:0:0,255:255:255,,,,,,,,PASS,"PT-DGT-0001, annex, model MNC, 03.02.01.03 areias"
+cover.scree,area,vegetation,0:204:0,255:255:255,,,,,,,,GROUP,
+cover.rock,area,vegetation,0:0:0,255:255:255,,,,,,,,PASS,"PT-DGT-0001, annex, model MNC, 03.02.01.01 rochas"
+cover.glacier,area,vegetation,0:204:0,255:255:255,,,,,,,,GROUP,
+cover.wet,area,vegetation,0:204:0,255:255:255,,,,,,,,GROUP,
+cover.tree.remarkable,point,vegetation,0:204:0,,,,,,tree,,,GROUP,
+relief.contour,line,relief,225:117:0,,0.57,,,,,,,PASS,"PT-DGT-0001, annex, model MNC, 03.01.01.01 curva de nível mestra; pen number published, its size in mm is this scheme's"
+relief.contour.normal,line,relief,225:117:0,,0.28,,,,,,,PASS,"PT-DGT-0001, annex, model MNC, 03.01.01.03 curva de nível secundária; pen number published, its size in mm is this scheme's"
+relief.contour.intermediate,line,relief,225:117:0,,0.3,3 1.5,,,,,,GROUP,
+relief.contour.depression,line,relief,225:117:0,,0.6,,,,,,,GROUP,
+relief.crag,line,relief,225:117:0,,1.2,,,,,crag,,GROUP,
+relief.cliff,line,relief,225:117:0,,0.28,,,,,crag,,PASS,"PT-DGT-0001, annex, model MNC, 03.02.02.01 limite superior do escarpado; pen number published, its size in mm is this scheme's"
+relief.block,point,relief,225:117:0,,,,,,boulder,,,GROUP,
+relief.hole,point,relief,225:117:0,,,,,,sinkhole,,,GROUP,
+relief.sandpit,area,relief,0:0:0,255:255:255,,,,,,,,PASS,"PT-DGT-0001, annex, model MNC, 07.01.03.01 pedreiras"
+relief.crevasse,line,relief,225:117:0,,0.6,,,,,,,GROUP,
+pub.mark.geodetic,point,relief,0:0:0,,,,,,triangulation,,,PASS,"PT-DGT-0001, annex, model MNC, 01.01.02.01 marco geodésico"
+pub.church,point,services,204:0:0,,,,,,church,,,PASS,"PT-DGT-0001, annex, model MNC, 06.01.07.01 igreja"
+pub.chapel,point,services,204:0:0,,,,,,chapel,,,PASS,"PT-DGT-0001, annex, model MNC, 06.01.07.02 capela"
+pub.moslem,point,services,204:0:0,,,,,,mosque,,,PASS,"PT-DGT-0001, annex, model MNC, 06.01.07.07 mesquita"
+pub.jewish,point,services,204:0:0,,,,,,synagogue,,,PASS,"PT-DGT-0001, annex, model MNC, 06.01.07.06 sinagoga"
+pub.cemetery,point,services,204:0:0,,,,,,cemetery,,,GROUP,
+pub.townhall,point,services,204:0:0,,,,,,townhall,,,PASS,"PT-DGT-0001, annex, model MNC, 06.01.02.01 câmara municipal"
+pub.school,point,services,204:0:0,,,,,,school,,,PASS,"PT-DGT-0001, annex, model MNC, 06.01.03.05 escola primária"
+pub.hospital,point,services,204:0:0,,,,,,hospital,,,PASS,"PT-DGT-0001, annex, model MNC, 06.01.04.01 hospital"
+pub.pharmacy,point,services,204:0:0,,,,,,pharmacy,,,GROUP,
+pub.doctor,point,services,204:0:0,,,,,,doctor,,,GROUP,
+pub.police,point,services,204:0:0,,,,,,police,,,GROUP,
+pub.post,point,services,204:0:0,,,,,,post,,,GROUP,
+pub.fuel,point,services,204:0:0,,,,,,fuel,,,PASS,"PT-DGT-0001, annex, model MNC, 06.08.01.09 bomba gasolina"
+pub.parking,point,services,204:0:0,,,,,,parking,,,GROUP,
+pub.station,point,services,0:0:0,,,,,,station,,,PASS,"PT-DGT-0001, annex, model MNC, 06.08.02.01 estação do CF"
+pub.cablecar,point,services,204:0:0,,,,,,cablecar,,,GROUP,
+pub.industry,point,services,204:0:0,,,,,,industry,,,PASS,"PT-DGT-0001, annex, model MNC, 06.05.01.05 fábrica"
+pub.silo,point,services,204:0:0,,,,,,silo,,,PASS,"PT-DGT-0001, annex, model MNC, 06.05.05.02 silo"
+pub.mast,point,services,0:0:0,,,,,,mast,,,PASS,"PT-DGT-0001, annex, model MNC, 08.01.07.04 antena"
+pub.windturbine,point,services,204:0:0,,,,,,windturbine,,,PASS,"PT-DGT-0001, annex, model MNC, 08.01.03.02 gerador eólico"
+pub.windmill,point,services,204:0:0,,,,,,windmill,,,PASS,"PT-DGT-0001, annex, model MNC, 06.07.01.01 moinho"
+pub.tower,point,services,204:0:0,,,,,,tower,,,GROUP,
+pub.fort,point,services,204:0:0,,,,,,castle,,,PASS,"PT-DGT-0001, annex, model MNC, 06.01.09.03 forte"
+pub.blockhouse,point,services,204:0:0,,,,,,bunker,,,GROUP,
+pub.ruins,point,services,204:0:0,,,,,,ruins,,,GROUP,
+pub.archaeologic,point,services,0:0:0,,,,,,monument,,,PASS,"PT-DGT-0001, annex, model MNC, 06.01.06.13 anta"
+pub.menhir,point,services,0:0:0,,,,,,menhir,,,PASS,"PT-DGT-0001, annex, model MNC, 06.01.06.12 menir"
+pub.information,point,services,204:0:0,,,,,,information,,,GROUP,
+pub.viewpoint,point,services,204:0:0,,,,,,viewpoint,,,GROUP,
+pub.picnic,point,services,204:0:0,,,,,,picnic,,,GROUP,
+pub.camping,point,services,204:0:0,,,,,,camping,,,GROUP,
+pub.hostel,point,services,204:0:0,,,,,,hostel,,,GROUP,
+pub.hut,point,services,204:0:0,,,,,,hut,,,GROUP,
+pub.shelter,point,services,204:0:0,,,,,,shelter,,,GROUP,
+pub.sports,point,services,204:0:0,,,,,,sports,,,GROUP,
+pub.pool,point,services,0:0:204,,,,,,pool,,,PASS,"PT-DGT-0001, annex, model MNC, 06.12.01.02 piscina"
+pub.golf,point,services,204:0:0,,,,,,golf,,,GROUP,
+pub.hiking,point,services,204:0:0,,,,,,hiking,,,GROUP,
+pub.climbing,point,services,204:0:0,,,,,,climbing,,,GROUP,
+pub.port,point,services,204:0:0,,,,,,port,,,GROUP,
+pub.layby,point,services,204:0:0,,,,,,picnic,,,GROUP,
+pub.radioalt,point,services,204:0:0,,,,,,radio_alt,,,GROUP,
+pub.lighthouse,point,marks,204:0:0,,,,,,lighthouse,,,PASS,"PT-DGT-0001, annex, model MNC, 10.09.03.03 farol"
+pub.beacon,point,marks,0:0:0,,,,,,beacon,,,GROUP,
+pub.light,point,marks,0:0:0,,,,,,light,,,GROUP,
+hazard.flood,area,risk,,226:226:226,,,,,,,0.55,FALL,
+ppr.zone,area,risk,,226:226:226,,,,,,,0.75,FALL,
+hazard.clay,area,risk,,226:226:226,,,,,,,0.6,FALL,
+hazard.slide,area,risk,,226:226:226,,,,,,,0.6,FALL,
+hazard.erosion,line,risk,158:158:158,,1.0,2 2,,,,,,FALL,
+hazard.submersion,area,risk,,226:226:226,,,,,,,0.55,FALL,
+clc,area,vegetation,0:204:0,226:226:226,,,,,,,,GROUP,

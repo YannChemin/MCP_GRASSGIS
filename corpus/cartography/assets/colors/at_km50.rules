@@ -1,0 +1,27 @@
+# Austria: cartographic model 1:50 000, symbol key of 2021
+# standard AT-BEV-0001  compiled 2026-12-31
+# r.color map=<dem> rules=<this file>
+# The classes of a topographic standard are not ordered; the ramp
+# below sorts them by ink, which is an ordering the standard does not
+# define. Use the class table, not this file, for vector styling.
+1 0:0:0
+2 0:255:51
+3 0:255:255
+4 51:51:51
+5 51:255:25
+6 102:102:255
+7 128:51:0
+8 128:51:25
+9 158:158:158
+10 178:178:255
+11 183:179:164
+12 204:255:178
+13 224:255:255
+14 226:226:226
+15 230:102:25
+16 235:255:217
+17 251:249:176
+18 255:0:0
+19 255:128:102
+20 255:255:0
+21 255:255:255

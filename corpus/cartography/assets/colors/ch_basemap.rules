@@ -1,0 +1,32 @@
+# Switzerland: light base map vector style (screen)
+# standard EU-CH-0004  compiled 2026-12-31
+# r.color map=<dem> rules=<this file>
+# The classes of a topographic standard are not ordered; the ramp
+# below sorts them by ink, which is an ordering the standard does not
+# define. Use the class table, not this file, for vector styling.
+1 32:32:32
+2 34:39:105
+3 60:60:60
+4 75:75:75
+5 77:164:218
+6 112:180:70
+7 132:132:132
+8 136:85:13
+9 138:198:108
+10 158:158:158
+11 170:172:174
+12 195:85:145
+13 196:198:200
+14 203:77:77
+15 203:173:128
+16 210:238:255
+17 226:226:226
+18 226:242:217
+19 231:243:225
+20 240:218:188
+21 240:248:235
+22 248:207:117
+23 250:182:158
+24 250:243:158
+25 251:235:213
+26 255:255:255

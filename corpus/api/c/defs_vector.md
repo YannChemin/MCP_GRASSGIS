@@ -3232,7 +3232,7 @@ $GISBASE/include/grass/defs/vector.h:517  def: ~/dev/vector/Vlib/build.c:1315
 int Vect_snap_line(struct Map_info *, struct ilist *, struct line_pnts *, double, int, int *, int *)
 ```
 
-$GISBASE/include/grass/defs/vector.h:381  def: ~/dev/vector/Vlib/snap.c:960
+$GISBASE/include/grass/defs/vector.h:381  def: ~/dev/vector/Vlib/snap.c:994
 
 ## Vect_snap_lines
 
@@ -3240,7 +3240,7 @@ $GISBASE/include/grass/defs/vector.h:381  def: ~/dev/vector/Vlib/snap.c:960
 void Vect_snap_lines(struct Map_info *, int, double, struct Map_info *)
 ```
 
-$GISBASE/include/grass/defs/vector.h:378  def: ~/dev/vector/Vlib/snap.c:907
+$GISBASE/include/grass/defs/vector.h:378  def: ~/dev/vector/Vlib/snap.c:941
 
 ## Vect_snap_lines_list
 

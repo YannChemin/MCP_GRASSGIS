@@ -1,0 +1,20 @@
+# Philippines: topographic map 1:50 000, symbol catalogue PMS50K
+# standard PH-JICA-0001  compiled 2026-12-31
+# r.color map=<dem> rules=<this file>
+# The classes of a topographic standard are not ordered; the ramp
+# below sorts them by ink, which is an ordering the standard does not
+# define. Use the class table, not this file, for vector styling.
+1 0:0:0
+2 0:255:255
+3 115:255:38
+4 143:255:82
+5 158:158:158
+6 168:148:108
+7 171:255:125
+8 178:255:255
+9 185:169:137
+10 213:255:190
+11 220:212:196
+12 226:226:226
+13 238:234:226
+14 255:255:255

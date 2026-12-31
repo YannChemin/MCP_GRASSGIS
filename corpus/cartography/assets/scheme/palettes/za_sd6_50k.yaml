@@ -1,0 +1,283 @@
+# =====================================================================
+# CD:NGI (QLAS) SD.6 PRINT B.5.3.1 -- the colour code table as published
+# =====================================================================
+#
+# South Africa's printing specification numbers its colours rather than
+# naming them: a colour is "colour 23", and every sheet in the series draws
+# with that number. The table publishes RGB (0-255), RGB (percent), the CMYK
+# quadruplet and CIELAB for the same colour -- four views of one swatch, all
+# normative, which is unusual and worth reproducing in full.
+#
+# SD.6 fixes the inks; SD.10, section B 3, says which number each sign of the
+# 1:50 000 map takes and how wide it is. `assign` below is that table, for the
+# signs that this report's classes cover; the rest stays unassigned.
+#
+# The hex is the published RGB. `hex_from_cmyk` is a plain conversion of the
+# published CMYK, without ICC profile or paper gain, kept so that the distance
+# between the two stays visible.
+
+meta:
+  id: za_sd6_50k
+  title: "South Africa -- CD:NGI colours, 1:50 000 topographic map series (B.5.3.1)"
+  standard: ZA-NGI-0002
+  origin: "published: colour numbers and CMYK/RGB/Lab as printed, hex from the RGB"
+  provenance: >
+    Appendix B, table B.5.3.1 of QLAS.SD.6_PRINT_v4 (2024-02-28), the mandatory
+    CD:NGI printing specification, as extracted to data/styles/e4/za-ngi-qlas-sd6-colour-code-tables.csv.
+    21 colours.
+    Signs, widths and lettering: QLAS.SD.10 TOPO 50K v4 (ZA-NGI-0001), B 3 and C 2.
+  source: "data/styles/e4/za-ngi-qlas-sd6-printing-v4-2024.pdf"
+  ink_model: "RGB, CMYK and CIELAB, all three as published; RGB is drawn"
+  paper: "#FFFFFF"
+  max_inks: 4
+
+inks:
+  2:
+    cmyk: [0, 0, 0, 100]
+    rgb: [0, 0, 0]
+    rgb_pct: [0, 0, 0]
+    lab: [0, 0, 0]
+    hex: "#000000"
+    hex_from_cmyk: "#000000"
+  3:
+    cmyk: [0, 0, 0, 25]
+    rgb: [203, 203, 203]
+    rgb_pct: [79, 79, 79]
+    lab: [82, 0, 0]
+    hex: "#CBCBCB"
+    hex_from_cmyk: "#BFBFBF"
+  4:
+    cmyk: [0, 0, 0, 42]
+    rgb: [165, 165, 165]
+    rgb_pct: [64, 64, 64]
+    lab: [68, 0, 0]
+    hex: "#A5A5A5"
+    hex_from_cmyk: "#949494"
+  5:
+    cmyk: [71, 15, 0, 11]
+    rgb: [105, 152, 201]
+    rgb_pct: [41, 59, 79]
+    lab: [60, -13, -34]
+    hex: "#6998C9"
+    hex_from_cmyk: "#42C1E3"
+  6:
+    cmyk: [24, 1, 3, 1]
+    rgb: [211, 229, 243]
+    rgb_pct: [82, 89, 95]
+    lab: [90, -7, -10]
+    hex: "#D3E5F3"
+    hex_from_cmyk: "#C0FAF5"
+  7:
+    cmyk: [0, 39, 31, 16]
+    rgb: [199, 155, 137]
+    rgb_pct: [78, 61, 54]
+    lab: [70, 21, 19]
+    hex: "#C79B89"
+    hex_from_cmyk: "#D68394"
+  8:
+    cmyk: [0, 17, 14, 10]
+    rgb: [224, 204, 192]
+    rgb_pct: [88, 80, 75]
+    lab: [85, 8, 10]
+    hex: "#E0CCC0"
+    hex_from_cmyk: "#E6BEC5"
+  9:
+    cmyk: [0, 23, 16, 20]
+    rgb: [202, 177, 168]
+    rgb_pct: [79, 69, 66]
+    lab: [76, 11, 10]
+    hex: "#CAB1A8"
+    hex_from_cmyk: "#CC9DAB"
+  10:
+    cmyk: [94, 0, 89, 32]
+    rgb: [39, 119, 64]
+    rgb_pct: [15, 46, 25]
+    lab: [42, -57, 23]
+    hex: "#277740"
+    hex_from_cmyk: "#0AAD13"
+  11:
+    cmyk: [25, 0, 23, 4]
+    rgb: [200, 219, 202]
+    rgb_pct: [78, 86, 79]
+    lab: [85, -11, 6]
+    hex: "#C8DBCA"
+    hex_from_cmyk: "#B8F5BC"
+  12:
+    cmyk: [35, 0, 32, 7]
+    rgb: [177, 204, 180]
+    rgb_pct: [69, 80, 70]
+    lab: [79, -17, 8]
+    hex: "#B1CCB4"
+    hex_from_cmyk: "#9AEDA1"
+  13:
+    cmyk: [92, 0, 87, 44]
+    rgb: [39, 103, 58]
+    rgb_pct: [15, 40, 23]
+    lab: [37, -48, 19]
+    hex: "#27673A"
+    hex_from_cmyk: "#0B8F13"
+  14:
+    cmyk: [0, 93, 61, 4]
+    rgb: [189, 38, 73]
+    rgb_pct: [74, 15, 29]
+    lab: [49, 70, 29]
+    hex: "#BD2649"
+    hex_from_cmyk: "#F5115F"
+  15:
+    cmyk: [0, 71, 58, 1]
+    rgb: [207, 110, 93]
+    rgb_pct: [81, 43, 36]
+    lab: [62, 48, 34]
+    hex: "#CF6E5D"
+    hex_from_cmyk: "#FC496A"
+  16:
+    cmyk: [71, 15, 0, 11]
+    rgb: [105, 151, 200]
+    rgb_pct: [41, 59, 78]
+    lab: [60, -13, -34]
+    hex: "#6997C8"
+    hex_from_cmyk: "#42C1E3"
+  17:
+    cmyk: [0, 13, 99, 0]
+    rgb: [240, 221, 29]
+    rgb_pct: [94, 86, 11]
+    lab: [89, -5, 93]
+    hex: "#F0DD1D"
+    hex_from_cmyk: "#FFDE03"
+  18:
+    cmyk: [0, 93, 61, 4]
+    rgb: [189, 38, 73]
+    rgb_pct: [74, 15, 29]
+    lab: [49, 70, 29]
+    hex: "#BD2649"
+    hex_from_cmyk: "#F5115F"
+  19:
+    cmyk: [0, 0, 0, 12]
+    rgb: [230, 230, 230]
+    rgb_pct: [90, 90, 90]
+    lab: [92, 0, 0]
+    hex: "#E6E6E6"
+    hex_from_cmyk: "#E0E0E0"
+  20:
+    cmyk: [0, 0, 0, 42]
+    rgb: [165, 165, 165]
+    rgb_pct: [64, 64, 64]
+    lab: [68, 0, 0]
+    hex: "#A5A5A5"
+    hex_from_cmyk: "#949494"
+  21:
+    cmyk: [0, 71, 58, 1]
+    rgb: [206, 108, 92]
+    rgb_pct: [80, 42, 36]
+    lab: [61, 48, 35]
+    hex: "#CE6C5C"
+    hex_from_cmyk: "#FC496A"
+  22:
+    cmyk: [60, 0, 63, 15]
+    rgb: [118, 166, 117]
+    rgb_pct: [46, 65, 46]
+    lab: [63, -34, 19]
+    hex: "#76A675"
+    hex_from_cmyk: "#57D950"
+
+assign:
+  road.motorway: {ink: 5, width_pt: 1.59, dash: null, casing: {ink: 2, width_pt: 2.72}, provenance: 'ZA-NGI-0001 B 3, national freeway'}
+  road.dual: {ink: 14, width_pt: 1.59, dash: null, casing: {ink: 2, width_pt: 2.72}, provenance: 'ZA-NGI-0001 B 3, national road'}
+  road.main: {ink: 14, width_pt: 1.3, dash: null, casing: {ink: 2, width_pt: 2.15}, provenance: 'ZA-NGI-0001 B 3, arterial road'}
+  road.regional: {ink: 15, width_pt: 1.16, dash: null, casing: {ink: 2, width_pt: 1.73}, provenance: 'ZA-NGI-0001 B 3, main road'}
+  road.local: {ink: 9, width_pt: 1.16, dash: null, casing: {ink: 2, width_pt: 1.73}, provenance: 'ZA-NGI-0001 B 3, secondary road'}
+  road.other: {ink: paper, width_pt: 0.85, dash: null, casing: {ink: 2, width_pt: 1.42}, provenance: 'ZA-NGI-0001 B 3, other road, no fill'}
+  road.track: {ink: 2, width_pt: 0.43, dash: [2.83, 1.42], casing: null, provenance: 'ZA-NGI-0001 B 3, track'}
+  road.path: {ink: 2, width_pt: 0.43, dash: [2.83, 1.42], casing: null, provenance: 'ZA-NGI-0001 B 3, footpath'}
+  rail.double: {ink: 2, width_pt: 1.45, dash: null, casing: null, provenance: 'ZA-NGI-0001 B 3, standard gauge railway'}
+  rail.narrow: {ink: 2, width_pt: 0.85, dash: null, casing: null, provenance: 'ZA-NGI-0001 B 3, narrow gauge railway'}
+  rail.disused: {ink: 2, width_pt: 0.28, dash: [8.5, 2.83], casing: null, provenance: 'ZA-NGI-0001 B 3, old railway line'}
+  cable.car: {ink: 2, width_pt: 0.28, dash: null, casing: null, provenance: 'ZA-NGI-0001 B 3, cableway'}
+  line.fence: {ink: 2, width_pt: 0.22, dash: null, casing: null, provenance: 'ZA-NGI-0001 B 3, fence'}
+  line.wall: {ink: 2, width_pt: 0.65, dash: null, casing: null, provenance: 'ZA-NGI-0001 B 3, wall'}
+  line.layon: {ink: 2, width_pt: 0.43, dash: [2.83, 1.42], casing: null, provenance: 'ZA-NGI-0001 B 3, cutline'}
+  line.power: {ink: 2, width_pt: 0.28, dash: null, casing: null, provenance: 'ZA-NGI-0001 B 3, power line'}
+  line.pipeline: {ink: 5, width_pt: 0.28, dash: null, casing: null, provenance: 'ZA-NGI-0001 B 3, utility pipeline'}
+  stream.river: {ink: 5, width_pt: 0.28, dash: null, casing: null, provenance: 'ZA-NGI-0001 B 3, perennial river'}
+  stream.canal: {ink: 5, width_pt: 0.28, dash: null, casing: null, provenance: 'ZA-NGI-0001 B 3, canal'}
+  boundary.state: {ink: 2, width_pt: 0.85, dash: [11.34, 1.98, 0.85, 1.98, 0.85, 1.98, 0.85, 1.98], casing: {ink: 21, width_pt: 2.83}, provenance: 'ZA-NGI-0001 B 3, international boundary'}
+  boundary.region: {ink: 2, width_pt: 0.85, dash: [11.34, 2.27, 0.85, 2.27, 0.85, 2.27], casing: null, provenance: 'ZA-NGI-0001 B 3, provincial boundary'}
+  parcellaire.section: {ink: 4, width_pt: 1.3, dash: null, casing: null, provenance: 'ZA-NGI-0001 B 3, original farm: ''4 (Black)'', a grey in SD.6'}
+  area.forest: {ink: 2, width_pt: 0.28, dash: null, casing: {ink: 22, width_pt: 4.25}, provenance: 'ZA-NGI-0001 B 3, forest reserve'}
+  area.reserve: {ink: 2, width_pt: 0.28, dash: null, casing: {ink: 22, width_pt: 4.25}, provenance: 'ZA-NGI-0001 B 3, nature reserve'}
+  area.park: {ink: 2, width_pt: 0.28, dash: null, casing: {ink: 22, width_pt: 4.25}, provenance: 'ZA-NGI-0001 B 3, conservation area'}
+  area.firing: {fill: paper, outline: {ink: 2, width_pt: 0.28}, no_fill: true, hatch: null, provenance: 'ZA-NGI-0001 B 3, shooting range'}
+  hydro.area: {fill: 6, outline: {ink: 5, width_pt: 0.28}, provenance: 'ZA-NGI-0001 B 3, dam, lake'}
+  cover.marsh: {fill: paper, outline: null, no_fill: true, ink: 16, provenance: 'ZA-NGI-0001 B 3, marsh and vlei'}
+  cover.wet: {fill: paper, outline: null, no_fill: true, ink: 16, provenance: 'ZA-NGI-0001 B 3, marsh and vlei'}
+  cover.tidal: {fill: paper, outline: null, no_fill: true, ink: 7, provenance: 'ZA-NGI-0001 B 3, mudflat'}
+  cover.sand: {fill: 8, outline: null, provenance: 'ZA-NGI-0001 B 3, sand'}
+  cover.scree: {fill: 8, outline: null, provenance: 'ZA-NGI-0001 B 3, barren'}
+  cover.rock: {fill: paper, outline: null, no_fill: true, ink: 7, provenance: 'ZA-NGI-0001 B 3, rocky outcrop'}
+  cover.wood.broadleaf: {fill: 12, outline: null, symbol_area: null, provenance: 'ZA-NGI-0001 B 3, forest'}
+  cover.wood.conifer: {fill: 12, outline: null, symbol_area: null, provenance: 'ZA-NGI-0001 B 3, plantation'}
+  cover.wood.mixed: {fill: 12, outline: null, symbol_area: null, provenance: 'ZA-NGI-0001 B 3, forest'}
+  cover.wood.open: {fill: 12, outline: null, provenance: 'ZA-NGI-0001 B 3, woodland'}
+  cover.crop: {fill: 12, outline: {ink: 10, width_pt: 0.22}, provenance: 'ZA-NGI-0001 B 3, cultivated land'}
+  cover.vine: {fill: paper, outline: {ink: 10, width_pt: 0.22}, no_fill: true, ink: 10, provenance: 'ZA-NGI-0001 B 3, vineyard'}
+  cover.orchard: {fill: paper, outline: {ink: 10, width_pt: 0.22}, no_fill: true, ink: 10, provenance: 'ZA-NGI-0001 B 3, orchard'}
+  admin.area.sports: {fill: 12, outline: {ink: 10, width_pt: 0.28}, provenance: 'ZA-NGI-0001 B 3, stadium, recreation'}
+  admin.area.park: {fill: 12, outline: {ink: 10, width_pt: 0.28}, provenance: 'ZA-NGI-0001 B 3, urban park'}
+  admin.area.residential: {fill: 3, outline: {ink: 2, width_pt: 0.28}, provenance: 'ZA-NGI-0001 B 3, residential, low density'}
+  place.city: {fill: 20, outline: {ink: 2, width_pt: 0.28}, provenance: 'ZA-NGI-0001 B 3, residential, high density'}
+  place.town: {fill: 20, outline: {ink: 2, width_pt: 0.28}, provenance: 'ZA-NGI-0001 B 3, residential, high density'}
+  place.village: {fill: 3, outline: {ink: 2, width_pt: 0.28}, provenance: 'ZA-NGI-0001 B 3, residential, low density'}
+  place.hamlet: {fill: 3, outline: {ink: 2, width_pt: 0.28}, provenance: 'ZA-NGI-0001 B 3, residential, low density'}
+  admin.area.cemetery: {fill: paper, outline: {ink: 2, width_pt: 0.28}, no_fill: true, ink: 2, provenance: 'ZA-NGI-0001 B 3, cemetery'}
+  admin.area.airport: {fill: paper, outline: {ink: 2, width_pt: 0.28}, no_fill: true, provenance: 'ZA-NGI-0001 B 3, airport'}
+  structure.building: {fill: 2, outline: null, provenance: 'ZA-NGI-0001 B 3, building'}
+  structure.ruins: {fill: paper, outline: {ink: 2, width_pt: 0.28}, no_fill: true, ink: 2, provenance: 'ZA-NGI-0001 B 3, ruin'}
+  relief.contour: {ink: 7, width_pt: 0.43, dash: null, casing: null, provenance: 'ZA-NGI-0001 B 3, index contour'}
+  relief.contour.normal: {ink: 7, width_pt: 0.22, dash: null, casing: null, provenance: 'ZA-NGI-0001 B 3, contour'}
+  relief.contour.depression: {ink: 7, width_pt: 0.22, dash: null, casing: null, provenance: 'ZA-NGI-0001 B 3, depression contour'}
+  relief.embankment: {ink: 2, width_pt: 0.43, dash: null, casing: null, provenance: 'ZA-NGI-0001 B 3, embankment'}
+  relief.cut: {ink: 2, width_pt: 0.43, dash: null, casing: null, provenance: 'ZA-NGI-0001 B 3, cutting'}
+  relief.sandpit: {fill: paper, outline: {ink: 2, width_pt: 0.28}, no_fill: true, ink: 2, provenance: 'ZA-NGI-0001 B 3, excavation'}
+  structure.bridge: {ink: 2, provenance: 'ZA-NGI-0001 B 3, bridge'}
+  structure.toll: {ink: 2, provenance: 'ZA-NGI-0001 B 3, toll gate'}
+  structure.dam: {ink: 2, provenance: 'ZA-NGI-0001 B 3, dam wall'}
+  structure.weir: {ink: 2, provenance: 'ZA-NGI-0001 B 3, weir'}
+  structure.pier: {ink: 2, provenance: 'ZA-NGI-0001 B 3, pier'}
+  relief.spot: {ink: 2, provenance: 'ZA-NGI-0001 B 3, spot height'}
+  relief.block: {ink: 2, provenance: 'ZA-NGI-0001 B 3, boulder'}
+  relief.hole: {ink: 2, provenance: 'ZA-NGI-0001 B 3, sinkhole'}
+  pub.mark.geodetic: {ink: 2, provenance: 'ZA-NGI-0001 B 3, trigonometrical beacon'}
+  pub.church: {ink: 2, provenance: 'ZA-NGI-0001 B 3, church'}
+  pub.moslem: {ink: 2, provenance: 'ZA-NGI-0001 B 3, place of worship'}
+  pub.school: {ink: 2, provenance: 'ZA-NGI-0001 B 3, school'}
+  pub.hospital: {ink: 2, provenance: 'ZA-NGI-0001 B 3, hospital'}
+  pub.police: {ink: 2, provenance: 'ZA-NGI-0001 B 3, police station'}
+  pub.post: {ink: 2, provenance: 'ZA-NGI-0001 B 3, post office'}
+  pub.cemetery: {ink: 2, provenance: 'ZA-NGI-0001 B 3, grave'}
+  pub.station: {ink: 2, provenance: 'ZA-NGI-0001 B 3, railway station'}
+  pub.aerodrome: {ink: 2, provenance: 'ZA-NGI-0001 B 3, aerodrome'}
+  pub.industry: {ink: 2, provenance: 'ZA-NGI-0001 B 3, factory'}
+  pub.silo: {ink: 2, provenance: 'ZA-NGI-0001 B 3, silo'}
+  pub.tower: {ink: 2, provenance: 'ZA-NGI-0001 B 3, tower'}
+  pub.mast: {ink: 2, provenance: 'ZA-NGI-0001 B 3, communication tower'}
+  pub.windturbine: {ink: 2, provenance: 'ZA-NGI-0001 B 3, wind turbine'}
+  pub.windmill: {ink: 2, provenance: 'ZA-NGI-0001 B 3, wind pump'}
+  pub.archaeologic: {ink: 2, provenance: 'ZA-NGI-0001 B 3, monument'}
+  pub.ruins: {ink: 2, provenance: 'ZA-NGI-0001 B 3, ruin'}
+  pub.beacon: {ink: 2, provenance: 'ZA-NGI-0001 B 3, marine beacon'}
+  pub.lighthouse: {ink: 14, provenance: 'ZA-NGI-0001 B 3, lighthouse'}
+  pub.pool: {ink: 5, provenance: 'ZA-NGI-0001 B 3, swimming pool'}
+  cover.tree.remarkable: {ink: 10, provenance: 'ZA-NGI-0001 B 3, tree'}
+  pub.golf: {ink: 10, provenance: 'ZA-NGI-0001 B 3, golf course'}
+
+label_kinds:
+  city: {family: sans, case: upper, ink: 2, size_pt: 14, halo: paper, provenance: 'ZA-NGI-0001 C 2, Univers 10 to 18 pt'}
+  town: {family: sans, case: upper, ink: 2, size_pt: 8, halo: paper, provenance: 'ZA-NGI-0001 C 2, Univers 5 to 10 pt'}
+  village: {family: sans, case: as-is, ink: 2, size_pt: 7, halo: paper, provenance: 'ZA-NGI-0001 C 2, Univers 5 to 10 pt'}
+  hamlet: {family: sans, case: as-is, ink: 2, size_pt: 6, halo: paper, provenance: 'ZA-NGI-0001 C 2, Gill Sans'}
+  locality: {family: sans, case: as-is, ink: 2, size_pt: 6, halo: paper, provenance: 'ZA-NGI-0001 C 2, Gill Sans'}
+  hydro: {family: sans, case: as-is, ink: 5, size_pt: 6, halo: paper, provenance: 'ZA-NGI-0001 C 2, 6 to 7 pt, blue'}
+  forest: {family: serif, case: as-is, ink: 10, size_pt: 6, halo: paper, provenance: 'ZA-NGI-0001 C 2, Memphis, green'}
+  oronym: {family: sans, case: as-is, ink: 2, size_pt: 6, halo: paper, provenance: 'ZA-NGI-0001 C 2, Grotesque, black'}
+  poi: {family: sans, case: as-is, ink: 2, size_pt: 5.5, halo: paper, provenance: 'ZA-NGI-0001 C 2, Univers, black'}
+  area: {family: serif, case: as-is, ink: 10, size_pt: 7, halo: paper, provenance: 'ZA-NGI-0001 C 2, Memphis, green'}

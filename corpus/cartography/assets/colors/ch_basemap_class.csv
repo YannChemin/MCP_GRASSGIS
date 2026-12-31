@@ -1,0 +1,149 @@
+cls,geom,group,ink_rgb,fill_rgb,width_pt,dash,casing_rgb,casing_pt,glyph,symbol_line,opacity,named_in_standard,provenance
+road.motorway,line,transport_road,248:207:117,,5.25,,70:55:30,6.75,,,,PASS,"EU-CH-0004, layer road_fill, class motorway"
+road.dual,line,transport_road,248:207:117,,3.75,,70:55:30,5.25,,,,PASS,"EU-CH-0004, layer road_fill, class trunk"
+road.main,line,transport_road,250:182:158,,3.0,,60:60:60,4.5,,,,PASS,"EU-CH-0004, layer road_fill, is_route"
+road.regional,line,transport_road,250:243:158,,2.25,,60:60:60,3.75,,,,PASS,"EU-CH-0004, layer road_fill, is_route"
+road.local,line,transport_road,255:255:255,,2.25,,60:60:60,3.75,,,,PASS,"EU-CH-0004, layer road_fill, minor road"
+road.other,line,transport_road,255:255:255,,1.5,,60:60:60,3.0,,,,PASS,"EU-CH-0004, layer road_fill, minor road"
+road.track,line,transport_road,75:75:75,,0.94,,,,,,,PASS,"EU-CH-0004, layer road_track_via_ferrata"
+road.path,line,transport_road,60:60:60,,0.94,15 1.88,,,,,,PASS,"EU-CH-0004, layer road_path"
+road.cycle,line,transport_road,60:60:60,,1.1,,,,,,,GROUP,
+road.stairs,line,transport_road,60:60:60,,1.6,0.35 1.1,,,,,,GROUP,
+structure.bridge,point,transport_road,60:60:60,,,,,,bridge,,,GROUP,
+structure.tunnel,label,transport_road,60:60:60,,,,,,,,,GROUP,
+structure.ford,point,transport_road,60:60:60,,,,,,ford,,,GROUP,
+structure.lock,point,transport_road,60:60:60,,,,,,lock,,,GROUP,
+structure.toll,point,transport_road,60:60:60,,,,,,toll,,,GROUP,
+structure.barrier,point,transport_road,60:60:60,,,,,,barrier,,,GROUP,
+structure.levelcross,point,transport_road,60:60:60,,,,,,levelcross,,,GROUP,
+line.fence,line,transport_road,60:60:60,,0.6,,,,,fence_tick,,GROUP,
+line.wall,line,transport_road,60:60:60,,1.0,,,,,wall_tick,,GROUP,
+line.hedge,line,transport_road,60:60:60,,0.8,2 1,,,,,,GROUP,
+line.layon,line,transport_road,60:60:60,,0.5,4 2,,,,,,GROUP,
+rail.double,line,transport_rail,203:77:77,,1.5,,,,,rail_tie,,PASS,"EU-CH-0004, layer public_transport"
+rail.narrow,line,transport_rail,203:77:77,,0.94,,,,,rail_tie,,PASS,"EU-CH-0004, layer public_transport"
+rail.disused,line,transport_rail,203:77:77,,1.0,3 2,,,,,,GROUP,
+cable.car,line,transport_rail,75:75:75,,0.75,,,,,cable_support,,PASS,"EU-CH-0004, layer l2_public_transport_aerialway"
+route.ferry,line,transport_rail,77:164:218,,0.9,,,,,,,PASS,"EU-CH-0004, layer road_footway_ferry"
+structure.pier,point,transport_rail,203:77:77,,,,,,pier,,,GROUP,
+pub.aerodrome,point,transport_rail,34:39:105,,,,,,aerodrome,,,PASS,"EU-CH-0004, layer poi_rank1"
+admin.area.airport,area,transport_rail,203:77:77,255:255:255,,,,,,,,PASS,"EU-CH-0004, layer aeroway_polygon_fill"
+stream.river,line,hydrography,77:164:218,,0.94,,,,,,,PASS,"EU-CH-0004, layer water_line"
+stream.canal,line,hydrography,77:164:218,,0.94,,,,,,,PASS,"EU-CH-0004, layer water_line"
+hydro.area,area,hydrography,77:164:218,210:238:255,,,,,,,,PASS,"EU-CH-0004, layer water"
+cover.marsh,area,hydrography,77:164:218,255:255:255,,,,,,,,GROUP,
+cover.tidal,area,hydrography,77:164:218,255:255:255,,,,,,,,GROUP,
+relief.spot,point,hydrography,32:32:32,,,,,,spot_height,,,PASS,"EU-CH-0004, layer poi_rank3 and spot_elevation"
+line.power,line,energy,132:132:132,,0.83,0.83 3.3,,,,pylon,,PASS,"EU-CH-0004, layer building_ln_dashes, power_line"
+line.pipeline,line,energy,132:132:132,,0.9,10 2 2 2,,,,,,GROUP,
+structure.pylone,point,energy,132:132:132,,,,,,pylon,,,GROUP,
+structure.weir,point,energy,196:198:200,,,,,,dam,,,PASS,"EU-CH-0004, layer construct, dam_wall"
+boundary.state,line,boundaries,195:85:145,,1.13,,237:196:219,7.5,,,,PASS,"EU-CH-0004, layer boundary, admin_level 2"
+boundary.department,line,boundaries,195:85:145,,1.2,8 3,,,,,,GROUP,
+boundary.region,line,boundaries,195:85:145,,0.9,,237:196:219,4.5,,,,PASS,"EU-CH-0004, layer boundary, admin_level 4"
+boundary.arrondissement,line,boundaries,195:85:145,,1.0,5 3,,,,,,GROUP,
+boundary.canton,line,boundaries,195:85:145,,0.9,4 2.5,,,,,,GROUP,
+boundary.commune,line,boundaries,195:85:145,,0.6,,,,,,,PASS,"EU-CH-0004, layer boundary, admin_level 8"
+parcellaire.parcel,line,boundaries,195:85:145,,0.4,,,,,,,GROUP,
+parcellaire.section,line,boundaries,195:85:145,,1.4,,,,,,,GROUP,
+area.forest,line,boundaries,195:85:145,,1.3,4 2 1 2,,,,,,GROUP,
+area.park,line,boundaries,112:180:70,,1.5,,,,,,,PASS,"EU-CH-0004, layer park"
+area.reserve,line,boundaries,112:180:70,,1.5,,,,,,,PASS,"EU-CH-0004, layer park"
+area.regulated,line,boundaries,195:85:145,,1.4,6 3,,,,,,GROUP,
+area.military,area,boundaries,195:85:145,226:226:226,,,,,,,,GROUP,
+area.firing,area,boundaries,195:85:145,226:226:226,,,,,,,,GROUP,
+place.city,area,settlement,170:172:174,226:226:226,,,,,,,,GROUP,
+place.town,area,settlement,170:172:174,226:226:226,,,,,,,,GROUP,
+place.village,area,settlement,170:172:174,226:226:226,,,,,,,,GROUP,
+place.hamlet,area,settlement,170:172:174,226:226:226,,,,,,,,GROUP,
+admin.area.industrial,area,settlement,170:172:174,226:226:226,,,,,,,,GROUP,
+admin.area.commercial,area,settlement,170:172:174,226:226:226,,,,,,,,GROUP,
+admin.area.residential,area,settlement,170:172:174,226:226:226,,,,,,,,GROUP,
+admin.area.sports,area,settlement,170:172:174,231:243:225,,,,,,,,PASS,"EU-CH-0004, layer landuse, pitch"
+admin.area.cemetery,area,settlement,170:172:174,240:248:235,,,,,,,,PASS,"EU-CH-0004, layer landuse, cemetery"
+admin.area.park,area,settlement,170:172:174,240:248:235,,,,,,,,PASS,"EU-CH-0004, layer landuse, park"
+structure.building,area,settlement,170:172:174,170:172:174,,,,,,,,PASS,"EU-CH-0004, layer building_fill"
+structure.greenhouse,area,settlement,170:172:174,226:226:226,,,,,,,,GROUP,
+structure.dam,point,settlement,196:198:200,,,,,,dam,,,PASS,"EU-CH-0004, layer construct, dam_wall"
+relief.embankment,line,relief,203:173:128,,1.0,,,,,talus,,GROUP,
+relief.cut,line,relief,203:173:128,,1.0,,,,,talus_down,,GROUP,
+relief.retaining,line,relief,203:173:128,,1.1,,,,,retaining,,GROUP,
+structure.ruins,area,settlement,170:172:174,255:255:255,,,,,,,,GROUP,
+cover.wood.broadleaf,area,vegetation,138:198:108,226:242:217,,,,,,,,PASS,"EU-CH-0004, layer landcover, forest"
+cover.wood.conifer,area,vegetation,138:198:108,226:242:217,,,,,,,,PASS,"EU-CH-0004, layer landcover, forest"
+cover.wood.mixed,area,vegetation,138:198:108,226:242:217,,,,,,,,PASS,"EU-CH-0004, layer landcover, forest"
+cover.wood.open,area,vegetation,138:198:108,226:242:217,,,,,,,,PASS,"EU-CH-0004, layer landcover, loose_forest"
+cover.heath,area,vegetation,138:198:108,226:242:217,,,,,,,,PASS,"EU-CH-0004, layer landcover, scrub"
+cover.vine,area,vegetation,138:198:108,255:255:255,,,,,,,,GROUP,
+cover.orchard,area,vegetation,138:198:108,255:255:255,,,,,,,,GROUP,
+cover.grass,area,vegetation,138:198:108,255:255:255,,,,,,,,GROUP,
+cover.crop,area,vegetation,138:198:108,226:226:226,,,,,,,,GROUP,
+cover.sand,area,vegetation,138:198:108,251:235:213,,,,,,,,PASS,"EU-CH-0004, layer landcover, sand"
+cover.scree,area,vegetation,138:198:108,255:255:255,,,,,,,,GROUP,
+cover.rock,area,vegetation,138:198:108,255:255:255,,,,,,,,GROUP,
+cover.glacier,area,vegetation,138:198:108,210:238:255,,,,,,,,PASS,"EU-CH-0004, layer landcover, glacier: 205 232 244 at 10 %"
+cover.wet,area,vegetation,138:198:108,255:255:255,,,,,,,,GROUP,
+cover.tree.remarkable,point,vegetation,138:198:108,,,,,,tree,,,GROUP,
+relief.contour,line,relief,203:173:128,,0.75,,,,,,,PASS,"EU-CH-0004, layer contour_line, every 100 m"
+relief.contour.normal,line,relief,203:173:128,,0.45,,,,,,,PASS,"EU-CH-0004, layer contour_line, every 20 m"
+relief.contour.intermediate,line,relief,203:173:128,,0.3,3 1.5,,,,,,GROUP,
+relief.contour.depression,line,relief,203:173:128,,0.6,,,,,,,GROUP,
+relief.crag,line,relief,203:173:128,,1.2,,,,,crag,,GROUP,
+relief.cliff,line,relief,203:173:128,,1.0,,,,,crag,,GROUP,
+relief.block,point,relief,203:173:128,,,,,,boulder,,,GROUP,
+relief.hole,point,relief,32:32:32,,,,,,sinkhole,,,PASS,"EU-CH-0004, layer poi_rank3 and spot_elevation"
+relief.sandpit,area,relief,203:173:128,240:218:188,,,,,,,,PASS,"EU-CH-0004, layer landuse, quarry"
+relief.crevasse,line,relief,203:173:128,,0.6,,,,,,,GROUP,
+pub.mark.geodetic,point,relief,203:173:128,,,,,,triangulation,,,GROUP,
+pub.church,point,services,136:85:13,,,,,,church,,,PASS,"EU-CH-0004, layer poi_rank2"
+pub.chapel,point,services,136:85:13,,,,,,chapel,,,PASS,"EU-CH-0004, layer poi_rank2"
+pub.moslem,point,services,32:32:32,,,,,,mosque,,,GROUP,
+pub.jewish,point,services,32:32:32,,,,,,synagogue,,,GROUP,
+pub.cemetery,point,services,32:32:32,,,,,,cemetery,,,GROUP,
+pub.townhall,point,services,32:32:32,,,,,,townhall,,,GROUP,
+pub.school,point,services,32:32:32,,,,,,school,,,GROUP,
+pub.hospital,point,services,32:32:32,,,,,,hospital,,,GROUP,
+pub.pharmacy,point,services,32:32:32,,,,,,pharmacy,,,GROUP,
+pub.doctor,point,services,32:32:32,,,,,,doctor,,,GROUP,
+pub.police,point,services,32:32:32,,,,,,police,,,GROUP,
+pub.post,point,services,32:32:32,,,,,,post,,,GROUP,
+pub.fuel,point,services,32:32:32,,,,,,fuel,,,GROUP,
+pub.parking,point,services,32:32:32,,,,,,parking,,,GROUP,
+pub.station,point,services,34:39:105,,,,,,station,,,PASS,"EU-CH-0004, layer poi_rank1"
+pub.cablecar,point,services,32:32:32,,,,,,cablecar,,,GROUP,
+pub.industry,point,services,32:32:32,,,,,,industry,,,GROUP,
+pub.silo,point,services,32:32:32,,,,,,silo,,,GROUP,
+pub.mast,point,services,32:32:32,,,,,,mast,,,PASS,"EU-CH-0004, layer poi_rank3 and spot_elevation"
+pub.windturbine,point,services,32:32:32,,,,,,windturbine,,,PASS,"EU-CH-0004, layer poi_rank3 and spot_elevation"
+pub.windmill,point,services,32:32:32,,,,,,windmill,,,GROUP,
+pub.tower,point,services,32:32:32,,,,,,tower,,,PASS,"EU-CH-0004, layer poi_rank3 and spot_elevation"
+pub.fort,point,services,136:85:13,,,,,,castle,,,PASS,"EU-CH-0004, layer poi_rank2"
+pub.blockhouse,point,services,32:32:32,,,,,,bunker,,,GROUP,
+pub.ruins,point,services,32:32:32,,,,,,ruins,,,GROUP,
+pub.archaeologic,point,services,32:32:32,,,,,,monument,,,GROUP,
+pub.menhir,point,services,32:32:32,,,,,,menhir,,,GROUP,
+pub.information,point,services,32:32:32,,,,,,information,,,GROUP,
+pub.viewpoint,point,services,32:32:32,,,,,,viewpoint,,,GROUP,
+pub.picnic,point,services,32:32:32,,,,,,picnic,,,GROUP,
+pub.camping,point,services,32:32:32,,,,,,camping,,,GROUP,
+pub.hostel,point,services,32:32:32,,,,,,hostel,,,GROUP,
+pub.hut,point,services,32:32:32,,,,,,hut,,,GROUP,
+pub.shelter,point,services,32:32:32,,,,,,shelter,,,GROUP,
+pub.sports,point,services,32:32:32,,,,,,sports,,,GROUP,
+pub.pool,point,services,32:32:32,,,,,,pool,,,GROUP,
+pub.golf,point,services,32:32:32,,,,,,golf,,,GROUP,
+pub.hiking,point,services,32:32:32,,,,,,hiking,,,GROUP,
+pub.climbing,point,services,32:32:32,,,,,,climbing,,,GROUP,
+pub.port,point,services,32:32:32,,,,,,port,,,GROUP,
+pub.layby,point,services,32:32:32,,,,,,picnic,,,GROUP,
+pub.radioalt,point,services,32:32:32,,,,,,radio_alt,,,GROUP,
+pub.lighthouse,point,marks,32:32:32,,,,,,lighthouse,,,GROUP,
+pub.beacon,point,marks,32:32:32,,,,,,beacon,,,GROUP,
+pub.light,point,marks,32:32:32,,,,,,light,,,GROUP,
+hazard.flood,area,risk,,226:226:226,,,,,,,0.55,FALL,
+ppr.zone,area,risk,,226:226:226,,,,,,,0.75,FALL,
+hazard.clay,area,risk,,226:226:226,,,,,,,0.6,FALL,
+hazard.slide,area,risk,,226:226:226,,,,,,,0.6,FALL,
+hazard.erosion,line,risk,158:158:158,,1.0,2 2,,,,,,FALL,
+hazard.submersion,area,risk,,226:226:226,,,,,,,0.55,FALL,
+clc,area,vegetation,138:198:108,226:226:226,,,,,,,,GROUP,

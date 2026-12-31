@@ -1,5 +1,5 @@
 # Plan IGN (BD TOPO), style «transparent»
-# standard FR-IGN-0004  compiled 2026-12-20
+# standard FR-IGN-0004  compiled 2026-12-31
 # r.color map=<dem> rules=<this file>
 # The classes of a topographic standard are not ordered; the ramp
 # below sorts them by ink, which is an ordering the standard does not

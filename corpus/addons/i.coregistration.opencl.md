@@ -33,14 +33,16 @@ Options:
 | threshold |  |  |  |  | Largest distance of an inlier to the model, in map units  |
 | device |  |  |  | auto | OpenCL device type |
 | platform |  |  |  |  | Use only OpenCL platforms whose name contains this text (e.g.  |
+| profile |  |  |  | auto | Device profile: cpu (host-memory device), igpu (shared memory,  |
+| precision |  |  |  | fp32 | Weight storage: fp16 halves the weight memory and bandwidth, the  |
 
 ## Source map
 
 - `adalam.c`: `adalam_defaults@23`, `cmp_keyed@118`, `duplicate_weights@159`, `confidence@205`, `inv2@211`, `first_couples@225`, `cmp_match@246`, `unique_matches@258`, `seed_radius@279`, `sqdist@293`
 - `dense.c`: `dense_check@37`, `ramp@81`, `track@124`, `dense_flush@132`, `dense_close@181`
-- `disk.c`: `disk_load@43`, `disk_alloc@84`, `stats@123`, `cmp_desc_float@157`, `disk_free@275`
+- `disk.c`: `disk_load@43`, `disk_alloc@84`, `stats@123`, `cmp_desc_float@157`, `disk_free@279`
 - `download.c`: `file_size@27`, `make_parent@36`, `download_file@84`
-- `eloftr.c`: `load_fusion@192`, `eloftr_load@232`, `walloc@262`, `rope_table@272`, `eloftr_alloc@293`, `backbone@369`, `transformer@451`, `coarse_match@473`, `fusion@575`, `fine_match@606`, `eloftr_free@683`
+- `eloftr.c`: `load_fusion@213`, `eloftr_load@253`, `walloc@283`, `rope_table@293`, `eloftr_alloc@314`, `backbone@390`, `transformer@472`, `coarse_match@494`, `fusion@606`, `fine_match@637`, `eloftr_free@719`
 - `gcp.c`: `gcp_add@25`, `grey@34`, `vertex@78`, `cmp_keyed@127`, `gcp_merge@136`, `east@193`, `north@198`
 - `image.c`: `image_free@225`
 - `main.c`: `default_weights_dir@97`, `file_exists@109`, `cmp_double@153`, `median@160`, `main@168`
@@ -50,17 +52,17 @@ Options:
 - `matcher_roma.c`: `roma_m_alloc@32`, `roma_m_run@41`, `valid_at@92`, `roma_m_destroy@197`
 - `maxflow.c`: `maxflow_new@32`, `maxflow_free@50`, `add_edge@68`, `maxflow_unary@86`, `bfs@109`, `augment@130`, `maxflow_solve@169`
 - `models.c`: `model_parse@28`, `poly_terms@39`, `model_min_points@53`, `nparams@66`, `monomials@72`, `cholesky@117`, `chol_solve@146`, `jacobi9@164`, `model_sqres@366`, `model_plausible@374`
-- `ocl_backend.c`: `ocl_errstr@36`, `ocl_check@80`, `contains_nocase@87`, `ocl_free@264`, `ocl_alloc@275`, `ocl_kernel@320`, `ocl_release@331`
-- `ops.c`: `ops_report@60`, `run1d@69`, `count@79`, `ops_init@86`, `ops_free@112`, `ops_mat@125`, `ops_bmat@132`, `ops_geom@206`, `ops_conv_out@213`, `ops_prelu@375`, `ops_act@388`, `row_group@403`, `ops_softmax_rows@431`, `ops_avgpool2@546`, `ops_transpose@580`
+- `ocl_backend.c`: `ocl_errstr@37`, `ocl_check@81`, `contains_nocase@88`, `ocl_parse_profile@113`, `ocl_parse_precision@138`, `pci_removable@202`, `ocl_detect_arch@237`, `ocl_arch_name@261`, `build_log@269`, `ocl_init@389`, `ocl_free@488`, `ocl_alloc@508`, `staging@549`, `ocl_f32_to_f16@626`, `ocl_f16_to_f32@665`, `ocl_is_half@730`, `ocl_allow_half@740`, `ocl_kernel@764`, `ocl_kernel_h@775`, `ocl_release@791`
+- `ops.c`: `ops_report@65`, `count@101`, `ops_init@108`, `ops_free@149`, `ops_mat@162`, `ops_bmat@169`, `ops_geom@279`, `ops_conv_out@286`, `ops_prelu@459`, `ops_act@472`, `row_group@487`, `ops_softmax_rows@517`, `ops_avgpool2@637`, `ops_transpose@675`
 - `progress.c`: `now@45`, `measured@57`, `cost@69`, `report@84`, `progress_plan@110`, `progress_begin@116`, `progress_part@134`, `progress_bytes@142`, `progress_end@150`, `progress_finish@162`
 - `pth_loader.c`: `rd16@42`, `rd32@47`, `rd64@53`, `read_at@58`, `zip_read_dir@66`, `pv_new@227`, `pv_append@240`, `push@249`, `pop@258`, `top@265`, `pop_mark@273`, `take@284`, `take_line@294`, `memo_put@310`, `memo_get@326`, `make_str@333`, `make_tuple_from@343`, `pv_int@354`, `is_global@362`, `reduce@368`, `persistent_load@418`, `run_pickle@463`, `dict_has_tensors@693`, `find_state_dict@706`, `index_find@763`, `index_free@773`, `pvm_free@784`, `pvm_next@807`, `json_ws@944`, `json_expect@951`, `json_string@960`, `json_int@979`, `json_skip@993`, `open_safetensors@1014`, `pth_open@1148`, `pth_find@1228`, `pth_strip_prefix@1238`, `pth_numel@1275`, `half_to_float@1285`, `elem_to_float@1312`
 - `robust.c`: `robust_parse@48`, `lower_three_halves@79`, `next_rand@102`, `rand_below@111`, `magsac_loss@117`, `magsac_weight@129`, `uses_magsac@136`, `uses_gc@141`, `quality@148`, `plausible@177`, `refit_inliers@183`, `irls@194`, `neighbourhood@219`, `gc_label@295`, `cmp_keyed@359`, `multiplicity@366`, `unique_sample@446`, `prosac_sample@462`, `spread_ok@482`
-- `roma.c`: `cubic_weights@242`, `interp_pos@261`, `load_dino@300`, `load_gp@328`, `load_refiner@352`, `load_refiner2@460`, `roma_load_v2@533`, `walloc@546`, `side@554`, `roma_alloc@559`, `attention@679`, `dino@717`, `vgg@742`, `gp_solve@772`, `row_norm@858`, `gp@873`, `decoder@900`, `vgg2@1000`, `pil_cubic@1108`, `zero@1258`, `release_block@1437`, `release_refiner@1448`, `roma_free@1464`
-- `tests/conftest.py`: `session@38`, `checkpoint@78`, `eloftr_weights@87`, `matchanything_weights@96`, `roma_dir@105`, `matchanything_roma_weights@115`, `romav2_dir@127`, `platform@136`
+- `roma.c`: `cubic_weights@263`, `interp_pos@282`, `load_dino@321`, `load_gp@349`, `load_refiner@373`, `load_refiner2@481`, `roma_load_v2@554`, `walloc@567`, `side@575`, `roma_alloc@580`, `attention@700`, `dino@738`, `vgg@763`, `gp_solve@793`, `row_norm@881`, `gp@898`, `decoder@925`, `vgg2@1041`, `pil_cubic@1163`, `zero@1313`, `release_block@1492`, `release_refiner@1503`, `roma_free@1519`
+- `tests/conftest.py`: `session@38`, `checkpoint@78`, `eloftr_weights@87`, `matchanything_weights@96`, `roma_dir@105`, `matchanything_roma_weights@115`, `romav2_dir@127`, `platform@136`, `precision@141`
 - `tests/eval/eval_basemaps.py`: `run_module@44`, `read_points@81`, `coverage@106`, `ranks_residual@116`, `poly_terms@136`, `loo_residuals@143`, `shift_grid@158`, `main@180`
 - `tests/eval/eval_synthetic.py`: `field@65`, `warp@98`, `paste_objects@108`, `radiometry@129`, `run_module@138`, `read_points@174`, `cycle_stats@205`, `calibration@224`, `score@241`, `score_dense@299`, `main@331`
 - `tests/eval/prepare_hyperspectral.py`: `main@31`
-- `tests/i_coregistration_opencl_test.py`: `test_group_must_hold_three_bands@14`, `test_dry_run_needs_points@27`, `test_refinement_flags_contradict@39`, `test_missing_checkpoint_offline@52`, `test_matchanything_offline@62`, `test_matchanything_roma_not_downloaded@77`, `test_max_sd_needs_roma_v2ref@94`, `test_max_cycle_needs_dense_matcher@106`, `test_rejects_file_that_is_not_a_checkpoint@117`, `test_recovers_known_shift@131`, `test_eloftr_recovers_known_shift@168`, `test_estimator_rejects_moved_object@202`, `test_matchanything_recovers_known_shift@244`, `test_roma_recovers_known_shift@265`, `test_matchanything_roma_recovers_known_shift@314`, `test_roma_v2ref_offline@343`, `test_roma_v2ref_recovers_known_shift@356`
+- `tests/i_coregistration_opencl_test.py`: `test_group_must_hold_three_bands@14`, `test_dry_run_needs_points@27`, `test_refinement_flags_contradict@39`, `test_missing_checkpoint_offline@52`, `test_matchanything_offline@62`, `test_matchanything_roma_not_downloaded@77`, `test_max_sd_needs_roma_v2ref@94`, `test_max_cycle_needs_dense_matcher@106`, `test_rejects_file_that_is_not_a_checkpoint@117`, `test_recovers_known_shift@131`, `test_eloftr_recovers_known_shift@169`, `test_estimator_rejects_moved_object@205`, `test_matchanything_recovers_known_shift@248`, `test_roma_recovers_known_shift@271`, `test_matchanything_roma_recovers_known_shift@321`, `test_roma_v2ref_offline@351`, `test_roma_v2ref_recovers_known_shift@364`
 - `tests/ops_check.c`: `urand@36`, `rand_host@44`, `zeros@79`, `output@88`, `record@98`, `case_conv1x1@136`, `case_instnorm@183`, `case_layernorm@203`, `case_softmax@220`, `case_transpose@359`, `case_elementwise@371`, `case_fold_bn@400`, `main@434`
 - `tests/ops_compare.py`: `act@29`, `number@41`, `ref_gemm@73`, `ref_conv1x1@84`, `ref_conv2d@90`, `ref_instnorm@108`, `ref_layernorm@116`, `ref_softmax@122`, `ref_attention@126`, `ref_rope@140`, `ref_resize@165`, `ref_grid_sample@181`, `ref_unfold@193`, `ref_pool@198`, `ref_transpose@209`, `ref_elementwise@213`, `ref_fold_bn@223`, `main@257`
 - `tests/reference_compare.py`: `load_kp@32`, `main@37`
@@ -910,9 +912,35 @@ control points with its median absolute deviation.
 
 **device** selects the first GPU (`gpu`), the first CPU device (`cpu`),
 or the first GPU and else the first CPU (`auto`); **platform** restricts
-the search to platforms whose name contains the given text. A GPU is
-strongly recommended. With Mesa's rusticl, set `RUSTICL_ENABLE` to the
-driver, e.g. `RUSTICL_ENABLE=radeonsi`.
+the search to platforms whose name (or vendor) contains the given text,
+e.g. `rusticl` or `PoCL`. A GPU is strongly recommended. With Mesa's
+rusticl, set `RUSTICL_ENABLE` to the driver, e.g.
+`RUSTICL_ENABLE=radeonsi`.
+
+**profile** picks the device profile, which chooses the buffer strategy
+and the GEMM kernels: `cpu` (host-memory device, e.g. PoCL: buffers in
+host memory, GEMM kernels without local memory), `igpu` (GPU sharing
+host memory: transfers by mapping instead of copying, the driver places
+the buffers), `dgpu` (GPU with its own memory on an internal link),
+`egpu` (GPU behind a slow link, e.g. Thunderbolt: transfers of at least
+64 KiB through a pinned staging buffer). `auto` (the default) detects
+the profile from the device and logs it with its reason; a forced
+profile that cannot run fails loudly, there is no silent fallback.
+`$I_COREGISTRATION_OPENCL_PROFILE` gives the same when the option is
+not set.
+
+**precision** picks how the GEMM weight matrices (operand B of the
+linear layers: RoMa's and DINOv2's and the refiners' attention and MLP
+weights, Efficient LoFTR's and MatchAnything's) are stored: `fp32` (the
+default) or `fp16` (IEEE half, about half the weight memory and
+bandwidth; the arithmetic stays fp32, and the results stay within the
+fp32 tolerances of the tests). A device that cannot build the
+half-precision GEMM program fails loudly rather than falling back.
+
+With `I_COREGISTRATION_OPENCL_PROFILE` set, every kernel launch is
+timed (wall clock around the queue, as the event timestamps are wrong
+on rusticl iris) and reported at the end with its bytes, GB/s and
+GFLOP/s.
 
 ### Performance
 

@@ -357,6 +357,18 @@ glyphs:
     parts:
       - {type: path, close: true, fill: none, stroke: body, pts: [[0.5,0.9],[0.1,0.1],[0.9,0.1]]}
       - {type: circle, c: [0.5,0.36], r: 0.09, fill: body, stroke: none}
+  square:
+    desc: "filled square: a building or a public place on a small-scale map"
+    parts:
+      - {type: rect, box: [0.0,0.0,1.0,1.0], fill: body}
+  disc:
+    desc: "filled dot"
+    parts:
+      - {type: circle, c: [0.5,0.5], r: 0.5, fill: body, stroke: none}
+  circle:
+    desc: "open circle"
+    parts:
+      - {type: circle, c: [0.5,0.5], r: 0.42, fill: none, stroke: body}
   boulder:
     desc: "isolated block"
     parts:
@@ -519,3 +531,21 @@ area_symbols:
       - {type: circle, c: [0.5, 0.5], r: 0.44, fill: none, stroke: body}
       - {type: circle, c: [0.5, 0.6], r: 0.2, fill: body, stroke: none}
       - {type: path, close: false, stroke: body, pts: [[0.5,0.24],[0.5,0.42]]}
+
+# =====================================================================
+# Engraved patterns: small marks at the nodes of a staggered field. `step`
+# is the node spacing in points on paper, `marks` the strokes drawn at
+# each node, side by side. No surveyed standard gives a metric for the
+# spacing of a small engraving, so the step is ours.
+# =====================================================================
+pattern_fields:
+  marsh: {step: 7, marks: [dash, tick]}
+  tidal: {step: 6, marks: [dash]}
+  wet: {step: 7, marks: [dash, tick]}
+  sand: {step: 5, marks: [dot]}
+  scree: {step: 6, marks: [tick_down]}
+  rock: {step: 6, marks: [slant]}
+  crevasse: {step: 9, marks: [dash_thick]}
+  cemetery: {step: 8, marks: [cross]}
+  heath: {step: 7, marks: [heath]}
+  ruin: {step: 8, marks: [xcross]}

@@ -6,7 +6,7 @@ class **AbsoluteTemporalExtent**(table=None, ident=None, start_time=None, end_ti
 
 This is the absolute time class for all maps and spacetime datasets
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_extent.py:1028`
+Source: `/usr/local/grass87/etc/python/grass/temporal/temporal_extent.py:1028`
 
 - **print_info**(self) -> None - Print information about this class in human readable style
 - **print_shell_info**(self) -> None - Print information about this class in shell style
@@ -15,13 +15,14 @@ class **AbstractDataset**() -> 'None'
 
 This is the base class for all datasets
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/abstract_dataset.py:22`
+Source: `/usr/local/grass87/etc/python/grass/temporal/abstract_dataset.py:23`
 
 - **check_relative_time_unit**(self, unit) -> 'bool' - Check if unit is of type  year(s), month(s), day(s), hour(s),
 - **delete**(self) - Delete dataset from database if it exists
 - **get_absolute_time**(self) - Returns the start time, the end
 - **get_id**(self) - Return the unique identifier of the dataset
 - **get_mapset**(self) - Return the mapset
+- **get_metadata_dict**(self) -> 'dict' - Build a dictionary from internal metadata storage for JSON output.
 - **get_name**(self) - Return the name
 - **get_new_instance**(self, ident) - Return a new instance with the type of this class
 - **get_number_of_relations**(self) - Return a dictionary in which the keys are the relation names and the
@@ -67,21 +68,21 @@ class **AbstractDatasetComparisonKeyEndTime**(obj, *args) -> 'None'
 
 This comparison key can be used to sort lists of abstract datasets
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/abstract_dataset.py:628`
+Source: `/usr/local/grass87/etc/python/grass/temporal/abstract_dataset.py:665`
 
 
 class **AbstractDatasetComparisonKeyStartTime**(obj, *args) -> 'None'
 
 This comparison key can be used to sort lists of abstract datasets
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/abstract_dataset.py:577`
+Source: `/usr/local/grass87/etc/python/grass/temporal/abstract_dataset.py:614`
 
 
 class **AbstractMapDataset**() -> None
 
 This is the base class for all maps (raster, vector, raster3d).
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/abstract_map_dataset.py:33`
+Source: `/usr/local/grass87/etc/python/grass/temporal/abstract_map_dataset.py:33`
 
 - **_convert_timestamp**(self) - Convert the valid time into a grass datetime library
 - **add_stds_to_register**(self, stds_id, dbif=None, execute: bool = True) - Add a new space time dataset to the register
@@ -90,6 +91,7 @@ Source: `/usr/local/grass86/etc/python/grass/temporal/abstract_map_dataset.py:33
 - **delete**(self, dbif=None, update: bool = True, execute: bool = True) - Delete a map entry from database if it exists
 - **get_layer**(self) - Return the layer of the map
 - **get_map_id**(self) - Return the map id. The map id is the unique identifier
+- **get_metadata_dict**(self) - Build a dictionary from internal metadata storage for JSON output.
 - **get_new_stds_instance**(self, ident) - Return a new space time dataset instance that store maps with the
 - **get_readonly**(self) -> bool - Return True if this map is read-only (belongs to a foreign mapset)
 - **get_registered_stds**(self, dbif=None, mapset=None) - Return all space time dataset ids in which this map is registered
@@ -126,7 +128,7 @@ class **AbstractSTDSRegister**(table=None, ident=None, registered_stds=None) -> 
 
 This is the base class for all maps to store the space time datasets
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/base.py:1144`
+Source: `/usr/local/grass87/etc/python/grass/temporal/base.py:1144`
 
 - **get_id**(self) - Convenient method to get the unique identifier (primary key)
 - **get_registered_stds**(self) - Get the comma separated list of space time datasets ids
@@ -139,7 +141,7 @@ class **AbstractSpaceTimeDataset**(ident) -> 'None'
 
 Abstract space time dataset class
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/abstract_space_time_dataset.py:46`
+Source: `/usr/local/grass87/etc/python/grass/temporal/abstract_space_time_dataset.py:49`
 
 - **_update_map_timestamps**(self, maps, date_list, dbif) -> 'None' - Update the timestamps of maps with the start and end time
 - **_update_where_statement_by_semantic_label**(self, where) - Update given SQL WHERE statement by semantic label.
@@ -155,6 +157,7 @@ Source: `/usr/local/grass86/etc/python/grass/temporal/abstract_space_time_datase
 - **get_initial_values**(self) - Return the initial values: temporal_type,
 - **get_map_register**(self) - Return the name of the map register table
 - **get_map_time**(self) - Return the type of the map time, interval, point, mixed or invalid
+- **get_metadata_dict**(self) - Build a dictionary from internal metadata storage for JSON output.
 - **get_name**(self, semantic_label: 'bool' = True) - Get dataset name including semantic label filter if enabled.
 - **get_new_map_instance**(self, ident=None) - Return a new instance of a map which is associated
 - **get_registered_maps**(self, columns=None, where=None, order=None, dbif=None, group=None, spatial_extent=None, spatial_relation=None) - Return SQL rows of the selected registered maps.
@@ -189,7 +192,7 @@ class **CLibrariesInterface**() -> 'None'
 
 Fast and exit-safe interface to GRASS C-libraries functions
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/c_libraries_interface.py:1246`
+Source: `/usr/local/grass87/etc/python/grass/temporal/c_libraries_interface.py:1246`
 
 - **available_mapsets**(self) - Return all available mapsets the user can access as a list of strings
 - **fatal_error**(self, mapset=None) - Generate a fatal error in libgis.
@@ -230,7 +233,7 @@ class **DBConnection**(backend=None, dbstring: 'str | None' = None) -> 'None'
 
 This class represents the database interface connection
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/core.py:1325`
+Source: `/usr/local/grass87/etc/python/grass/temporal/core.py:1325`
 
 - **check_table**(self, table_name: 'str') - Check if a table exists in the temporal database
 - **close**(self) -> 'None' - Close the DBMI connection
@@ -247,7 +250,7 @@ class **DatasetBase**(table=None, ident: 'str | None' = None, name: 'str | None'
 
 This is the base class for all maps and spacetime datasets storing
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/base.py:586`
+Source: `/usr/local/grass87/etc/python/grass/temporal/base.py:586`
 
 - **creator**(property) - property
 - **ctime**(property) - property
@@ -281,7 +284,7 @@ class **DictSQLSerializer**() -> 'None'
 
 (no docstring)
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/base.py:40`
+Source: `/usr/local/grass87/etc/python/grass/temporal/base.py:40`
 
 - **clear**(self) -> 'None' - Initialize the internal storage
 - **deserialize**(self, row) -> 'None' - Convert the content of the dbmi dictionary like row into the
@@ -292,14 +295,14 @@ class **FatalError**(msg) -> 'None'
 
 Common base class for all non-exit exceptions.
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_algebra.py:754`
+Source: `/usr/local/grass87/etc/python/grass/temporal/temporal_algebra.py:754`
 
 
 class **GlobalTemporalVar**() -> 'None'
 
 This class handles global temporal variable conditional expressions,
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_algebra.py:703`
+Source: `/usr/local/grass87/etc/python/grass/temporal/temporal_algebra.py:703`
 
 - **get_type**(self) -> "Literal['global', 'boolean', 'operator', 'timediff'] | None" - 
 - **get_type_value**(self) - 
@@ -308,28 +311,28 @@ class **RPCDefs**(/, *args, **kwargs)
 
 (no docstring)
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/c_libraries_interface.py:45`
+Source: `/usr/local/grass87/etc/python/grass/temporal/c_libraries_interface.py:45`
 
 
 class **Raster3DAbsoluteTime**(ident=None, start_time=None, end_time=None) -> None
 
 This is the absolute time class for all maps and spacetime datasets
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_extent.py:1060`
+Source: `/usr/local/grass87/etc/python/grass/temporal/temporal_extent.py:1060`
 
 
 class **Raster3DBase**(ident=None, name: 'str | None' = None, mapset=None, creator=None, creation_time=None, temporal_type=None) -> 'None'
 
 Time stamped 3D raster map base information class
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/base.py:891`
+Source: `/usr/local/grass87/etc/python/grass/temporal/base.py:891`
 
 
 class **Raster3DDataset**(ident) -> 'None'
 
 Raster3d dataset class
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/space_time_datasets.py:490`
+Source: `/usr/local/grass87/etc/python/grass/temporal/space_time_datasets.py:490`
 
 - **get_new_instance**(self, ident) - Return a new instance with the type of this class
 - **get_new_stds_instance**(self, ident) - Return a new space time dataset instance in which maps
@@ -353,7 +356,7 @@ class **Raster3DMetadata**(ident=None, datatype=None, cols=None, rows=None, dept
 
 This is the raster3d metadata class
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/metadata.py:439`
+Source: `/usr/local/grass87/etc/python/grass/temporal/metadata.py:439`
 
 - **depths**(property) - property
 - **get_depths**(self) - Get number of depths
@@ -368,42 +371,42 @@ class **Raster3DRelativeTime**(ident=None, start_time=None, end_time=None, unit=
 
 This is the relative time class for all maps and space time datasets
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_extent.py:1336`
+Source: `/usr/local/grass87/etc/python/grass/temporal/temporal_extent.py:1336`
 
 
 class **Raster3DSTDSRegister**(ident=None, registered_stds=None) -> 'None'
 
 Time stamped 3D raster map base information class
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/base.py:1229`
+Source: `/usr/local/grass87/etc/python/grass/temporal/base.py:1229`
 
 
 class **Raster3DSpatialExtent**(ident=None, north=None, south=None, east=None, west=None, top=None, bottom=None) -> None
 
 This is the spatial extent base class for all maps and space time datasets
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/spatial_extent.py:1966`
+Source: `/usr/local/grass87/etc/python/grass/temporal/spatial_extent.py:1966`
 
 
 class **RasterAbsoluteTime**(ident=None, start_time=None, end_time=None) -> None
 
 This is the absolute time class for all maps and spacetime datasets
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_extent.py:1053`
+Source: `/usr/local/grass87/etc/python/grass/temporal/temporal_extent.py:1053`
 
 
 class **RasterBase**(ident=None, name: 'str | None' = None, mapset=None, creator=None, creation_time=None, temporal_type=None) -> 'None'
 
 Time stamped raster map base information class
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/base.py:867`
+Source: `/usr/local/grass87/etc/python/grass/temporal/base.py:867`
 
 
 class **RasterDataset**(ident) -> 'None'
 
 Raster dataset class
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/space_time_datasets.py:67`
+Source: `/usr/local/grass87/etc/python/grass/temporal/space_time_datasets.py:67`
 
 - **get_new_instance**(self, ident) - Return a new instance with the type of this class
 - **get_new_stds_instance**(self, ident) - Return a new space time dataset instance in which maps
@@ -430,7 +433,7 @@ class **RasterMetadata**(ident=None, datatype=None, cols=None, rows=None, number
 
 This is the raster metadata class
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/metadata.py:313`
+Source: `/usr/local/grass87/etc/python/grass/temporal/metadata.py:313`
 
 - **get_semantic_label**(self) - Get the semantic label identifier
 - **print_info**(self) -> None - Print information about this class.
@@ -442,7 +445,7 @@ class **RasterMetadataBase**(table=None, ident=None, datatype=None, cols=None, r
 
 This is the metadata base class for time stamped raster and raster3d maps
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/metadata.py:34`
+Source: `/usr/local/grass87/etc/python/grass/temporal/metadata.py:34`
 
 - **_print_info_body**(self, shell: bool = False) -> None - Print information about this class (body part).
 - **_print_info_head**(self, shell: bool = False) -> None - Print information about this class (head part).
@@ -479,28 +482,28 @@ class **RasterRelativeTime**(ident=None, start_time=None, end_time=None, unit=No
 
 This is the relative time class for all maps and space time datasets
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_extent.py:1329`
+Source: `/usr/local/grass87/etc/python/grass/temporal/temporal_extent.py:1329`
 
 
 class **RasterSTDSRegister**(ident=None, registered_stds=None) -> 'None'
 
 Time stamped raster map base information class
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/base.py:1220`
+Source: `/usr/local/grass87/etc/python/grass/temporal/base.py:1220`
 
 
 class **RasterSpatialExtent**(ident=None, north=None, south=None, east=None, west=None, top=None, bottom=None) -> None
 
 This is the spatial extent base class for all maps and space time datasets
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/spatial_extent.py:1950`
+Source: `/usr/local/grass87/etc/python/grass/temporal/spatial_extent.py:1950`
 
 
 class **RelativeTemporalExtent**(table=None, ident=None, start_time=None, end_time=None, unit=None) -> None
 
 This is the relative time class for all maps and space time datasets
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_extent.py:1226`
+Source: `/usr/local/grass87/etc/python/grass/temporal/temporal_extent.py:1226`
 
 - **get_unit**(self) - Get the unit of the relative time
 - **print_info**(self) -> None - Print information about this class in human readable style
@@ -513,7 +516,7 @@ class **SQLDatabaseInterface**(table=None, ident=None) -> 'None'
 
 This class represents the SQL database interface
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/base.py:199`
+Source: `/usr/local/grass87/etc/python/grass/temporal/base.py:199`
 
 - **delete**(self, dbif=None) -> 'None' - Delete the entry of this object from the temporal database
 - **get_delete_statement**(self) - Return the delete string
@@ -537,7 +540,7 @@ class **SQLDatabaseInterfaceConnection**(mapsets: 'str | None' = None) -> 'None'
 
 (no docstring)
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/core.py:1105`
+Source: `/usr/local/grass87/etc/python/grass/temporal/core.py:1105`
 
 - **_create_mapset_error_message**(self, mapset) -> 'str' - 
 - **add_mapset**(self, mapset) - Ensure the temporal database of the given mapset is part of this
@@ -557,7 +560,7 @@ class **STDSAbsoluteTime**(table=None, ident=None, start_time=None, end_time=Non
 
 This class implements the absolute time extent for space time dataset
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_extent.py:1077`
+Source: `/usr/local/grass87/etc/python/grass/temporal/temporal_extent.py:1077`
 
 - **get_granularity**(self) - Get the granularity of the space time dataset
 - **get_map_time**(self) - Get the type of the map time
@@ -572,7 +575,7 @@ class **STDSBase**(table=None, ident=None, name: 'str | None' = None, mapset=Non
 
 Base class for space time datasets
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/base.py:955`
+Source: `/usr/local/grass87/etc/python/grass/temporal/base.py:955`
 
 - **get_mtime**(self) - Get the modification time of the space time dataset, datatype is
 - **get_semantic_type**(self) - Get the semantic type of the space time dataset
@@ -586,7 +589,7 @@ class **STDSMetadataBase**(table=None, ident=None, title=None, description=None,
 
 This is the space time dataset metadata base class for
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/metadata.py:962`
+Source: `/usr/local/grass87/etc/python/grass/temporal/metadata.py:962`
 
 - **_print_info_body**(self, shell: bool = False) -> None - Print information about this class (body part).
 - **_print_info_head**(self, shell: bool = False) -> None - Print information about this class (head part).
@@ -612,7 +615,7 @@ class **STDSRasterMetadataBase**(table=None, ident=None, title=None, description
 
 This is the space time dataset metadata base
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/metadata.py:1159`
+Source: `/usr/local/grass87/etc/python/grass/temporal/metadata.py:1159`
 
 - **_print_info_body**(self, shell: bool = False) -> None - Print information about this class (body part).
 - **aggregation_type**(property) - property
@@ -639,7 +642,7 @@ class **STDSRelativeTime**(table=None, ident=None, start_time=None, end_time=Non
 
 This is the relative time class for all maps and space time datasets
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_extent.py:1353`
+Source: `/usr/local/grass87/etc/python/grass/temporal/temporal_extent.py:1353`
 
 - **get_granularity**(self) - Get the granularity of the space time dataset
 - **get_map_time**(self) - Get the type of the map time
@@ -654,21 +657,21 @@ class **STR3DSAbsoluteTime**(ident=None, start_time=None, end_time=None, granula
 
 This class implements the absolute time extent for space time dataset
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_extent.py:1205`
+Source: `/usr/local/grass87/etc/python/grass/temporal/temporal_extent.py:1205`
 
 
 class **STR3DSBase**(ident=None, name: 'str | None' = None, mapset=None, semantic_type=None, creator=None, ctime=None, ttype=None) -> 'None'
 
 Space time 3D raster dataset base information class
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/base.py:1089`
+Source: `/usr/local/grass87/etc/python/grass/temporal/base.py:1089`
 
 
 class **STR3DSMetadata**(ident=None, raster3d_register=None, title=None, description=None) -> None
 
 This is the space time 3D raster metadata class
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/metadata.py:1578`
+Source: `/usr/local/grass87/etc/python/grass/temporal/metadata.py:1578`
 
 - **_print_info_body**(self, shell: bool = False) -> None - Print information about this class (body part).
 - **get_raster3d_register**(self) - Get the raster3d map register table name
@@ -685,35 +688,35 @@ class **STR3DSRelativeTime**(ident=None, start_time=None, end_time=None, unit=No
 
 This is the relative time class for all maps and space time datasets
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_extent.py:1499`
+Source: `/usr/local/grass87/etc/python/grass/temporal/temporal_extent.py:1499`
 
 
 class **STR3DSSpatialExtent**(ident=None, north=None, south=None, east=None, west=None, top=None, bottom=None) -> None
 
 This is the spatial extent base class for all maps and space time datasets
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/spatial_extent.py:2022`
+Source: `/usr/local/grass87/etc/python/grass/temporal/spatial_extent.py:2022`
 
 
 class **STRDSAbsoluteTime**(ident=None, start_time=None, end_time=None, granularity=None) -> None
 
 This class implements the absolute time extent for space time dataset
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_extent.py:1196`
+Source: `/usr/local/grass87/etc/python/grass/temporal/temporal_extent.py:1196`
 
 
 class **STRDSBase**(ident=None, name: 'str | None' = None, mapset=None, semantic_type=None, creator=None, ctime=None, ttype=None) -> 'None'
 
 Space time raster dataset base information class
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/base.py:1063`
+Source: `/usr/local/grass87/etc/python/grass/temporal/base.py:1063`
 
 
 class **STRDSMetadata**(ident=None, raster_register=None, title=None, description=None) -> None
 
 This is the raster metadata class
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/metadata.py:1383`
+Source: `/usr/local/grass87/etc/python/grass/temporal/metadata.py:1383`
 
 - **_print_info_body**(self, shell: bool = False) -> None - Print information about this class (body part).
 - **get_number_of_semantic_labels**(self) - Get the number of registered semantic labels
@@ -730,35 +733,35 @@ class **STRDSRelativeTime**(ident=None, start_time=None, end_time=None, unit=Non
 
 This is the relative time class for all maps and space time datasets
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_extent.py:1477`
+Source: `/usr/local/grass87/etc/python/grass/temporal/temporal_extent.py:1477`
 
 
 class **STRDSSpatialExtent**(ident=None, north=None, south=None, east=None, west=None, top=None, bottom=None) -> None
 
 This is the spatial extent base class for all maps and space time datasets
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/spatial_extent.py:2006`
+Source: `/usr/local/grass87/etc/python/grass/temporal/spatial_extent.py:2006`
 
 
 class **STVDSAbsoluteTime**(ident=None, start_time=None, end_time=None, granularity=None) -> None
 
 This class implements the absolute time extent for space time dataset
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_extent.py:1214`
+Source: `/usr/local/grass87/etc/python/grass/temporal/temporal_extent.py:1214`
 
 
 class **STVDSBase**(ident=None, name: 'str | None' = None, mapset=None, semantic_type=None, creator=None, ctime=None, ttype=None) -> 'None'
 
 Space time vector dataset base information class
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/base.py:1115`
+Source: `/usr/local/grass87/etc/python/grass/temporal/base.py:1115`
 
 
 class **STVDSMetadata**(ident=None, vector_register=None, title=None, description=None) -> None
 
 This is the space time vector dataset metadata class
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/metadata.py:1734`
+Source: `/usr/local/grass87/etc/python/grass/temporal/metadata.py:1734`
 
 - **_print_info_body**(self, shell: bool = False) -> None - Print information about this class (body part).
 - **get_number_of_areas**(self) - Get the number of areas of all registered maps,
@@ -795,21 +798,21 @@ class **STVDSRelativeTime**(ident=None, start_time=None, end_time=None, unit=Non
 
 This is the relative time class for all maps and space time datasets
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_extent.py:1521`
+Source: `/usr/local/grass87/etc/python/grass/temporal/temporal_extent.py:1521`
 
 
 class **STVDSSpatialExtent**(ident=None, north=None, south=None, east=None, west=None, top=None, bottom=None) -> None
 
 This is the spatial extent base class for all maps and space time datasets
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/spatial_extent.py:2038`
+Source: `/usr/local/grass87/etc/python/grass/temporal/spatial_extent.py:2038`
 
 
 class **SpaceTimeRaster3DDataset**(ident) -> 'None'
 
 Space time raster3d dataset class
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/space_time_datasets.py:1334`
+Source: `/usr/local/grass87/etc/python/grass/temporal/space_time_datasets.py:1334`
 
 - **get_map_register**(self) - Return the name of the map register table
 - **get_new_instance**(self, ident) - Return a new instance with the type of this class
@@ -828,7 +831,7 @@ class **SpaceTimeRasterDataset**(ident) -> 'None'
 
 Space time raster dataset class
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/space_time_datasets.py:1218`
+Source: `/usr/local/grass87/etc/python/grass/temporal/space_time_datasets.py:1218`
 
 - **get_map_register**(self) - Return the name of the map register table
 - **get_new_instance**(self, ident) - Return a new instance with the type of this class
@@ -848,7 +851,7 @@ class **SpaceTimeVectorDataset**(ident) -> 'None'
 
 Space time vector dataset class
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/space_time_datasets.py:1455`
+Source: `/usr/local/grass87/etc/python/grass/temporal/space_time_datasets.py:1455`
 
 - **get_map_register**(self) - Return the name of the map register table
 - **get_new_instance**(self, ident) - Return a new instance with the type of this class
@@ -867,7 +870,7 @@ class **SpatialExtent**(table=None, ident=None, north=None, south=None, east=Non
 
 This is the spatial extent base class for all maps and space time datasets
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/spatial_extent.py:76`
+Source: `/usr/local/grass87/etc/python/grass/temporal/spatial_extent.py:76`
 
 - **bottom**(property) - property
 - **contain**(self, extent) - Return True if this extent (A) contains the provided spatial
@@ -933,7 +936,7 @@ class **SpatialTopologyDatasetConnector**() -> None
 
 This class implements a spatial topology access structure to connect
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/spatial_topology_dataset_connector.py:18`
+Source: `/usr/local/grass87/etc/python/grass/temporal/spatial_topology_dataset_connector.py:18`
 
 - **_generate_map_list_string**(self, map_list, line_wrap: bool = True) - 
 - **append_contain**(self, map) -> None - Append a map that this map spatially contains
@@ -970,7 +973,7 @@ class **SpatioTemporalTopologyBuilder**() -> None
 
 This class is designed to build the spatio-temporal topology
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/spatio_temporal_relationships.py:30`
+Source: `/usr/local/grass87/etc/python/grass/temporal/spatio_temporal_relationships.py:30`
 
 - **_build_internal_iteratable**(self, maps, spatial) -> None - Build an iterable temporal topology structure for all maps in
 - **_build_iteratable**(self, maps, spatial) -> None - Build an iterable temporal topology structure for
@@ -987,7 +990,7 @@ class **TemporalAlgebraLexer**(/, *args, **kwargs)
 
 Lexical analyzer for the GRASS temporal algebra
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_algebra.py:479`
+Source: `/usr/local/grass87/etc/python/grass/temporal/temporal_algebra.py:479`
 
 - **build**(self, **kwargs) -> 'None' - 
 - **t_DATE**(self, t) - "\d\d\d\d-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])"
@@ -1006,7 +1009,7 @@ class **TemporalAlgebraParser**(pid: 'int | None' = None, run: 'bool' = True, de
 
 The temporal algebra class
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_algebra.py:762`
+Source: `/usr/local/grass87/etc/python/grass/temporal/temporal_algebra.py:762`
 
 - **_check_spatial_topology_entries**(self, spatial_topo_list, spatial_relations) - Check the spatial topology entries in the spatial relation list
 - **_check_spatial_topology_relation**(self, spatial_topo_list, map_a, map_b) - Check if map_b has one of the spatial topological relations to map_a that is
@@ -1070,7 +1073,7 @@ class **TemporalExtent**(table=None, ident=None, start_time=None, end_time=None)
 
 This is the abstract time base class for relative and absolute time
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_extent.py:26`
+Source: `/usr/local/grass87/etc/python/grass/temporal/temporal_extent.py:26`
 
 - **adjacent**(self, extent) -> bool - Return True if this temporal extent (A) is a meeting neighbor the
 - **after**(self, extent) -> bool - Return True if this temporal extent (A) is located after the
@@ -1102,11 +1105,19 @@ Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_extent.py:26`
 - **temporal_relation**(self, extent) - Returns the temporal relation between temporal objects
 - **union**(self, extent) - Creates a union with this temporal extent and the provided one.
 
+class **TemporalJSONEncoder**(*, skipkeys=False, ensure_ascii=True, check_circular=True, allow_nan=True, sort_keys=False, indent=None, separators=None, default=None)
+
+Custom JSON encoder with datetime support for GRASS GIS.
+
+Source: `/usr/local/grass87/etc/python/grass/temporal/utils.py:15`
+
+- **default**(self, obj) - Override default JSON encoding for datetime objects.
+
 class **TemporalOperatorLexer**(/, *args, **kwargs)
 
 Lexical analyzer for the GRASS temporal operator
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_operator.py:144`
+Source: `/usr/local/grass87/etc/python/grass/temporal/temporal_operator.py:144`
 
 - **build**(self, **kwargs) -> None - 
 - **t_NAME**(self, t) - [a-zA-Z_][a-zA-Z_0-9]*
@@ -1119,7 +1130,7 @@ class **TemporalOperatorParser**() -> None
 
 The temporal operator class
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_operator.py:284`
+Source: `/usr/local/grass87/etc/python/grass/temporal/temporal_operator.py:284`
 
 - **p_arithmetic_operator**(self, t) -> None - arithmetic : MOD
 - **p_error**(self, t) - 
@@ -1144,7 +1155,7 @@ class **TemporalRaster3DAlgebraParser**(pid: 'int | None' = None, run: 'bool' = 
 
 The temporal raster algebra class
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_raster3d_algebra.py:24`
+Source: `/usr/local/grass87/etc/python/grass/temporal/temporal_raster3d_algebra.py:24`
 
 - **p_statement_assign**(self, t) -> 'None' - statement : stds EQUALS expr
 - **p_ts_neighbor_operation**(self, t) -> 'None' - expr : stds L_SPAREN number COMMA number COMMA number R_SPAREN
@@ -1154,7 +1165,7 @@ class **TemporalRasterAlgebraLexer**() -> 'None'
 
 Lexical analyzer for the GRASS temporal algebra
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_raster_base_algebra.py:68`
+Source: `/usr/local/grass87/etc/python/grass/temporal/temporal_raster_base_algebra.py:68`
 
 - **temporal_symbol**(self, t) - 
 
@@ -1162,7 +1173,7 @@ class **TemporalRasterAlgebraParser**(pid: 'int | None' = None, run: 'bool' = Fa
 
 The temporal raster algebra class
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_raster_algebra.py:65`
+Source: `/usr/local/grass87/etc/python/grass/temporal/temporal_raster_algebra.py:65`
 
 - **p_statement_assign**(self, t) -> 'None' - statement : stds EQUALS expr
 - **p_ts_neighbour_operation**(self, t) -> 'None' - expr : stds L_SPAREN number COMMA number R_SPAREN
@@ -1172,7 +1183,7 @@ class **TemporalRasterBaseAlgebraParser**(pid: 'int | None' = None, run: 'bool' 
 
 The temporal algebra class
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_raster_base_algebra.py:149`
+Source: `/usr/local/grass87/etc/python/grass/temporal/temporal_raster_base_algebra.py:149`
 
 - **build_command_string**(self, map_i, relmap, operator=None, cmd_type=None) - This function build the r.mapcalc command string for conditionals,
 - **build_condition_cmd_list**(self, iflist, thenlist, elselist=None, condition_topolist=['EQUAL'], conclusion_topolist=['EQUAL'], temporal='l', null: 'bool' = False) - This function build the r.mapcalc command strings for spatial conditionals.
@@ -1216,7 +1227,7 @@ class **TemporalTopologyDatasetConnector**() -> None
 
 This class implements a temporal topology access structure to connect
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_topology_dataset_connector.py:20`
+Source: `/usr/local/grass87/etc/python/grass/temporal/temporal_topology_dataset_connector.py:20`
 
 - **_generate_map_list_string**(self, map_list, line_wrap: bool = True) - 
 - **append_contains**(self, map) -> None - Append a map that this map temporally contains
@@ -1269,7 +1280,7 @@ class **TemporalVectorAlgebraLexer**() -> 'None'
 
 Lexical analyzer for the GRASS temporal vector algebra
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_vector_algebra.py:62`
+Source: `/usr/local/grass87/etc/python/grass/temporal/temporal_vector_algebra.py:62`
 
 - **temporal_symbol**(self, t) - 
 
@@ -1277,7 +1288,7 @@ class **TemporalVectorAlgebraParser**(pid: 'int | None' = None, run: 'bool' = Fa
 
 The temporal algebra class
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_vector_algebra.py:113`
+Source: `/usr/local/grass87/etc/python/grass/temporal/temporal_vector_algebra.py:113`
 
 - **build_spatio_temporal_topology_list**(self, maplistA, maplistB=None, topolist=['EQUAL'], assign_val: 'bool' = False, count_map: 'bool' = False, compare_bool: 'bool' = False, compare_cmd: 'bool' = False, compop=None, aggregate=None, new: 'bool' = False, convert: 'bool' = False, overlay_cmd: 'bool' = False) - Build temporal topology for two space time data sets, copy map objects
 - **overlay_cmd_value**(self, map_i, tbrelations, function, topolist=['EQUAL']) - Function to evaluate two map lists by given overlay operator.
@@ -1294,21 +1305,21 @@ class **VectorAbsoluteTime**(ident=None, start_time=None, end_time=None) -> None
 
 This is the absolute time class for all maps and spacetime datasets
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_extent.py:1067`
+Source: `/usr/local/grass87/etc/python/grass/temporal/temporal_extent.py:1067`
 
 
 class **VectorBase**(ident=None, name: 'str | None' = None, mapset=None, layer=None, creator=None, creation_time=None, temporal_type=None) -> 'None'
 
 Time stamped vector map base information class
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/base.py:915`
+Source: `/usr/local/grass87/etc/python/grass/temporal/base.py:915`
 
 
 class **VectorDataset**(ident) -> 'None'
 
 Vector dataset class
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/space_time_datasets.py:879`
+Source: `/usr/local/grass87/etc/python/grass/temporal/space_time_datasets.py:879`
 
 - **get_layer**(self) - Return the layer
 - **get_new_instance**(self, ident) - Return a new instance with the type of this class
@@ -1332,7 +1343,7 @@ class **VectorMetadata**(ident=None, is_3d: bool = False, number_of_points=None,
 
 This is the vector metadata class
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/metadata.py:598`
+Source: `/usr/local/grass87/etc/python/grass/temporal/metadata.py:598`
 
 - **get_3d_info**(self) - Return True if the map is three dimensional,
 - **get_id**(self) - Convenient method to get the unique identifier (primary key)
@@ -1383,554 +1394,554 @@ class **VectorRelativeTime**(ident=None, start_time=None, end_time=None, unit=No
 
 This is the relative time class for all maps and space time datasets
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_extent.py:1343`
+Source: `/usr/local/grass87/etc/python/grass/temporal/temporal_extent.py:1343`
 
 
 class **VectorSTDSRegister**(ident=None, registered_stds=None) -> 'None'
 
 Time stamped vector map base information class
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/base.py:1238`
+Source: `/usr/local/grass87/etc/python/grass/temporal/base.py:1238`
 
 
 class **VectorSpatialExtent**(ident=None, north=None, south=None, east=None, west=None, top=None, bottom=None) -> None
 
 This is the spatial extent base class for all maps and space time datasets
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/spatial_extent.py:1990`
+Source: `/usr/local/grass87/etc/python/grass/temporal/spatial_extent.py:1990`
 
 
 ## adjust_datetime_to_granularity(mydate: 'datetime', granularity)
 
 Modify the datetime object to fit the given granularity
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/datetime_math.py:353`
+Source: `/usr/local/grass87/etc/python/grass/temporal/datetime_math.py:353`
 
 ## aggregate_by_topology(granularity_list, granularity, map_list, topo_list, basename, time_suffix, offset: int = 0, method='average', nprocs: int = 1, spatial=None, dbif=None, overwrite: bool = False, file_limit: int = 1000)
 
 Aggregate a list of raster input maps with r.series
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/aggregation.py:224`
+Source: `/usr/local/grass87/etc/python/grass/temporal/aggregation.py:224`
 
 ## aggregate_raster_maps(inputs, base, start, end, count: int, method, register_null, dbif, offset: int = 0, *, nprocs: int = 0)
 
 Aggregate a list of raster input maps with r.series
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/aggregation.py:115`
+Source: `/usr/local/grass87/etc/python/grass/temporal/aggregation.py:115`
 
 ## assign_valid_time_to_map(ttype, map_object, start, end, unit, increment=None, mult=1, interval: bool = False) -> None
 
 Assign the valid time to a map dataset
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/register.py:479`
+Source: `/usr/local/grass87/etc/python/grass/temporal/register.py:479`
 
 ## c_library_server(lock: '_LockLike', conn: 'Connection') -> 'None'
 
 The GRASS C-libraries server function designed to be a target for
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/c_libraries_interface.py:1186`
+Source: `/usr/local/grass87/etc/python/grass/temporal/c_libraries_interface.py:1186`
 
 ## check_datetime_string(time_string: 'str', use_dateutil: 'bool' = True)
 
 Check if  a string can be converted into a datetime object and return the object
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/datetime_math.py:714`
+Source: `/usr/local/grass87/etc/python/grass/temporal/datetime_math.py:714`
 
 ## check_granularity_string(granularity, temporal_type) -> bool
 
 Check if the granularity string is valid
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_granularity.py:38`
+Source: `/usr/local/grass87/etc/python/grass/temporal/temporal_granularity.py:38`
 
 ## check_new_map_dataset(name, layer=None, type='raster', overwrite: 'bool' = False, dbif=None)
 
 Check if a new map dataset of a specific type can be created in
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/open_stds.py:300`
+Source: `/usr/local/grass87/etc/python/grass/temporal/open_stds.py:300`
 
 ## check_new_stds(name, type, dbif=None, overwrite: 'bool' = False)
 
 Check if a new space time dataset of a specific type can be created
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/open_stds.py:170`
+Source: `/usr/local/grass87/etc/python/grass/temporal/open_stds.py:170`
 
 ## collect_map_names(sp, dbif, start, end, sampling)
 
 Gather all maps from dataset using a specific sample method
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/aggregation.py:38`
+Source: `/usr/local/grass87/etc/python/grass/temporal/aggregation.py:38`
 
 ## compute_absolute_time_granularity(maps)
 
 Compute the absolute time granularity
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_granularity.py:337`
+Source: `/usr/local/grass87/etc/python/grass/temporal/temporal_granularity.py:337`
 
 ## compute_common_absolute_time_granularity(gran_list, start_date_list=None)
 
 Compute the greatest common granule from a list of absolute time granules,
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_granularity.py:556`
+Source: `/usr/local/grass87/etc/python/grass/temporal/temporal_granularity.py:556`
 
 ## compute_common_absolute_time_granularity_simple(gran_list)
 
 Compute the greatest common granule from a list of absolute time granules
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_granularity.py:817`
+Source: `/usr/local/grass87/etc/python/grass/temporal/temporal_granularity.py:817`
 
 ## compute_common_relative_time_granularity(gran_list)
 
 Compute the greatest common granule from a list of relative time granules
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_granularity.py:533`
+Source: `/usr/local/grass87/etc/python/grass/temporal/temporal_granularity.py:533`
 
 ## compute_datetime_delta(start: 'datetime', end: 'datetime') -> 'datetime_delta'
 
 Return a dictionary with the accumulated delta in year, month, day,
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/datetime_math.py:506`
+Source: `/usr/local/grass87/etc/python/grass/temporal/datetime_math.py:506`
 
 ## compute_relative_time_granularity(maps)
 
 Compute the relative time granularity
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_granularity.py:182`
+Source: `/usr/local/grass87/etc/python/grass/temporal/temporal_granularity.py:182`
 
 ## compute_univar_stats(registered_map_info, stats_module, fs, rast_region: bool = False, output_format: str | None = None)
 
 Compute univariate statistics for a map of a space time raster or raster3d
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/univar_statistics.py:36`
+Source: `/usr/local/grass87/etc/python/grass/temporal/univar_statistics.py:36`
 
 ## count_temporal_topology_relationships(maps1, maps2=None, dbif=None)
 
 Count the temporal relations of a single list of maps or between two
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/spatio_temporal_relationships.py:779`
+Source: `/usr/local/grass87/etc/python/grass/temporal/spatio_temporal_relationships.py:779`
 
 ## create_numeric_suffix(base, count: 'int', zeros: 'str') -> 'str'
 
 Create a string based on count and number of zeros decided by zeros
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/datetime_math.py:984`
+Source: `/usr/local/grass87/etc/python/grass/temporal/datetime_math.py:984`
 
 ## create_suffix_from_datetime(start_time: 'datetime', granularity: 'str') -> 'str'
 
 Create a datetime string based on a datetime object and a provided
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/datetime_math.py:924`
+Source: `/usr/local/grass87/etc/python/grass/temporal/datetime_math.py:924`
 
 ## create_temporal_database(dbif) -> 'None'
 
 This function will create the temporal database
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/core.py:910`
+Source: `/usr/local/grass87/etc/python/grass/temporal/core.py:910`
 
 ## create_temporal_relation_sql_where_statement(start, end, use_start: bool = True, use_during: bool = False, use_overlap: bool = False, use_contain: bool = False, use_equal: bool = False, use_follows: bool = False, use_precedes: bool = False)
 
 Create a SQL WHERE statement for temporal relation selection of maps in
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/spatio_temporal_relationships.py:815`
+Source: `/usr/local/grass87/etc/python/grass/temporal/spatio_temporal_relationships.py:815`
 
 ## create_time_suffix(mapp, end: 'bool' = False) -> 'str'
 
 Create a datetime string based on a map datetime object
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/datetime_math.py:969`
+Source: `/usr/local/grass87/etc/python/grass/temporal/datetime_math.py:969`
 
 ## dataset_factory(type: 'str', id: 'str | None') -> 'SpaceTimeRasterDataset | SpaceTimeRaster3DDataset | SpaceTimeVectorDataset | RasterDataset | Raster3DDataset | VectorDataset | None'
 
 A factory functions to create space time or map datasets
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/factory.py:75`
+Source: `/usr/local/grass87/etc/python/grass/temporal/factory.py:75`
 
 ## dataset_mapcalculator(inputs, output, type, expression, base, method, nprocs: int = 1, register_null: bool = False, spatial: bool = False, where=None)
 
 Perform map-calculations of maps from different space time
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/mapcalc.py:29`
+Source: `/usr/local/grass87/etc/python/grass/temporal/mapcalc.py:29`
 
 ## datetime_to_grass_datetime_string(dt: 'datetime | None') -> 'str'
 
 Convert a python datetime object into a GRASS datetime string
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/datetime_math.py:852`
+Source: `/usr/local/grass87/etc/python/grass/temporal/datetime_math.py:852`
 
 ## decrement_datetime_by_string(mydate: 'datetime', increment: 'str', mult=1) -> 'datetime | None'
 
 Return a new datetime object decremented with the provided
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/datetime_math.py:59`
+Source: `/usr/local/grass87/etc/python/grass/temporal/datetime_math.py:59`
 
 ## export_stds(input, output, compression, directory, where, format_='pack', type_='strds', datatype=None, **kwargs) -> None
 
 Export space time datasets as tar archive with optional compression
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/stds_export.py:301`
+Source: `/usr/local/grass87/etc/python/grass/temporal/stds_export.py:301`
 
 ## extract_dataset(input: 'str', output: 'str', type: 'str', where: 'str', expression: 'str', base: 'str', time_suffix: 'str', nprocs: 'int' = 1, register_null: 'bool' = False, layer: 'int' = 1, vtype: 'str' = 'point,line,boundary,centroid,area,face') -> 'None'
 
 Extract a subset of a space time raster, raster3d or vector dataset.
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/extract.py:112`
+Source: `/usr/local/grass87/etc/python/grass/temporal/extract.py:112`
 
 ## gcd(a, b)
 
 The Euclidean Algorithm
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_granularity.py:1244`
+Source: `/usr/local/grass87/etc/python/grass/temporal/temporal_granularity.py:1244`
 
 ## gcd_list(list)
 
 Finds the GCD of numbers in a list.
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_granularity.py:1256`
+Source: `/usr/local/grass87/etc/python/grass/temporal/temporal_granularity.py:1256`
 
 ## get_available_temporal_mapsets(mapsets: 'str | None' = None) -> 'dict'
 
 Return a list of of mapset names with temporal database driver and names.
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/core.py:501`
+Source: `/usr/local/grass87/etc/python/grass/temporal/core.py:501`
 
 ## get_current_gisdbase() -> 'str | None'
 
 Return the current gis database (gisdbase)
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/core.py:200`
+Source: `/usr/local/grass87/etc/python/grass/temporal/core.py:200`
 
 ## get_current_location() -> 'str | None'
 
 Return the current location
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/core.py:186`
+Source: `/usr/local/grass87/etc/python/grass/temporal/core.py:186`
 
 ## get_current_mapset() -> 'str | None'
 
 Return the current mapset
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/core.py:172`
+Source: `/usr/local/grass87/etc/python/grass/temporal/core.py:172`
 
 ## get_database_info_string()
 
 (no docstring)
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/core.py:878`
+Source: `/usr/local/grass87/etc/python/grass/temporal/core.py:878`
 
 ## get_dataset_list(type, temporal_type, columns=None, where=None, order=None, dbif=None)
 
 Return a list of time stamped maps or space time datasets of a specific
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/list_stds.py:33`
+Source: `/usr/local/grass87/etc/python/grass/temporal/list_stds.py:33`
 
 ## get_enable_mapset_check()
 
 Return True if the mapsets should be checked while insert, update,
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/core.py:231`
+Source: `/usr/local/grass87/etc/python/grass/temporal/core.py:231`
 
 ## get_enable_timestamp_write()
 
 Return True if the map timestamps should be written to the spatial
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/core.py:252`
+Source: `/usr/local/grass87/etc/python/grass/temporal/core.py:252`
 
 ## get_raise_on_error()
 
 Return True if a FatalError exception is raised instead of calling
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/core.py:381`
+Source: `/usr/local/grass87/etc/python/grass/temporal/core.py:381`
 
 ## get_sql_template_path() -> 'str'
 
 (no docstring)
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/core.py:477`
+Source: `/usr/local/grass87/etc/python/grass/temporal/core.py:477`
 
 ## get_tgis_backend() -> 'str | None'
 
 Return the temporal GIS backend as string
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/core.py:120`
+Source: `/usr/local/grass87/etc/python/grass/temporal/core.py:120`
 
 ## get_tgis_c_library_interface()
 
 Return the C-library interface that
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/core.py:319`
+Source: `/usr/local/grass87/etc/python/grass/temporal/core.py:319`
 
 ## get_tgis_database() -> 'str | None'
 
 Return the temporal database string specified with t.connect
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/core.py:134`
+Source: `/usr/local/grass87/etc/python/grass/temporal/core.py:134`
 
 ## get_tgis_database_string() -> 'str | None'
 
 Return the preprocessed temporal database string
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/core.py:463`
+Source: `/usr/local/grass87/etc/python/grass/temporal/core.py:463`
 
 ## get_tgis_db_version()
 
 Get the supported version of the temporal database
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/core.py:404`
+Source: `/usr/local/grass87/etc/python/grass/temporal/core.py:404`
 
 ## get_tgis_db_version_from_metadata(metadata=None)
 
 Get the version number of the temporal database from metadata
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/core.py:413`
+Source: `/usr/local/grass87/etc/python/grass/temporal/core.py:413`
 
 ## get_tgis_dbmi_paramstyle() -> 'str | None'
 
 Return the temporal database backend parameter style
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/core.py:154`
+Source: `/usr/local/grass87/etc/python/grass/temporal/core.py:154`
 
 ## get_tgis_message_interface()
 
 Return the temporal GIS message interface which is of type
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/core.py:290`
+Source: `/usr/local/grass87/etc/python/grass/temporal/core.py:290`
 
-## get_tgis_metadata(dbif=None)
+## get_tgis_metadata(dbif=None, mapset: 'str | None' = None)
 
 Return the tgis metadata table as a list of rows (dicts) or None if not
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/core.py:432`
+Source: `/usr/local/grass87/etc/python/grass/temporal/core.py:432`
 
 ## get_tgis_version()
 
 Get the supported version of the temporal framework
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/core.py:392`
+Source: `/usr/local/grass87/etc/python/grass/temporal/core.py:392`
 
 ## get_time_tuple_function(maps)
 
 Helper function to return the appropriate function to get
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_granularity.py:114`
+Source: `/usr/local/grass87/etc/python/grass/temporal/temporal_granularity.py:114`
 
 ## gran_plural_unit(gran)
 
 Return the absolute granularity unit in its singular term
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_granularity.py:1121`
+Source: `/usr/local/grass87/etc/python/grass/temporal/temporal_granularity.py:1121`
 
 ## gran_singular_unit(gran)
 
 Return the absolute granularity unit in its singular term
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_granularity.py:1078`
+Source: `/usr/local/grass87/etc/python/grass/temporal/temporal_granularity.py:1078`
 
 ## gran_to_gran(from_gran, to_gran='days', shell: bool = False)
 
 Converts the computed absolute granularity of a STDS to a smaller
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/temporal_granularity.py:1164`
+Source: `/usr/local/grass87/etc/python/grass/temporal/temporal_granularity.py:1164`
 
 ## import_stds(input: 'str | Path', output: 'str', directory: 'str | Path | None' = None, title: 'str | None' = None, descr: 'str | None' = None, location: 'str | None' = None, link: 'bool' = False, exp: 'bool' = False, overr: 'bool' = False, create: 'bool' = False, stds_type: 'str' = 'strds', base: 'str | None' = None, set_current_region: 'bool' = False, memory: 'int' = 300) -> 'None'
 
 Import space time datasets of type raster and vector.
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/stds_import.py:244`
+Source: `/usr/local/grass87/etc/python/grass/temporal/stds_import.py:244`
 
 ## increment_datetime_by_string(mydate: 'datetime', increment: 'str', mult=1) -> 'datetime | None'
 
 Return a new datetime object incremented with the provided
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/datetime_math.py:126`
+Source: `/usr/local/grass87/etc/python/grass/temporal/datetime_math.py:126`
 
 ## init(raise_fatal_error: 'bool' = False, skip_db_version_check: 'bool' = False, skip_db_init: 'bool' = False)
 
 Initialize the temporal GIS system.
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/core.py:570`
+Source: `/usr/local/grass87/etc/python/grass/temporal/core.py:570`
 
 ## init_dbif(dbif)
 
 This method checks if the database interface connection exists,
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/core.py:1662`
+Source: `/usr/local/grass87/etc/python/grass/temporal/core.py:1662`
 
 ## list_maps_of_stds(type, input, columns, order, where, separator, method, no_header: bool = False, gran=None, dbif=None, outpath=None, output_format=None) -> None
 
 List the maps of a space time dataset using different methods
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/list_stds.py:538`
+Source: `/usr/local/grass87/etc/python/grass/temporal/list_stds.py:538`
 
 ## modify_datetime(mydate: 'datetime', years=0, months=0, weeks=0, days=0, hours=0, minutes=0, seconds=0) -> 'datetime'
 
 Return a new datetime object incremented with the provided
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/datetime_math.py:273`
+Source: `/usr/local/grass87/etc/python/grass/temporal/datetime_math.py:273`
 
 ## modify_datetime_by_string(mydate: 'datetime', increment: 'str', mult=1, sign: 'int' = 1) -> 'datetime | None'
 
 Return a new datetime object incremented with the provided
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/datetime_math.py:200`
+Source: `/usr/local/grass87/etc/python/grass/temporal/datetime_math.py:200`
 
 ## open_new_map_dataset(name, layer=None, type='raster', temporal_extent=None, overwrite: 'bool' = False, dbif=None)
 
 Create a new map dataset object of a specific type that can be
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/open_stds.py:348`
+Source: `/usr/local/grass87/etc/python/grass/temporal/open_stds.py:348`
 
 ## open_new_stds(name, type, temporaltype, title, descr, semantic, dbif=None, overwrite: 'bool' = False)
 
 Create a new space time dataset of a specific type
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/open_stds.py:235`
+Source: `/usr/local/grass87/etc/python/grass/temporal/open_stds.py:235`
 
 ## open_old_stds(name, type, dbif=None)
 
 This function opens an existing space time dataset and return the
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/open_stds.py:65`
+Source: `/usr/local/grass87/etc/python/grass/temporal/open_stds.py:65`
 
 ## print_gridded_dataset_univar_statistics(type, input, output, where, extended, no_header: bool = False, fs: str = '|', rast_region: bool = False, region_relation=None, zones=None, percentile=None, nprocs: int = 1, format: str = 'plain') -> None
 
 Print univariate statistics for a space time raster or raster3d dataset.
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/univar_statistics.py:128`
+Source: `/usr/local/grass87/etc/python/grass/temporal/univar_statistics.py:128`
 
 ## print_spatio_temporal_topology_relationships(maps1, maps2=None, spatial='2D', dbif=None) -> None
 
 Print the temporal relationships of the
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/spatio_temporal_relationships.py:746`
+Source: `/usr/local/grass87/etc/python/grass/temporal/spatio_temporal_relationships.py:746`
 
 ## print_temporal_topology_relationships(maps1, maps2=None, dbif=None) -> None
 
 Print the temporal relationships of the
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/spatio_temporal_relationships.py:718`
+Source: `/usr/local/grass87/etc/python/grass/temporal/spatio_temporal_relationships.py:718`
 
 ## print_vector_dataset_univar_statistics(input, output, twhere, layer, type, column, where, extended, no_header: bool = False, fs: str = '|') -> None
 
 Print univariate statistics for a space time vector dataset
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/univar_statistics.py:310`
+Source: `/usr/local/grass87/etc/python/grass/temporal/univar_statistics.py:310`
 
 ## profile_function(func) -> 'None'
 
 Profiling function provided by the temporal framework
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/core.py:92`
+Source: `/usr/local/grass87/etc/python/grass/temporal/core.py:92`
 
 ## register_map_object_list(type, map_list, output_stds, delete_empty: bool = False, unit=None, dbif=None) -> None
 
 Register a list of AbstractMapDataset objects in the temporal database
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/register.py:605`
+Source: `/usr/local/grass87/etc/python/grass/temporal/register.py:605`
 
 ## register_maps_in_space_time_dataset(type: str, name: str | None = None, maps=None, file=None, start=None, end=None, unit=None, increment=None, *, dbif: grass.temporal.core.SQLDatabaseInterfaceConnection | None = None, interval: bool = False, fs: str = '|', update_cmd_list: bool = True) -> None
 
 Use this method to register maps in space time datasets.
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/register.py:40`
+Source: `/usr/local/grass87/etc/python/grass/temporal/register.py:40`
 
 ## registered_maps_grouped(dbif=None)
 
 Return maps registered in space time datasets, grouped by dataset.
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/gui_support.py:135`
+Source: `/usr/local/grass87/etc/python/grass/temporal/gui_support.py:135`
 
 ## relative_time_to_time_delta(value: 'float') -> 'timedelta'
 
 Convert the double value representing days into a timedelta object.
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/datetime_math.py:30`
+Source: `/usr/local/grass87/etc/python/grass/temporal/datetime_math.py:30`
 
 ## relative_time_to_time_delta_seconds(value: 'float') -> 'timedelta'
 
 Convert the double value representing seconds into a timedelta object.
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/datetime_math.py:43`
+Source: `/usr/local/grass87/etc/python/grass/temporal/datetime_math.py:43`
 
 ## run_mapcalc2d(expr: 'str') -> 'None'
 
 Run r.mapcalc on a single core in quiet mode.
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/extract.py:423`
+Source: `/usr/local/grass87/etc/python/grass/temporal/extract.py:421`
 
 ## run_mapcalc3d(expr: 'str') -> 'None'
 
 Run r3.mapcalc on a single core in quiet mode.
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/extract.py:442`
+Source: `/usr/local/grass87/etc/python/grass/temporal/extract.py:440`
 
 ## run_vector_extraction(input_map: 'str', output: 'str', layer: 'str | int', type: 'str', where: 'str') -> 'None'
 
 Run v.extract in quiet mode.
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/extract.py:461`
+Source: `/usr/local/grass87/etc/python/grass/temporal/extract.py:459`
 
 ## sample_stds_by_stds_topology(intype, sampletype, inputs, sampler, header, separator, method, spatial: bool = False, print_only: bool = True)
 
 Sample the input space time datasets with a sample
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/sampling.py:27`
+Source: `/usr/local/grass87/etc/python/grass/temporal/sampling.py:27`
 
 ## set_raise_on_error(raise_exp: 'bool' = True)
 
 Define behavior on fatal error, invoked using the tgis messenger
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/core.py:335`
+Source: `/usr/local/grass87/etc/python/grass/temporal/core.py:335`
 
 ## set_spatial_relationship(A, B, relation) -> None
 
 (no docstring)
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/spatio_temporal_relationships.py:672`
+Source: `/usr/local/grass87/etc/python/grass/temporal/spatio_temporal_relationships.py:672`
 
 ## set_temporal_relationship(A, B, relation) -> None
 
 (no docstring)
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/spatio_temporal_relationships.py:606`
+Source: `/usr/local/grass87/etc/python/grass/temporal/spatio_temporal_relationships.py:606`
 
 ## stop_subprocesses() -> 'None'
 
 Stop the messenger and C-interface subprocesses
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/core.py:484`
+Source: `/usr/local/grass87/etc/python/grass/temporal/core.py:484`
 
 ## string_to_datetime(time_string: 'str') -> 'datetime | None'
 
 Convert a string into a datetime object
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/datetime_math.py:819`
+Source: `/usr/local/grass87/etc/python/grass/temporal/datetime_math.py:819`
 
 ## time_delta_to_relative_time(delta: 'timedelta') -> 'float'
 
 Convert the time delta into a double value, representing days.
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/datetime_math.py:38`
+Source: `/usr/local/grass87/etc/python/grass/temporal/datetime_math.py:38`
 
 ## time_delta_to_relative_time_seconds(delta: 'timedelta') -> 'float'
 
 Convert the time delta into a double value, representing seconds.
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/datetime_math.py:50`
+Source: `/usr/local/grass87/etc/python/grass/temporal/datetime_math.py:50`
 
 ## tlist(type, dbif=None)
 
 Return a list of space time datasets of absolute and relative time
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/gui_support.py:88`
+Source: `/usr/local/grass87/etc/python/grass/temporal/gui_support.py:88`
 
 ## tlist_grouped(type, group_type: bool = False, dbif=None)
 
 List of temporal elements grouped by mapsets.
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/gui_support.py:22`
+Source: `/usr/local/grass87/etc/python/grass/temporal/gui_support.py:22`
 
 ## upgrade_temporal_database(dbif) -> 'None'
 
 This function will upgrade the temporal database if needed.
 
-Source: `/usr/local/grass86/etc/python/grass/temporal/core.py:1016`
+Source: `/usr/local/grass87/etc/python/grass/temporal/core.py:1016`
 

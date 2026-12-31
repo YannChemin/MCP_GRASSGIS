@@ -1,0 +1,30 @@
+# Ireland: Discovery Series 1:50 000
+# standard IE-TE-0002  compiled 2026-12-31
+# r.color map=<dem> rules=<this file>
+# The classes of a topographic standard are not ordered; the ramp
+# below sorts them by ink, which is an ordering the standard does not
+# define. Use the class table, not this file, for vector styling.
+1 0:0:0
+2 0:255:0
+3 0:255:255
+4 51:51:46
+5 64:255:38
+6 77:255:153
+7 77:255:255
+8 87:204:140
+9 115:38:38
+10 155:222:222
+11 158:158:158
+12 178:178:178
+13 204:140:64
+14 204:230:230
+15 204:255:255
+16 209:240:199
+17 226:226:208
+18 240:222:178
+19 247:232:181
+20 255:25:25
+21 255:102:0
+22 255:255:0
+23 255:255:148
+24 255:255:230

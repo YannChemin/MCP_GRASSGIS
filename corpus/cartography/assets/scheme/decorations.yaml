@@ -1,0 +1,424 @@
+# =====================================================================
+# Map decorations: what each standard prescribes around the map
+# =====================================================================
+# A standard is not only a palette. Title, scale, north, grid, frame, legend,
+# sheet index and notes are prescribed too, and this file holds them, one block
+# per palette, for scripts/furniture.py, which draws the same furniture in every
+# engine. `defaults` is the neutral sheet, used where a standard is silent.
+#
+# `basis` states, element by element, where a choice comes from:
+#   text      the document states it (the clause is in `where`)
+#   adapted   the document states it, but not for this sheet: `why` says what
+#             was changed
+#   default   the document is silent, or was not available: neutral default
+#
+# Kept here rather than in scheme/palettes/*.yaml because five of those files
+# are regenerated from the IGN styles, which would erase it.
+#
+# notes           `{declination}` is replaced by the magnetic declination
+# title.pos       left | center | right, above the map
+# frame.style     line      one neatline
+#                 double    neatline and one heavier outer line
+#                 minutes   a band divided at every minute of arc
+#                 minute_ticks  neatline with a short outer tick at every minute
+#                 (alternate: black bars, or a mid line, in every other minute)
+# grid.style      lines | ticks | none; every `step_m` metres
+# north.style     arrow | diagram; `angles: fixed` spreads the prongs evenly
+#                 and lets the numbers tell the truth
+# scale.bars      units of the bars, top to bottom; `style` alternating | ticks
+# index.center    plain | hatch | a colour
+# =====================================================================
+
+defaults:
+  language: en
+  title: {pos: left, family: sans, size_pt: 15, bold: true, ink: "#000000"}
+  sheet_no: false
+  scale: {text: "Scale 1:{denom}", family: sans, size_pt: 9, bold: true, bars: [km], style: alternating}
+  frame: {style: line, width_pt: 0.7, ink: "#000000"}
+  grid: {style: ticks, step_m: 1000, ink: "#6A6A80", width_pt: 0.4, label_ink: "#40404A", label_pt: 5}
+  north: {style: arrow}
+  contour_note: "Contour interval {interval} m"
+  legend: {title: "Legend", size_pt: 5.2, family: sans}
+  index: null
+  slope_scale: false
+  notes: ["Projection Lambert-93, datum RGF93, ellipsoid GRS 80"]
+  text_ink: "#000000"
+
+palettes:
+  fr_ign25:
+    language: fr
+    title: {pos: left, family: sans, size_pt: 17, bold: true, ink: "#000000"}
+    scale: {text: "Échelle 1 : {denom}", family: sans, size_pt: 9, bold: true, bars: [km], style: alternating}
+    north: {style: diagram, prongs: [TN, GN, MN], angles: true, unit: deg}
+    contour_note: "Équidistance des courbes : {interval} m"
+    legend: {title: "Légende", size_pt: 5.2, family: sans}
+    notes: ["Projection Lambert-93, système RGF93, ellipsoïde IAG GRS 1980"]
+    basis:
+      legend: {is: text, ref: FR-IGN-0001, where: "nine themed blocks of the specification sheet"}
+      grid: {is: default, why: "the public specification sheet lists signs only"}
+      title: {is: default, why: "idem"}
+      scale: {is: default, why: "idem"}
+      north: {is: default, why: "idem"}
+      frame: {is: default, why: "idem"}
+      notes: {is: default, why: "idem"}
+
+  ign_planign: &planign
+    language: fr
+    scale: {text: "Échelle 1 : {denom}", family: sans, size_pt: 9, bold: true, bars: [km], style: alternating}
+    contour_note: "Équidistance des courbes : {interval} m"
+    legend: {title: "Légende", size_pt: 5.2, family: sans}
+    notes: ["Projection Lambert-93, système RGF93, ellipsoïde IAG GRS 1980"]
+    basis:
+      all: {is: default, ref: FR-IGN-0004, why: "a web style has no sheet, hence no margin"}
+  ign_attenue: *planign
+  ign_classique: *planign
+  ign_gris: *planign
+  ign_transparent: *planign
+
+  ppr_hazard:
+    language: fr
+    scale: {text: "Échelle 1 : {denom}", family: sans, size_pt: 9, bold: true, bars: [km], style: alternating}
+    contour_note: "Équidistance des courbes : {interval} m"
+    legend: {title: "Légende du zonage réglementaire", size_pt: 5.2, family: sans}
+    notes: ["Projection Lambert-93, système RGF93, ellipsoïde IAG GRS 1980"]
+    basis:
+      all: {is: default, ref: FR-ENV-0001, why: "the code prescribes the zones, not the sheet"}
+
+  atkis_sk25:
+    title: {pos: left, family: sans, size_pt: 13, bold: false, ink: "#000000", series: "Topographic map 1:25 000"}
+    sheet_no: right
+    scale: {text: "1:{denom}", family: sans, size_pt: 9, bold: true, bars: [km], style: ticks}
+    frame: {style: minutes, alternate: midline, width_pt: 0.3, outer_pt: 1.4, ink: "#000000"}
+    grid: {style: crosses, step_m: 1000, ink: "#000000", width_pt: 0.3, label_ink: "#000000", label_pt: 5.5}
+    north: {style: diagram, prongs: [GN, MN], angles: true, unit: decimal}
+    index: {center: hatch}
+    slope_scale: true
+    basis:
+      title: {is: text, ref: EU-DE-0009, where: "ch. 5, north margin: series left, number and name right"}
+      frame: {is: adapted, ref: EU-DE-0009, where: "ch. 5 a-c", why: "five lines drawn as three; every other minute from the north-west has a middle line"}
+      grid: {is: text, ref: EU-DE-0009, where: "ch. 2 and 5 b 2: kilometre marks and figures in the frame, crosses inside allowed"}
+      legend: {is: text, ref: EU-DE-0009, where: "ch. 5: east margin"}
+      north: {is: text, ref: EU-DE-0009, where: "ch. 5 e: angle from grid north to magnetic north, to 0.1 degree"}
+      index: {is: text, ref: EU-DE-0009, where: "ch. 5 d: nine sheets, the centre hatched"}
+      slope_scale: {is: text, ref: EU-DE-0009, where: "ch. 5 c"}
+      scale: {is: text, ref: EU-DE-0009, where: "ch. 5 c: length scale in the south margin"}
+      notes: {is: adapted, ref: EU-DE-0009, where: "ch. 5 a-b", why: "copyright and source sketches left out: the commune is invented"}
+
+  ca_nts50:
+    title: {pos: center, family: serif, size_pt: 16, bold: true, ink: "#000000"}
+    sheet_no: right
+    scale: {text: "Scale 1:{denom} Échelle", family: sans, size_pt: 9, bold: true, bars: [km], style: alternating}
+    frame: {style: minutes, alternate: bars, width_pt: 0.4, outer_pt: 0.4, ink: "#000000"}
+    grid: {style: lines, step_m: 1000, ink: "@grid", width_pt: 0.3, label_ink: "@blue", label_pt: 6}
+    north: {style: diagram, prongs: [TN, GN, MN], angles: fixed, unit: deg, ink: "@blue"}
+    contour_note: "Contour interval {interval} metres"
+    index: {center: "#FFFF00"}
+    basis:
+      title: {is: text, ref: CA-NRCAN-0001, where: "Surround, Title Notes"}
+      frame: {is: text, ref: CA-NRCAN-0001, where: "Border and Grid, Introduction: one-minute divisions in black from the north-west corner"}
+      grid: {is: text, ref: CA-NRCAN-0001, where: "Border and Grid, 1000 metre UTM grid; Colour: grid and its figures in blue"}
+      north: {is: text, ref: CA-NRCAN-0001, where: "Border and Grid, Magnetic Declination: fixed angles, true numbers, in blue"}
+      index: {is: text, ref: CA-NRCAN-0001, where: "Colour: yellow centre box in the index to adjoining maps"}
+      scale: {is: adapted, ref: CA-NRCAN-0001, where: "Surround", why: "sizes are in the plotting program, not in the text"}
+      legend: {is: adapted, ref: CA-NRCAN-0001, where: "Surround, Back Reference", why: "printed on the back of the sheet; here beside the map"}
+
+  us_usgs_tm:
+    title: {pos: right, family: sans, size_pt: 14, bold: true, ink: "#000000", series: "Topographic quadrangle"}
+    scale: {text: "SCALE 1:{denom}", family: sans, size_pt: 9, bold: true, bars: [mi, ft, km], style: alternating}
+    frame: {style: line, width_pt: 0.7, ink: "#000000"}
+    grid: {style: lines, step_m: 1000, ink: "#7F7F7F", width_pt: 0.25, label_ink: "#000000", label_pt: 5.5}
+    north: {style: diagram, prongs: [TN, GN, MN], angles: true, unit: mil,
+            caption: ["GRID AND 2027 MAGNETIC NORTH", "DECLINATION AT CENTER OF SHEET"]}
+    contour_note: "CONTOUR INTERVAL {interval} FEET"
+    index: {center: plain}
+    basis:
+      title: {is: text, ref: US-USGS-0004, where: "Part 2, 2.3.3.1: upper right margin"}
+      scale: {is: text, ref: US-USGS-0004, where: "Part 2, 2.3.12: metric and U.S. customary bars below the scale note, space as thousands mark"}
+      north: {is: text, ref: US-USGS-0004, where: "Part 2, 2.3.11: grid to the minute, magnetic to the half degree, mils beneath"}
+      contour_note: {is: text, ref: US-USGS-0004, where: "Part 2, 2.3.13.1"}
+      grid: {is: adapted, ref: US-USGS-0004, where: "Appendix 2-K: full-line UTM grid", why: "Lambert-93 kilometres replace UTM, the specimen being a French commune"}
+      index: {is: text, ref: US-USGS-0016, where: "Table 2: adjoining quadrangle diagram"}
+      legend: {is: adapted, ref: US-USGS-0016, where: "Map Collar", why: "the sheet carries a road legend only; the full key is a separate file"}
+
+  vn_qcvn88:
+    title: {pos: center, family: serif, size_pt: 24, bold: true, ink: "#000000", upper: true}
+    sheet_no: center
+    sheet_no_pt: 16
+    scale: {text: "1:{denom}", family: serif, size_pt: 16, bold: true, bars: [km], style: alternating}
+    frame: {style: minutes, alternate: bars, width_pt: 0.3, outer_pt: 2.0, ink: "#000000"}
+    grid: {style: lines, step_m: 1000, ink: "#000000", width_pt: 0.3, label_ink: "#000000", label_pt: 10, label_bold: true, short: true}
+    north: {style: diagram, prongs: [TN, GN, MN], angles: true, unit: deg}
+    contour_note: "Basic contour interval {interval} m"
+    legend: {title: "Explanation of signs", size_pt: 6, family: sans}
+    index: {center: hatch}
+    slope_scale: true
+    basis:
+      title: {is: text, ref: VN-BTNMT-0004, where: "Annex D, item 1: Times New Roman bold 24 pt; item 2: sheet number 16 pt"}
+      scale: {is: text, ref: VN-BTNMT-0004, where: "Annex D, items 13 to 15: Times New Roman bold 16 pt, notes 6 pt"}
+      frame: {is: text, ref: VN-BTNMT-0004, where: "2.4.1 a and Annex D: 1 minute graticule between inner and outer frame"}
+      grid: {is: text, ref: VN-BTNMT-0004, where: "2.4.1 a: 1 km by 1 km; Annex D, item 11: 10 pt bold figures"}
+      north: {is: text, ref: VN-BTNMT-0004, where: "Annex D, item 22"}
+      index: {is: text, ref: VN-BTNMT-0004, where: "2.4.1 c and Annex D, item 9"}
+      slope_scale: {is: text, ref: VN-BTNMT-0004, where: "2.4.1 c and Annex D"}
+      legend: {is: adapted, ref: VN-BTNMT-0004, where: "Annex D, item 23: 6 pt, south margin", why: "set at the right to keep one page plan"}
+
+  eu_clc:
+    title: {pos: left, family: sans, size_pt: 12, bold: true, ink: "#000000"}
+    frame: {style: line, width_pt: 0.5, ink: "#000000"}
+    grid: {style: ticks, step_m: 1000, ink: "#A1F7E6", width_pt: 0.25, label_ink: "#5E9C92", label_pt: 5.25}
+    legend: {title: "Legend", size_pt: 5.2, family: sans}
+    basis:
+      frame: {is: text, ref: EU-EEA-0001, where: "graphic layout table: black, 0.5 pt"}
+      grid: {is: adapted, ref: EU-EEA-0001, where: "graphic layout table: 37-3-10-0, 0.25 pt, numbers 5.25 pt", why: "projected ticks for a graticule; figures darkened to be legible"}
+      legend: {is: adapted, ref: EU-EEA-0001, where: "4.1: 45 mm wide, 7 pt, inside the frame", why: "73 classes do not fit at 7 pt"}
+      north: {is: default, why: "the guide asks for none"}
+      scale: {is: default, ref: EU-EEA-0001, why: "the guide places a scale in the map but gives no form"}
+
+  za_sd6_50k: &za50
+    title: {pos: left, family: sans, size_pt: 22.5, bold: false, ink: "#000000"}
+    sheet_no: left
+    scale: {text: "1:{denom}", family: sans, size_pt: 20, bold: false, bars: [km], style: alternating, pos: title}
+    grid: {style: outer, step_m: 1000, ink: "#000000", width_pt: 0.4, label_ink: "#0072BC", label_pt: 5.5}
+    north: {style: diagram, prongs: [TN, MN], angles: true, unit: deg}
+    contour_note: "CONTOUR INTERVAL {interval} METRES"
+    contour_ink: "#8C5A2B"
+    legend: {title: "REFERENCE", size_pt: 5.5, family: sans}
+    index: {center: plain}
+    basis:
+      title: {is: text, ref: ZA-NGI-0001, where: "B 2.1: top left; C 2: 22.5 pt Univers 55 Roman"}
+      scale: {is: text, ref: ZA-NGI-0001, where: "B 2.1: scale top right, bar bottom centre; C 2: 20 pt"}
+      grid: {is: adapted, ref: ZA-NGI-0001, where: "B 2.3: short black ticks in the margin, blue values", why: "every 1 km, not 10 km: no 10 km line crosses this window"}
+      north: {is: text, ref: ZA-NGI-0001, where: "B 2.1 and B 2.2: true and magnetic north"}
+      contour_note: {is: text, ref: ZA-NGI-0001, where: "C 2: brown, 5.5 pt"}
+      index: {is: text, ref: ZA-NGI-0001, where: "B 2.1: index to adjoining sheets"}
+      legend: {is: adapted, ref: ZA-NGI-0001, where: "B 2.1 and C 2: heading REFERENCE, notes 5.5 pt, two halves at the foot", why: "set at the right to keep one page plan"}
+
+  za_sd6_250k:
+    title: {pos: left, family: sans, size_pt: 24, bold: false, ink: "#000000", upper: true}
+    sheet_no: left
+    scale: {text: "1:{denom}", family: sans, size_pt: 24, bold: false, bars: [km], style: alternating, pos: title}
+    grid: {style: outer, step_m: 10000, ink: "#000000", width_pt: 0.4, label_ink: "#0072BC", label_pt: 5.5}
+    north: {style: diagram, prongs: [TN, MN], angles: true, unit: deg}
+    contour_note: "CONTOUR INTERVAL {interval} METRES"
+    contour_ink: "#8C5A2B"
+    legend: {title: "REFERENCE  VERKLARING", size_pt: 5.5, family: sans}
+    index: {center: plain}
+    basis:
+      title: {is: text, ref: ZA-NGI-0004, where: "margin: name top left, 24 pt Univers 55, capitals"}
+      scale: {is: text, ref: ZA-NGI-0004, where: "margin: scale top right, 24 pt; bar in kilometres"}
+      grid: {is: text, ref: ZA-NGI-0004, where: "margin: black ticks, blue values every 10 000 m"}
+      north: {is: text, ref: ZA-NGI-0004, where: "margin: true and magnetic north"}
+      contour_note: {is: text, ref: ZA-NGI-0004, where: "margin: contour note in brown"}
+      legend: {is: adapted, ref: ZA-NGI-0004, where: "heading REFERENCE/VERKLARING, scale of altitude tints", why: "set at the right to keep one page plan"}
+
+  za_sd6_500k: &za500
+    title: {pos: left, family: sans, size_pt: 26, bold: false, ink: "#000000"}
+    scale: {text: "1:{denom}", family: sans, size_pt: 26, bold: false, bars: [km, nm], style: alternating, pos: title}
+    frame: {style: minute_ticks, width_pt: 0.28, tick_pt: 0.28, ink: "#000000"}
+    grid: {style: none, step_m: 20000, ink: "#000000", width_pt: 0.28, label_ink: "#000000", label_pt: 5}
+    north: {style: diagram, prongs: [TN, MN], angles: true, unit: deg}
+    contour_note: "CONTOUR INTERVAL {interval} METRES"
+    legend: {title: "REFERENCE", size_pt: 5.5, family: sans}
+    basis:
+      title: {is: adapted, ref: ZA-NGI-0005, where: "margin: name top left, 30 pt", why: "reduced to an A4 sheet"}
+      scale: {is: adapted, ref: ZA-NGI-0005, where: "margin: scale top right, 30 pt; bars in kilometres and nautical miles", why: "reduced to an A4 sheet"}
+      frame: {is: adapted, ref: ZA-NGI-0005, where: "graticule ticks at every minute", why: "every fifth minute, and without the outer border of 0.60 mm"}
+      legend: {is: adapted, ref: ZA-NGI-0005, where: "reference and altitude tints", why: "set at the right to keep one page plan"}
+  za_sd6_1000k:
+    <<: *za500
+    basis:
+      all: {is: adapted, ref: ZA-NGI-0005, where: "margin of the 1:500 000", why: "no sheet standard for the 1:1 000 000 was found; the next larger scale is used"}
+
+  za_sd20_provincial:
+    title: {pos: center, family: sans, size_pt: 20, bold: true, italic: true, ink: "#000000", upper: true}
+    scale: {text: "1:{denom}", family: sans, size_pt: 10, bold: false, bars: [km], style: alternating}
+    north: {style: compass, family: serif}
+    legend: {title: "LEGEND", size_pt: 5.5, family: sans, title_pt: 12}
+    basis:
+      title: {is: text, ref: ZA-NGI-0003, where: "B 2.1"}
+      legend: {is: text, ref: ZA-NGI-0003, where: "B 2.2: legend insert with scale and reference system"}
+      north: {is: text, ref: ZA-NGI-0003, where: "B 2.4 and lettering table: N, S, E and W, 12 pt Clarendon Condensed Bold"}
+      scale: {is: text, ref: ZA-NGI-0003, where: "B 2.2: bar in kilometres"}
+
+  pl_mt25:
+    title: {pos: left, family: sans, size_pt: 15, bold: true, ink: "#000000"}
+    sheet_no: left
+    frame: {style: minutes, alternate: bars, width_pt: 0.3, outer_pt: 1.4, ink: "#000000"}
+    grid: {style: outer, step_m: 1000, ink: "#000000", width_pt: 0.4, label_ink: "#000000", label_pt: 6}
+    index: {center: plain}
+    basis:
+      title: {is: adapted, ref: PL-GUGIK-0002, where: "5(1) and 5(2): kind of map, sheet number and name", why: "no face or size is stated"}
+      scale: {is: text, ref: PL-GUGIK-0002, where: "5(8): scale and linear scale bar"}
+      legend: {is: text, ref: PL-GUGIK-0002, where: "5(4): explanation of signs"}
+      frame: {is: adapted, ref: PL-GUGIK-0002, where: "5(12) and 5(13 b): ornamental frame, divided every minute and every 20 seconds", why: "the 20 second divisions are not drawn"}
+      grid: {is: text, ref: PL-GUGIK-0002, where: "5(12 b): kilometre grid exits every 1 km at 1:25 000"}
+      index: {is: text, ref: PL-GUGIK-0002, where: "5(14): names and numbers of adjoining sheets"}
+      north: {is: default, ref: PL-GUGIK-0002, why: "the list of margin items has no north arrow"}
+      notes: {is: text, ref: PL-GUGIK-0002, where: "5(7): coordinate system and height datum"}
+
+  cz_ztm25:
+    title: {pos: center, family: sans, size_pt: 24, bold: true, ink: "#000000"}
+    sheet_no: right
+    scale: {text: "1 : {denom}", family: sans, size_pt: 12, bold: true, bars: [km], style: alternating}
+    frame: {style: minutes, alternate: midline, width_pt: 0.3, outer_pt: 1.4, ink: "#000000"}
+    grid: {style: crosses, step_m: 1000, ink: "#A300FF", width_pt: 0.3, label_ink: "#A300FF", label_pt: 5.9}
+    contour_note: "Basic contour interval {interval} m"
+    index: {center: plain}
+    slope_scale: true
+    basis:
+      title: {is: text, ref: CZ-CUZK-0003, where: "signs 741 and 742: Arial Bold 24 pt, sheet number in the corners 12 pt"}
+      scale: {is: text, ref: CZ-CUZK-0003, where: "signs 742 and 743: scale 12 pt, graphic scale 6 pt"}
+      grid: {is: text, ref: CZ-CUZK-0003, where: "colour table: violet crosses of the ETRS89 kilometre grid; sign 735: 5.1 and 5.9 pt"}
+      frame: {is: adapted, ref: CZ-CUZK-0003, where: "sign 733: graticule values in the frame", why: "the band is this report's"}
+      slope_scale: {is: text, ref: CZ-CUZK-0003, where: "sign 744 06"}
+      contour_note: {is: text, ref: CZ-CUZK-0003, where: "map colophon, 6 pt"}
+      index: {is: text, ref: CZ-CUZK-0003, where: "sign 743 01: index of map sheets"}
+      north: {is: default, ref: CZ-CUZK-0003, why: "the symbol key has no north arrow"}
+
+  nz_topo50:
+    title: {pos: left, family: sans, size_pt: 20, bold: false, ink: "#000000"}
+    sheet_no: left
+    scale: {text: "SCALE 1:{denom}", family: sans, size_pt: 17, bold: false, bars: [km], style: ticks}
+    grid: {style: lines, step_m: 1000, ink: "#009EFF", width_pt: 0.28, label_ink: "#009EFF", label_pt: 7, short: true}
+    north: {style: diagram, prongs: [GN, MN], angles: true, unit: deg}
+    contour_note: "THE VERTICAL INTERVAL BETWEEN THE CONTOURS IS {interval} METRES"
+    basis:
+      title: {is: adapted, ref: NZ-LINZ-0002, where: "layout item Map Sheet Name: 37 pt on the folded cover", why: "reduced to an A4 sheet"}
+      scale: {is: text, ref: NZ-LINZ-0002, where: "layout items Scale 1:50 000 (17 pt) and Main Scalebar (Line Ticks Up)"}
+      grid: {is: adapted, ref: NZ-LINZ-0002, where: "layer Grid_lines: 1 km lines, two-figure labels 7 pt", why: "drawn in the water blue"}
+      north: {is: text, ref: NZ-LINZ-0002, where: "layout item Magnetic Declination, with a text in blue, 8 pt"}
+      contour_note: {is: text, ref: NZ-LINZ-0002, where: "layout item Contour Interval, 10 pt"}
+      legend: {is: adapted, ref: NZ-LINZ-0002, where: "topo-legend-1.tif, a fixed picture in the layout", why: "rebuilt from the classes on the map"}
+
+  id_sni25:
+    title: {pos: center, family: serif, size_pt: 16, bold: true, ink: "#000000", upper: true}
+    sheet_no: center
+    sheet_no_pt: 11
+    grid: {style: ticks, step_m: 1000, ink: "#000000", width_pt: 0.4, label_ink: "#000000", label_pt: 5.5}
+    north: {style: diagram, prongs: [TN, GN, MN], angles: true, unit: deg}
+    index: {center: plain}
+    basis:
+      title: {is: adapted, ref: ID-BIG-0001, where: "4.9; annex D, item 1: title, scale, sheet number, edition", why: "no face or size is stated"}
+      legend: {is: text, ref: ID-BIG-0001, where: "annex D, item 6"}
+      north: {is: text, ref: ID-BIG-0001, where: "annex D, items 15 and 16: true, grid and magnetic north"}
+      index: {is: text, ref: ID-BIG-0001, where: "annex D, items 2 and 3: guide to the position of the sheet"}
+      frame: {is: default, ref: ID-BIG-0001, why: "drawn in annex D without dimensions"}
+      grid: {is: default, ref: ID-BIG-0001, why: "drawn in annex D without dimensions"}
+      scale: {is: text, ref: ID-BIG-0001, where: "annex D, item 13"}
+
+  ph_pms50k:
+    title: {pos: center, family: sans, size_pt: 15, bold: true, ink: "#000000", upper: true}
+    sheet_no: right
+    north: {style: diagram, prongs: [TN, GN, MN], angles: true, unit: deg}
+    index: {center: plain}
+    basis:
+      title: {is: adapted, ref: PH-JICA-0001, where: "marginal information, items 1 and 2: name and number", why: "no face or size is stated"}
+      scale: {is: text, ref: PH-JICA-0001, where: "marginal information, item 6: scale and scale bar"}
+      legend: {is: text, ref: PH-JICA-0001, where: "marginal information, item 4"}
+      north: {is: adapted, ref: PH-JICA-0001, where: "marginal information, item 7: direction label", why: "its form is not stated"}
+      index: {is: text, ref: PH-JICA-0001, where: "marginal information, item 5: adjoining map index"}
+      grid: {is: adapted, ref: PH-JICA-0001, where: "marginal information, item 3: coordinate values", why: "the interval is not stated"}
+      frame: {is: default, ref: PH-JICA-0001, why: "a neat line is named, its weight is not"}
+
+  jp_dtk25:
+    title: {pos: center, family: sans, size_pt: 14, bold: false, ink: "#000000"}
+    scale: {text: "Digital Topographic Map 25000   1:{denom}", family: sans, size_pt: 7.5, bold: false, bars: [km], style: alternating}
+    frame: {style: minute_ticks, width_pt: 0.28, tick_pt: 0.57, ink: "#000000"}
+    grid: {style: none, step_m: 1000, ink: "#000000", width_pt: 0.28, label_ink: "#000000", label_pt: 5}
+    contour_note: "Interval of contours and isobaths {interval} m"
+    notes:
+      - "1. Projection Lambert-93, datum RGF93, ellipsoid GRS 80"
+      - "2. The short lines on the frame mark every minute of longitude and latitude"
+      - "3. Magnetic declination about {declination}"
+    basis:
+      title: {is: text, ref: JP-GSI-0001, where: "annex on the margin: name centred, 14 pt on A4"}
+      scale: {is: adapted, ref: JP-GSI-0001, where: "annex, item 11: a bar of 8 cm", why: "the bar follows the width of the sheet"}
+      frame: {is: text, ref: JP-GSI-0001, where: "annex, items 3 and 4: line of 0.1 mm; outer ticks of 0.2 x 2 mm at every minute"}
+      grid: {is: text, ref: JP-GSI-0001, where: "annex, item 2: no metric grid among the items of the margin"}
+      legend: {is: text, ref: JP-GSI-0001, where: "annex, item 10: the main signs"}
+      notes: {is: adapted, ref: JP-GSI-0001, where: "annex, item 7: projection, ticks, heights, contours, declination", why: "projection of the specimen"}
+      north: {is: default, ref: JP-GSI-0001, why: "the document states the declination as a note and has no arrow"}
+
+  fi_m100:
+    title: {pos: left, family: sans, size_pt: 15, bold: true, ink: "#000000"}
+    legend: {title: "Merkkienselite  Teckenförklaring  Legend", size_pt: 5.2, family: sans}
+    basis:
+      legend: {is: text, ref: FI-MAV-0001, where: "the document is the legend, in Finnish, Swedish and English"}
+      title: {is: default, ref: FI-MAV-0001, why: "a legend sheet for a raster, without a margin"}
+      scale: {is: default, ref: FI-MAV-0001, why: "idem"}
+      north: {is: default, ref: FI-MAV-0001, why: "idem"}
+      frame: {is: default, ref: FI-MAV-0001, why: "idem"}
+      grid: {is: default, ref: FI-MAV-0001, why: "idem"}
+
+  at_km50:
+    title: {pos: left, family: sans, size_pt: 15, bold: true, ink: "#000000"}
+    legend: {title: "Zeichenschlüssel  Legend", size_pt: 5.2, family: sans}
+    basis:
+      legend: {is: text, ref: AT-BEV-0001, where: "tables Verkehr to Thematischer Aufdruck"}
+      title: {is: default, ref: AT-BEV-0001, why: "the comparison sheet lists signs only"}
+      scale: {is: default, ref: AT-BEV-0001, why: "idem"}
+      north: {is: default, ref: AT-BEV-0001, why: "idem"}
+      frame: {is: default, ref: AT-BEV-0001, why: "idem"}
+      grid: {is: default, ref: AT-BEV-0001, why: "idem"}
+
+  no_n50:
+    title: {pos: left, family: sans, size_pt: 15, bold: true, ink: "#000000"}
+    legend: {title: "Tegnforklaring  Legend", size_pt: 5.2, family: sans}
+    basis:
+      all: {is: default, ref: EU-NO-0001, why: "a specification for the screen: signs and names only"}
+
+  uk_osmm:
+    title: {pos: left, family: sans, size_pt: 15, bold: true, ink: "#000000"}
+    basis:
+      all: {is: default, ref: EU-UK-0002, why: "style files of a data set, without a sheet"}
+
+  es_mtn25:
+    title: {pos: center, family: sans, size_pt: 16, bold: true, ink: "#000000", upper: true}
+    legend: {title: "Signos convencionales  Legend", size_pt: 5.2, family: sans}
+    basis:
+      legend: {is: text, ref: EU-ES-0006, where: "the document is the catalogue of signs"}
+      title: {is: default, ref: EU-ES-0006, why: "a catalogue of signs, without a margin"}
+      scale: {is: default, ref: EU-ES-0006, why: "idem"}
+      north: {is: default, ref: EU-ES-0006, why: "idem"}
+      frame: {is: default, ref: EU-ES-0006, why: "idem"}
+      grid: {is: default, ref: EU-ES-0006, why: "idem"}
+
+  be_top25: &be
+    title: {pos: left, family: sans, size_pt: 15, bold: true, ink: "#000000"}
+    legend: {title: "Legende  Légende  Legend", size_pt: 5.2, family: sans}
+    basis:
+      legend: {is: text, ref: BE-NGI-0002, where: "the document is the legend, in four languages"}
+      title: {is: default, ref: BE-NGI-0002, why: "a legend sheet, without the margin of a map"}
+      scale: {is: default, ref: BE-NGI-0002, why: "idem"}
+      north: {is: default, ref: BE-NGI-0002, why: "idem"}
+      frame: {is: default, ref: BE-NGI-0002, why: "idem"}
+      grid: {is: default, ref: BE-NGI-0002, why: "idem"}
+  be_top50: *be
+
+  ie_disc50:
+    title: {pos: left, family: sans, size_pt: 15, bold: true, ink: "#000000"}
+    scale: {text: "Scale 1:{denom}", family: sans, size_pt: 9, bold: true, bars: [km, mi], style: alternating}
+    legend: {title: "Eochair eolais  Legend", size_pt: 5.2, family: sans}
+    basis:
+      legend: {is: text, ref: IE-TE-0002, where: "the document is the legend, with the key of heights"}
+      scale: {is: text, ref: IE-TE-0002, where: "bars in kilometres and statute miles"}
+      title: {is: default, ref: IE-TE-0002, why: "a legend sheet, without the margin of a map"}
+      north: {is: default, ref: IE-TE-0002, why: "idem"}
+      frame: {is: default, ref: IE-TE-0002, why: "idem"}
+      grid: {is: default, ref: IE-TE-0002, why: "idem"}
+
+  pt_et10k:
+    title: {pos: left, family: sans, size_pt: 15, bold: true, ink: "#000000"}
+    legend: {title: "Legenda  Legend", size_pt: 5.2, family: sans}
+    basis:
+      all: {is: default, ref: PT-DGT-0001, why: "the tables used here give colours and objects, not a margin"}
+
+  ch_basemap:
+    title: {pos: left, family: sans, size_pt: 15, bold: true, ink: "#000000"}
+    basis:
+      all: {is: default, ref: EU-CH-0004, why: "a style of vector tiles, without a sheet"}
+
+  sg_onemap:
+    title: {pos: left, family: sans, size_pt: 15, bold: true, ink: "#000000"}
+    basis:
+      all: {is: default, ref: SG-SLA-0003, why: "raster tiles, without a sheet"}

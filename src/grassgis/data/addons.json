@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-21 22:12:02",
+ "generated": "2026-12-31 16:00:37",
  "dev_root": "/home/yann/dev",
- "count": 891,
+ "count": 896,
  "local_only_count": 378,
  "addons": {
   "biomasfor.technical": {
@@ -3207,7 +3207,7 @@
      "summary": "Subgroup of reference holding the three maps to match",
      "keywords": [],
      "n_flags": 0,
-     "n_options": 21,
+     "n_options": 23,
      "page": "addons/i.coregistration.opencl.md"
     }
    ]
@@ -5465,7 +5465,7 @@
      "summary": "Hyperspectral imagery import.",
      "keywords": [],
      "n_flags": 2,
-     "n_options": 5,
+     "n_options": 4,
      "page": "addons/i.hyper.import.md"
     },
     {
@@ -5483,7 +5483,7 @@
      "summary": "Hyperspectral imagery import.",
      "keywords": [],
      "n_flags": 2,
-     "n_options": 5,
+     "n_options": 4,
      "page": "addons/i.hyper.import.md"
     },
     {
@@ -16472,6 +16472,44 @@
      "n_flags": 1,
      "n_options": 7,
      "page": "addons/r.agent.rand.md"
+    }
+   ]
+  },
+  "r.anim.morph": {
+   "name": "r.anim.morph",
+   "variants": [
+    {
+     "path": "/home/yann/dev/grass-addons/src/raster/r.anim",
+     "origin": "grass-addons mirror (online: github.com/OSGeo/grass-addons)",
+     "language": "python",
+     "languages": [
+      "make",
+      "python"
+     ],
+     "main": "r.anim.morph/r.anim.morph.py",
+     "summary": "Morphs a before raster into an after raster as a spatially aware sequence of animation frames",
+     "keywords": [],
+     "n_flags": 3,
+     "n_options": 19,
+     "page": "addons/r.anim.morph.md"
+    },
+    {
+     "path": "/home/yann/dev/grass-addons/src/raster",
+     "origin": "grass-addons mirror (online: github.com/OSGeo/grass-addons)",
+     "language": "python",
+     "languages": [
+      "c",
+      "c++",
+      "make",
+      "python",
+      "shell"
+     ],
+     "main": "r.anim/r.anim.morph/r.anim.morph.py",
+     "summary": "Morphs a before raster into an after raster as a spatially aware sequence of animation frames",
+     "keywords": [],
+     "n_flags": 3,
+     "n_options": 19,
+     "page": "addons/r.anim.morph.md"
     }
    ]
   },
@@ -31058,6 +31096,44 @@
     }
    ]
   },
+  "r.learn.assembly": {
+   "name": "r.learn.assembly",
+   "variants": [
+    {
+     "path": "/home/yann/dev/grass-addons/src/raster/r.learn.ml2",
+     "origin": "grass-addons mirror (online: github.com/OSGeo/grass-addons)",
+     "language": "python",
+     "languages": [
+      "make",
+      "python"
+     ],
+     "main": "r.learn.assembly/r.learn.assembly.py",
+     "summary": "Train a voting or stacking ensemble of scikit-learn estimators on GRASS rasters.",
+     "keywords": [],
+     "n_flags": 3,
+     "n_options": 22,
+     "page": "addons/r.learn.assembly.md"
+    },
+    {
+     "path": "/home/yann/dev/grass-addons/src/raster",
+     "origin": "grass-addons mirror (online: github.com/OSGeo/grass-addons)",
+     "language": "python",
+     "languages": [
+      "c",
+      "c++",
+      "make",
+      "python",
+      "shell"
+     ],
+     "main": "r.learn.ml2/r.learn.assembly/r.learn.assembly.py",
+     "summary": "Train a voting or stacking ensemble of scikit-learn estimators on GRASS rasters.",
+     "keywords": [],
+     "n_flags": 3,
+     "n_options": 22,
+     "page": "addons/r.learn.assembly.md"
+    }
+   ]
+  },
   "r.learn.ml": {
    "name": "r.learn.ml",
    "variants": [
@@ -31312,6 +31388,44 @@
      "n_flags": 2,
      "n_options": 9,
      "page": "addons/r.learn.predict.worker.md"
+    }
+   ]
+  },
+  "r.learn.report": {
+   "name": "r.learn.report",
+   "variants": [
+    {
+     "path": "/home/yann/dev/grass-addons/src/raster/r.learn.ml2",
+     "origin": "grass-addons mirror (online: github.com/OSGeo/grass-addons)",
+     "language": "python",
+     "languages": [
+      "make",
+      "python"
+     ],
+     "main": "r.learn.report/r.learn.report.py",
+     "summary": "Build a readable report from r.learn.train or r.learn.assembly outputs.",
+     "keywords": [],
+     "n_flags": 1,
+     "n_options": 14,
+     "page": "addons/r.learn.report.md"
+    },
+    {
+     "path": "/home/yann/dev/grass-addons/src/raster",
+     "origin": "grass-addons mirror (online: github.com/OSGeo/grass-addons)",
+     "language": "python",
+     "languages": [
+      "c",
+      "c++",
+      "make",
+      "python",
+      "shell"
+     ],
+     "main": "r.learn.ml2/r.learn.report/r.learn.report.py",
+     "summary": "Build a readable report from r.learn.train or r.learn.assembly outputs.",
+     "keywords": [],
+     "n_flags": 1,
+     "n_options": 14,
+     "page": "addons/r.learn.report.md"
     }
    ]
   },
@@ -46585,18 +46699,18 @@
    "name": "t.rast.stl",
    "variants": [
     {
-     "path": "/home/yann/dev/grass-addons/src/temporal/t.rast.stl",
+     "path": "/home/yann/dev/grass-addons/src/temporal/t.rast.trend",
      "origin": "grass-addons mirror (online: github.com/OSGeo/grass-addons)",
      "language": "python",
      "languages": [
       "make",
       "python"
      ],
-     "main": "t.rast.stl.py",
-     "summary": "STL decomposition (seasonal/trend/remainder) of time series of selected point",
+     "main": "t.rast.stl/t.rast.stl.py",
+     "summary": "STL decomposition (seasonal/trend/remainder) of the time series of a point or an area",
      "keywords": [],
-     "n_flags": 7,
-     "n_options": 31,
+     "n_flags": 9,
+     "n_options": 45,
      "page": "addons/t.rast.stl.md"
     },
     {
@@ -46607,11 +46721,11 @@
       "make",
       "python"
      ],
-     "main": "t.rast.stl/t.rast.stl.py",
-     "summary": "STL decomposition (seasonal/trend/remainder) of time series of selected point",
+     "main": "t.rast.trend/t.rast.stl/t.rast.stl.py",
+     "summary": "STL decomposition (seasonal/trend/remainder) of the time series of a point or an area",
      "keywords": [],
-     "n_flags": 7,
-     "n_options": 31,
+     "n_flags": 9,
+     "n_options": 45,
      "page": "addons/t.rast.stl.md"
     },
     {
@@ -46643,6 +46757,41 @@
      "n_flags": 7,
      "n_options": 31,
      "page": "addons/t.rast.stl.md"
+    }
+   ]
+  },
+  "t.rast.stl.zonal": {
+   "name": "t.rast.stl.zonal",
+   "variants": [
+    {
+     "path": "/home/yann/dev/grass-addons/src/temporal/t.rast.trend",
+     "origin": "grass-addons mirror (online: github.com/OSGeo/grass-addons)",
+     "language": "python",
+     "languages": [
+      "make",
+      "python"
+     ],
+     "main": "t.rast.stl.zonal/t.rast.stl.zonal.py",
+     "summary": "STL decomposition (seasonal/trend/remainder) of a strds for every category of a classification raster or vector",
+     "keywords": [],
+     "n_flags": 4,
+     "n_options": 42,
+     "page": "addons/t.rast.stl.zonal.md"
+    },
+    {
+     "path": "/home/yann/dev/grass-addons/src/temporal",
+     "origin": "grass-addons mirror (online: github.com/OSGeo/grass-addons)",
+     "language": "python",
+     "languages": [
+      "make",
+      "python"
+     ],
+     "main": "t.rast.trend/t.rast.stl.zonal/t.rast.stl.zonal.py",
+     "summary": "STL decomposition (seasonal/trend/remainder) of a strds for every category of a classification raster or vector",
+     "keywords": [],
+     "n_flags": 4,
+     "n_options": 42,
+     "page": "addons/t.rast.stl.zonal.md"
     }
    ]
   },
@@ -52618,6 +52767,44 @@
      "n_flags": 0,
      "n_options": 2,
      "page": "addons/v.median.md"
+    }
+   ]
+  },
+  "v.mgwr": {
+   "name": "v.mgwr",
+   "variants": [
+    {
+     "path": "/home/yann/dev/grass-addons/src/vector/v.mgwr",
+     "origin": "grass-addons mirror (online: github.com/OSGeo/grass-addons)",
+     "language": "python",
+     "languages": [
+      "make",
+      "python"
+     ],
+     "main": "v.mgwr.py",
+     "summary": "Multiscale Geographically Weighted Regression (MGWR) and Geographically Weighted Regression (GWR)",
+     "keywords": [],
+     "n_flags": 1,
+     "n_options": 9,
+     "page": "addons/v.mgwr.md"
+    },
+    {
+     "path": "/home/yann/dev/grass-addons/src/vector",
+     "origin": "grass-addons mirror (online: github.com/OSGeo/grass-addons)",
+     "language": "python",
+     "languages": [
+      "c",
+      "c++",
+      "make",
+      "python",
+      "shell"
+     ],
+     "main": "v.mgwr/v.mgwr.py",
+     "summary": "Multiscale Geographically Weighted Regression (MGWR) and Geographically Weighted Regression (GWR)",
+     "keywords": [],
+     "n_flags": 1,
+     "n_options": 9,
+     "page": "addons/v.mgwr.md"
     }
    ]
   },

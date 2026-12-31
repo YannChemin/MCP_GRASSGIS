@@ -1,0 +1,149 @@
+cls,geom,group,ink_rgb,fill_rgb,width_pt,dash,casing_rgb,casing_pt,glyph,symbol_line,opacity,named_in_standard,provenance
+road.motorway,line,transport_road,255:255:0,,0.75,,210:35:42,2.25,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Europa- og riksveg, motorveg klasse A"
+road.dual,line,transport_road,210:35:42,,1.5,,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Europa- og riksveg"
+road.main,line,transport_road,210:35:42,,1.5,,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Europa- og riksveg"
+road.regional,line,transport_road,255:80:80,,1.13,,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Fylkesveg"
+road.local,line,transport_road,110:110:110,,1.13,,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Kommunal veg"
+road.other,line,transport_road,110:110:110,,0.75,,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Privatveg"
+road.track,line,transport_road,110:110:110,,0.75,4 2,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Traktorveg"
+road.path,line,transport_road,195:30:40,,0.75,5 2,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Merket sti"
+road.cycle,line,transport_road,110:110:110,,0.75,4 2,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, gang- og sykkelveg"
+road.stairs,line,transport_road,110:110:110,,1.6,0.35 1.1,,,,,,GROUP,
+structure.bridge,point,transport_road,110:110:110,,,,,,bridge,,,GROUP,
+structure.tunnel,label,transport_road,255:102:102,,1.5,5 2,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Riksveg i tunnel"
+structure.ford,point,transport_road,110:110:110,,,,,,ford,,,GROUP,
+structure.lock,point,transport_road,110:110:110,,,,,,lock,,,GROUP,
+structure.toll,point,transport_road,110:110:110,,,,,,toll,,,GROUP,
+structure.barrier,point,transport_road,0:0:0,,,,,,barrier,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Vegsperring"
+structure.levelcross,point,transport_road,110:110:110,,,,,,levelcross,,,GROUP,
+line.fence,line,transport_road,0:0:0,,0.37,,,,,fence_tick,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Reingjerde"
+line.wall,line,transport_road,110:110:110,,1.0,,,,,wall_tick,,GROUP,
+line.hedge,line,transport_road,110:110:110,,0.8,2 1,,,,,,GROUP,
+line.layon,line,transport_road,110:110:110,,0.5,4 2,,,,,,GROUP,
+rail.double,line,transport_rail,0:0:0,,1.13,,,,,rail_tie,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Jernbane"
+rail.narrow,line,transport_rail,0:0:0,,1.13,,,,,rail_tie,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Jernbane"
+rail.disused,line,transport_rail,0:0:0,,1.0,3 2,,,,,,GROUP,
+cable.car,line,transport_rail,0:0:0,,0.37,,,,,cable_support,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Taubane: a stroke of 1.058 mm every 5.292 mm"
+route.ferry,line,transport_rail,194:31:41,,0.75,5 4,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Bilferjestrekning"
+structure.pier,point,transport_rail,0:0:0,,,,,,pier,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Kai og brygge"
+pub.aerodrome,point,transport_rail,0:0:0,,,,,,aerodrome,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Flyplass"
+admin.area.airport,area,transport_rail,0:0:0,255:255:255,,,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Lufthavn"
+stream.river,line,hydrography,0:166:255,,1.13,,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Stor bekk"
+stream.canal,line,hydrography,0:166:255,,0.75,,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Liten bekk"
+hydro.area,area,hydrography,0:166:255,224:255:255,,,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Vanntone"
+cover.marsh,area,hydrography,130:200:240,255:255:255,,,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Myr"
+cover.tidal,area,hydrography,0:166:255,185:242:242,,,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Tørrfall i ferskvann"
+relief.spot,point,hydrography,143:95:36,,,,,,spot_height,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Høydepunkt i terrenget"
+line.power,line,energy,0:0:0,,0.37,,,,,pylon,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Kraftlinje: a stroke every 10.583 mm"
+line.pipeline,line,energy,0:0:0,,1.5,,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Rørgate"
+structure.pylone,point,energy,0:0:0,,,,,,pylon,,,GROUP,
+structure.weir,point,energy,0:0:0,,,,,,dam,,,GROUP,
+boundary.state,line,boundaries,190:90:190,,3.0,9 5,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Riksgrense"
+boundary.department,line,boundaries,180:135:255,,1.2,8 3,,,,,,GROUP,
+boundary.region,line,boundaries,180:135:255,,2.62,7 3,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Fylkesgrense"
+boundary.arrondissement,line,boundaries,180:135:255,,1.0,5 3,,,,,,GROUP,
+boundary.canton,line,boundaries,180:135:255,,0.9,4 2.5,,,,,,GROUP,
+boundary.commune,line,boundaries,180:135:255,,2.25,5 3,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Kommunegrense"
+parcellaire.parcel,line,boundaries,180:135:255,,0.4,,,,,,,GROUP,
+parcellaire.section,line,boundaries,180:135:255,,1.4,,,,,,,GROUP,
+area.forest,line,boundaries,0:0:0,,0.75,5 4,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Allmenningsgrense"
+area.park,line,boundaries,0:156:0,,0.75,,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Naturverngrense"
+area.reserve,line,boundaries,0:156:0,,0.75,,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Naturverngrense"
+area.regulated,line,boundaries,180:135:255,,1.4,6 3,,,,,,GROUP,
+area.military,area,boundaries,180:135:255,226:226:226,,,,,,,,GROUP,
+area.firing,area,boundaries,180:135:255,255:255:255,,,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Skytefeltgrense"
+place.city,area,settlement,0:0:0,247:190:140,,,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, BymessigBebyggelse"
+place.town,area,settlement,0:0:0,247:190:140,,,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Tettbebyggelse"
+place.village,area,settlement,0:0:0,247:190:140,,,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Tettbebyggelse"
+place.hamlet,area,settlement,0:0:0,226:226:226,,,,,,,,GROUP,
+admin.area.industrial,area,settlement,0:0:0,215:215:215,,,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Industriområde"
+admin.area.commercial,area,settlement,0:0:0,226:226:226,,,,,,,,GROUP,
+admin.area.residential,area,settlement,0:0:0,226:226:226,,,,,,,,GROUP,
+admin.area.sports,area,settlement,0:0:0,155:185:60,,,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, SportIdrettPlass"
+admin.area.cemetery,area,settlement,0:0:0,155:185:60,,,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Gravplass"
+admin.area.park,area,settlement,0:0:0,155:185:60,,,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Park"
+structure.building,area,settlement,0:0:0,153:95:32,,,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Bolig"
+structure.greenhouse,area,settlement,0:0:0,226:226:226,,,,,,,,GROUP,
+structure.dam,point,settlement,0:0:0,,,,,,dam,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Dam"
+relief.embankment,line,relief,200:133:70,,1.0,,,,,talus,,GROUP,
+relief.cut,line,relief,200:133:70,,1.0,,,,,talus_down,,GROUP,
+relief.retaining,line,relief,200:133:70,,1.1,,,,,retaining,,GROUP,
+structure.ruins,area,settlement,0:0:0,255:255:255,,,,,,,,GROUP,
+cover.wood.broadleaf,area,vegetation,0:160:0,210:230:124,,,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Skog"
+cover.wood.conifer,area,vegetation,0:160:0,210:230:124,,,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Skog"
+cover.wood.mixed,area,vegetation,0:160:0,210:230:124,,,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Skog"
+cover.wood.open,area,vegetation,0:160:0,210:230:124,,,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Skog"
+cover.heath,area,vegetation,0:160:0,255:255:230,,,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, ÅpentOmråde"
+cover.vine,area,vegetation,0:160:0,255:255:255,,,,,,,,GROUP,
+cover.orchard,area,vegetation,0:160:0,255:255:255,,,,,,,,GROUP,
+cover.grass,area,vegetation,0:160:0,255:255:230,,,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, ÅpentOmråde"
+cover.crop,area,vegetation,0:160:0,255:247:163,,,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, DyrketMark"
+cover.sand,area,vegetation,0:160:0,255:255:255,,,,,,,,GROUP,
+cover.scree,area,vegetation,0:160:0,255:255:255,,,,,,,,GROUP,
+cover.rock,area,vegetation,0:160:0,255:255:255,,,,,,,,GROUP,
+cover.glacier,area,vegetation,0:160:0,255:255:255,,,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Bre"
+cover.wet,area,vegetation,130:200:240,255:255:255,,,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Myr"
+cover.tree.remarkable,point,vegetation,0:160:0,,,,,,tree,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Tregruppe"
+relief.contour,line,relief,200:133:70,,0.45,,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Tellekurve"
+relief.contour.normal,line,relief,200:133:70,,0.37,,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Høydekurve"
+relief.contour.intermediate,line,relief,200:133:70,,0.37,3 0.75,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Hjelpekurve"
+relief.contour.depression,line,relief,200:133:70,,0.37,,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Forsenkningskurve"
+relief.crag,line,relief,200:133:70,,1.2,,,,,crag,,GROUP,
+relief.cliff,line,relief,200:133:70,,1.0,,,,,crag,,GROUP,
+relief.block,point,relief,200:133:70,,,,,,boulder,,,GROUP,
+relief.hole,point,relief,200:133:70,,,,,,sinkhole,,,GROUP,
+relief.sandpit,area,relief,0:0:0,215:215:215,,,,,,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Steinbrudd, Steintipp"
+relief.crevasse,line,relief,200:133:70,,0.6,,,,,,,GROUP,
+pub.mark.geodetic,point,relief,143:95:36,,,,,,triangulation,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, TrigonometriskPunkt"
+pub.church,point,services,0:0:0,,,,,,church,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Kirke"
+pub.chapel,point,services,0:0:0,,,,,,chapel,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Kapell"
+pub.moslem,point,services,0:0:0,,,,,,mosque,,,GROUP,
+pub.jewish,point,services,0:0:0,,,,,,synagogue,,,GROUP,
+pub.cemetery,point,services,0:0:0,,,,,,cemetery,,,GROUP,
+pub.townhall,point,services,0:0:0,,,,,,townhall,,,GROUP,
+pub.school,point,services,0:0:0,,,,,,school,,,GROUP,
+pub.hospital,point,services,255:0:51,,,,,,hospital,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Sykehus med akuttmottak"
+pub.pharmacy,point,services,0:0:0,,,,,,pharmacy,,,GROUP,
+pub.doctor,point,services,0:156:0,,,,,,doctor,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, helseinstitusjon"
+pub.police,point,services,0:0:0,,,,,,police,,,GROUP,
+pub.post,point,services,0:0:0,,,,,,post,,,GROUP,
+pub.fuel,point,services,0:0:0,,,,,,fuel,,,GROUP,
+pub.parking,point,services,0:112:255,,,,,,parking,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Parkering"
+pub.station,point,services,0:0:0,,,,,,station,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Jernbanestasjon"
+pub.cablecar,point,services,0:0:0,,,,,,cablecar,,,GROUP,
+pub.industry,point,services,0:0:0,,,,,,industry,,,GROUP,
+pub.silo,point,services,0:0:0,,,,,,silo,,,GROUP,
+pub.mast,point,services,0:0:0,,,,,,mast,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Telemast"
+pub.windturbine,point,services,0:0:0,,,,,,windturbine,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Vindkraftverk"
+pub.windmill,point,services,0:0:0,,,,,,windmill,,,GROUP,
+pub.tower,point,services,0:0:0,,,,,,tower,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Tårn"
+pub.fort,point,services,0:0:0,,,,,,castle,,,GROUP,
+pub.blockhouse,point,services,0:0:0,,,,,,bunker,,,GROUP,
+pub.ruins,point,services,0:0:0,,,,,,ruins,,,GROUP,
+pub.archaeologic,point,services,0:0:0,,,,,,monument,,,GROUP,
+pub.menhir,point,services,0:0:0,,,,,,menhir,,,GROUP,
+pub.information,point,services,0:0:0,,,,,,information,,,GROUP,
+pub.viewpoint,point,services,0:0:0,,,,,,viewpoint,,,GROUP,
+pub.picnic,point,services,0:0:0,,,,,,picnic,,,GROUP,
+pub.camping,point,services,255:0:51,,,,,,camping,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Campingplass"
+pub.hostel,point,services,90:135:222,,,,,,hostel,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, turisthytte"
+pub.hut,point,services,90:135:222,,,,,,hut,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, turisthytte"
+pub.shelter,point,services,255:0:51,,,,,,shelter,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Rastebu/nødly"
+pub.sports,point,services,0:0:0,,,,,,sports,,,GROUP,
+pub.pool,point,services,0:0:0,,,,,,pool,,,GROUP,
+pub.golf,point,services,0:0:0,,,,,,golf,,,GROUP,
+pub.hiking,point,services,0:0:0,,,,,,hiking,,,GROUP,
+pub.climbing,point,services,0:0:0,,,,,,climbing,,,GROUP,
+pub.port,point,services,0:0:0,,,,,,port,,,GROUP,
+pub.layby,point,services,0:0:0,,,,,,picnic,,,GROUP,
+pub.radioalt,point,services,0:0:0,,,,,,radio_alt,,,GROUP,
+pub.lighthouse,point,marks,0:0:0,,,,,,lighthouse,,,PASS,"EU-NO-0001, N50 Kartdata, 1:42 000 to 1:12 001, Fyr"
+pub.beacon,point,marks,143:95:36,,,,,,beacon,,,GROUP,
+pub.light,point,marks,143:95:36,,,,,,light,,,GROUP,
+hazard.flood,area,risk,,226:226:226,,,,,,,0.55,FALL,
+ppr.zone,area,risk,,226:226:226,,,,,,,0.75,FALL,
+hazard.clay,area,risk,,226:226:226,,,,,,,0.6,FALL,
+hazard.slide,area,risk,,226:226:226,,,,,,,0.6,FALL,
+hazard.erosion,line,risk,158:158:158,,1.0,2 2,,,,,,FALL,
+hazard.submersion,area,risk,,226:226:226,,,,,,,0.55,FALL,
+clc,area,vegetation,0:160:0,226:226:226,,,,,,,,GROUP,

@@ -1,0 +1,35 @@
+# Belgium: topographic map 1:50 000
+# standard BE-NGI-0002  compiled 2026-12-31
+# r.color map=<dem> rules=<this file>
+# The classes of a topographic standard are not ordered; the ramp
+# below sorts them by ink, which is an ordering the standard does not
+# define. Use the class table, not this file, for vector styling.
+1 0:0:0
+2 0:255:38
+3 0:255:255
+4 64:0:255
+5 64:64:64
+6 64:255:0
+7 89:51:255
+8 122:255:99
+9 153:153:153
+10 158:158:158
+11 166:255:184
+12 173:173:173
+13 178:128:0
+14 184:166:255
+15 189:255:102
+16 204:255:255
+17 214:214:214
+18 217:222:140
+19 217:255:120
+20 217:255:201
+21 226:226:226
+22 230:217:178
+23 255:0:0
+24 255:77:51
+25 255:140:0
+26 255:222:166
+27 255:255:0
+28 255:255:128
+29 255:255:255

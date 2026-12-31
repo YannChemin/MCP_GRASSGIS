@@ -37,9 +37,9 @@ at a stated `DPI`. `cartography/grass-styling` has the grammar's failure modes.
 To convert an SVG icon of your own instead: `~/dev/svg2grass.symbol` (`svg2grasssymbol`, pure
 Python, no dependencies).
 
-## Point glyphs (79)
+## Point glyphs (82)
 
-`aerodrome`, `anchor`, `barrier`, `beacon`, `boulder`, `bridge`, `bunker`, `cable_support`, `cablecar`, `camping`, `castle`, `cave`, `cemetery`, `chapel`, `church`, `climbing`, `crag`, `dam`, `doctor`, `fence_tick`, `ford`, `fuel`, `golf`, `grass_tuft`, `hiking`, `hospital`, `hostel`, `hut`, `industry`, `information`, `levelcross`, `light`, `lighthouse`, `lock`, `mast`, `menhir`, `monument`, `mosque`, `orchard`, `parking`, `pharmacy`, `picnic`, `pier`, `police`, `pool`, `port`, `post`, `pylon`, `quarry`, `radio_alt`, `rail_tie`, `retaining`, `ruins`, `school`, `shelter`, `silo`, `sinkhole`, `sports`, `spot_height`, `spring`, `station`, `synagogue`, `talus`, `talus_down`, `toll`, `tower`, `townhall`, `tree`, `tree_broadleaf`, `tree_conifer`, `tree_mixed`, `triangulation`, `viewpoint`, `vine`, `wall_tick`, `waterfall`, `well`, `windmill`, `windturbine`
+`aerodrome`, `anchor`, `barrier`, `beacon`, `boulder`, `bridge`, `bunker`, `cable_support`, `cablecar`, `camping`, `castle`, `cave`, `cemetery`, `chapel`, `church`, `circle`, `climbing`, `crag`, `dam`, `disc`, `doctor`, `fence_tick`, `ford`, `fuel`, `golf`, `grass_tuft`, `hiking`, `hospital`, `hostel`, `hut`, `industry`, `information`, `levelcross`, `light`, `lighthouse`, `lock`, `mast`, `menhir`, `monument`, `mosque`, `orchard`, `parking`, `pharmacy`, `picnic`, `pier`, `police`, `pool`, `port`, `post`, `pylon`, `quarry`, `radio_alt`, `rail_tie`, `retaining`, `ruins`, `school`, `shelter`, `silo`, `sinkhole`, `sports`, `spot_height`, `spring`, `square`, `station`, `synagogue`, `talus`, `talus_down`, `toll`, `tower`, `townhall`, `tree`, `tree_broadleaf`, `tree_conifer`, `tree_mixed`, `triangulation`, `viewpoint`, `vine`, `wall_tick`, `waterfall`, `well`, `windmill`, `windturbine`
 
 ## Line decorations used (9)
 

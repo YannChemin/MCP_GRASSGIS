@@ -1,10 +1,18 @@
 code cited in the scheme,defined in a dossier?,what the scheme uses it for
+AT-BEV-0001,yes,palette standard
+BE-NGI-0002,yes,palette standard
 CA-CHS-0001,yes,palette standard
 CA-NRCAN-0001,yes,"road.motorway, road.track, structure.bridge, structure.levelcross, rail.double, stream.river"
-EU-CLC-COLOURS,NO,"cover.marsh, admin.area.park, cover.wood.broadleaf, cover.wood.conifer, cover.wood.mixed, cover.heath"
+CZ-CUZK-0003,yes,palette standard
+EU-CH-0004,yes,palette standard
+EU-CLC-COLOURS,yes,"cover.marsh, admin.area.park, cover.wood.broadleaf, cover.wood.conifer, cover.wood.mixed, cover.heath"
 EU-COP-0001,yes,clc
 EU-DE-0001,yes,palette standard
 EU-DE-0002,yes,boundary.commune
+EU-ES-0006,yes,palette standard
+EU-NO-0001,yes,palette standard
+EU-UK-0002,yes,palette standard
+FI-MAV-0001,yes,palette standard
 FR-CAD-0001,yes,"parcellaire.parcel, parcellaire.section"
 FR-ENV-0001,yes,"hazard.flood, ppr.zone, hazard.slide, hazard.erosion, hazard.submersion"
 FR-ENV-0002,yes,"hazard.clay, hazard.slide"
@@ -14,7 +22,20 @@ FR-IGN-0004,yes,"road.motorway, road.dual, road.main, road.regional, road.local,
 FR-IGN-0005,yes,pub.port
 FR-TOPONYM-0001,yes,label
 ICAO-ANNEX4,yes,"pub.aerodrome, relief.spot, cover.glacier, pub.radioalt"
+ID-BIG-0001,yes,palette standard
+IE-TE-0002,yes,palette standard
 IHO-S4,yes,"structure.lock, route.ferry, structure.pier, cover.tidal, structure.weir, relief.cliff"
+JP-GSI-0001,yes,palette standard
+NZ-LINZ-0002,yes,palette standard
+PH-JICA-0001,yes,palette standard
+PL-GUGIK-0002,yes,palette standard
+PT-DGT-0001,yes,palette standard
+SG-SLA-0003,yes,palette standard
 US-NOAA-0001,yes,"cover.tidal, pub.lighthouse, pub.beacon"
 US-USGS-0002,yes,"road.motorway, structure.ford, line.wall, rail.double, stream.river, hydro.area"
 US-USGS-0008,yes,palette standard
+VN-BTNMT-0003,yes,palette standard
+ZA-NGI-0002,yes,palette standard
+ZA-NGI-0003,yes,palette standard
+ZA-NGI-0004,yes,palette standard
+ZA-NGI-0005,yes,palette standard

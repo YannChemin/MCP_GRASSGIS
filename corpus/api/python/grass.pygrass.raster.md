@@ -6,7 +6,7 @@ class **Buffer**(/, *args, **kwargs)
 
 shape, mtype='FCELL', buffer=None, offset=0,
 
-Source: `/usr/local/grass86/etc/python/grass/pygrass/raster/buffer.py:14`
+Source: `/usr/local/grass87/etc/python/grass/pygrass/raster/buffer.py:14`
 
 - **mtype**(property) - property
 
@@ -14,7 +14,7 @@ class **RasterAbstractBase**(name, mapset='', *aopen, **kwopen)
 
 Raster_abstract_base: The base class from which all sub-classes
 
-Source: `/usr/local/grass86/etc/python/grass/pygrass/raster/abstract.py:260`
+Source: `/usr/local/grass87/etc/python/grass/pygrass/raster/abstract.py:260`
 
 - **_check_overwrite**(self) - Raise OpenError if the map exists and overwrite is not set.
 - **_get_cats_title**(self) - 
@@ -61,7 +61,7 @@ class **RasterRow**(name, mapset='', *aopen, **kwopen)
 
 Raster_row_access": Inherits: "Raster_abstract_base" and implements
 
-Source: `/usr/local/grass86/etc/python/grass/pygrass/raster/__init__.py:35`
+Source: `/usr/local/grass87/etc/python/grass/pygrass/raster/__init__.py:35`
 
 - **get_row**(self, row, row_buffer=None) - Private method that return the row using the read mode
 - **open**(self, mode=None, mtype=None, overwrite=None) - Open the raster if exist or created a new one.
@@ -71,7 +71,7 @@ class **RasterRowIO**(name, *args, **kargs)
 
 Raster_row_cache_access": The same as "Raster_row_access" but uses
 
-Source: `/usr/local/grass86/etc/python/grass/pygrass/raster/__init__.py:217`
+Source: `/usr/local/grass87/etc/python/grass/pygrass/raster/__init__.py:217`
 
 - **close**(self) - Function to close the raster
 - **get_row**(self, row, row_buffer=None) - This method returns the row using:
@@ -81,7 +81,7 @@ class **RasterSegment**(name, srows=64, scols=64, maxmem=100, *args, **kargs)
 
 Raster_segment_access": Inherits "Raster_abstract_base" and uses the
 
-Source: `/usr/local/grass86/etc/python/grass/pygrass/raster/__init__.py:283`
+Source: `/usr/local/grass87/etc/python/grass/pygrass/raster/__init__.py:283`
 
 - **_get_mode**(self) - 
 - **_set_mode**(self, mode) - 
@@ -99,7 +99,7 @@ class **RowIO**()
 
 (no docstring)
 
-Source: `/usr/local/grass86/etc/python/grass/pygrass/raster/rowio.py:41`
+Source: `/usr/local/grass87/etc/python/grass/pygrass/raster/rowio.py:41`
 
 - **get**(self, row_index, buf) - 
 - **open**(self, fd, rows, cols, mtype) - 
@@ -109,7 +109,7 @@ class **Segment**(srows=64, scols=64, maxmem=100)
 
 (no docstring)
 
-Source: `/usr/local/grass86/etc/python/grass/pygrass/raster/segment.py:14`
+Source: `/usr/local/grass87/etc/python/grass/pygrass/raster/segment.py:14`
 
 - **close**(self) - Free memory allocated to segment and delete temp file.
 - **cols**(self) - 
@@ -133,31 +133,31 @@ Source: `/usr/local/grass86/etc/python/grass/pygrass/raster/segment.py:14`
 
 Save a numpy array to a raster map
 
-Source: `/usr/local/grass86/etc/python/grass/pygrass/raster/__init__.py:686`
+Source: `/usr/local/grass87/etc/python/grass/pygrass/raster/__init__.py:686`
 
 ## random_map(mapname, mtype, overwrite=True, factor=100)
 
 (no docstring)
 
-Source: `/usr/local/grass86/etc/python/grass/pygrass/raster/__init__.py:591`
+Source: `/usr/local/grass87/etc/python/grass/pygrass/raster/__init__.py:591`
 
 ## random_map_only_columns(mapname, mtype, overwrite=True, factor=100)
 
 (no docstring)
 
-Source: `/usr/local/grass86/etc/python/grass/pygrass/raster/__init__.py:575`
+Source: `/usr/local/grass87/etc/python/grass/pygrass/raster/__init__.py:575`
 
 ## raster2numpy(rastname, mapset='')
 
 Return a numpy array from a raster map
 
-Source: `/usr/local/grass86/etc/python/grass/pygrass/raster/__init__.py:607`
+Source: `/usr/local/grass87/etc/python/grass/pygrass/raster/__init__.py:607`
 
 ## raster2numpy_img(rastname, region, color='ARGB', array=None)
 
 Convert a raster map layer into a string with
 
-Source: `/usr/local/grass86/etc/python/grass/pygrass/raster/__init__.py:617`
+Source: `/usr/local/grass87/etc/python/grass/pygrass/raster/__init__.py:617`
 
 - **test_raster_name** = `'Raster_test_map'` 
 
