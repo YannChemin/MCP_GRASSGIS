@@ -19,20 +19,20 @@ $GISBASE/etc/symbol/<group>/<name>     # the only place icon= will accept a name
 
 So the per-mapset copy that works for other symbol readers is refused here
 (`Value <mapstyle_x/glyph> out of range for parameter <icon>`), and `GIS_DATA_PATH` does not
-help either. The generated render scripts link their glyph directory into `$GISBASE/etc/symbol`
-(user-writable on this machine) at the top of the script, and unlink their own links again on
-exit (`trap`) so nothing accumulates in the shared install:
+help either. `$GISBASE/etc` can be replaced, though: point `GRASS_ETCDIR` at a folder that links
+the installed one and adds these signs. `scripts/symbol_overlay.sh` makes it, and leaves the
+installation alone. Set the variable inside the session, since GRASS sets its own at start-up:
 
 ```bash
-ln -sfn "$PWD/corpus/cartography/assets/symbols/mapstyle_ign_classique" "$GISBASE/etc/symbol/mapstyle"
-d.vect map=pois icon=mapstyle/church size=20       # size in device pixels
+export ETCO=$(bash scripts/symbol_overlay.sh)
+grass <mapset> --exec bash -c 'export GRASS_ETCDIR=$ETCO
+    d.vect map=pois icon=mapstyle_ign_classique/church size=20'    # size in device pixels
 ```
 
 `size` is a double (default 5, and a scale factor when `size_column=` is used) in **device
 pixels**: measured identical on-frame size at 600, 1200 and 2400 px wide frames, and `size=0`
-hides the glyph (1 ink pixel vs 33). The report's own scripts carry paper-mm numbers
-(0.21-0.28) for signs, which are not those pixels, so the scripts convert with `px_cm`/`px_pt`
-at a stated `DPI`. `cartography/grass-styling` has the grammar's failure modes.
+hides the glyph (1 ink pixel vs 33). The render scripts give signs in points and convert with
+`ms_px`. `cartography/grass-styling` has the grammar's failure modes.
 
 To convert an SVG icon of your own instead: `~/dev/svg2grass.symbol` (`svg2grasssymbol`, pure
 Python, no dependencies).
@@ -47,9 +47,9 @@ Python, no dependencies).
 
 ## Area patterns named by the standards (6)
 
-GRASS has no fill pattern: the generated rules emit the tint and a comment naming the
-engraving the standard prescribes (`marsh`, `scree`, `sand`, ...). Draw them yourself with
-`d.vect icon=` along a grid, or accept the tint and say so in the legend.
+GRASS has no fill pattern. The render scripts draw the signs of a pattern as geometry, from
+derived maps (`<class>__p_...`) that the report's `scripts/derive_engraving.py` cuts at paper
+size. Without those maps the class keeps its tint only.
 
 `tree_broadleaf`, `tree_conifer`, `tree_mixed`, `grass_tuft`, `vine`, `orchard`
 

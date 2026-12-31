@@ -11,10 +11,10 @@
 # A GRASS GIS 8 template: one d.vect call per class and per pass, in the order
 # of scheme/draw_order.yaml. Run it inside a GRASS session whose mapset holds
 # one vector map per class, named <SPEC>_<class with dots as _>, plus the
-# derived layers of scripts/derive_engraving.py (dashes, hatches, patterns,
-# repeated signs). scripts/render_engines.sh grass prepares all of it.
+# derived layers of the report's scripts/derive_engraving.py (dashes, hatches, patterns,
+# repeated signs). The report's scripts/render_engines.sh prepares all of it.
 #
-#   SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/grass_etc_overlay.sh) \
+#   SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/symbol_overlay.sh) \
 #       MS_OUT=sheet.png bash render_ign_classique.sh
 #
 # Engine facts:
@@ -71,13 +71,34 @@ ms_label () {   # kind font_file size_pt colour halo [caps]
   ms_have "label_$1" || return 0
   [ -r "$2" ] || { echo "ERROR: no font file $2" >&2; return 1; }
   ms_layer 1
-  # d.labels takes map units and sets text at 100 dots per 72 points.
-  local res; res=$(g.region -g | awk -F= -v h="$GRASS_RENDER_HEIGHT" \
-      '{ v[$1] = $2 } END { print (v["n"] - v["s"]) / h * 0.72 }')
+  # Everything in a label file is in map units, and text is set at 100 dots per 72 points.
+  local pt file; pt=$(g.region -g | awk -F= -v h="$GRASS_RENDER_HEIGHT" -v d="$MS_DPI" \
+      '{ v[$1] = $2 } END { printf "%.9g", (v["n"] - v["s"]) / h * d / 72 }')
   v.label --quiet --overwrite map="${SPEC}_label_$1" type=point column="${6:-name}" labels="${SPEC}_$1" \
-      font="$2" color="$4" reference=center \
-      size="$(awk -v p="$3" -v d="$MS_DPI" -v r="$res" 'BEGIN { print p * d / 72 * r }')" \
-      highlight_color="$5" highlight_width="$(ms_px 0.9)"
+      font="$2" color="$4" reference=center size="$(awk -v p="$3" -v u="$pt" 'BEGIN { print p * u * 0.72 }')"
+  # The highlight of d.labels moves in whole map units: ghosts at 1:2 500, nothing at
+  # 1:1 000 000. The halo is instead 0.9 pt of shifted copies, under all the names.
+  file=$(g.gisenv get=GISDBASE)/$(g.gisenv get=LOCATION_NAME)/$(g.gisenv get=MAPSET)/paint/labels/${SPEC}_$1
+  awk -v r="$(awk -v u="$pt" 'BEGIN { print 0.9 * u }')" -v halo="$5" '
+      function put(rec, dx, dy, ink,    n, l, i) {
+          n = split(rec, l, "\n")
+          for (i = 1; i <= n; i++) {
+              if (l[i] ~ /^east: /) l[i] = sprintf("east: %.6f", substr(l[i], 7) + dx)
+              if (l[i] ~ /^north: /) l[i] = sprintf("north: %.6f", substr(l[i], 8) + dy)
+              if (ink != "" && l[i] ~ /^color: /) l[i] = "color: " ink
+              print l[i]
+          }
+          print ""
+      }
+      BEGIN { RS = "" }
+      { rec[NR] = $0 }
+      END {
+          for (k = 0; k < 24; k++) {    # 16 on the rim, 8 half way
+              a = k * (k < 16 ? 0.3926991 : 0.7853982); q = (k < 16 ? r : r / 2)
+              for (i = 1; i <= NR; i++) put(rec[i], q * cos(a), q * sin(a), halo)
+          }
+          for (i = 1; i <= NR; i++) put(rec[i], 0, 0, "")
+      }' "$file" > "$file.halo" && mv "$file.halo" "$file"
   d.labels --quiet labels="${SPEC}_$1"
 }
 ms_end () {     # blend the stack over the paper

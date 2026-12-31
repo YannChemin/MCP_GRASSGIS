@@ -6,6 +6,7 @@
 # small vector map per layer, each in a cell of its own, and then compares the colour in every
 # cell of every sheet with the call that should have drawn it. A class whose map, sign or font is
 # missing leaves an empty cell and is named, where an exit code or a colour count would miss it.
+# Not seen here: the shape of signs and dashes, and label halos, which have the colour of the paper.
 #
 #   bash scripts/check_render_runtime.sh
 #   ONLY="render_ign_*" SECTIONS=sheets,legends JOBS=4 KEEP=/some/folder bash scripts/check_render_runtime.sh
