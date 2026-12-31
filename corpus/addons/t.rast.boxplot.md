@@ -1,7 +1,7 @@
 # t.rast.boxplot
 
-> **Provenance**: grass-addons-emit-radiance (own GitHub repo) - `/home/yann/dev/grass-addons-emit-radiance/src/temporal`
-> **Language**: make, python. Entry point: `t.rast.boxplot/t.rast.boxplot.py`.
+> **Provenance**: grassAddonsIHyperDev: nested folder (local repo (not necessarily online)) - `/home/yann/dev/grassAddonsIHyperDev/src/temporal/t.rast.boxplot`
+> **Language**: make, python. Entry point: `t.rast.boxplot.py`.
 > **Status**: local source; not necessarily published online.
 
 Draws the boxplot of the raster maps of a space-time raster dataset
@@ -25,36 +25,331 @@ Options:
 | range | double | no |  | 1.5 | This determines how far the plot whiskers extend out from the box. If range is positive, the whiskers extend to the most extreme data point which is no more than range times the interquartile range from the box. A value of zero causes the whiskers to extend to the data extremes. |
 | plot_dimensions | string | no |  |  | Dimensions (width,height) of the figure in inches |
 | rotate_labels | double |  |  |  | Rotate labels (degrees) |
-| style | string | no |  |  | Matplotlib style sheet, see https://matplotlib.org/stable/gallery/style_sheets/style_sheets_reference.html |
-| fontsize | integer | no |  |  | Font size of labels |
+| font_size | integer | no |  | 10 | Font size of labels |
 | date_format | string | no |  |  | Set date format (see https://strftime.org/ for options) |
 | axis_limits | string | no |  |  | min and max value of y-axis, or x-axis if -h flag is set) |
-| box_width | double | no |  |  | The width of the boxplots |
-| box_linewidth | double | no |  |  | The linewidth of the boxplots. Defaults to the Matplotlib default. |
-| median_linewidth | double | no |  |  | width of the boxplot median line. Defaults to the Matplotlib default. |
-| median_color |  | no |  |  | Color of median. Defaults to the Matplotlib default. |
-| whisker_linewidth | double | no |  |  | The linewidth of the whiskers and caps. Defaults to the Matplotlib default. |
+| bx_width | double | no |  |  | The width of the boxplots |
+| bx_lw | double | no |  | 1 | The linewidth of the boxplots |
+| median_lw | double | no |  | 1.1 | width of the boxplot median line |
+| median_color |  | no |  | orange | Color of median |
+| whisker_linewidth | double | no |  | 1 | The linewidth of the whiskers and caps |
 | flier_marker | string | no |  | o | Set flier marker (see https://matplotlib.org/stable/api/markers_api.html for options) |
-| flier_size | string | no |  |  | Set the flier size. Defaults to the Matplotlib default. |
-| flier_color |  | no |  |  | Set the flier color. Defaults to the Matplotlib default. |
+| flier_size | string | no |  | 2 | Set the flier size |
+| flier_color |  | no |  | black | Set the flier color |
 
 ## Source map
 
-- `t.rast.aggregate.seasons/t.rast.aggregate.seasons.py`: `cleanup@96`, `leap_year@112`, `main@137`
-- `t.rast.boxplot/t.rast.boxplot.py`: `lazy_import_py_modules@250`, `apply_style@265`, `create_unique_name@280`, `create_temporary_name@292`, `cleanup@304`, `strip_mapset@325`, `get_rast_name_dates@338`, `get_valid_color@370`, `get_output_options@384`, `get_bx_width@414`, `bxp_stats@459`, `compute_notch@510`, `compute_outliers@529`, `set_axis@592`, `main@685`
-- `t.rast.climatologies/t.rast.climatologies.py`: `main@96`
-- `t.rast.import.netcdf/t.rast.import.netcdf.py`: `align_windows@252`, `legalize_name_string@325`, `get_time_dimensions@330`, `check_semantic_label_support@342`, `parse_semantic_label_conf@376`, `get_metadata@417`, `transform_bounding_box@497`, `check_projection_match@545`, `get_import_type@556`, `setup_temporal_filter@582`, `apply_temporal_filter@605`, `get_cf_time@622`, `get_acdd_time@650`, `get_end_time@661`, `read_data@676`, `create_vrt@741`, `parse_netcdf@829`, `run_modules@1055`, `main@1065`
-- `t.rast.kappa/t.rast.kappa.py`: `_load_skll@90`, `_split_maps@100`, `_kappa_pixel@136`, `_kappa_skll@166`, `_kappa_grass@202`, `main@206`
-- `t.rast.line/t.rast.line.py`: `create_temporary_name@238`, `cleanup@245`, `lazy_import_py_modules@265`, `apply_style@280`, `checkmask@295`, `get_valid_color@304`, `generate_random_color@318`, `get_rast_name_dates@330`, `check_integer@349`, `get_categories@371`, `line_stats@398`, `get_raster_colors@576`, `main@606`
-- `t.rast.null/t.rast.null.py`: `main@65`
-- `t.rast.out.xyz/t.rast.out.xyz.py`: `main@51`
-- `t.rast.patch/t.rast.patch.py`: `main@78`
-- `t.rast.stl/t.rast.stl.py`: `cleanup@408`, `lazy_import_py_modules@414`, `apply_style@480`, `lazy_import_pygam@495`, `coords_from_option@515`, `extract_series@531`, `build_series@624`, `resolve_relative_step@641`, `regularize@674`, `infer_period@776`, `run_stl@864`, `effective_trend_window@915`, `clean_granularity@954`, `step_length_days@968`, `slope_unit_scale@1025`, `resolve_calendar_unit@1090`, `unit_label@1124`, `step_label@1144`, `format_slope@1190`, `write_csv@1214`, `fit_gam@1229`, `fit_trend@1288`, `write_point_vector@1411`, `grass_color_to_mpl@1486`, `trend_color_family@1525`, `draw_trend_lines@1552`, `plot_result@1658`, `validate_odd_window@1872`, `validate_options@1888`, `decompose_and_fit@1984`, `main@2168`
-- `t.rast.vi/t.rast.vi.py`: `check_temporal_exist@189`, `check_map_numbers@199`, `main@223`
-- `t.rast.what.aggr/t.rast.what.aggr.py`: `return_value@156`, `main@190`
-- `t.rast.whatcsv/t.rast.whatcsv.py`: `main@92`
-- `t.stac/libstac/staclib.py`: `_import_tqdm@45`, `_import_pystac_mediatype@57`, `read_json_to_dict@69`, `encode_credentials@269`, `set_request_headers@274`, `estimate_download_size@311`, `generate_indentation@339`, `print_summary@344`, `print_json_to_stdout@363`, `print_list_attribute@385`, `print_attribute@395`, `print_basic_collection_info@404`, `collection_metadata@454`, `report_plain_asset_summary@495`, `region_to_wgs84_decimal_degrees_bbox@514`, `check_url_type@524`, `bbox_to_nodes@558`, `wgs84_bbox_to_boundary@573`, `safe_float_cast@617`, `polygon_centroid@625`, `_flatten_dict@649`, `create_vector_from_feature_collection@660`, `format_datetime@690`, `register_strds_from_items@700`, `fetch_items_with_pagination@724`, `create_metadata_vector@762`, `import_grass_raster@850`, `download_assets@877`
-- `t.stac/t.stac.catalog/t.stac.catalog.py`: `add_sys_path@81`, `main@91`
-- `t.stac/t.stac.collection/t.stac.collection.py`: `add_sys_path@89`, `main@99`
-- `t.stac/t.stac.item/t.stac.item.py`: `add_sys_path@279`, `collect_item_assets@289`, `main@325`
+- `t.rast.boxplot.py`: `lazy_import_py_modules@243`, `create_unique_name@258`, `create_temporary_name@270`, `cleanup@282`, `strip_mapset@303`, `get_rast_name_dates@316`, `get_valid_color@348`, `get_output_options@362`, `get_bx_width@392`, `bxp_stats@435`, `compute_notch@486`, `compute_outliers@504`, `set_axis@567`, `main@660`
+
+## Documentation found in the project
+
+<!-- source: t.rast.boxplot.html -->
+
+## DESCRIPTION
+
+*t.rast.boxplot* draws boxplots of the raster in a space-time raster data set (strds). The module can be used to display changes over time, and how this varies within a area. It will plot all rasters in a strds. To display a subset of a strds, the user first needs to create a new strds with the required subset of raster layers. It will furthermore, plot the boxplots using the *temporal granularity* of the strds.
+
+The whiskers of the boxplots extend to the most extreme data point, which is no more than **range** ✕ the interquartile range (iqr) from the box. By default, a **range** of 1.5 is used, but the user can change this. Note that range values need to be larger than 0.
+
+There are a few plot format/layout options, including the option to rotate the plot and the x-axis labels, print the boxplot(s) with notches, and to include the outliers (by default, they are not included). You can also set the limits of the y-axis (or the x-axis if the -h flag is set). This makes it easier to compare the boxplots of two time-series of, e.g., two different areas.
+
+There are various options to format the boxplots, e.g., setting the width and color of the boxplots, the color and thickness of the median line(s), whisker line width, and flier marker type and color.
+
+The default format of the date-time labels on the x-axis (or y-axis in case the boxplots are plotted horizontally) depend on the temporal granularity of the data. This can be changed by the user. For a list of options, see the [Python strftime cheatsheet](https://strftime.org/).
+
+Alternatively, the user can set the **d** flag. With this option, an attempt is made to figure out the best tick locations and format to use, and to make the format as compact as possible while still having complete date information. Note, this will override the **data_format** setting. With this option, often not all boxplots will get a label.
+
+By default, the resulting plot is displayed on screen. However, the user can also save the plot to file using the **output** option. The format is determined by the extension given by the user. So, if output = outputfile.png, the plot will be saved as a PNG file. The user can set the output size (in inches) and resolution (dpi) of the output image.
+
+## NOTE
+
+If you work with a large number of raster layers, or if the raster layers are very large, try to avoid setting the **range** value very low, as that may result in a massive number of outliers, slowing down the computations and rendering of the plot.
+
+The *t.rast.boxplot* module operates on the raster array defined by the current region settings, not the original extent and resolution of the input map. See [g.region](https://grass.osgeo.org/grass-stable/manuals/r.univar.html) to understand the impact of the region settings on the calculations.
+
+You can change the width of the boxplot using the **bx_width** parameter. The default value is 0.75, which means that the boxplot is 0.75 the maximum width between two consecutive periods. Importantly, the function uses the time stamp unit (see [t.register](https://grass.osgeo.org/grass-stable/manuals/t.register.html)) to determine the maximum width. This means that if the time stamp unit is in days, but the raster layers represent e.g., 10-day periods, you need to multiply the **bx_width** value you would normally use by 10 to get the same relative width. See [this post](https://ecodiv.earth/post/drawing-boxplots-of-raster-values/) for an example.
+
+## EXAMPLE
+
+The first two examples use the MODIS Land Surface Temperature mapset. First download the North Carolina sample data set from [this link](https://grass.osgeo.org/download/data/#NorthCarolinaDataset). Unzip the sample GRASS GIS dataset to a convenient location on your computer. Next, download the [MODIS LST mapset](https://grass.osgeo.org/sampledata/north_carolina/nc_spm_mapset_modis2015_2016_lst_grass8.zip) and unzip it within the NC project. Now, open the mapset in GRASS GIS.
+
+### Example 1
+
+Plot the time series, using the default settings, except that we set the dimension of the plot to 12 inch (ca. 30 cm) wide and 8 inch (ca. 20 cm) height, and a dpi of 200
+
+<div class="code">
+
+    g.region raster=landclass96
+    t.rast.boxplot input=LST_Day_monthly@modis_lst \
+    plot_dimensions=12,8 dpi=200
+
+</div>
+
+<div align="center" style="margin: 10px">
+
+![](t_rast_boxplot_01.png)
+
+</div>
+
+### Example 2
+
+We use the same example as above, but this time, we change the color of the boxplots and median lines to respectively green (**bx_color=green**) and white (**median_color=white**), use the default plot dimensions, set the font size to 8, and include the outliers (**o** flag). Note that by plotting the outliers will increase the time required to create the plot considerably.
+
+For the outliers (fliers) we use orange squares (**flier_marker=s** & **flier_color=orange**). We furthermore plot the boxplots horizontally (**h** flag) and add grid lines (**g** flag). Note that for horizontal plots, the labels are plotted horizontally (equal to **rotate_labels=0**) by default.
+
+<div class="code">
+
+    t.rast.boxplot -o -h -g  input=LST_Day_monthly@modis_lst \
+    bx_color=green median_color=white median_lw=0.8 bx_lw=0.8 \
+    flier_color=orange flier_size=1 flier_marker=s font_size=8
+
+</div>
+
+See [here](https://matplotlib.org/stable/tutorials/colors/colors.html) for the different formats in which colors can be specified.
+
+<div align="center" style="margin: 10px">
+
+![](t_rast_boxplot_02.png)
+
+</div>
+
+### Example 3
+
+In the following example, the date labels are changed, showing the abbreviated name of the month, followed by the year (**date_format="%B %Y"**). The boxplot colors are set to white, and for the median line we set the color to orange and the line width to 2. Lastly, the labels are rotated 90℃ (the default for vertical plots is **rotate_labels=45**).
+
+<div class="code">
+
+    t.rast.boxplot input=LST_Day_monthly@modis_lst rotate_labels=90 \
+    date_format="%B %Y" bx_color=white median_lw=2 median_color=red \
+    font_size=9
+
+</div>
+
+<div align="center" style="margin: 10px">
+
+![](t_rast_boxplot_03.png)
+
+</div>
+
+### Example 4
+
+If we want to plot 3-monthly patterns instead, we first need to create a new strds. In the example below, the function *t.rast.aggregate* is used to aggregate the LST_Day_monthly to a 3 month granularity.
+
+<div class="code">
+
+    t.rast.aggregate input=LST_Day_monthly@modis_lst output=LST_Day_3monthly \
+    basename=LST_3monthly granularity="3 months" method=average
+
+</div>
+
+Now, we can plot the 3-monthly temporal pattern using the newly created strds as input.
+
+<div class="code">
+
+    t.rast.boxplot input=LST_Day_3monthly@modis_lst
+
+</div>
+
+As you can see below, the plot plots the boxplots using the 3-month granularity of the input strds.
+
+<div align="center" style="margin: 10px">
+
+![](t_rast_boxplot_04.png)
+
+</div>
+
+## Acknowledgements
+
+This work was carried in the framework of the <a href="https://savethetiger.nl/" target="_blank">Save the tiger, save the grassland, save the water</a> project by the <a href="https://www.has.nl/en/has-research/research-groups/innovative-bio-monitoring-research-group" target="_blank">Innovative Bio-Monitoring research group</a> of the HAS University of Applied Sciences.
+
+## SEE ALSO
+
+*[r.boxplot](https://grass.osgeo.org/grass-stable/manuals/addons/r.boxplot.html), [r.series.boxplot](https://grass.osgeo.org/grass-stable/manuals/addons/r.series.boxplot.html), [d.vect.colbp](https://grass.osgeo.org/grass-stable/manuals/addons/d.vect.colbp.html), [r.scatterplot](https://grass.osgeo.org/grass-stable/manuals/addons/r.scatterplot.html), [r.stats.zonal](https://grass.osgeo.org/grass-stable/manuals/r.stats.zonal.html), [t.rast.aggregate](https://grass.osgeo.org/grass-stable/manuals/t.rast.aggregate.html)*
+
+## AUTHOR
+
+Paulo van Breugel  
+Applied Geo-information Sciences  
+[HAS University of Applied Sciences](https://www.hasuniversity.nl/)
+
+<!-- source: t.rast.boxplot.md -->
+
+## DESCRIPTION
+
+*t.rast.boxplot* draws boxplots of the raster in a space-time raster
+data set (strds). The module can be used to display changes over time,
+and how this varies within a area. It will plot all rasters in a strds.
+To display a subset of a strds, the user first needs to create a new
+strds with the required subset of raster layers. It will furthermore,
+plot the boxplots using the *temporal granularity* of the strds.
+
+The whiskers of the boxplots extend to the most extreme data point,
+which is no more than **range** ✕ the interquartile range (iqr) from the
+box. By default, a **range** of 1.5 is used, but the user can change
+this. Note that range values need to be larger than 0.
+
+There are a few plot format/layout options, including the option to
+rotate the plot and the x-axis labels, print the boxplot(s) with
+notches, and to include the outliers (by default, they are not
+included). You can also set the limits of the y-axis (or the x-axis if
+the -h flag is set). This makes it easier to compare the boxplots of two
+time-series of, e.g., two different areas.
+
+There are various options to format the boxplots, e.g., setting the
+width and color of the boxplots, the color and thickness of the median
+line(s), whisker line width, and flier marker type and color.
+
+The default format of the date-time labels on the x-axis (or y-axis in
+case the boxplots are plotted horizontally) depend on the temporal
+granularity of the data. This can be changed by the user. For a list of
+options, see the [Python strftime cheatsheet](https://strftime.org/).
+
+Alternatively, the user can set the **d** flag. With this option, an
+attempt is made to figure out the best tick locations and format to use,
+and to make the format as compact as possible while still having
+complete date information. Note, this will override the **data\_format**
+setting. With this option, often not all boxplots will get a label.
+
+By default, the resulting plot is displayed on screen. However, the user
+can also save the plot to file using the **output** option. The format
+is determined by the extension given by the user. So, if output =
+outputfile.png, the plot will be saved as a PNG file. The user can set
+the output size (in inches) and resolution (dpi) of the output image.
+
+## NOTE
+
+If you work with a large number of raster layers, or if the raster
+layers are very large, try to avoid setting the **range** value very
+low, as that may result in a massive number of outliers, slowing down
+the computations and rendering of the plot.
+
+The *t.rast.boxplot* module operates on the raster array defined by the
+current region settings, not the original extent and resolution of the
+input map. See
+[g.region](https://grass.osgeo.org/grass-stable/manuals/r.univar.html)
+to understand the impact of the region settings on the calculations.
+
+You can change the width of the boxplot using the **bx\_width**
+parameter. The default value is 0.75, which means that the boxplot is
+0.75 the maximum width between two consecutive periods. Importantly, the
+function uses the time stamp unit (see
+[t.register](https://grass.osgeo.org/grass-stable/manuals/t.register.html))
+to determine the maximum width. This means that if the time stamp unit
+is in days, but the raster layers represent e.g., 10-day periods, you
+need to multiply the **bx\_width** value you would normally use by 10 to
+get the same relative width. See [this
+post](https://ecodiv.earth/post/drawing-boxplots-of-raster-values/) for
+an example.
+
+## EXAMPLE
+
+The first two examples use the MODIS Land Surface Temperature mapset.
+First download the North Carolina sample data set from [this
+link](https://grass.osgeo.org/download/data/#NorthCarolinaDataset).
+Unzip the sample GRASS GIS dataset to a convenient location on your
+computer. Next, download the [MODIS LST
+mapset](https://grass.osgeo.org/sampledata/north_carolina/nc_spm_mapset_modis2015_2016_lst_grass8.zip)
+and unzip it within the NC project. Now, open the mapset in GRASS GIS.
+
+### Example 1
+
+Plot the time series, using the default settings, except that we set the
+dimension of the plot to 12 inch (ca. 30 cm) wide and 8 inch (ca. 20 cm)
+height, and a dpi of 200
+
+```sh
+g.region raster=landclass96
+t.rast.boxplot input=LST_Day_monthly@modis_lst \
+plot_dimensions=12,8 dpi=200
+```
+
+![image-alt](t_rast_boxplot_01.png)
+
+### Example 2
+
+We use the same example as above, but this time, we change the color of
+the boxplots and median lines to respectively green
+(**bx\_color=green**) and white (**median\_color=white**), use the
+default plot dimensions, set the font size to 8, and include the
+outliers (**o** flag). Note that by plotting the outliers will increase
+the time required to create the plot considerably.
+
+For the outliers (fliers) we use orange squares (**flier\_marker=s** &
+**flier\_color=orange**). We furthermore plot the boxplots horizontally
+(**h** flag) and add grid lines (**g** flag). Note that for horizontal
+plots, the labels are plotted horizontally (equal to
+**rotate\_labels=0**) by default.
+
+```sh
+t.rast.boxplot -o -h -g  input=LST_Day_monthly@modis_lst \
+bx_color=green median_color=white median_lw=0.8 bx_lw=0.8 \
+flier_color=orange flier_size=1 flier_marker=s font_size=8
+```
+
+See [https://matplotlib.org/stable/tutorials/colors/colors.html](https://matplotlib.org/stable/tutorials/colors/colors.html)
+for the different formats in which colors can be specified.
+
+![image-alt](t_rast_boxplot_02.png)
+
+### Example 3
+
+In the following example, the date labels are changed, showing the
+abbreviated name of the month, followed by the year (**date\_format="%B
+%Y"**). The boxplot colors are set to white, and for the median line we
+set the color to orange and the line width to 2. Lastly, the labels are
+rotated 90℃ (the default for vertical plots is **rotate\_labels=45**).
+
+```sh
+t.rast.boxplot input=LST_Day_monthly@modis_lst rotate_labels=90 \
+date_format="%B %Y" bx_color=white median_lw=2 median_color=red \
+font_size=9
+```
+
+![image-alt](t_rast_boxplot_03.png)
+
+### Example 4
+
+If we want to plot 3-monthly patterns instead, we first need to create a
+new strds. In the example below, the function *t.rast.aggregate* is used
+to aggregate the LST\_Day\_monthly to a 3 month granularity.
+
+```sh
+t.rast.aggregate input=LST_Day_monthly@modis_lst output=LST_Day_3monthly \
+basename=LST_3monthly granularity="3 months" method=average
+```
+
+Now, we can plot the 3-monthly temporal pattern using the newly created
+strds as input.
+
+```sh
+t.rast.boxplot input=LST_Day_3monthly@modis_lst
+```
+
+As you can see below, the plot plots the boxplots using the 3-month
+granularity of the input strds.
+
+![image-alt](t_rast_boxplot_04.png)
+
+## Acknowledgements
+
+This work was carried in the framework of the [Save the tiger, save the
+grassland, save the water](https://savethetiger.nl/) project by the
+[Innovative Bio-Monitoring research
+group](https://www.has.nl/en/has-research/research-groups/innovative-bio-monitoring-research-group)
+of the HAS University of Applied Sciences.
+
+## SEE ALSO
+
+*[r.boxplot](https://grass.osgeo.org/grass-stable/manuals/addons/r.boxplot.html),
+[r.series.boxplot](https://grass.osgeo.org/grass-stable/manuals/addons/r.series.boxplot.html),
+[d.vect.colbp](https://grass.osgeo.org/grass-stable/manuals/addons/d.vect.colbp.html),
+[r.scatterplot](https://grass.osgeo.org/grass-stable/manuals/addons/r.scatterplot.html),
+[r.stats.zonal](https://grass.osgeo.org/grass-stable/manuals/r.stats.zonal.html),
+[t.rast.aggregate](https://grass.osgeo.org/grass-stable/manuals/t.rast.aggregate.html)*
+
+## AUTHOR
+
+Paulo van Breugel  
+Applied Geo-information Sciences  
+[HAS University of Applied Sciences](https://www.hasuniversity.nl/)
 

@@ -1,7 +1,7 @@
 # m.cdo.download
 
-> **Provenance**: grass-addons-emit-radiance (own GitHub repo) - `/home/yann/dev/grass-addons-emit-radiance/src/misc`
-> **Language**: c, make, python. Entry point: `m.cdo.download/m.cdo.download.py`.
+> **Provenance**: grassAddonsIHyperDev: nested folder (local repo (not necessarily online)) - `/home/yann/dev/grassAddonsIHyperDev/src/misc/m.cdo.download`
+> **Language**: make, python. Entry point: `m.cdo.download.py`.
 > **Status**: local source; not necessarily published online.
 
 Downloads data from NCEI's Climate Data Online (CDO) using their v2 API.
@@ -39,11 +39,252 @@ Options:
 
 ## Source map
 
-- `m.cdo.download/m.cdo.download.py`: `append_url_params@171`, `fetch_once@175`, `fetch_many@205`, `fetch_all@234`, `find_keys@263`, `print_json@277`, `print_table@295`, `main@307`
-- `m.crawl.thredds/m.crawl.thredds.py`: `get_authentication@133`, `parse_isotime@164`, `main@188`
-- `m.csv.clean/m.csv.clean.py`: `collapse_whitespace@109`, `minimize_whitespace@120`, `reformat_date@131`, `main@147`
-- `m.gcp.filter/main.c`: `update_max@53`, `diagonal@70`, `compute_transformation@76`, `filter@132`, `main@231`
-- `m.printws/m.printws.py`: `cleanthisandthat@250`, `cleanup@270`, `upsizeifnecessary@281`, `htmldecode@294`, `processlayer@302`, `processoverlay@328`, `processlayers@352`, `processoverlays@365`, `readworkspace@377`, `converttommfrom@405`, `getpagemargins@411`, `getpagedata@433`, `getpagesizes@448`, `dictodots@456`, `dictomm@465`, `getmaxframeindots@474`, `getmapUL@483`, `getmapsizes@500`, `getmapframeindots@517`, `render@552`, `getfontbypattern@573`, `decodetextmacros@604`, `decdeg2dms@612`, `main@628`
-- `m.prism.download/m.prism.download.py`: `fetch_nonyear_dirs@127`, `fetch_nonyear_dataset_list@148`, `fetch_dirs@159`, `fetch_dataset_list@181`, `show_datasets@202`, `parse_dates@209`, `retrieve_path@273`, `retrieve_data@312`, `main@341`
-- `m.tnm.download/m.tnm.download.py`: `show_datasets@166`, `show_states@174`, `query_datasets@180`, `download_file@198`, `main@226`
+- `m.cdo.download.py`: `append_url_params@172`, `fetch_once@176`, `fetch_many@206`, `fetch_all@235`, `find_keys@264`, `print_json@278`, `print_table@296`, `main@308`
+
+## Documentation found in the project
+
+<!-- source: m.cdo.download.html -->
+
+## DESCRIPTION
+
+*m.cdo.download* downloads data from [NCEI's Climate Data Online (CDO)](https://www.ncei.noaa.gov/cdo-web/webservices/v2) using their v2 API.
+
+## NOTES
+
+This module uses [the CDO Web Services v2 API](https://www.ncei.noaa.gov/cdo-web/api/v2/) to download CDO data.
+
+To access the API services, obtain CDO API tokens from [here](https://www.ncei.noaa.gov/cdo-web/token) and define an environment variable `CDO_API_TOKENS`. Use commas to separate multiple tokens. For example, two tokens can be stored as follows:
+
+<div class="code">
+
+    export CDO_API_TOKENS=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+
+</div>
+
+## EXAMPLES
+
+List available datasets:
+
+<div class="code">
+
+    m.cdo.download fetch=datasets
+
+</div>
+
+List available dataset IDs without column names:
+
+<div class="code">
+
+    m.cdo.download -c fetch=datasets fields=id
+
+</div>
+
+List available stations within (47.5204,-122.2047)-(47.6139,-122.1065):
+
+<div class="code">
+
+    m.cdo.download fetch=stations extent=47.5204,-122.2047,47.6139,-122.1065
+
+</div>
+
+List available "precipitation" and "average temperature" data types:
+
+<div class="code">
+
+    m.cdo.download fetch=datatypes field=id,mindate,maxdate,name |
+    grep -i "|precipitation\||average temperature"
+
+</div>
+
+List 10 available stations with PRCP and TAVG data starting 2023-01-01:
+
+<div class="code">
+
+    m.cdo.download fetch=stations datatypeid=PRCP,TAVG startdate=2023-01-01 limit=10
+
+</div>
+
+Fetch daily PRCP and TAVG data for a station with mindate ≤ 2023-01-01 and save it into a file:
+
+<div class="code">
+
+    # find dataset IDs for data types PRCP and TAVG; let's use GHCND (Daily Summary)
+    m.cdo.download fetch=datasets datatypeid=PRCP,TAVG
+
+    # find the first station ID with mindate ≤ 2023-01-01
+    stationid=$(m.cdo.download -c fetch=stations datatypeid=PRCP,TAVG \
+        startdate=2023-01-01 fields=id limit=1)
+
+    # fetch actual data and save it to data.txt
+    m.cdo.download fetch=data datasetid=GHCND datatypeid=PRCP,TAVG \
+        stationid=$stationid startdate=2023-01-01 enddate=2023-10-15 \
+        output=data.txt
+
+</div>
+
+Create a point vector map with all stations:
+
+<div class="code">
+
+    # from a latlong location
+
+    # download metadata for all stations
+    m.cdo.download stations output=cdo_stations.txt
+
+    # import cdo_stations.txt
+    xy=$(awk -F'|' '{
+        if (NR == 1) {
+            for (i = 1; i <= NF; i++)
+                if ($i == "latitude")
+                    latind = i
+                else if ($i == "longitude")
+                    lonind = i
+            printf "x=%s y=%s", lonind, latind
+            exit
+        }
+    }' cdo_stations.txt)
+    v.in.ascii input=cdo_stations.txt output=cdo_stations skip=1 $xy
+
+    # rename columns
+    old_cols=$(db.columns table=cdo_stations exclude=cat)
+    new_cols=$(head -1 cdo_stations.txt | sed 's/|/ /g')
+
+    for old_new in $(echo $old_cols $new_cols |
+        awk '{
+            n = NF / 2
+            for (i = 1; i <= n; i++)
+                printf "%s,%s\n", $i, $(i + n)
+        }'); do
+        v.db.renamecolumn map=cdo_stations column=$old_new
+    done
+
+</div>
+
+![CDO stations](m_cdo_download_cdo_stations.png)
+
+## SEE ALSO
+
+*[m.tnm.download](m.tnm.download.html)*
+
+## AUTHOR
+
+[Huidae Cho](mailto:grass4u@gmail%20com), New Mexico State University
+
+<!-- source: m.cdo.download.md -->
+
+## DESCRIPTION
+
+*m.cdo.download* downloads data from [NCEI's Climate Data Online
+(CDO)](https://www.ncei.noaa.gov/cdo-web/webservices/v2) using their v2
+API.
+
+## NOTES
+
+This module uses [the CDO Web Services v2
+API](https://www.ncei.noaa.gov/cdo-web/api/v2/) to download CDO data.
+
+To access the API services, obtain your CDO API token from the
+[NCEI CDO Web Services Token Request page](https://www.ncei.noaa.gov/cdo-web/token)
+and set it as the `CDO_API_TOKENS` environment variable. If you have multiple
+tokens, separate them with commas. For example:
+
+```sh
+export CDO_API_TOKENS=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+```
+
+## EXAMPLES
+
+List available datasets:
+
+```sh
+m.cdo.download fetch=datasets
+```
+
+List available dataset IDs without column names:
+
+```sh
+m.cdo.download -c fetch=datasets fields=id
+```
+
+List available stations within (47.5204,-122.2047)-(47.6139,-122.1065):
+
+```sh
+m.cdo.download fetch=stations extent=47.5204,-122.2047,47.6139,-122.1065
+```
+
+List available "precipitation" and "average temperature" data types:
+
+```sh
+m.cdo.download fetch=datatypes field=id,mindate,maxdate,name |
+grep -i "|precipitation\||average temperature"
+```
+
+List 10 available stations with PRCP and TAVG data starting 2023-01-01:
+
+```sh
+m.cdo.download fetch=stations datatypeid=PRCP,TAVG startdate=2023-01-01 limit=10
+```
+
+Fetch daily PRCP and TAVG data for a station with mindate ≤ 2023-01-01
+and save it into a file:
+
+```sh
+# find dataset IDs for data types PRCP and TAVG; let's use GHCND (Daily Summary)
+m.cdo.download fetch=datasets datatypeid=PRCP,TAVG
+
+# find the first station ID with mindate ≤ 2023-01-01
+stationid=$(m.cdo.download -c fetch=stations datatypeid=PRCP,TAVG \
+    startdate=2023-01-01 fields=id limit=1)
+
+# fetch actual data and save it to data.txt
+m.cdo.download fetch=data datasetid=GHCND datatypeid=PRCP,TAVG \
+    stationid=$stationid startdate=2023-01-01 enddate=2023-10-15 \
+    output=data.txt
+```
+
+Create a point vector map with all stations:
+
+```sh
+# from a latlong location
+
+# download metadata for all stations
+m.cdo.download stations output=cdo_stations.txt
+
+# import cdo_stations.txt
+xy=$(awk -F'|' '{
+    if (NR == 1) {
+        for (i = 1; i <= NF; i++)
+            if ($i == "latitude")
+                latind = i
+            else if ($i == "longitude")
+                lonind = i
+        printf "x=%s y=%s", lonind, latind
+        exit
+    }
+}' cdo_stations.txt)
+v.in.ascii input=cdo_stations.txt output=cdo_stations skip=1 $xy
+
+# rename columns
+old_cols=$(db.columns table=cdo_stations exclude=cat)
+new_cols=$(head -1 cdo_stations.txt | sed 's/|/ /g')
+
+for old_new in $(echo $old_cols $new_cols |
+    awk '{
+        n = NF / 2
+        for (i = 1; i <= n; i++)
+            printf "%s,%s\n", $i, $(i + n)
+    }'); do
+    v.db.renamecolumn map=cdo_stations column=$old_new
+done
+```
+
+![image-alt](m_cdo_download_cdo_stations.png)
+
+## SEE ALSO
+
+*[m.tnm.download](m.tnm.download.md)*
+
+## AUTHOR
+
+[Huidae Cho](mailto:grass4u@gmail-com), New Mexico State University
 

@@ -1,7 +1,7 @@
 # v.civil
 
-> **Provenance**: grass-addons-emit-radiance (own GitHub repo) - `/home/yann/dev/grass-addons-emit-radiance/src/vector`
-> **Language**: c, c++, make, python, shell. Entry point: `v.civil/v.civil.py`.
+> **Provenance**: grassAddonsIHyperDev: nested folder (local repo (not necessarily online)) - `/home/yann/dev/grassAddonsIHyperDev/src/vector/v.civil`
+> **Language**: make, python. Entry point: `v.civil.py`.
 > **Status**: local source; not necessarily published online.
 
 Generates a alignment for designing roads, channels, and ports in civil engineering
@@ -72,179 +72,1312 @@ Options:
 
 ## Source map
 
-- `v.area.stats/areas.c`: `init_vals@8`, `read_areas@36`
-- `v.area.stats/export.c`: `join@9`, `get_str_length@26`, `get_vals@38`, `export2csv@62`
-- `v.area.stats/main.c`: `main@21`
-- `v.area.stats/parse.c`: `parse_command_line@11`
-- `v.area.weigh/v.area.weigh.py`: `cleanup@44`, `main@59`
-- `v.boxplot/v.boxplot.py`: `lazy_import_py_modules@273`, `apply_style@289`, `get_valid_color@304`, `build_where@321`, `read_records@333`, `as_float@351`, `draw_boxplot@361`, `group_ranges@381`, `classify_outliers@405`, `outlier_rgb@454`, `write_map_outliers@469`, `main@567`
-- `v.build.pg/v.build.pg.py`: `execute@57`, `main@76`
-- `v.centerline/v.centerline.py`: `cleanup@64`, `main@85`
-- `v.centerpoint/main.c`: `main@25`
-- `v.centerpoint/points.c`: `d_ulp@9`
-- `v.civil/road_base.py`: `azimut@20`, `aprox_coord@58`, `aprox_coord2@79`, `cloth_local@104`, `clotoide_get_a@122`, `bisecc@145`, `format_pk@173`, `write_objs@191`
-- `v.civil/road_crosstools.py`: `write_objs@22`, `generate_ptsround@38`
-- `v.civil/road_displ.py`: `write_objs@27`
-- `v.civil/road_plant.py`: `time_func@19`
-- `v.civil/road_road.py`: `time_func@29`
-- `v.civil/road_tables.py`: `time_func@21`
-- `v.civil/road_terr.py`: `get_rgb@24`, `get_side@32`
-- `v.civil/road_topotools.py`: `time_func@30`
-- `v.civil/v.civil.py`: `main@542`
-- `v.class.ml/features.py`: `tocsv@21`, `importances@25`
-- `v.class.ml/ml_functions.py`: `print_cols@56`, `print_test@66`, `accuracy@79`, `test_classifier@100`, `run_classifier@114`, `reduce_cls@125`, `balance_cls@133`, `balance@138`, `optimize_training@150`, `plot_bias_variance@192`, `plot_confusion_matrix@252`, `plot_pr@270`, `plot_ROC@283`, `bias_variance_analysis@300`, `extra_analysis@333`, `plot_extra@384`, `explorer_clsfiers@413`, `explorer_clsfiers_old@472`, `plot_grid@487`, `explore_SVC@523`
-- `v.class.ml/npy2table.py`: `export2sqlite@22`, `export2onesqlite@40`, `create_tab@54`, `export_results@74`
-- `v.class.ml/sqlite2npy.py`: `cpdata@21`, `save2npy@37`, `load_from_npy@121`
-- `v.class.ml/test_rpc.py`: `add_points@13`
-- `v.class.ml/training_extraction.py`: `update_lines@30`, `update_areas@46`, `find_lines@70`, `find_area@84`, `make_new_table@103`, `check_balance@125`, `extract_training_array@146`, `get_layer_num_name@152`, `extract_training@165`
-- `v.class.ml/v.class.ml.py`: `load_decompositions@388`, `get_indexes@413`, `get_colors@428`, `convert@435`, `get_rules@446`, `find_special_cols@454`, `substitute@479`, `extract_classes@499`, `main@506`
-- `v.class.mlR/v.class.mlR.py`: `cleanup@291`, `main@309`
-- `v.class.mlpy/v.class.mlpy.py`: `addColumn@72`, `hasColumn@78`, `updateColumn@89`, `fromDbTableToSimpleTable@144`, `extractColumnWithClass@157`, `extractNthColumn@168`, `extractColumnWithCats@178`, `fatal_noAttributeTable@190`, `fatal_noEnoughColumns@194`, `fatal_noClassColumn@204`, `fatal_noRows@211`, `checkNcols@215`, `checkNrows@221`, `checkDbConnection@226`, `main@236`
-- `v.clean.ogr/v.clean.ogr.py`: `cleanup@170`, `main@178`
-- `v.colors2/v.colors2.py`: `cleanup@91`, `main@100`
-- `v.concave.hull/v.concave.hull.py`: `cleanup@44`, `sortfile@52`, `main@72`
-- `v.convert.all/v.convert.all.py`: `main@29`
-- `v.convert/att.c`: `attributes@14`
-- `v.convert/dist.c`: `ldist@7`
-- `v.convert/main.c`: `main@27`
-- `v.convert/old2new.c`: `old2new@10`
-- `v.convert/read.c`: `read_line@211`, `read_att@236`
-- `v.convert/type.c`: `dig_old_to_new_type@11`, `dig_new_to_old_type@37`
-- `v.db.pyupdate/v.db.pyupdate.py`: `python_to_transaction@116`, `csv_loads@193`, `main@220`
-- `v.delaunay3d/main.cpp`: `main@32`
-- `v.delaunay3d/read.cpp`: `read_points@13`
-- `v.delaunay3d/write.cpp`: `write_lines@13`
-- `v.ellipse/ellipse.c`: `fitting_ellipse@51`
-- `v.ellipse/main.c`: `main@27`
-- `v.explode/v.explode.py`: `cleanup@66`, `main@78`
-- `v.external.all/v.external.all.py`: `list_layers@39`, `make_links@47`, `main@62`
-- `v.faultdirections/v.faultdirections.py`: `main@53`
-- `v.feature.algebra/any.c`: `mkstring@38`, `init_any@55`, `setany@69`, `mkanyvar@92`, `anyfunc@105`
-- `v.feature.algebra/list.c`: `listitem@49`, `listadd@69`, `listaddnth@110`, `listprep@141`, `listapp@160`, `listunlink@184`, `listunlinknth@213`, `listdel@244`, `listdelnth@263`, `listcnt@295`, `listdup@311`, `listsplit@334`, `listsplitnth@356`, `listjoin@378`, `listsort@399`, `listrev@431`, `listshuffle@447`, `listdelall@478`, `list2array@498`, `array2list@523`, `listforeach@544`, `listidx@560`, `listlast@582`, `listnth@596`, `listfind@615`, `listfinddatum@630`, `_listbsearch@641`, `listbsearch@675`, `listbsearchdatum@735`
-- `v.feature.algebra/main.c`: `freesym@27`, `delsym@72`, `cmpsymname@77`, `cmpsymsym@88`, `symcpy@98`, `getsym@125`, `putsym@130`, `argapp@148`, `main@153`
-- `v.feature.algebra/map.c`: `testmap@56`, `test2map@72`, `map_op_func_plus@84`, `find_maps@99`, `init_map@168`, `printmap@184`, `showmap@193`, `freemap@204`, `setmap@218`, `mkmapvar@239`, `mapfunc@254`, `mapop@289`
-- `v.feature.algebra/number.c`: `init_num@61`, `shownum@84`, `setnum@94`, `mknumvar@108`, `numfunc@127`, `numop@172`, `mknum@207`
-- `v.feature.algebra/plugin.c`: `register_function@15`, `init_plug@50`
-- `v.feature.algebra/plugins/testmod.c`: `fname@11`, `proto@26`, `dltest@35`
-- `v.feature.algebra/vector.c`: `init_vec@85`, `printvec@128`, `showvec@158`, `setpnt@171`, `mkpnt@198`, `mkpntvar@216`, `pntfunc@231`, `pntop@290`, `pntapp@316`, `v_copy@326`, `v_add@339`, `v_sub@359`, `v_abs@374`, `v_neg@389`, `_is_zero@405`, `v_eq@415`, `v_eq_epsilon@434`, `v_mul@452`, `v_div@467`, `v_val@486`, `v_unit@496`, `v_dot@516`, `v_cross@530`, `v_isortho@552`, `v_ispara@561`, `v_isacute@583`, `v_area@592`
-- `v.feature.algebra/yylex.c`: `yylex@21`, `yyerror@106`
-- `v.fixed.segmentpoints/v.fixed.segmentpoints.py`: `main@64`
-- `v.flexure/testsuite/test_v_flexure.py`: `_gflex_ok@34`
-- `v.flexure/v.flexure.py`: `get_points_xy@153`, `main@170`
-- `v.greedycolors/main.c`: `cmp_an@32`, `cmp_int@64`, `first_available_clr@75`, `main@109`
-- `v.greedycolors/prb.c`: `prb_find@62`, `prb_probe@85`, `prb_insert@227`, `prb_replace@238`, `prb_delete@255`, `prb_delete_first@490`, `prb_t_init@719`, `prb_t_first@728`, `prb_t_last@746`, `prb_t_find@766`, `prb_t_copy@821`, `prb_t_next@834`, `prb_t_prev@860`, `prb_t_cur@884`, `prb_t_replace@894`, `prb_destroy@1024`, `prb_malloc@1051`, `prb_free@1059`
-- `v.gsflow.export/v.gsflow.export.py`: `get_columns_in_order@134`, `main@148`
-- `v.gsflow.gravres/v.gsflow.gravres.py`: `main@79`
-- `v.gsflow.grid/v.gsflow.grid.py`: `main@105`
-- `v.gsflow.hruparams/v.gsflow.hruparams.py`: `create_iterator@109`, `main@120`
-- `v.gsflow.mapdata/v.gsflow.mapdata.py`: `main@123`
-- `v.gsflow.reaches/v.gsflow.reaches.py`: `main@191`
-- `v.gsflow.segments/v.gsflow.segments.py`: `main@294`
-- `v.habitat.dem/v.habitat.dem.py`: `main@120`
-- `v.histogram/v.histogram.py`: `lazy_import_py_modules@169`, `apply_style@184`, `get_valid_color@199`, `main@213`
-- `v.in.ags/tests/test_v_in_ags.py`: `_load_module@38`, `_network_ok@853`
-- `v.in.ags/v.in.ags.py`: `cleanup@221`, `_fetch_raw@232`, `fetch_json@256`, `_read_varint@277`, `_zigzag@296`, `_decode_packed_sint64@305`, `_decode_packed_uint32@320`, `_parse_pbf_message@335`, `_split_by_lengths@387`, `_ring_is_ccw@407`, `_close_ring@421`, `_group_polygon_rings@435`, `_decode_esri_geometry@469`, `_decode_pbf_value@534`, `_pbf_to_geojson@564`, `normalize_url@662`, `get_service_info@678`, `_format_layer_list@696`, `_format_layer_info@722`, `list_layers@769`, `describe_layer@807`, `_apply_bbox@858`, `build_query_url@881`, `get_feature_count@938`, `fetch_features_page@961`, `fetch_all_features@1033`, `write_geojson@1143`, `main@1157`
-- `v.in.csv/v.in.csv.py`: `get_current_crs@102`, `get_header_from_csv@111`, `names_to_sql_columns@125`, `get_tmp_file_name@153`, `main@165`
-- `v.in.gbif/v.in.gbif.py`: `process_csv@64`, `main@132`
-- `v.in.geopaparazzi/v.in.geopaparazzi.py`: `returnClear@62`, `returnAll@72`, `checkEle@78`, `checkForm@84`, `returnFormKeys@102`, `returnFormValues@120`, `importGeom@127`, `main@156`
-- `v.in.gns/v.in.gns.py`: `main@45`
-- `v.in.gps/v.in.gps.py`: `main@94`
-- `v.in.natura2000/v.in.natura2000.py`: `main@122`
-- `v.in.ogc/v.in.ogc.features/v.in.ogc.features.py`: `main@50`
-- `v.in.osm/tests/conftest.py`: `lambert93_session@18`, `osm_setup@27`
-- `v.in.osm/tests/v_in_osm_test.py`: `test_polygon_layer_is_imported_as_areas@8`, `test_line_layer_has_no_boundaries@26`, `test_data_are_reprojected_to_project_crs@41`, `test_override_flag_keeps_source_coordinates@51`, `test_polygon_layer_rejects_line_type@60`
-- `v.in.ply/body.c`: `read_ascii_item@12`, `get_element_data_ascii@34`, `get_element_data_bigendian@79`, `get_element_data_littleendian@84`, `get_element_data@89`, `get_element_list_ascii@101`, `get_element_list_bigendian@146`, `get_element_list_littleendian@151`, `get_element_list@156`, `append_vertex@168`
-- `v.in.ply/header.c`: `get_ply_datatype@9`, `add_element@31`, `add_property@64`, `add_comment@122`, `read_ply_header@137`
-- `v.in.ply/main.c`: `main@29`
-- `v.in.pygbif/v.in.pygbif.py`: `set_output_encoding@190`, `main@207`
-- `v.in.redlist/v.in.redlist.py`: `main@68`
-- `v.in.redwg/entity.c`: `getEntTypeName@54`, `write_line@191`, `is_low_level@310`
-- `v.in.redwg/main.c`: `main@59`, `list_layers@232`, `import_object@261`
-- `v.in.survey/v.in.survey.py`: `main@1922`
-- `v.in.wfs2/v.in.wfs2.py`: `main@110`
-- `v.isochrones/v.isochrones.py`: `cleanup@130`, `isocalc@202`, `main@273`
-- `v.krige/v.krige.py`: `main@378`, `importR@491`
-- `v.kriging/getval.c`: `get_region_pars@330`
-- `v.kriging/main.c`: `main@33`
-- `v.kriging/quantile.c`: `get_slot@24`, `get_quantile@35`, `get_slot_counts@40`, `initialize_bins@57`, `fill_bins@96`, `compare@120`, `sort_bins@132`, `compute_quantiles@145`, `quantile@185`
-- `v.kriging/spatial_index.c`: `insert_rectangle@3`, `find_n_NNs@115`
-- `v.kriging/stat.c`: `test_normality@3`
-- `v.kriging/utils.c`: `cmpVals@5`, `triple@20`, `coord_diff@34`, `radius_hz_diff@55`, `squared_distance@64`, `zenith_angle@84`, `linear@270`, `exponential@279`, `spherical@288`, `gaussian@303`, `lag_number@316`, `optimize@327`, `geometric_anisotropy@457`, `LSM@495`, `set_function@510`, `set_gnuplot@541`, `plot_experimental_variogram@570`, `plot_var@711`, `new_vertical@1033`
-- `v.kriging/utils_kriging.c`: `LMS_variogram@3`, `bivar_sill@106`, `sill@149`, `variogram_fction@220`, `result@564`, `find_center@621`, `adjacent_cell@633`, `compare_NN@832`, `trend@913`
-- `v.kriging/utils_raster.c`: `open_layer@4`
-- `v.kriging/utils_write.c`: `variogram_type@3`, `write2file_basics@21`, `write2file_vector@53`, `write2file_values@83`, `write2file_varSetsIntro@91`, `write2file_varSets@101`, `write2file_variogram_T@215`, `write_temporary2file@222`, `report_error@349`
-- `v.label.sa/annealing.c`: `simulate_annealing@51`, `calc_label_overlap@147`, `do_label_overlap@185`
-- `v.label.sa/font.c`: `font_exists@17`, `free_freetypecap@29`, `find_font_from_freetypecap@42`
-- `v.label.sa/labels.c`: `labels_init@41`, `label_skyline@228`, `label_candidates@329`, `label_point_candidates@363`, `label_line_candidates@482`, `candidate_compare@760`, `label_avedist@841`, `label_flatness@882`, `label_pointover@981`, `label_candidate_overlap@1134`, `box_overlap@1220`, `box_overlap2@1244`
-- `v.label.sa/main.c`: `main@26`, `print_label@183`
-- `v.lidar.mcc/v.lidar.mcc.py`: `cleanup@102`, `main@114`
-- `v.link.precip/v.link.precip.py`: `print_message@112`, `setFirstRun@117`, `firstConnect@126`, `nextConnect@160`, `setColor@171`, `createVect@182`, `run@227`, `isTimeValid@280`, `main@285`
-- `v.mapcalc/v.mapcalc.py`: `main@460`
-- `v.maxent.swd/v.maxent.swd.py`: `create_temporary_name@235`, `cleanup@241`, `thin_points@262`, `main@271`
-- `v.median/tests/conftest.py`: `module_session@19`, `median@36`
-- `v.median/tests/test_v_median.py`: `test_output_to_vector_map_matches_expected_median@15`, `test_stdout_output_prints_median@26`, `test_stdout_output_creates_no_map@32`, `test_overwrite_protection@37`, `test_even_point_count_averages_middle_values@44`
-- `v.median/v.median.py`: `point_med@45`, `main@51`
-- `v.mrmr/v.mrmr.py`: `cleanup@91`, `main@96`
-- `v.multi2singlepart/v.multi2singlepart.py`: `create_temporary_name@52`, `cleanup@58`, `testdbcon@79`, `main@85`
-- `v.neighborhoodmatrix/v.neighborhoodmatrix.py`: `cleanup@52`, `main@56`
-- `v.net.curvedarcs/v.net.curvedarcs.py`: `cleanup@77`, `write_segmentdefs@89`, `write_segarcdefs@111`, `process_infile@122`, `main@149`
-- `v.net.salesman.opt/evolution.c`: `ga_opt@41`, `init_tour@372`, `init_ga_1@386`, `init_ga_2@470`, `ga_rem_dupl_tours@531`, `ga_recombine2@889`, `ga_recombine@966`, `cmp_tour_cost@1002`
-- `v.net.salesman.opt/main.c`: `cnode@48`, `tsp_list_append@54`, `main@73`, `cmp@702`
-- `v.net.salesman.opt/optimize.c`: `wrap_into@8`, `wrap_towards@19`, `optimize_nbrs@31`, `opt_2opt@90`
-- `v.net.salesman.opt/tour.c`: `add_city@8`, `build_tour@34`
-- `v.nnstat/getval.c`: `get_col_values@5`
-- `v.nnstat/main.c`: `main@23`
-- `v.nnstat/mbb.c`: `Block@9`, `freeMem@19`, `make3DHull@65`, `MakeNullVertex@89`, `ReadVertices@108`, `write_coord_faces@134`, `DoubleTriangle@207`, `ConstructHull@262`, `AddOne@308`, `VolumeSign@356`, `MakeConeFace@388`, `MakeCcw@429`, `MakeNullEdge@465`, `MakeNullFace@482`, `MakeFace@501`, `CleanUp@544`, `CleanEdges@558`, `CleanFaces@599`, `CleanVertices@627`, `Collinear@671`, `convexHull3d@684`, `MBB@699`
-- `v.nnstat/mbr.c`: `Rectangle@8`, `rightTurn@26`, `cmpPoints@41`, `convexHull@59`, `MBR@159`
-- `v.nnstat/nearest_neighbour.c`: `nn_average_distance_expected@53`, `nn_results@68`, `nn_statistics@134`
-- `v.nnstat/spatial_index.c`: `create_spatial_index@3`, `insert_rectangle@18`, `find_NNs@80`, `sum_NN@107`
-- `v.nnstat/utils.c`: `triple@4`, `bearing@18`, `cmpVals@52`
-- `v.out.gps/v.out.gps.py`: `cleanup@91`, `main@120`
-- `v.out.ply/main.c`: `main@27`
-- `v.out.png/v.out.png.py`: `main@67`
-- `v.percolate/distance.c`: `initialiseDistanceMatrix@21`, `freeDistanceMatrix@36`, `computeDistanceMatrix@48`, `printDistanceMatrix@87`
-- `v.percolate/edge_array.c`: `initialiseEdgeArray@28`, `copyEdgeArrayItem@76`, `printEdgeArrayWithNodeIndices@86`, `printEdgeArrayWithNodeCats@100`, `printEdgeArrayWithNodeNames@115`, `sortEdgeArray@130`, `shellSortEdgeArray@154`
-- `v.percolate/file.c`: `Create_CSV@23`, `Create_file@158`
-- `v.percolate/groups.c`: `allocateInitialGroupMembership@24`, `printNodesInAllGroups@65`, `printNodesInGroup@76`, `printNodePositionInGroupList@151`, `allocateInitialGroupSize@172`, `freeGroupSize@193`, `calculateGroupSize@200`, `incrementGroupSize@216`, `decrementGroupSize@225`, `addToGroupSize@234`, `subtractFromGroupSize@244`, `resetGroupSize@254`, `getGroupSize@263`, `printGroupSize@273`, `updateGroupSizes@286`, `allocateInitialGroupInfo@360`, `freeGroupInfo@391`
-- `v.percolate/main.c`: `main@115`
-- `v.percolate/node.c`: `constructNodeArray@23`, `setNodeMaxConnect@76`, `setNodeLastGroupConnected@86`
-- `v.percolate/vector.c`: `read_input_vector@21`
-- `v.photo.geometry/tests/conftest.py`: `tool@24`, `cap_records@33`, `raise_on_error@39`, `photo_dir@47`, `session@90`
-- `v.photo.geometry/tests/v_photo_geometry_test.py`: `test_get_coords@16`, `test_get_coords_missing_gps@23`, `test_parse_datetime_subsecond@27`, `test_parse_datetime_plain@34`, `test_parse_datetime_missing@39`, `test_get_coords_sea_level_altitude@43`, `test_parse_datetime_mixed_offsets_sortable@48`, `test_compute_gsd_image_width_fallback@57`, `test_compute_gsd_missing_inputs@64`, `test_focal_length_missing@75`, `test_camera_details@79`, `test_camera_details_lens_id_fallback@86`, `test_orientation_dji_string_tags@91`, `test_orientation_unparseable_yaw_stays_missing@104`, `test_orientation_absent_defaults@110`, `test_sensor_size_focal_plane@117`, `test_sensor_size_override@125`, `test_sensor_size_scale_factor@133`, `test_sensor_size_unavailable@142`, `test_camera_serial@146`, `test_camera_serial_model_fallback@151`, `_track_image@155`, `test_headings_dual_camera_rig@167`, `test_headings_split_at_time_gap@180`, `test_headings_keep_recorded_yaw@203`, `_footprint_image@210`, `_flat_region@227`, `test_footprint_nadir_flat_dem@231`, `test_footprint_yaw_rotates@250`, `test_footprint_slope_asymmetry@262`, `test_flat_footprint_matches_raytrace_at_oblique_yaw@277`, `test_footprint_horizon_ray_rejected@300`, `test_catmull_rom_endpoints_and_density@308`, `test_is_grid_flight@316`, `_square@325`, `test_footprint_overlap_half@335`, `test_footprint_overlap_disjoint@339`, `test_footprint_overlap_identical@343`, `test_footprint_overlap_quarter@347`, `test_find_exiftool_missing@351`
-- `v.photo.geometry/v.photo.geometry.py`: `find_exiftool@124`, `read_metadata@153`, `as_float@179`, `get_coords@187`, `parse_exif_datetime@201`, `get_camera_serial@230`, `group_by_camera@241`, `split_on_time_gaps@249`, `planar_distance@271`, `bearing@278`, `heading@293`, `circular_mean@302`, `compute_headings_from_gps@309`, `_estimate_segment_headings@324`, `get_focal_length@358`, `compute_sensor_size@370`, `compute_gsd@409`, `_open_ccw@427`, `polygon_area@439`, `_clip_polygon@448`, `footprint_overlap@484`, `_bbox@497`, `_bboxes_intersect@503`, `compute_overlaps@509`, `write_overlap@551`, `get_orientation@590`, `intersect_ray_dem@609`, `rotation_matrix_aircraft@650`, `make_footprint@678`, `make_footprint_basic@741`, `get_camera_details@789`, `get_photo_specs@798`, `build_attrs@882`, `validate_attrs@887`, `write_footprints@919`, `write_stations@949`, `catmull_rom_spline@973`, `is_grid_flight@1017`, `write_flight_path@1054`, `write_overlap_density@1107`
-- `v.ply.rectify/v.ply.rectify.py`: `main@46`
-- `v.profile.points/v.profile.points.py`: `cleanup@96`, `create_tmp_map_name@103`, `main@109`
-- `v.rast.bufferstats/v.rast.bufferstats.py`: `cleanup@168`, `unset_mask@190`, `reset_mask@196`, `align_current@202`, `random_name@232`, `is_number@257`, `raster_type@265`, `main@319`
-- `v.rast.move/tests/conftest.py`: `line_dataset@54`
-- `v.rast.move/tests/test_v_rast_move.py`: `test_displacement_result@9`, `test_null_options_accepted@31`, `test_nulls_as_zeros@44`, `test_nulls_fail@62`, `test_non_lines_ignored@76`
-- `v.rast.move/v.rast.move.py`: `move_vector@62`, `main@162`
-- `v.scatterplot/v.scatterplot.py`: `lazy_import_matplotlib@412`, `apply_style@431`, `get_valid_color@446`, `lazy_import_scipy@463`, `scatter_plot@479`, `density_scatter@512`, `confidence_ellipse@589`, `random_color@635`, `main@645`
-- `v.sort.points/v.sort.points.py`: `num@45`, `main@55`
-- `v.stats/imp_csv.py`: `getrow@120`, `getcols@137`, `gettablecols@146`, `update_cols@157`
-- `v.stats/v.stats.py`: `main@157`
-- `v.stats/vstats.py`: `get_shp_csv@13`, `get_zones@22`, `get_rst_csv@35`
-- `v.strds.stats/v.strds.stats.py`: `main@104`
-- `v.stream.inbasin/v.stream.inbasin.py`: `find_upstream_segments@110`, `main@117`
-- `v.stream.network/v.stream.network.py`: `main@91`
-- `v.stream.order/v.stream.order.py`: `traverse_graph_create_stream_order@153`, `traverse_network_create_graph@242`, `graph_to_vector@294`, `detect_compute_networks@393`, `main@582`
-- `v.stream.profiler/v.stream.profiler.py`: `moving_average@134`, `lazy_import_matplotlib@156`, `main@171`
-- `v.surf.icw/v.surf.icw.py`: `cleanup@135`, `main@144`
-- `v.surf.mass/main.c`: `main@31`
-- `v.surf.nnbathy/v.surf.nnbathy.py`: `main@83`
-- `v.surf.rst.cv/tests/conftest.py`: `session@17`
-- `v.surf.rst.cv/tests/v_surf_rst_cv_test.py`: `run_cv@11`, `run_cv_json@30`, `grid_result@36`, `test_json_structure@41`, `test_best_is_minimum@57`, `test_csv_output_file@64`, `test_determinism_across_nprocs@79`, `test_selected_smoothing_increases_with_noise@88`, `test_refine_at_least_as_good_as_grid@103`, `test_refine_boundary_warning@114`, `test_failed_combination_recorded@127`, `test_dmin_sweep_reports_sample_change@138`, `test_subsample_seeded_and_reproducible@145`, `test_scale_dependent_tension_reported@156`, `test_scalex_without_theta_rejected@165`
-- `v.surf.rst.cv/v.surf.rst.cv.py`: `cleanup@254`, `tmp_map_name@318`, `parse_number_list@325`, `percentile@343`, `residual_metrics@357`, `extract_residuals@381`, `geometric_midpoint@516`, `refine_axis@520`, `refine_search@534`, `spatial_subsample@601`, `best_rows@696`, `format_value@704`, `result_columns@712`, `plain_output@739`, `csv_output@754`, `json_output@764`, `set_deviations_colors@775`, `compute_deviation_surfaces@812`, `emit_selection_warnings@844`, `main@887`
-- `v.surf.tps/flag.c`: `flag_create@5`, `flag_destroy@39`, `flag_clear_all@48`
-- `v.surf.tps/main.c`: `cmp_pnts@29`, `main@40`
-- `v.surf.tps/rclist.c`: `rclist_init@5`, `rclist_add@12`, `rclist_drop@37`, `rclist_destroy@55`
-- `v.surf.tps/tps.c`: `solvemat@15`, `cmp_rc@259`
-- `v.tin.to.rast/v.tin.to.rast.py`: `cleanup@60`, `main@69`
-- `v.to.rast.multi/v.to.rast.multi.py`: `check_columns@171`, `main@218`
-- `v.transects/v.transects.py`: `tempmap@84`, `loadVector@101`, `get_transects_locs@153`, `get_transect_ends@186`, `dist_euclidean@228`, `dist_along_line@233`, `NR@240`, `writeTransects@248`, `writeQuads@283`, `writePoints@332`, `main@353`
-- `v.vect.stats.multi/v.vect.stats.multi.py`: `main@140`
-- `v.vol.idw/main.c`: `main@35`, `newpoint@293`
-- `v.what.rast.label/v.what.rast.label.py`: `tmpname@79`, `cleanup@86`, `main@99`
-- `v.what.rast.multi/v.what.rast.multi.py`: `strip_mapset@119`, `main@124`
-- `v.what.spoly/v.what.spoly.py`: `cleanup@77`, `main@93`
-- `v.what.strds.timestamp/v.what.strds.timestamp.py`: `sample_relative@97`, `sample_absolute@108`, `main@153`
+- `road_base.py`: `azimut@20`, `aprox_coord@58`, `aprox_coord2@79`, `cloth_local@104`, `clotoide_get_a@122`, `bisecc@145`, `format_pk@173`, `write_objs@191`
+- `road_crosstools.py`: `write_objs@22`, `generate_ptsround@38`
+- `road_displ.py`: `write_objs@27`
+- `road_plant.py`: `time_func@19`
+- `road_road.py`: `time_func@29`
+- `road_tables.py`: `time_func@21`
+- `road_terr.py`: `get_rgb@24`, `get_side@32`
+- `road_topotools.py`: `time_func@30`
+- `v.civil.py`: `main@542`
+
+## Documentation found in the project
+
+<!-- source: v.civil.html -->
+
+*v.civil.road* generates a alignment for design roads, channels, ports...
+
+## USAGE
+
+To run the program for the first time, a map with one horizontal polygon, is required.
+
+There are three options: The flag *-r* for run the program, The flag *-p* Update solution from polygon (if you modific the polygon), The flag *-t* Update solution from table plan (walk with dc\_ and lr\_)
+
+The other options are described below.
+
+## Plan
+
+### plan options
+
+*plan* write the horizontal alignment.
+
+*pks* write pk marks in horizontal.
+
+*displ* write the displaced platform lines in horizontal.
+
+*marks* write the marks in horizontal.
+
+### options
+
+*pkopt* define the distance between normal marks (npk), distance between principal marks (mpk), longitude of normal marks and longitude of principal marks.
+
+*areaopt* write the areas defined with pairs of displaced lines.
+
+## Vertical
+
+### vert options
+
+*vert* write the vertical alignment in horizontal.
+
+*profile* write longitudinal profile map.
+
+### options
+
+With the option *LPScale*, the vertical scale of the longitudinal profile can be given.
+
+The *LPopt* option give the longitude of marks, distance between marks in axis x and y, and distance between lines of the guitar.
+
+## Cross
+
+### Cross options
+
+*cross* write cross section in horizontal
+
+*sections* write cross sections map.
+
+### options
+
+With the option *LTScale*, the vertical scale of the longitudinal profile can be given.
+
+The *LTopt* option give the longitude of marks, distance between marks in axis x and y, and distance between lines of the guitar.
+
+The *LTopt2* option give the number of rows of cross-section to display, distance between cross-section in axis x and y.
+
+## Terrain
+
+### Terr options
+
+*slopes* flag write the slope soil lines calculated with the last displaced lines (perpendicular to the central axis).
+
+*sareas* write the areas map with slope soil lines and the last displaced lines in horizontal.
+
+*tri* write points, lines and hull area map.
+
+## Tools
+
+The flag *-a* add a new table. Displ or Marks.
+
+The flag *-i* insert a rows in table. List of pks for each row.
+
+The flag *-n* add a new displ line, ei, a new column in displ table. You must give a start and end distances and height. And number of column and side to insert.
+
+The flag *-d* del a displ line, ei, a column in displ table. A number of column and side is required.
+
+## Tables
+
+We have six parts: plant, vertical, displaced, terrain, tranversal and marks.
+
+The tables stored in the polygon map are:
+
+### Layer 1:
+
+Created with only cat column (if not exist), is for free use to add columns with information of the road.
+
+### Layer 2:
+
+**"NameRoad"\_Plan**, for insert the parameters of the horizontal alignment. This layer have all vertices and nodes of the horizontal polygon. No more points can be added to this layer with the insert point option.
+
+The columns are:
+
+- **radio**: radio of curve
+
+  \+ for clockwise
+
+  \- for anticlockwise
+
+- **a_in**: Parameter A of input Clothoid
+
+- **a_out**: Parameter A of output Clothoid
+
+- **widening**: Widening of curve (where this widening is growing in the clothoid, only in mode exact)
+
+- **superelev**: Parameter A of input Clothoid
+
+- **dc\_**: longitude of curve. For use with flag *-t*
+
+- **lr\_**: longitude of straight. For use with flag *-t*
+
+### Layer 3:
+
+**"NameRoad"\_Vert**, for insert the parameters of the vertical alignment.This layer are created with the first an last vertices of the horizontal polygon. New point can be added by the flag 'e' TableTools option, or with edit gui. The added points, are inserted in the central axis referencing by pk.
+
+The columns are:
+
+- **pk**: kilometric point of the central axis
+- **elev**: Elevation of the vertice of the vertical alignment
+- **kv**: Parameter Kv of the vertical alignment
+- **l**: Leng of parabolic curve (no yet implemented)
+- **B**: Height of vertice of vertical polygon to the parabolic curve (no yet implemented)
+
+### Layer 4:
+
+**"NameRoad"\_Displ**, for insert the parameters of the platform. This layer are created with the first an last vertices of the horizontal polygon. New point can be added by the flag 'e' TableTools option, or with edit gui. The added points, are inserted in the central axis referencing by pk.
+
+The columns for editing by the user are:
+
+- **pk**: kilometric point of the central axis
+- **sec_left, sec_right**: For defining left and right platform lines (distance and height to the central axis), separated by ";"
+- **type_left, type_right**: Types of left and right lines (types are: l,e,r,0). You can enter the type of multiple lines separated by ";" **l**: linear approximation between definition points. **e**: displaced lines, mode exact. **c**: ellipse between definition points. **rR,A**: circle between definition points ((x-A)^2+y^2=R^2))
+
+Between two points, if the second input distance equal zero, the line will be stopped. If the second input distance equal -1, this point will not be processed and the next one will be considered.
+
+### Layer 5:
+
+**"NameRoad"\_Terr**, for insert the parameters for slopes. This layer are created with the first an last vertices of the horizontal polygon. New point can be added by the flag 'e' TableTools option, or with edit gui. The added points, are inserted in the central axis referencing by pk.
+
+The columns for editing by the user are:
+
+- **cut_left**: Cut slope left
+- **cut_right**: Cut slope right
+- **fill_left**: Fill slope left
+- **fill_right**: Fill slope right
+
+### Layer 6:
+
+**"NameRoad"\_Trans**, for insert the parameters of transects to the central axis. This layer are created with the first an last vertices of the horizontal polygon. New point can be added by the flag 'e' TableTools option, or with edit gui. The added points, are inserted in the central axis referencing by pk.
+
+The columns for editing by the user are:
+
+- **pk**: kilometric point of the central axis
+- **dist_left,dist_right**: Distance left and right from the central axis
+- **npk**: Distance between trans
+
+### Layer 7:
+
+**"NameRoad"\_Marks**, for insert the parameters of Marks. This layer are created with the first an last vertex of the horizontal polygon. New point can be added by the flag 'e' TableTools option, or with edit gui. The added points, are inserted in the central axis referencing by pk.
+
+The columns for editing by the user are:
+
+- **dist**: distance left and right from the central axis
+- **elev**: Elevation left and right from the central axis
+- **azi**: 1 for azimuth of the point of the road or -1
+- **name**: Name of mark
+- **cod**: Code of mark
+
+## Example:
+
+This example is done in the North Carolina data set.
+
+At the end of this example, there is a backup that can be executed to play with this example.
+
+The example start creating a closed polygon with the editor, in a created map named Circuit.
+
+<img src="./img1.png" width="500" height="406" />
+
+After that, run the next command to get all tables in the map Circuit
+
+    v.road -r name=Circuit
+
+<img src="./img_tables1.png" width="400" height="166" />
+
+### Plant
+
+For each vertex of the polygon we define a radio and in and out clothoids. So we can write the plant and pks maps.
+
+<img src="./img_tables2.png" width="400" height="221" />
+
+<img src="./img_a_plan.png" width="300" height="241" />
+
+    v.road -r name=Circuit plan=plan,pks
+
+And we obtain the map *Circuit\_\_Plant* and *Circuit\_\_Pks*, and their tables.
+
+<img src="./img2.png" width="500" height="406" />
+
+<img src="./img_tables2_2.png" width="400" height="200" />
+
+If we move some vertex of polygon we must run with the flag 'p' to update the road.
+
+<img src="./img2_1.png" width="500" height="406" />
+
+If we change some values of columns 'dc\_' (long of circle) or 'lr\_' (long of straight), or fill the last line (with 'dc\_' and 'lr\_' too, a new vertex are inserted and a new line) we must run with the flag 't' to update the road.
+
+<img src="./img_tables2_3.png" width="400" height="200" />
+
+The distance between points of each alignments is of 1 meters by default, but this can be changed in the Interval in straights and Interval in curves options.
+
+### Vertical
+
+At first, we have only the nodes of polygon, and if we set elev we will obtain a straight with slope. To get more vertices we have to add new rows to this table with *tabletools* giving the pk of the vertex.
+
+<img src="./img_a_tooladdrow.png" width="300" height="229" />
+
+And now we have to set the elevation of those vertices and the *kv* parameter.
+
+<img src="./img_tables3.png" width="400" height="166" />
+
+Now choose vertical option to get the vertical map in horizontal and the longitudinal profile, and give a *DEM* in the terrain option.
+
+    v.road -r name=Circuit vert=vert,profile dem=elev_lid792_1m
+
+And we obtain the map *Circuit\_\_Vertical* and *Circuit\_\_LongProfile* , and their tables.
+
+<img src="./img3_2.png" width="500" height="406" />
+
+### Displaced
+
+For first time, this table have two rows, who are the nodes of the polygon, and for that the first and the last points of the central axis.
+
+The displaced lines are defined in sec_left,sec_right columns with a list separated with ";", starting from left to right in each side of the central axis. Each displaced line is defined with distance to the central axis and height to the central axis (d,h).
+
+The mode to calculate the displaced lines is defined in the type_left,type_right columns,for each line separated by ";".
+
+To get more vertices we have to add new rows to this table with *tabletools* giving the pk of the vertex.
+
+In this example we are going to define two displaced lines in the left side to the central axis and two for right side with slope 2% to out.
+
+<img src="./img_tables4_1.png" width="400" height="166" />
+
+The platform lines define, the lanes of a road, the platform limits, ... Those lines can be parallel to the central axis of a road (or not). If it's so, we need to know that the parallel to a clothoid is not a clothoid. Then we have two ways to do the platform lines.
+
+In the first way, mode exact "e", we need to calculate a new displaced central axis, e.i., a parallel to the polygon not to the central axis. The new alignment or displaced line created within the new polygon have new clothoids for the transitions. To run this mode, the first and the last points, of a section of the road, must have the same displaced distance.
+
+The widening parameter of the section above, only will be calculate in this mode, because the widening growing in the clothoid, then is applied only to the displaced lines calculated with clothoid.
+
+The second way, mode lineal "l", we calculate the perpendicular displaced distance to each point of the central axis, to obtain a parallel to it, where the transitions won't be clothoids. Then we can't know where are the tangents of transitions. But in this mode, the displaced distance for the first and the last points don't have to be the same in a section of the road. A lineal variation will be done between those points.
+
+For this example, the first and last are defined as lineal and the rest are in mode exact.
+
+Into this second way, the variation don't have to be only lineal. We can define a circumference in the displaced line with the option "rR,A".
+
+Between two points, if the second input distance equal zero, the line will be stopped. If the second input distance equal -1, this point will not be processed and the next one will be considered.
+
+    v.road -r name=Circuit plan=displ
+
+And we obtain the map Circuit\_\_Displaced, and their tables.
+
+<img src="./img4.png" width="500" height="406" />
+
+With distance to the central axis and height of the lines we can obtain different forms, that we'll see in the cross sections.
+
+<img src="./img_a_vcivilroad_7.png" width="400" height="200" />
+
+Now we can add new lines by hand or with TableTools option.
+
+    v.road -e name=Circuit displline=add side=left ncol=3 sedist="10 -0.2; 10 -0.2"
+    v.road -e name=Circuit displline=add side=right ncol=3 sedist="10 -0.2; 10 -0.2"
+
+And add new points. We are going to cut the last line in pk 900 and 1700.
+
+    v.road -e name=Circuit@road add=row tab_type=Displ pklist=876,900,1074,1690,1700,1811
+
+<img src="./img_tables4_2.png" width="400" height="166" />
+
+<img src="./img4_1.png" width="500" height="406" />
+
+Mode exact "e" in the first two lines, without widening and with widening set to 0.2.
+
+<img src="./img4_2.png" width="350" height="275" /> <img src="./img4_3.png" width="350" height="275" />
+
+### Terr
+
+The cut/fill are calculated with the first displaced line of the left side and the last displaced line of the right side, and with the slope given in the columns cut_left, cut_right, fill_left, fill_right.
+
+To get more vertices we have to add new rows to this table with *tabletools* giving the pk of the vertex.
+
+<img src="./img_tables5_1.png" width="400" height="166" />
+
+We can generate points of the different alignments, breaklines and a hull of all points.
+
+    v.road -r name=Circuit terr=slopes,sareas,topo dem=elev_lid792_1m
+
+And we obtain the map Circuit\_\_Slopes, Circuit\_\_Slopes_Areas, Circuit\_\_Topo and Circuit\_\_Topo_Hull, and their tables.
+
+<img src="./img5.png" width="500" height="406" />
+
+### Transversal
+
+In this table where we are going to define transversals 2D lines to the central axis, to obtain later, the cross sections.
+
+This lines contains the cutoff with the displaced lines.
+
+When this table is created, have two rows, who are the first and the last points of the central axis.
+
+In the columns dist_left, dist_right we can define the distance left and right to the central axis and in the column npk the distance between lines.
+
+<img src="./img_tables6_1.png" width="400" height="166" />
+
+We can obtain the transversal profiles selecting it too.
+
+    v.road -r name=Circuit trans=trans,profiles dem=elev_lid792_1m
+
+And we obtain the map Circuit\_\_Trans and Circuit\_\_TransProfiles, and their tables.
+
+<img src="./img6.png" width="500" height="406" />
+
+<img src="./img6_1.png" width="500" height="406" />
+
+### Marks
+
+We can define marks or road objects by pk.
+
+<img src="./img_tables7_1.png" width="400" height="166" />
+
+<img src="./img7.png" width="500" height="406" />
+
+### TopoTools
+
+With the Circuit_Topo map created, we can triangulate with triangle or delaunay, and obtain the curves.
+
+In this example we must delete the points that cross the road, for a good triangulation. We can run this.
+
+    v.edit map=Circuit__Topo type=point tool=delete ids=0-999999 where="pk > 876 AND pk < 1074"
+    v.edit map=Circuit__Topo type=point tool=delete ids=0-999999 where="pk > 1690 AND pk < 1811"
+
+    db.execute sql="DELETE FROM Circuit__Topo WHERE pk > 876 and pk < 1074"
+    db.execute sql="DELETE FROM Circuit__Topo WHERE pk > 1690 and pk < 1811"
+
+And obtain the Circuit\_\_Topo like this. The hull must be changed too.
+
+<img src="./img8_1.png" width="500" height="406" />
+
+<img src="./img_a_topotools_1.png" width="399" height="339" />
+
+    v.road -o name=Circuit dem=elev_lid792_1m topotools=delaunay,curved,cut_hull
+
+And we obtain the map Circuit\_\_Topo_Tin and Circuit\_\_Topo_Curves, and their tables.
+
+<img src="./img8_2.png" width="500" height="406" />
+
+### Backup
+
+After run the backup you can run this to obtain all maps.
+
+    v.road -r name=Circuit plan=plan,pks,displ,marks vert=vert,profile trans=trans,profiles terr=slopes,sareas,topo dem=elev_lid792_1m
+
+    echo "L 15 1
+     638602.453907 220281.587467
+     638872.438983 220266.927644
+     638731.321851 220395.256912
+     638781.230311 220495.669832
+     638890.64791 220489.728605
+     638750.420421 220565.326292
+     638662.05161 220298.095029
+     638632.866458 220535.678384
+     638483.222668 220543.750924
+     638406.451001 220388.023737
+     638502.195923 220398.284828
+     638721.795144 220655.135048
+     638656.193203 220404.828666
+     638268.15133 220299.739643
+     638602.453907 220281.587467
+     1  1
+    P  1 1
+     638602.453907 220281.587467
+     2    1
+    P  1 1
+     638872.438983 220266.927644
+     2    2
+    P  1 1
+     638731.321851 220395.256912
+     2    3
+    P  1 1
+     638781.230311 220495.669832
+     2    4
+    P  1 1
+     638890.64791 220489.728605
+     2    5
+    P  1 1
+     638750.420421 220565.326292
+     2    6
+    P  1 1
+     638662.05161 220298.095029
+     2    7
+    P  1 1
+     638632.866458 220535.678384
+     2    8
+    P  1 1
+     638483.222668 220543.750924
+     2    9
+    P  1 1
+     638406.451001 220388.023737
+     2    10
+    P  1 1
+     638502.195923 220398.284828
+     2    11
+    P  1 1
+     638721.795144 220655.135048
+     2    12
+    P  1 1
+     638656.193203 220404.828666
+     2    13
+    P  1 1
+     638268.15133 220299.739643
+     2    14
+    P  1 1
+     638602.453907 220281.587467
+     2    15
+    P  1 1
+     638602.453907 220281.587467
+     8    1
+    P  1 1
+     638602.453907 220281.587467
+     8    2
+    P  1 1
+     638602.453907 220281.587467
+     4    1
+    P  1 1
+     638634.426432 220500.061126
+     4    2
+    P  1 1
+     638621.330858 220519.982685
+     4    3
+    P  1 1
+     638465.368943 220506.786855
+     4    4
+    P  1 1
+     638666.507984 220451.258691
+     4    5
+    P  1 1
+     638662.328095 220442.177014
+     4    6
+    P  1 1
+     638573.410617 220382.409616
+     4    7
+    P  1 1
+     638602.453907 220281.587467
+     4    8
+    P  1 1
+     638602.453907 220281.587467
+     3    1
+    P  1 1
+     638794.637722 220294.628116
+     3    2
+    P  1 1
+     638791.485541 220543.187779
+     3    3
+    P  1 1
+     638641.56261 220464.886873
+     3    4
+    P  1 1
+     638621.266312 220399.660839
+     3    5
+    P  1 1
+     638406.371565 220315.000175
+     3    6
+    P  1 1
+     638602.453907 220281.587467
+     3    7
+    P  1 1
+     638602.453907 220281.587467
+     7    1
+    P  1 1
+     638634.610948 220499.596419
+     7    2
+    P  1 1
+     638465.368943 220506.786855
+     7    3
+    P  1 1
+     638666.507984 220451.258691
+     7    4
+    P  1 1
+     638654.577521 220429.350321
+     7    5
+    P  1 1
+     638637.711356 220410.985026
+     7    6
+    P  1 1
+     638616.836773 220397.342402
+     7    7
+    P  1 1
+     638593.594427 220388.201219
+     7    8
+    P  1 1
+     638573.410617 220382.409616
+     7    9
+    P  1 1
+     638602.453907 220281.587467
+     7    10
+    P  1 1
+     638602.453907 220281.587467
+     5    1
+    P  1 1
+     638693.765832 220585.688009
+     5    2
+    P  1 1
+     638691.041172 220537.792247
+     5    3
+    P  1 1
+     638535.766657 220372.214897
+     5    4
+    P  1 1
+     638602.453907 220281.587467
+     5    5
+    P  1 1
+     638602.453907 220281.587467
+     6    1
+    P  1 1
+     638602.453907 220281.587467
+     6    2
+    " | v.in.ascii -n input=- output=Circuit format=standard --o
+
+    v.db.addtable map=Circuit table=Circuit_Plan layer=2 key=cat2 columns="pk_eje double precision,radio double precision,a_in double precision,a_out double precision,widening double precision,superelev varchar(25),dc_ double precision,lr_ double precision"
+    v.db.addtable map=Circuit table=Circuit_Displ layer=8 key=cat8 columns="pk double precision,sec_left varchar(25),sec_right varchar(25),type_left varchar(25),type_right varchar(25)"
+    v.db.addtable map=Circuit table=Circuit_Displ layer=4 key=cat4 columns="pk double precision,sec_left varchar(25),sec_right varchar(25),type_left varchar(25),type_right varchar(25)"
+    v.db.addtable map=Circuit table=Circuit_Vert layer=3 key=cat3 columns="pk double precision,elev double precision,kv double precision,l double precision,b double precision"
+    v.db.addtable map=Circuit table=Circuit_Marks layer=7 key=cat7 columns="pk double precision,dist varchar(25),elev varchar(25),azi varchar(25),name varchar(25),cod varchar(25)"
+    v.db.addtable map=Circuit table=Circuit_Terr layer=5 key=cat5 columns="pk double precision,cut_left double precision,cut_right double precision,fill_left double precision,fill_right double precision,height double precision,leng double precision"
+    v.db.addtable map=Circuit table=Circuit_Trans layer=6 key=cat6 columns="pk double precision,dist_left double precision,dist_right double precision,npk double precision"
+    v.db.addtable map=Circuit table=Circuit layer=1 key=cat columns="name varchar(25)"
+
+    echo "UPDATE Circuit_Plan SET pk_eje='0.0',radio='0.0',a_in='0.0',a_out='0.0',widening='0.0',superelev='',dc_='0.0',lr_='140.002162531' WHERE cat2=1;
+    UPDATE Circuit_Plan SET pk_eje='270.382786955',radio='-40.0',a_in='35.0',a_out='35.0',widening='0.0',superelev='',dc_='67.689561716',lr_='18.521314174' WHERE cat2=2;
+    UPDATE Circuit_Plan SET pk_eje='461.124617255',radio='40.0',a_in='30.0',a_out='30.0',widening='0.0',superelev='',dc_='29.2637172691',lr_='39.7863972502' WHERE cat2=3;
+    UPDATE Circuit_Plan SET pk_eje='573.256721368',radio='30.0',a_in='25.0',a_out='25.0',widening='0.0',superelev='',dc_='14.0798000021',lr_='1.81890329525' WHERE cat2=4;
+    UPDATE Circuit_Plan SET pk_eje='682.835501948',radio='-15.0',a_in='15.0',a_out='15.0',widening='0.0',superelev='',dc_='25.5209406839',lr_='47.3026773599' WHERE cat2=5;
+    UPDATE Circuit_Plan SET pk_eje='842.142623261',radio='-20.0',a_in='20.0',a_out='20.0',widening='0.0',superelev='',dc_='14.9175006172',lr_='100.00718402' WHERE cat2=6;
+    UPDATE Circuit_Plan SET pk_eje='1123.60593223',radio='30.0',a_in='25.0',a_out='25.0',widening='0.0',superelev='',dc_='60.1666666667',lr_='24.9072874929' WHERE cat2=7;
+    UPDATE Circuit_Plan SET pk_eje='1362.97515278',radio='-60.0',a_in='45.0',a_out='45.0',widening='0.0',superelev='',dc_='49.9304491395',lr_='25.1574394299' WHERE cat2=8;
+    UPDATE Circuit_Plan SET pk_eje='1512.8365209',radio='-60.0',a_in='45.0',a_out='45.0',widening='0.0',superelev='',dc_='36.2500000006',lr_='68.9069121541' WHERE cat2=9;
+    UPDATE Circuit_Plan SET pk_eje='1686.45923111',radio='-20.0',a_in='20.0',a_out='20.0',widening='0.0',superelev='',dc_='22.711648047',lr_='24.7225033281' WHERE cat2=10;
+    UPDATE Circuit_Plan SET pk_eje='1782.75242935',radio='-40.0',a_in='25.0',a_out='25.0',widening='0.0',superelev='',dc_='14.6414158745',lr_='213.435753539' WHERE cat2=11;
+    UPDATE Circuit_Plan SET pk_eje='2120.68119964',radio='20.0',a_in='20.0',a_out='20.0',widening='0.0',superelev='',dc_='33.810837057',lr_='71.3354524078' WHERE cat2=12;
+    UPDATE Circuit_Plan SET pk_eje='2379.441513',radio='100.0',a_in='75.0',a_out='75.0',widening='0.0',superelev='',dc_='48.75',lr_='140.918379815' WHERE cat2=13;
+    UPDATE Circuit_Plan SET pk_eje='2781.46165959',radio='-25.0',a_in='25.0',a_out='25.0',widening='0.0',superelev='',dc_='45.5718116349',lr_='160.427746506' WHERE cat2=14;
+    UPDATE Circuit_Plan SET pk_eje='3116.25669305',radio='0.0',a_in='0.0',a_out='0.0',widening='0.0',superelev='',dc_='0.0',lr_='0.0' WHERE cat2=15;
+    UPDATE Circuit_Displ SET pk='0.0',sec_left='6 0;3.5 0',sec_right='3.5 0;6 0',type_left='',type_right='' WHERE cat8=1;
+    UPDATE Circuit_Displ SET pk='2208.88779535',sec_left='6 0;3.5 0',sec_right='3.5 0;6 0',type_left='',type_right='' WHERE cat8=2;
+    UPDATE Circuit_Displ SET pk='0.0',sec_left='10 -0.34;8 -0.19;6.5 -0.13;4 -0.08',sec_right='4 -0.08;6.5 -0.13;8 -0.19;10 -0.34',type_left='l;l;e;e',type_right='e;e;l;l' WHERE cat4=1;
+    UPDATE Circuit_Displ SET pk='876.0',sec_left='10 -0.34;-1 0;-1 0;-1 0',sec_right='-1 0;-1 0;-1 0;10 -0.34',type_left='l;l;l;l',type_right='l;l;l;l' WHERE cat4=2;
+    UPDATE Circuit_Displ SET pk='900.0',sec_left='0 0;-1 0;-1 0;-1 0',sec_right='-1 0;-1 0;-1 0;0 0',type_left='l;l;l;l',type_right='l;l;l;l' WHERE cat4=3;
+    UPDATE Circuit_Displ SET pk='1074.0',sec_left='10 -0.34;-1 0;-1 0;-1 0',sec_right='-1 0;-1 0;-1 0;10 -0.34',type_left='l;l;l;l',type_right='l;l;l;l' WHERE cat4=4;
+    UPDATE Circuit_Displ SET pk='1690.0',sec_left='10 -0.34;-1 0;-1 0;-1 0',sec_right='-1 0;-1 0;-1 0;10 -0.34',type_left='l;l;l;l',type_right='l;l;l;l' WHERE cat4=5;
+    UPDATE Circuit_Displ SET pk='1700.0',sec_left='0 0;-1 0;-1 0;-1 0',sec_right='-1 0;-1 0;-1 0;0 0',type_left='l;l;l;l',type_right='l;l;l;l' WHERE cat4=6;
+    UPDATE Circuit_Displ SET pk='1811.0',sec_left='10 -0.34;-1 0;-1 0;-1 0',sec_right='-1 0;-1 0;-1 0;10 -0.34',type_left='l;l;l;l',type_right='l;l;l;l' WHERE cat4=7;
+    UPDATE Circuit_Displ SET pk='2208.88779535',sec_left=' 10 -0.34;8 -0.19;6.5 -0.13;4 -0.08',sec_right='4 -0.08;6.5 -0.13;8 -0.19; 10 -0.34',type_left='l;l;l;l',type_right='l;l;l;l' WHERE cat4=8;
+    UPDATE Circuit_Vert SET pk='0.0',elev='118.0',kv='0.0',l='0.0',b='0.0' WHERE cat3=1;
+    UPDATE Circuit_Vert SET pk='200.0',elev='116.0',kv='-2500.0',l='0.0',b='0.0' WHERE cat3=2;
+    UPDATE Circuit_Vert SET pk='550.0',elev='133.0',kv='3000.0',l='0.0',b='0.0' WHERE cat3=3;
+    UPDATE Circuit_Vert SET pk='840.0',elev='114.0',kv='-2000.0',l='0.0',b='0.0' WHERE cat3=4;
+    UPDATE Circuit_Vert SET pk='1760.0',elev='133.0',kv='3000.0',l='0.0',b='0.0' WHERE cat3=5;
+    UPDATE Circuit_Vert SET pk='2000.0',elev='121.0',kv='-2000.0',l='0.0',b='0.0' WHERE cat3=6;
+    UPDATE Circuit_Vert SET pk='2208.88779535',elev='118.0',kv='0.0',l='0.0',b='0.0' WHERE cat3=7;
+    UPDATE Circuit_Marks SET pk='0.0',dist='',elev='',azi='',name='',cod='' WHERE cat7=1;
+    UPDATE Circuit_Marks SET pk='875.5',dist='0',elev='0',azi='1',name='Bridge1',cod='a1' WHERE cat7=2;
+    UPDATE Circuit_Marks SET pk='1074.0',dist='0',elev='0',azi='-1',name='Bridge2',cod='a1' WHERE cat7=3;
+    UPDATE Circuit_Marks SET pk='1690.0',dist='0',elev='0',azi='1',name='Tunel1',cod='a2' WHERE cat7=4;
+    UPDATE Circuit_Marks SET pk='1715.0',dist='0',elev='0',azi='1',name='Pila',cod='' WHERE cat7=5;
+    UPDATE Circuit_Marks SET pk='1740.0',dist='0',elev='0',azi='1',name='Pila',cod='' WHERE cat7=6;
+    UPDATE Circuit_Marks SET pk='1765.0',dist='0',elev='0',azi='1',name='Pila',cod='' WHERE cat7=7;
+    UPDATE Circuit_Marks SET pk='1790.0',dist='0',elev='0',azi='1',name='Pila',cod='' WHERE cat7=8;
+    UPDATE Circuit_Marks SET pk='1811.0',dist='0',elev='0',azi='-1',name='Tunel2',cod='a2' WHERE cat7=9;
+    UPDATE Circuit_Marks SET pk='2208.88779535',dist='',elev='',azi='',name='',cod='' WHERE cat7=10;
+    UPDATE Circuit_Terr SET pk='0.0',cut_left='2.0',cut_right='2.0',fill_left='0.5',fill_right='0.5',height='0.0',leng='0.0' WHERE cat5=1;
+    UPDATE Circuit_Terr SET pk='1550.0',cut_left='2.0',cut_right='2.0',fill_left='0.5',fill_right='0.5',height='0.0',leng='0.0' WHERE cat5=2;
+    UPDATE Circuit_Terr SET pk='1600.0',cut_left='2.0',cut_right='2.0',fill_left='4.0',fill_right='4.0',height='0.0',leng='0.0' WHERE cat5=3;
+    UPDATE Circuit_Terr SET pk='1850.0',cut_left='2.0',cut_right='2.0',fill_left='0.5',fill_right='0.5',height='0.0',leng='0.0' WHERE cat5=4;
+    UPDATE Circuit_Terr SET pk='2208.88779535',cut_left='2.0',cut_right='2.0',fill_left='0.5',fill_right='0.5',height='0.0',leng='0.0' WHERE cat5=5;
+    UPDATE Circuit_Trans SET pk='0.0',dist_left='20.0',dist_right='20.0',npk='20.0' WHERE cat6=1;
+    UPDATE Circuit_Trans SET pk='2208.88779535',dist_left='20.0',dist_right='20.0',npk='20.0' WHERE cat6=2;
+    UPDATE Circuit SET name='Circuit' WHERE cat=1;
+    " | db.execute input=-
+
+<!-- source: v.civil.md -->
+
+*v.civil.road* generates a alignment for design roads, channels,
+ports...
+
+## USAGE
+
+To run the program for the first time, a map with one horizontal
+polygon, is required.
+
+There are three options: The flag *-r* for run the program, The flag
+*-p* Update solution from polygon (if you modific the polygon), The flag
+*-t* Update solution from table plan (walk with dc\_ and lr\_)
+
+The other options are described below.
+
+### Plan
+
+*plan* write the horizontal alignment.
+
+*pks* write pk marks in horizontal.
+
+*displ* write the displaced platform lines in horizontal.
+
+*marks* write the marks in horizontal.
+
+*pkopt* define the distance between normal marks (npk), distance between
+principal marks (mpk), longitude of normal marks and longitude of
+principal marks.
+
+*areaopt* write the areas defined with pairs of displaced lines.
+
+### Vertical
+
+*vert* write the vertical alignment in horizontal.
+
+*profile* write longitudinal profile map.
+
+With the option *LPScale*, the vertical scale of the longitudinal
+profile can be given.
+
+The *LPopt* option give the longitude of marks, distance between marks
+in axis x and y, and distance between lines of the guitar.
+
+### Cross
+
+*cross* write cross section in horizontal
+
+*sections* write cross sections map.
+
+With the option *LTScale*, the vertical scale of the longitudinal
+profile can be given.
+
+The *LTopt* option give the longitude of marks, distance between marks
+in axis x and y, and distance between lines of the guitar.
+
+The *LTopt2* option give the number of rows of cross-section to display,
+distance between cross-section in axis x and y.
+
+### Terrain
+
+*slopes* flag write the slope soil lines calculated with the last
+displaced lines (perpendicular to the central axis).
+
+*sareas* write the areas map with slope soil lines and the last
+displaced lines in horizontal.
+
+*tri* write points, lines and hull area map.
+
+### Tools
+
+The flag *-a* add a new table. Displ or Marks.
+
+The flag *-i* insert a rows in table. List of pks for each row.
+
+The flag *-n* add a new displ line, ei, a new column in displ table. You
+must give a start and end distances and height. And number of column and
+side to insert.
+
+The flag *-d* del a displ line, ei, a column in displ table. A number of
+column and side is required.
+
+### Tables
+
+We have six parts: plant, vertical, displaced, terrain, tranversal and
+marks.
+
+The tables stored in the polygon map are:
+
+#### Layer 1
+
+Created with only cat column (if not exist), is for free use to add
+columns with information of the road.
+
+#### Layer 2
+
+**"NameRoad"\_Plan**, for insert the parameters of the horizontal
+alignment. This layer have all vertices and nodes of the horizontal
+polygon. No more points can be added to this layer with the insert point
+option.
+
+The columns are:
+
+- **radio**: radio of curve
+
+    \+ for clockwise
+
+    \- for anticlockwise
+
+- **a\_in**: Parameter A of input Clothoid
+
+- **a\_out**: Parameter A of output Clothoid
+
+- **widening**: Widening of curve (where this widening is growing in
+    the clothoid, only in mode exact)
+
+- **superelev**: Parameter A of input Clothoid
+
+- **dc\_**: longitude of curve. For use with flag *-t*
+
+- **lr\_**: longitude of straight. For use with flag *-t*
+
+#### Layer 3
+
+**"NameRoad"\_Vert**, for insert the parameters of the vertical
+alignment.This layer are created with the first an last vertices of the
+horizontal polygon. New point can be added by the flag 'e' TableTools
+option, or with edit gui. The added points, are inserted in the central
+axis referencing by pk.
+
+The columns are:
+
+- **pk**: kilometric point of the central axis
+- **elev**: Elevation of the vertice of the vertical alignment
+- **kv**: Parameter Kv of the vertical alignment
+- **l**: Leng of parabolic curve (no yet implemented)
+- **B**: Height of vertice of vertical polygon to the parabolic curve
+    (no yet implemented)
+
+#### Layer 4
+
+**"NameRoad"\_Displ**, for insert the parameters of the platform. This
+layer are created with the first an last vertices of the horizontal
+polygon. New point can be added by the flag 'e' TableTools option, or
+with edit gui. The added points, are inserted in the central axis
+referencing by pk.
+
+The columns for editing by the user are:
+
+- **pk**: kilometric point of the central axis
+- **sec\_left, sec\_right**: For defining left and right platform
+    lines (distance and height to the central axis), separated by ";"
+- **type\_left, type\_right**: Types of left and right lines (types
+    are: l,e,r,0). You can enter the type of multiple lines separated by
+    ";" **l**: linear approximation between definition points. **e**:
+    displaced lines, mode exact. **c**: ellipse between definition
+    points. **rR,A**: circle between definition points
+    ((x-A)^2+y^2=R^2))
+
+Between two points, if the second input distance equal zero, the line
+will be stopped. If the second input distance equal -1, this point will
+not be processed and the next one will be considered.
+
+#### Layer 5
+
+**"NameRoad"\_Terr**, for insert the parameters for slopes. This layer
+are created with the first an last vertices of the horizontal polygon.
+New point can be added by the flag 'e' TableTools option, or with edit
+gui. The added points, are inserted in the central axis referencing by
+pk.
+
+The columns for editing by the user are:
+
+- **cut\_left**: Cut slope left
+- **cut\_right**: Cut slope right
+- **fill\_left**: Fill slope left
+- **fill\_right**: Fill slope right
+
+#### Layer 6
+
+**"NameRoad"\_Trans**, for insert the parameters of transects to the
+central axis. This layer are created with the first an last vertices of
+the horizontal polygon. New point can be added by the flag 'e'
+TableTools option, or with edit gui. The added points, are inserted in
+the central axis referencing by pk.
+
+The columns for editing by the user are:
+
+- **pk**: kilometric point of the central axis
+- **dist\_left,dist\_right**: Distance left and right from the central
+    axis
+- **npk**: Distance between trans
+
+#### Layer 7
+
+**"NameRoad"\_Marks**, for insert the parameters of Marks. This layer
+are created with the first an last vertex of the horizontal polygon. New
+point can be added by the flag 'e' TableTools option, or with edit gui.
+The added points, are inserted in the central axis referencing by pk.
+
+The columns for editing by the user are:
+
+- **dist**: distance left and right from the central axis
+- **elev**: Elevation left and right from the central axis
+- **azi**: 1 for azimuth of the point of the road or -1
+- **name**: Name of mark
+- **cod**: Code of mark
+
+## Example
+
+This example is done in the North Carolina data set.
+
+At the end of this example, there is a backup that can be executed to
+play with this example.
+
+The example start creating a closed polygon with the editor, in a
+created map named Circuit.
+
+![image-alt](./img1.png)
+
+After that, run the next command to get all tables in the map Circuit
+
+```sh
+v.road -r name=Circuit
+```
+
+![image-alt](./img_tables1.png)
+
+### Plant
+
+For each vertex of the polygon we define a radio and in and out
+clothoids. So we can write the plant and pks maps.
+
+![image-alt](./img_tables2.png)
+
+![image-alt](./img_a_plan.png)
+
+```sh
+v.road -r name=Circuit plan=plan,pks
+```
+
+And we obtain the map *Circuit\_\_Plant* and *Circuit\_\_Pks*, and their
+tables.
+
+![image-alt](./img2.png)
+
+![image-alt](./img_tables2_2.png)
+
+If we move some vertex of polygon we must run with the flag 'p' to
+update the road.
+
+![image-alt](./img2_1.png)
+
+If we change some values of columns 'dc\_' (long of circle) or 'lr\_'
+(long of straight), or fill the last line (with 'dc\_' and 'lr\_' too, a
+new vertex are inserted and a new line) we must run with the flag 't' to
+update the road.
+
+![image-alt](./img_tables2_3.png)
+
+The distance between points of each alignments is of 1 meters by
+default, but this can be changed in the Interval in straights and
+Interval in curves options.
+
+### Vertical option
+
+At first, we have only the nodes of polygon, and if we set elev we will
+obtain a straight with slope. To get more vertices we have to add new
+rows to this table with *tabletools* giving the pk of the vertex.
+
+![image-alt](./img_a_tooladdrow.png)
+
+And now we have to set the elevation of those vertices and the *kv*
+parameter.
+
+![image-alt](./img_tables3.png)
+
+Now choose vertical option to get the vertical map in horizontal and the
+longitudinal profile, and give a *DEM* in the terrain option.
+
+```sh
+v.road -r name=Circuit vert=vert,profile dem=elev_lid792_1m
+```
+
+And we obtain the map *Circuit\_\_Vertical* and *Circuit\_\_LongProfile*
+, and their tables.
+
+![image-alt](./img3_2.png)
+
+### Displaced
+
+For first time, this table have two rows, who are the nodes of the
+polygon, and for that the first and the last points of the central axis.
+
+The displaced lines are defined in sec\_left,sec\_right columns with a
+list separated with ";", starting from left to right in each side of the
+central axis. Each displaced line is defined with distance to the
+central axis and height to the central axis (d,h).
+
+The mode to calculate the displaced lines is defined in the
+type\_left,type\_right columns,for each line separated by ";".
+
+To get more vertices we have to add new rows to this table with
+*tabletools* giving the pk of the vertex.
+
+In this example we are going to define two displaced lines in the left
+side to the central axis and two for right side with slope 2% to out.
+
+![image-alt](./img_tables4_1.png)
+
+The platform lines define, the lanes of a road, the platform limits, ...
+Those lines can be parallel to the central axis of a road (or not). If
+it's so, we need to know that the parallel to a clothoid is not a
+clothoid. Then we have two ways to do the platform lines.
+
+In the first way, mode exact "e", we need to calculate a new displaced
+central axis, e.i., a parallel to the polygon not to the central axis.
+The new alignment or displaced line created within the new polygon have
+new clothoids for the transitions. To run this mode, the first and the
+last points, of a section of the road, must have the same displaced
+distance.
+
+The widening parameter of the section above, only will be calculate in
+this mode, because the widening growing in the clothoid, then is applied
+only to the displaced lines calculated with clothoid.
+
+The second way, mode lineal "l", we calculate the perpendicular
+displaced distance to each point of the central axis, to obtain a
+parallel to it, where the transitions won't be clothoids. Then we can't
+know where are the tangents of transitions. But in this mode, the
+displaced distance for the first and the last points don't have to be
+the same in a section of the road. A lineal variation will be done
+between those points.
+
+For this example, the first and last are defined as lineal and the rest
+are in mode exact.
+
+Into this second way, the variation don't have to be only lineal. We can
+define a circumference in the displaced line with the option "rR,A".
+
+Between two points, if the second input distance equal zero, the line
+will be stopped. If the second input distance equal -1, this point will
+not be processed and the next one will be considered.
+
+```sh
+v.road -r name=Circuit plan=displ
+```
+
+And we obtain the map Circuit\_\_Displaced, and their tables.
+
+![image-alt](./img4.png)
+
+With distance to the central axis and height of the lines we can obtain
+different forms, that we'll see in the cross sections.
+
+![image-alt](./img_a_vcivilroad_7.png)
+
+Now we can add new lines by hand or with TableTools option.
+
+```sh
+v.road -e name=Circuit displline=add side=left ncol=3 sedist="10 -0.2; 10 -0.2"
+v.road -e name=Circuit displline=add side=right ncol=3 sedist="10 -0.2; 10 -0.2"
+```
+
+And add new points. We are going to cut the last line in pk 900 and
+1700.
+
+```sh
+v.road -e name=Circuit@road add=row tab_type=Displ pklist=876,900,1074,1690,1700,1811
+```
+
+![image-alt](./img_tables4_2.png)
+
+![image-alt](./img4_1.png)
+
+Mode exact "e" in the first two lines, without widening and with
+widening set to 0.2.
+
+![image-alt](./img4_2.png) ![image-alt](./img4_3.png)
+
+### Terr
+
+The cut/fill are calculated with the first displaced line of the left
+side and the last displaced line of the right side, and with the slope
+given in the columns cut\_left, cut\_right, fill\_left, fill\_right.
+
+To get more vertices we have to add new rows to this table with
+*tabletools* giving the pk of the vertex.
+
+![image-alt](./img_tables5_1.png)
+
+We can generate points of the different alignments, breaklines and a
+hull of all points.
+
+```sh
+v.road -r name=Circuit terr=slopes,sareas,topo dem=elev_lid792_1m
+```
+
+And we obtain the map Circuit\_\_Slopes, Circuit\_\_Slopes\_Areas,
+Circuit\_\_Topo and Circuit\_\_Topo\_Hull, and their tables.
+
+![image-alt](./img5.png)
+
+### Transversal
+
+In this table where we are going to define transversals 2D lines to the
+central axis, to obtain later, the cross sections.
+
+This lines contains the cutoff with the displaced lines.
+
+When this table is created, have two rows, who are the first and the
+last points of the central axis.
+
+In the columns dist\_left, dist\_right we can define the distance left
+and right to the central axis and in the column npk the distance between
+lines.
+
+![image-alt](./img_tables6_1.png)
+
+We can obtain the transversal profiles selecting it too.
+
+```sh
+v.road -r name=Circuit trans=trans,profiles dem=elev_lid792_1m
+```
+
+And we obtain the map Circuit\_\_Trans and Circuit\_\_TransProfiles, and
+their tables.
+
+![image-alt](./img6.png)
+
+![image-alt](./img6_1.png)
+
+### Marks
+
+We can define marks or road objects by pk.
+
+![image-alt](./img_tables7_1.png)
+
+![image-alt](./img7.png)
+
+### TopoTools
+
+With the Circuit\_Topo map created, we can triangulate with triangle or
+delaunay, and obtain the curves.
+
+In this example we must delete the points that cross the road, for a
+good triangulation. We can run this.
+
+```sh
+v.edit map=Circuit__Topo type=point tool=delete ids=0-999999 where="pk > 876 AND pk < 1074"
+v.edit map=Circuit__Topo type=point tool=delete ids=0-999999 where="pk > 1690 AND pk < 1811"
+
+db.execute sql="DELETE FROM Circuit__Topo WHERE pk > 876 and pk < 1074"
+db.execute sql="DELETE FROM Circuit__Topo WHERE pk > 1690 and pk < 1811"
+```
+
+And obtain the Circuit\_\_Topo like this. The hull must be changed too.
+
+![image-alt](./img8_1.png)
+
+![image-alt](./img_a_topotools_1.png)
+
+```sh
+v.road -o name=Circuit dem=elev_lid792_1m topotools=delaunay,curved,cut_hull
+```
+
+And we obtain the map Circuit\_\_Topo\_Tin and Circuit\_\_Topo\_Curves,
+and their tables.
+
+![image-alt](./img8_2.png)
+
+### Backup
+
+After run the backup you can run this to obtain all maps.
+
+```sh
+v.road -r name=Circuit plan=plan,pks,displ,marks vert=vert,profile trans=trans,profiles terr=slopes,sareas,topo dem=elev_lid792_1m
+```
+
+```sh
+echo "L 15 1
+ 638602.453907 220281.587467
+ 638872.438983 220266.927644
+ 638731.321851 220395.256912
+ 638781.230311 220495.669832
+ 638890.64791 220489.728605
+ 638750.420421 220565.326292
+ 638662.05161 220298.095029
+ 638632.866458 220535.678384
+ 638483.222668 220543.750924
+ 638406.451001 220388.023737
+ 638502.195923 220398.284828
+ 638721.795144 220655.135048
+ 638656.193203 220404.828666
+ 638268.15133 220299.739643
+ 638602.453907 220281.587467
+ 1  1
+P  1 1
+ 638602.453907 220281.587467
+ 2    1
+P  1 1
+ 638872.438983 220266.927644
+ 2    2
+P  1 1
+ 638731.321851 220395.256912
+ 2    3
+P  1 1
+ 638781.230311 220495.669832
+ 2    4
+P  1 1
+ 638890.64791 220489.728605
+ 2    5
+P  1 1
+ 638750.420421 220565.326292
+ 2    6
+P  1 1
+ 638662.05161 220298.095029
+ 2    7
+P  1 1
+ 638632.866458 220535.678384
+ 2    8
+P  1 1
+ 638483.222668 220543.750924
+ 2    9
+P  1 1
+ 638406.451001 220388.023737
+ 2    10
+P  1 1
+ 638502.195923 220398.284828
+ 2    11
+P  1 1
+ 638721.795144 220655.135048
+ 2    12
+P  1 1
+ 638656.193203 220404.828666
+ 2    13
+P  1 1
+ 638268.15133 220299.739643
+ 2    14
+P  1 1
+ 638602.453907 220281.587467
+ 2    15
+P  1 1
+ 638602.453907 220281.587467
+ 8    1
+P  1 1
+ 638602.453907 220281.587467
+ 8    2
+P  1 1
+ 638602.453907 220281.587467
+ 4    1
+P  1 1
+ 638634.426432 220500.061126
+ 4    2
+P  1 1
+ 638621.330858 220519.982685
+ 4    3
+P  1 1
+ 638465.368943 220506.786855
+ 4    4
+P  1 1
+ 638666.507984 220451.258691
+ 4    5
+P  1 1
+ 638662.328095 220442.177014
+ 4    6
+P  1 1
+ 638573.410617 220382.409616
+ 4    7
+P  1 1
+ 638602.453907 220281.587467
+ 4    8
+P  1 1
+ 638602.453907 220281.587467
+ 3    1
+P  1 1
+ 638794.637722 220294.628116
+ 3    2
+P  1 1
+ 638791.485541 220543.187779
+ 3    3
+P  1 1
+ 638641.56261 220464.886873
+ 3    4
+P  1 1
+ 638621.266312 220399.660839
+ 3    5
+P  1 1
+ 638406.371565 220315.000175
+ 3    6
+P  1 1
+ 638602.453907 220281.587467
+ 3    7
+P  1 1
+ 638602.453907 220281.587467
+ 7    1
+P  1 1
+ 638634.610948 220499.596419
+ 7    2
+P  1 1
+ 638465.368943 220506.786855
+ 7    3
+P  1 1
+ 638666.507984 220451.258691
+ 7    4
+P  1 1
+ 638654.577521 220429.350321
+ 7    5
+P  1 1
+ 638637.711356 220410.985026
+ 7    6
+P  1 1
+ 638616.836773 220397.342402
+ 7    7
+P  1 1
+ 638593.594427 220388.201219
+ 7    8
+P  1 1
+ 638573.410617 220382.409616
+ 7    9
+P  1 1
+ 638602.453907 220281.587467
+ 7    10
+P  1 1
+ 638602.453907 220281.587467
+ 5    1
+P  1 1
+ 638693.765832 220585.688009
+ 5    2
+P  1 1
+ 638691.041172 220537.792247
+ 5    3
+P  1 1
+ 638535.766657 220372.214897
+ 5    4
+P  1 1
+ 638602.453907 220281.587467
+ 5    5
+P  1 1
+ 638602.453907 220281.587467
+ 6    1
+P  1 1
+ 638602.453907 220281.587467
+ 6    2
+" | v.in.ascii -n input=- output=Circuit format=standard --o
+
+v.db.addtable map=Circuit table=Circuit_Plan layer=2 key=cat2 columns="pk_eje double precision,radio double precision,a_in double precision,a_out double precision,widening double precision,superelev varchar(25),dc_ double precision,lr_ double precision"
+v.db.addtable map=Circuit table=Circuit_Displ layer=8 key=cat8 columns="pk double precision,sec_left varchar(25),sec_right varchar(25),type_left varchar(25),type_right varchar(25)"
+v.db.addtable map=Circuit table=Circuit_Displ layer=4 key=cat4 columns="pk double precision,sec_left varchar(25),sec_right varchar(25),type_left varchar(25),type_right varchar(25)"
+v.db.addtable map=Circuit table=Circuit_Vert layer=3 key=cat3 columns="pk double precision,elev double precision,kv double precision,l double precision,b double precision"
+v.db.addtable map=Circuit table=Circuit_Marks layer=7 key=cat7 columns="pk double precision,dist varchar(25),elev varchar(25),azi varchar(25),name varchar(25),cod varchar(25)"
+v.db.addtable map=Circuit table=Circuit_Terr layer=5 key=cat5 columns="pk double precision,cut_left double precision,cut_right double precision,fill_left double precision,fill_right double precision,height double precision,leng double precision"
+v.db.addtable map=Circuit table=Circuit_Trans layer=6 key=cat6 columns="pk double precision,dist_left double precision,dist_right double precision,npk double precision"
+v.db.addtable map=Circuit table=Circuit layer=1 key=cat columns="name varchar(25)"
+
+echo "UPDATE Circuit_Plan SET pk_eje='0.0',radio='0.0',a_in='0.0',a_out='0.0',widening='0.0',superelev='',dc_='0.0',lr_='140.002162531' WHERE cat2=1;
+UPDATE Circuit_Plan SET pk_eje='270.382786955',radio='-40.0',a_in='35.0',a_out='35.0',widening='0.0',superelev='',dc_='67.689561716',lr_='18.521314174' WHERE cat2=2;
+UPDATE Circuit_Plan SET pk_eje='461.124617255',radio='40.0',a_in='30.0',a_out='30.0',widening='0.0',superelev='',dc_='29.2637172691',lr_='39.7863972502' WHERE cat2=3;
+UPDATE Circuit_Plan SET pk_eje='573.256721368',radio='30.0',a_in='25.0',a_out='25.0',widening='0.0',superelev='',dc_='14.0798000021',lr_='1.81890329525' WHERE cat2=4;
+UPDATE Circuit_Plan SET pk_eje='682.835501948',radio='-15.0',a_in='15.0',a_out='15.0',widening='0.0',superelev='',dc_='25.5209406839',lr_='47.3026773599' WHERE cat2=5;
+UPDATE Circuit_Plan SET pk_eje='842.142623261',radio='-20.0',a_in='20.0',a_out='20.0',widening='0.0',superelev='',dc_='14.9175006172',lr_='100.00718402' WHERE cat2=6;
+UPDATE Circuit_Plan SET pk_eje='1123.60593223',radio='30.0',a_in='25.0',a_out='25.0',widening='0.0',superelev='',dc_='60.1666666667',lr_='24.9072874929' WHERE cat2=7;
+UPDATE Circuit_Plan SET pk_eje='1362.97515278',radio='-60.0',a_in='45.0',a_out='45.0',widening='0.0',superelev='',dc_='49.9304491395',lr_='25.1574394299' WHERE cat2=8;
+UPDATE Circuit_Plan SET pk_eje='1512.8365209',radio='-60.0',a_in='45.0',a_out='45.0',widening='0.0',superelev='',dc_='36.2500000006',lr_='68.9069121541' WHERE cat2=9;
+UPDATE Circuit_Plan SET pk_eje='1686.45923111',radio='-20.0',a_in='20.0',a_out='20.0',widening='0.0',superelev='',dc_='22.711648047',lr_='24.7225033281' WHERE cat2=10;
+UPDATE Circuit_Plan SET pk_eje='1782.75242935',radio='-40.0',a_in='25.0',a_out='25.0',widening='0.0',superelev='',dc_='14.6414158745',lr_='213.435753539' WHERE cat2=11;
+UPDATE Circuit_Plan SET pk_eje='2120.68119964',radio='20.0',a_in='20.0',a_out='20.0',widening='0.0',superelev='',dc_='33.810837057',lr_='71.3354524078' WHERE cat2=12;
+UPDATE Circuit_Plan SET pk_eje='2379.441513',radio='100.0',a_in='75.0',a_out='75.0',widening='0.0',superelev='',dc_='48.75',lr_='140.918379815' WHERE cat2=13;
+UPDATE Circuit_Plan SET pk_eje='2781.46165959',radio='-25.0',a_in='25.0',a_out='25.0',widening='0.0',superelev='',dc_='45.5718116349',lr_='160.427746506' WHERE cat2=14;
+UPDATE Circuit_Plan SET pk_eje='3116.25669305',radio='0.0',a_in='0.0',a_out='0.0',widening='0.0',superelev='',dc_='0.0',lr_='0.0' WHERE cat2=15;
+UPDATE Circuit_Displ SET pk='0.0',sec_left='6 0;3.5 0',sec_right='3.5 0;6 0',type_left='',type_right='' WHERE cat8=1;
+UPDATE Circuit_Displ SET pk='2208.88779535',sec_left='6 0;3.5 0',sec_right='3.5 0;6 0',type_left='',type_right='' WHERE cat8=2;
+UPDATE Circuit_Displ SET pk='0.0',sec_left='10 -0.34;8 -0.19;6.5 -0.13;4 -0.08',sec_right='4 -0.08;6.5 -0.13;8 -0.19;10 -0.34',type_left='l;l;e;e',type_right='e;e;l;l' WHERE cat4=1;
+UPDATE Circuit_Displ SET pk='876.0',sec_left='10 -0.34;-1 0;-1 0;-1 0',sec_right='-1 0;-1 0;-1 0;10 -0.34',type_left='l;l;l;l',type_right='l;l;l;l' WHERE cat4=2;
+UPDATE Circuit_Displ SET pk='900.0',sec_left='0 0;-1 0;-1 0;-1 0',sec_right='-1 0;-1 0;-1 0;0 0',type_left='l;l;l;l',type_right='l;l;l;l' WHERE cat4=3;
+UPDATE Circuit_Displ SET pk='1074.0',sec_left='10 -0.34;-1 0;-1 0;-1 0',sec_right='-1 0;-1 0;-1 0;10 -0.34',type_left='l;l;l;l',type_right='l;l;l;l' WHERE cat4=4;
+UPDATE Circuit_Displ SET pk='1690.0',sec_left='10 -0.34;-1 0;-1 0;-1 0',sec_right='-1 0;-1 0;-1 0;10 -0.34',type_left='l;l;l;l',type_right='l;l;l;l' WHERE cat4=5;
+UPDATE Circuit_Displ SET pk='1700.0',sec_left='0 0;-1 0;-1 0;-1 0',sec_right='-1 0;-1 0;-1 0;0 0',type_left='l;l;l;l',type_right='l;l;l;l' WHERE cat4=6;
+UPDATE Circuit_Displ SET pk='1811.0',sec_left='10 -0.34;-1 0;-1 0;-1 0',sec_right='-1 0;-1 0;-1 0;10 -0.34',type_left='l;l;l;l',type_right='l;l;l;l' WHERE cat4=7;
+UPDATE Circuit_Displ SET pk='2208.88779535',sec_left=' 10 -0.34;8 -0.19;6.5 -0.13;4 -0.08',sec_right='4 -0.08;6.5 -0.13;8 -0.19; 10 -0.34',type_left='l;l;l;l',type_right='l;l;l;l' WHERE cat4=8;
+UPDATE Circuit_Vert SET pk='0.0',elev='118.0',kv='0.0',l='0.0',b='0.0' WHERE cat3=1;
+UPDATE Circuit_Vert SET pk='200.0',elev='116.0',kv='-2500.0',l='0.0',b='0.0' WHERE cat3=2;
+UPDATE Circuit_Vert SET pk='550.0',elev='133.0',kv='3000.0',l='0.0',b='0.0' WHERE cat3=3;
+UPDATE Circuit_Vert SET pk='840.0',elev='114.0',kv='-2000.0',l='0.0',b='0.0' WHERE cat3=4;
+UPDATE Circuit_Vert SET pk='1760.0',elev='133.0',kv='3000.0',l='0.0',b='0.0' WHERE cat3=5;
+UPDATE Circuit_Vert SET pk='2000.0',elev='121.0',kv='-2000.0',l='0.0',b='0.0' WHERE cat3=6;
+UPDATE Circuit_Vert SET pk='2208.88779535',elev='118.0',kv='0.0',l='0.0',b='0.0' WHERE cat3=7;
+UPDATE Circuit_Marks SET pk='0.0',dist='',elev='',azi='',name='',cod='' WHERE cat7=1;
+UPDATE Circuit_Marks SET pk='875.5',dist='0',elev='0',azi='1',name='Bridge1',cod='a1' WHERE cat7=2;
+UPDATE Circuit_Marks SET pk='1074.0',dist='0',elev='0',azi='-1',name='Bridge2',cod='a1' WHERE cat7=3;
+UPDATE Circuit_Marks SET pk='1690.0',dist='0',elev='0',azi='1',name='Tunel1',cod='a2' WHERE cat7=4;
+UPDATE Circuit_Marks SET pk='1715.0',dist='0',elev='0',azi='1',name='Pila',cod='' WHERE cat7=5;
+UPDATE Circuit_Marks SET pk='1740.0',dist='0',elev='0',azi='1',name='Pila',cod='' WHERE cat7=6;
+UPDATE Circuit_Marks SET pk='1765.0',dist='0',elev='0',azi='1',name='Pila',cod='' WHERE cat7=7;
+UPDATE Circuit_Marks SET pk='1790.0',dist='0',elev='0',azi='1',name='Pila',cod='' WHERE cat7=8;
+UPDATE Circuit_Marks SET pk='1811.0',dist='0',elev='0',azi='-1',name='Tunel2',cod='a2' WHERE cat7=9;
+UPDATE Circuit_Marks SET pk='2208.88779535',dist='',elev='',azi='',name='',cod='' WHERE cat7=10;
+UPDATE Circuit_Terr SET pk='0.0',cut_left='2.0',cut_right='2.0',fill_left='0.5',fill_right='0.5',height='0.0',leng='0.0' WHERE cat5=1;
+UPDATE Circuit_Terr SET pk='1550.0',cut_left='2.0',cut_right='2.0',fill_left='0.5',fill_right='0.5',height='0.0',leng='0.0' WHERE cat5=2;
+UPDATE Circuit_Terr SET pk='1600.0',cut_left='2.0',cut_right='2.0',fill_left='4.0',fill_right='4.0',height='0.0',leng='0.0' WHERE cat5=3;
+UPDATE Circuit_Terr SET pk='1850.0',cut_left='2.0',cut_right='2.0',fill_left='0.5',fill_right='0.5',height='0.0',leng='0.0' WHERE cat5=4;
+UPDATE Circuit_Terr SET pk='2208.88779535',cut_left='2.0',cut_right='2.0',fill_left='0.5',fill_right='0.5',height='0.0',leng='0.0' WHERE cat5=5;
+UPDATE Circuit_Trans SET pk='0.0',dist_left='20.0',dist_right='20.0',npk='20.0' WHERE cat6=1;
+UPDATE Circuit_Trans SET pk='2208.88779535',dist_left='20.0',dist_right='20.0',npk='20.0' WHERE cat6=2;
+UPDATE Circuit SET name='Circuit' WHERE cat=1;
+" | db.execute input=-
+```
 

@@ -1,7 +1,7 @@
 # d.frame
 
-> **Provenance**: grass-addons-emit-radiance (own GitHub repo) - `/home/yann/dev/grass-addons-emit-radiance/src/display`
-> **Language**: make, python. Entry point: `d.frame/d.frame.py`.
+> **Provenance**: grassAddonsIHyperDev: nested folder (local repo (not necessarily online)) - `/home/yann/dev/grassAddonsIHyperDev/src/display/d.frame`
+> **Language**: make, python. Entry point: `d.frame.py`.
 > **Status**: local source; not necessarily published online.
 
 Manages display frames on the user's graphics monitor.
@@ -24,9 +24,170 @@ Options:
 
 ## Source map
 
-- `d.explanation.plot/d.explanation.plot.py`: `make_frame@135`, `main@153`
-- `d.frame/d.frame.py`: `check_monitor@83`, `read_monitor_file@88`, `check_monitor_file@105`, `write_monitor_file@115`, `erase@128`, `find_frame@142`, `print_frames@152`, `get_frame_name@165`, `calculate_frame@170`, `create_frame@192`, `select_frame@222`, `main@237`
-- `d.mon2/d.mon2.py`: `main@76`
-- `d.region.grid/d.region.grid.py`: `main@62`
-- `d.vect.thematic2/d.vect.thematic2.py`: `cleanup@219`, `subs@230`, `msg@234`, `out@241`, `main@245`
+- `d.frame.py`: `check_monitor@83`, `read_monitor_file@88`, `check_monitor_file@105`, `write_monitor_file@115`, `erase@128`, `find_frame@142`, `print_frames@152`, `get_frame_name@165`, `calculate_frame@170`, `create_frame@192`, `select_frame@222`, `main@237`
+
+## Documentation found in the project
+
+<!-- source: d.frame.html -->
+
+## DESCRIPTION
+
+*d.frame* manages display frames on the current user's graphics monitor. Graphics are displayed in rectangular frames on whatever graphics monitor the user is currently directing GRASS display output to (defined by *[d.mon](https://grass.osgeo.org/grass-stable/manuals/d.mon.html)* module). These frames are created and managed with this module.
+
+Note that GRASS frame contents *are not* retained when one frame covers another. You cannot shuffle frames from top to bottom and then back again. They simply define rectangular areas on the screen where subsequent drawing will occur.
+
+## NOTES
+
+The coordinates for the **at** option are stated in the form *top,bottom,left,right* values are in percent. The upper-left corner of the graphics monitor always is at location 0,0 while the monitor's lower-right corner is always at 100,100.
+
+If the user has created multiple display frames that overlap one another, whatever the user displays in the active frame will overwrite those portions of the underlying frame where these frames overlap.
+
+**Important note:** This version of *d.frame* works only with GRASS 7.0. Further versions of GRASS come with their own built-in *d.frame* module.
+
+## EXAMPLE
+
+<div class="code">
+
+    # start a new graphics monitor, the data will be rendered to
+    # /tmp/map.png image output file of size 600x540px
+    d.mon cairo out=/tmp/map.png width=600 height=540 --o
+
+    # set up region
+    g.region raster=elevation
+
+    # remove all frames and erase the current graphics monitor
+    d.frame -e
+
+    # create a first frame and display 'landuse96_28m' raster map including text label
+    d.frame -c frame=first at=0,50,0,50
+    d.rast landuse96_28m
+    d.text text='Landuse' bgcolor=220:220:220 color=black size=6
+
+    # create a second frame and display 'streams' vector map
+    d.frame -c frame=second at=0,50,50,100
+    d.vect streams color=blue
+    d.text text='Streams' bgcolor=220:220:220 color=black size=6
+
+    # create a third frame and display 'elevation' raster map including text label and scale
+    d.frame -c frame=third at=50,100,0,50
+    d.rast elevation
+    d.text text='Elevation' bgcolor=220:220:220 color=black size=6
+    d.barscale at=0,10 style=line bgcolor=none
+
+    # create a fourth frame and display RGB composition map including text label
+    d.frame -c frame=fourth at=50,100,50,100
+    d.rgb red=lsat7_2002_30 green=lsat7_2002_20 blue=lsat7_2002_10
+    d.text text='RGB true colors' bgcolor=220:220:220 color=black size=6
+
+    # release the current graphics monitor
+    d.mon -r
+
+</div>
+
+![d.frame example](d_frame.png)  
+*Figure: d.frame example*
+
+## SEE ALSO
+
+*[d.erase](https://grass.osgeo.org/grass-stable/manuals/d.erase.html), [d.info](https://grass.osgeo.org/grass-stable/manuals/d.info.html), [d.mon](https://grass.osgeo.org/grass-stable/manuals/d.mon.html), [d.redraw](https://grass.osgeo.org/grass-stable/manuals/d.redraw.html)*
+
+[GRASS environment variables for rendering](https://grass.osgeo.org/grass-stable/manuals/variables.html#list-of-selected-grass-environment-variables-for-rendering) (GRASS_RENDER_FRAME)
+
+## AUTHORS
+
+Martin Landa, Czech Technical University in Prague, Czech Republic
+
+Based on *d.frame* from GRASS 6:  
+James Westervelt, U.S. Army Construction Engineering Research Laboratory  
+Michael Shapiro, U.S. Army Construction Engineering Research Laboratory
+
+<!-- source: d.frame.md -->
+
+## DESCRIPTION
+
+*d.frame* manages display frames on the current user's graphics monitor.
+Graphics are displayed in rectangular frames on whatever graphics
+monitor the user is currently directing GRASS display output to (defined
+by *[d.mon](https://grass.osgeo.org/grass-stable/manuals/d.mon.html)*
+module). These frames are created and managed with this module.
+
+Note that GRASS frame contents *are not* retained when one frame covers
+another. You cannot shuffle frames from top to bottom and then back
+again. They simply define rectangular areas on the screen where
+subsequent drawing will occur.
+
+## NOTES
+
+The coordinates for the **at** option are stated in the form
+*top,bottom,left,right* values are in percent. The upper-left corner of
+the graphics monitor always is at location 0,0 while the monitor's
+lower-right corner is always at 100,100.
+
+If the user has created multiple display frames that overlap one
+another, whatever the user displays in the active frame will overwrite
+those portions of the underlying frame where these frames overlap.
+
+**Important note:** This version of *d.frame* works only with GRASS 7.0.
+Further versions of GRASS come with their own built-in *d.frame* module.
+
+## EXAMPLE
+
+```sh
+# start a new graphics monitor, the data will be rendered to
+# /tmp/map.png image output file of size 600x540px
+d.mon cairo out=/tmp/map.png width=600 height=540 --o
+
+# set up region
+g.region raster=elevation
+
+# remove all frames and erase the current graphics monitor
+d.frame -e
+
+# create a first frame and display 'landuse96_28m' raster map including text label
+d.frame -c frame=first at=0,50,0,50
+d.rast landuse96_28m
+d.text text='Landuse' bgcolor=220:220:220 color=black size=6
+
+# create a second frame and display 'streams' vector map
+d.frame -c frame=second at=0,50,50,100
+d.vect streams color=blue
+d.text text='Streams' bgcolor=220:220:220 color=black size=6
+
+# create a third frame and display 'elevation' raster map including text label and scale
+d.frame -c frame=third at=50,100,0,50
+d.rast elevation
+d.text text='Elevation' bgcolor=220:220:220 color=black size=6
+d.barscale at=0,10 style=line bgcolor=none
+
+# create a fourth frame and display RGB composition map including text label
+d.frame -c frame=fourth at=50,100,50,100
+d.rgb red=lsat7_2002_30 green=lsat7_2002_20 blue=lsat7_2002_10
+d.text text='RGB true colors' bgcolor=220:220:220 color=black size=6
+
+# release the current graphics monitor
+d.mon -r
+```
+
+![image-alt](d_frame.png)  
+*Figure: d.frame example*
+
+## SEE ALSO
+
+*[d.erase](https://grass.osgeo.org/grass-stable/manuals/d.erase.html),
+[d.info](https://grass.osgeo.org/grass-stable/manuals/d.info.html),
+[d.mon](https://grass.osgeo.org/grass-stable/manuals/d.mon.html),
+[d.redraw](https://grass.osgeo.org/grass-stable/manuals/d.redraw.html)*
+
+[GRASS environment variables for
+rendering](https://grass.osgeo.org/grass-stable/manuals/variables.html#list-of-selected-grass-environment-variables-for-rendering)
+(GRASS\_RENDER\_FRAME)
+
+## AUTHORS
+
+Martin Landa, Czech Technical University in Prague, Czech Republic
+
+Based on *d.frame* from GRASS 6:  
+James Westervelt, U.S. Army Construction Engineering Research
+Laboratory  
+Michael Shapiro, U.S. Army Construction Engineering Research Laboratory
 

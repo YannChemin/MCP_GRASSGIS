@@ -1,7 +1,7 @@
 # m.gcp.filter
 
-> **Provenance**: grass-addons-emit-radiance (own GitHub repo) - `/home/yann/dev/grass-addons-emit-radiance/src/misc`
-> **Language**: c, make, python. Entry point: `m.gcp.filter/main.c`.
+> **Provenance**: grassAddonsIHyperDev: nested folder (local repo (not necessarily online)) - `/home/yann/dev/grassAddonsIHyperDev/src/misc/m.gcp.filter`
+> **Language**: c, make. Entry point: `main.c`.
 > **Status**: local source; not necessarily published online.
 
 Filter Ground Control Points (GCPs).
@@ -18,11 +18,156 @@ Options:
 
 ## Source map
 
-- `m.cdo.download/m.cdo.download.py`: `append_url_params@171`, `fetch_once@175`, `fetch_many@205`, `fetch_all@234`, `find_keys@263`, `print_json@277`, `print_table@295`, `main@307`
-- `m.crawl.thredds/m.crawl.thredds.py`: `get_authentication@133`, `parse_isotime@164`, `main@188`
-- `m.csv.clean/m.csv.clean.py`: `collapse_whitespace@109`, `minimize_whitespace@120`, `reformat_date@131`, `main@147`
-- `m.gcp.filter/main.c`: `update_max@53`, `diagonal@70`, `compute_transformation@76`, `filter@132`, `main@231`
-- `m.printws/m.printws.py`: `cleanthisandthat@250`, `cleanup@270`, `upsizeifnecessary@281`, `htmldecode@294`, `processlayer@302`, `processoverlay@328`, `processlayers@352`, `processoverlays@365`, `readworkspace@377`, `converttommfrom@405`, `getpagemargins@411`, `getpagedata@433`, `getpagesizes@448`, `dictodots@456`, `dictomm@465`, `getmaxframeindots@474`, `getmapUL@483`, `getmapsizes@500`, `getmapframeindots@517`, `render@552`, `getfontbypattern@573`, `decodetextmacros@604`, `decdeg2dms@612`, `main@628`
-- `m.prism.download/m.prism.download.py`: `fetch_nonyear_dirs@127`, `fetch_nonyear_dataset_list@148`, `fetch_dirs@159`, `fetch_dataset_list@181`, `show_datasets@202`, `parse_dates@209`, `retrieve_path@273`, `retrieve_data@312`, `main@341`
-- `m.tnm.download/m.tnm.download.py`: `show_datasets@166`, `show_states@174`, `query_datasets@180`, `download_file@198`, `main@226`
+- `main.c`: `update_max@53`, `diagonal@70`, `compute_transformation@76`, `filter@132`, `main@231`
+
+## Documentation found in the project
+
+<!-- source: m.gcp.filter.html -->
+
+## DESCRIPTION
+
+*m.gcp.filter* filters GCPs using the distance between the computed coordinates and the actual coordinates of each GCP. The result of the filtering (number of points to use after filtering, number of points filtered out, final RMS error) is printed out.
+
+The transformation equations are computed anew for each iteration. The GCP with the largest distance between the computed coordinates and the actual coordinates is deactivated and the next iteration is started. Filtering stops when the overall RMS error is below the given **threshold** or when the number of active GCPs is equal to the required minimum number of points or when the optional maximum number of iterations (option **iterations**) has been reached. With the **-d** flag, the largest GCP error is used instead of the overall RMS error.
+
+*m.gcp.filter* uses by default the results of forward transformations (source to target) for filtering. With the **-b** flag, the results of backward transformations (target to source) are used.
+
+The status of GCPs (active / inactive) is only updated with the **-u** flag. GCPs that have been filtered out will be deactivated, not deleted.
+
+## NOTES
+
+The transformations are:
+
+order=1:
+
+<div class="code">
+
+        e = [E0 E1][1].[1]
+            [E2  0][e] [n]
+
+        n = [N0 N1][1].[1]
+            [N2  0][e] [n]
+
+</div>
+
+order=2:
+
+<div class="code">
+
+        e = [E0 E1 E3][1 ] [1 ]
+            [E2 E4  0][e ].[n ]
+            [E5  0  0][e²] [n²]
+
+        n = [N0 N1 N3][1 ] [1 ]
+            [N2 N4  0][e ].[n ]
+            [N5  0  0][e²] [n²]
+
+</div>
+
+order=3:
+
+<div class="code">
+
+        e = [E0 E1 E3 E6][1 ] [1 ]
+            [E2 E4 E7  0][e ].[n ]
+            [E5 E8  0  0][e²] [n²]
+            [E9  0  0  0][e³] [n³]
+
+        n = [N0 N1 N3 N6][1 ] [1 ]
+            [N2 N4 N7  0][e ].[n ]
+            [N5 N8  0  0][e²] [n²]
+            [N9  0  0  0][e³] [n³]
+
+</div>
+
+\["." = dot-product, (AE).N = N'EA.\]
+
+In other words, order=1 and order=2 are equivalent to order=3 with the higher coefficients equal to zero.
+
+## SEE ALSO
+
+*[m.transform](https://grass.osgeo.org/grass-stable/manuals/m.transform.html), [i.rectify](https://grass.osgeo.org/grass-stable/manuals/i.rectify.html)*
+
+## AUTHOR
+
+Markus Metz
+
+<!-- source: m.gcp.filter.md -->
+
+## DESCRIPTION
+
+*m.gcp.filter* filters GCPs using the distance between the computed
+coordinates and the actual coordinates of each GCP. The result of the
+filtering (number of points to use after filtering, number of points
+filtered out, final RMS error) is printed out.
+
+The transformation equations are computed anew for each iteration. The
+GCP with the largest distance between the computed coordinates and the
+actual coordinates is deactivated and the next iteration is started.
+Filtering stops when the overall RMS error is below the given
+**threshold** or when the number of active GCPs is equal to the required
+minimum number of points or when the optional maximum number of
+iterations (option **iterations**) has been reached. With the **-d**
+flag, the largest GCP error is used instead of the overall RMS error.
+
+*m.gcp.filter* uses by default the results of forward transformations
+(source to target) for filtering. With the **-b** flag, the results of
+backward transformations (target to source) are used.
+
+The status of GCPs (active / inactive) is only updated with the **-u**
+flag. GCPs that have been filtered out will be deactivated, not deleted.
+
+## NOTES
+
+The transformations are:
+
+order=1:
+
+```text
+    e = [E0 E1][1].[1]
+        [E2  0][e] [n]
+
+    n = [N0 N1][1].[1]
+        [N2  0][e] [n]
+```
+
+order=2:
+
+```text
+    e = [E0 E1 E3][1 ] [1 ]
+        [E2 E4  0][e ].[n ]
+        [E5  0  0][e²] [n²]
+
+    n = [N0 N1 N3][1 ] [1 ]
+        [N2 N4  0][e ].[n ]
+        [N5  0  0][e²] [n²]
+```
+
+order=3:
+
+```text
+    e = [E0 E1 E3 E6][1 ] [1 ]
+        [E2 E4 E7  0][e ].[n ]
+        [E5 E8  0  0][e²] [n²]
+        [E9  0  0  0][e³] [n³]
+
+    n = [N0 N1 N3 N6][1 ] [1 ]
+        [N2 N4 N7  0][e ].[n ]
+        [N5 N8  0  0][e²] [n²]
+        [N9  0  0  0][e³] [n³]
+```
+
+\["." = dot-product, (AE).N = N'EA.\]
+
+In other words, order=1 and order=2 are equivalent to order=3 with the
+higher coefficients equal to zero.
+
+## SEE ALSO
+
+*[m.transform](https://grass.osgeo.org/grass-stable/manuals/m.transform.html),
+[i.rectify](https://grass.osgeo.org/grass-stable/manuals/i.rectify.html)*
+
+## AUTHOR
+
+Markus Metz
 

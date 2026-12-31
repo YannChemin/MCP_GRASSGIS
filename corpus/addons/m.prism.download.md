@@ -1,7 +1,7 @@
 # m.prism.download
 
-> **Provenance**: grass-addons-emit-radiance (own GitHub repo) - `/home/yann/dev/grass-addons-emit-radiance/src/misc`
-> **Language**: c, make, python. Entry point: `m.prism.download/m.prism.download.py`.
+> **Provenance**: grassAddonsIHyperDev: nested folder (local repo (not necessarily online)) - `/home/yann/dev/grassAddonsIHyperDev/src/misc/m.prism.download`
+> **Language**: make, python. Entry point: `m.prism.download.py`.
 > **Status**: local source; not necessarily published online.
 
 Downloads data from the PRISM Climate Group.
@@ -24,11 +24,110 @@ Options:
 
 ## Source map
 
-- `m.cdo.download/m.cdo.download.py`: `append_url_params@171`, `fetch_once@175`, `fetch_many@205`, `fetch_all@234`, `find_keys@263`, `print_json@277`, `print_table@295`, `main@307`
-- `m.crawl.thredds/m.crawl.thredds.py`: `get_authentication@133`, `parse_isotime@164`, `main@188`
-- `m.csv.clean/m.csv.clean.py`: `collapse_whitespace@109`, `minimize_whitespace@120`, `reformat_date@131`, `main@147`
-- `m.gcp.filter/main.c`: `update_max@53`, `diagonal@70`, `compute_transformation@76`, `filter@132`, `main@231`
-- `m.printws/m.printws.py`: `cleanthisandthat@250`, `cleanup@270`, `upsizeifnecessary@281`, `htmldecode@294`, `processlayer@302`, `processoverlay@328`, `processlayers@352`, `processoverlays@365`, `readworkspace@377`, `converttommfrom@405`, `getpagemargins@411`, `getpagedata@433`, `getpagesizes@448`, `dictodots@456`, `dictomm@465`, `getmaxframeindots@474`, `getmapUL@483`, `getmapsizes@500`, `getmapframeindots@517`, `render@552`, `getfontbypattern@573`, `decodetextmacros@604`, `decdeg2dms@612`, `main@628`
-- `m.prism.download/m.prism.download.py`: `fetch_nonyear_dirs@127`, `fetch_nonyear_dataset_list@148`, `fetch_dirs@159`, `fetch_dataset_list@181`, `show_datasets@202`, `parse_dates@209`, `retrieve_path@273`, `retrieve_data@312`, `main@341`
-- `m.tnm.download/m.tnm.download.py`: `show_datasets@166`, `show_states@174`, `query_datasets@180`, `download_file@198`, `main@226`
+- `m.prism.download.py`: `fetch_nonyear_dirs@127`, `fetch_nonyear_dataset_list@148`, `fetch_dirs@159`, `fetch_dataset_list@181`, `show_datasets@202`, `parse_dates@209`, `retrieve_path@273`, `retrieve_data@312`, `main@341`
+
+## Documentation found in the project
+
+<!-- source: m.prism.download.html -->
+
+## DESCRIPTION
+
+*m.prism.download* downloads data from [the PRISM Climate Group](https://prism.oregonstate.edu/).
+
+## NOTES
+
+This module anonymously logs in to [their FTP server](ftp://ftp.prism.oregonstate.edu/) ([HTTPS server](https://ftp.prism.oregonstate.edu/) for easier browsing) and download climate data for a specified time period.
+
+## EXAMPLES
+
+List supported datasets and exit:
+
+<div class="code">
+
+    # use indices or datasets, but indices can change between module versions
+    m.prism.download -d
+
+</div>
+
+Download daily precipitation from 2020-01-01 to today:
+
+<div class="code">
+
+    # find the dataset name
+    m.prism.download -d | grep "daily" # found daily/ppt
+
+    # just list URLs for now
+    m.prism.download dataset=daily/ppt start_date=2020-01-01 end_date=today -u sep=newline
+
+    # actually download files
+    m.prism.download dataset=daily/ppt start_date=2020-01-01 end_date=today
+
+    # do something with the downloaded files
+    for file in $(m.prism.download dataset=daily/ppt start_date=2020-01-01 end_date=today -f sep=newline); do
+        echo $file
+        unzip $file
+        # more tasks...
+    done
+
+</div>
+
+## SEE ALSO
+
+*[m.cdo.download](m.cdo.download.html), [m.tnm.download](m.tnm.download.html)*
+
+## AUTHOR
+
+[Huidae Cho](mailto:grass4u@gmail%20com), New Mexico State University
+
+<!-- source: m.prism.download.md -->
+
+## DESCRIPTION
+
+*m.prism.download* downloads data from [the PRISM Climate
+Group](https://prism.oregonstate.edu/).
+
+## NOTES
+
+This module anonymously logs in to [their FTP
+server](ftp://ftp.prism.oregonstate.edu/) ([HTTPS
+server](https://ftp.prism.oregonstate.edu/) for easier browsing) and
+download climate data for a specified time period.
+
+## EXAMPLES
+
+List supported datasets and exit:
+
+```sh
+# use indices or datasets, but indices can change between module versions
+m.prism.download -d
+```
+
+Download daily precipitation from 2020-01-01 to today:
+
+```sh
+# find the dataset name
+m.prism.download -d | grep "daily" # found daily/ppt
+
+# just list URLs for now
+m.prism.download dataset=daily/ppt start_date=2020-01-01 end_date=today -u sep=newline
+
+# actually download files
+m.prism.download dataset=daily/ppt start_date=2020-01-01 end_date=today
+
+# do something with the downloaded files
+for file in $(m.prism.download dataset=daily/ppt start_date=2020-01-01 end_date=today -f sep=newline); do
+    echo $file
+    unzip $file
+    # more tasks...
+done
+```
+
+## SEE ALSO
+
+*[m.cdo.download](m.cdo.download.md),
+[m.tnm.download](m.tnm.download.md)*
+
+## AUTHOR
+
+[Huidae Cho](mailto:grass4u@gmail-com), New Mexico State University
 

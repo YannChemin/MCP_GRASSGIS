@@ -1,7 +1,7 @@
 # t.stac.item
 
-> **Provenance**: grass-addons-emit-radiance (own GitHub repo) - `/home/yann/dev/grass-addons-emit-radiance/src/temporal`
-> **Language**: make, python. Entry point: `t.stac/t.stac.item/t.stac.item.py`.
+> **Provenance**: grassAddonsIHyperDev: nested folder (local repo (not necessarily online)) - `/home/yann/dev/grassAddonsIHyperDev/src/temporal/t.stac/t.stac.item`
+> **Language**: make, python. Entry point: `t.stac.item.py`.
 > **Status**: local source; not necessarily published online.
 
 Downloads and imports data from a STAC API server.
@@ -46,21 +46,172 @@ Options:
 
 ## Source map
 
-- `t.rast.aggregate.seasons/t.rast.aggregate.seasons.py`: `cleanup@96`, `leap_year@112`, `main@137`
-- `t.rast.boxplot/t.rast.boxplot.py`: `lazy_import_py_modules@250`, `apply_style@265`, `create_unique_name@280`, `create_temporary_name@292`, `cleanup@304`, `strip_mapset@325`, `get_rast_name_dates@338`, `get_valid_color@370`, `get_output_options@384`, `get_bx_width@414`, `bxp_stats@459`, `compute_notch@510`, `compute_outliers@529`, `set_axis@592`, `main@685`
-- `t.rast.climatologies/t.rast.climatologies.py`: `main@96`
-- `t.rast.import.netcdf/t.rast.import.netcdf.py`: `align_windows@252`, `legalize_name_string@325`, `get_time_dimensions@330`, `check_semantic_label_support@342`, `parse_semantic_label_conf@376`, `get_metadata@417`, `transform_bounding_box@497`, `check_projection_match@545`, `get_import_type@556`, `setup_temporal_filter@582`, `apply_temporal_filter@605`, `get_cf_time@622`, `get_acdd_time@650`, `get_end_time@661`, `read_data@676`, `create_vrt@741`, `parse_netcdf@829`, `run_modules@1055`, `main@1065`
-- `t.rast.kappa/t.rast.kappa.py`: `_load_skll@90`, `_split_maps@100`, `_kappa_pixel@136`, `_kappa_skll@166`, `_kappa_grass@202`, `main@206`
-- `t.rast.line/t.rast.line.py`: `create_temporary_name@238`, `cleanup@245`, `lazy_import_py_modules@265`, `apply_style@280`, `checkmask@295`, `get_valid_color@304`, `generate_random_color@318`, `get_rast_name_dates@330`, `check_integer@349`, `get_categories@371`, `line_stats@398`, `get_raster_colors@576`, `main@606`
-- `t.rast.null/t.rast.null.py`: `main@65`
-- `t.rast.out.xyz/t.rast.out.xyz.py`: `main@51`
-- `t.rast.patch/t.rast.patch.py`: `main@78`
-- `t.rast.stl/t.rast.stl.py`: `cleanup@408`, `lazy_import_py_modules@414`, `apply_style@480`, `lazy_import_pygam@495`, `coords_from_option@515`, `extract_series@531`, `build_series@624`, `resolve_relative_step@641`, `regularize@674`, `infer_period@776`, `run_stl@864`, `effective_trend_window@915`, `clean_granularity@954`, `step_length_days@968`, `slope_unit_scale@1025`, `resolve_calendar_unit@1090`, `unit_label@1124`, `step_label@1144`, `format_slope@1190`, `write_csv@1214`, `fit_gam@1229`, `fit_trend@1288`, `write_point_vector@1411`, `grass_color_to_mpl@1486`, `trend_color_family@1525`, `draw_trend_lines@1552`, `plot_result@1658`, `validate_odd_window@1872`, `validate_options@1888`, `decompose_and_fit@1984`, `main@2168`
-- `t.rast.vi/t.rast.vi.py`: `check_temporal_exist@189`, `check_map_numbers@199`, `main@223`
-- `t.rast.what.aggr/t.rast.what.aggr.py`: `return_value@156`, `main@190`
-- `t.rast.whatcsv/t.rast.whatcsv.py`: `main@92`
-- `t.stac/libstac/staclib.py`: `_import_tqdm@45`, `_import_pystac_mediatype@57`, `read_json_to_dict@69`, `encode_credentials@269`, `set_request_headers@274`, `estimate_download_size@311`, `generate_indentation@339`, `print_summary@344`, `print_json_to_stdout@363`, `print_list_attribute@385`, `print_attribute@395`, `print_basic_collection_info@404`, `collection_metadata@454`, `report_plain_asset_summary@495`, `region_to_wgs84_decimal_degrees_bbox@514`, `check_url_type@524`, `bbox_to_nodes@558`, `wgs84_bbox_to_boundary@573`, `safe_float_cast@617`, `polygon_centroid@625`, `_flatten_dict@649`, `create_vector_from_feature_collection@660`, `format_datetime@690`, `register_strds_from_items@700`, `fetch_items_with_pagination@724`, `create_metadata_vector@762`, `import_grass_raster@850`, `download_assets@877`
-- `t.stac/t.stac.catalog/t.stac.catalog.py`: `add_sys_path@81`, `main@91`
-- `t.stac/t.stac.collection/t.stac.collection.py`: `add_sys_path@89`, `main@99`
-- `t.stac/t.stac.item/t.stac.item.py`: `add_sys_path@279`, `collect_item_assets@289`, `main@325`
+- `t.stac.item.py`: `add_sys_path@279`, `collect_item_assets@289`, `main@325`
+
+## Documentation found in the project
+
+<!-- source: t.stac.item.html -->
+
+## DESCRIPTION
+
+*t.stac.item* is a tool for exploring and importing SpatioTemporal Asset Catalog item metadata and assets into GRASS GIS. The tool is based on the [PySTAC_Client (0.8)](https://pystac-client.readthedocs.io/en/stable/) library and allows you to search items in a STAC Catalog. The search can be done by specifying the item ID, collection ID, datatime or by using a search query. The full list of search parameters and documentation can be found at [PySTAC_Client ItemSearch](https://pystac-client.readthedocs.io/en/stable/api.html#item-search).
+
+## NOTES
+
+The *t.stac.item* tool is part of the [t.stac](https://grass.osgeo.org/grass-stable/manuals/t.stac.html) temporal data processing framework. The tool requries that the data provider has implement the STAC API and conforms to *Item Search* specification.
+
+## REQUIREMENTS
+
+- [PySTAC (1.10.x)](https://pystac.readthedocs.io/en/stable/installation.html)
+- [PySTAC_Client (0.8)](https://pystac-client.readthedocs.io/en/stable/)
+- tqdm (4.66.x)
+- numpy (1.26.x)
+
+## EXAMPLES
+
+### Get the item metadata from a STAC API.
+
+``` code
+    t.stac.catalog url="https://earth-search.aws.element84.com/v1/"
+    t.stac.collection url="https://earth-search.aws.element84.com/v1/" collection_id="sentinel-2-l2a"
+    t.stac.item -i url="https://earth-search.aws.element84.com/v1/" collection_id="sentinel-2-l2a" item_id="S2B_36QWD_20220301_0_L2A"
+```
+
+### Get the asset metadata from a STAC API.
+
+``` code
+    t.stac.item -a url="https://earth-search.aws.element84.com/v1/" collection_id="sentinel-2-l2a" item_id="S2B_36QWD_20220301_0_L2A"
+```
+
+### Use datetime filter
+
+``` code
+    t.stac.item url="https://earth-search.aws.element84.com/v1/" collection_id="sentinel-2-l2a" datetime=2017-06-10/2017-06-11
+```
+
+### Use query option
+
+``` code
+    t.stac.item url="https://earth-search.aws.element84.com/v1/" collection_id="sentinel-2-l2a" query='{"eo:cloud_cover":{"lt":10}}'
+```
+
+To read more about \`query\` option please look at \[pystac_client documentation\](https://pystac-client.readthedocs.io/en/stable/tutorials/cql2-filter.html)
+
+### Dpwnload the asset from a STAC API.
+
+``` code
+    t.stac.item -d url="https://earth-search.aws.element84.com/v1/" collection_id="sentinel-2-l2a" item_id="S2B_36QWD_20220301_0_L2A"
+```
+
+## SEE ALSO
+
+*[t.stac.collection](https://grass.osgeo.org/grass-stable/manuals/t.stac.collection.html), [t.stac.catalog](https://grass.osgeo.org/grass-stable/manuals/t.stac.catalog.html)*
+
+[GRASS GIS Wiki: temporal data processing](https://grasswiki.osgeo.org/wiki/Temporal_data_processing)
+
+## AUTHORS
+
+Corey T. White  
+
+## Sponsors
+
+- <a href="https://openplains.com" target="_blank">OpenPlains Inc.</a>
+- <a href="https://geospatial.ncsu.edu/geoforall/" target="_blank">NCSU GeoForAll Lab</a>
+
+Center for Geospatial Analytics at North Carolina State University
+
+<!-- source: t.stac.item.md -->
+
+## DESCRIPTION
+
+*t.stac.item* is a tool for exploring and importing SpatioTemporal Asset
+Catalog item metadata and assets into GRASS GIS. The tool is based on
+the [PySTAC\_Client
+(0.8)](https://pystac-client.readthedocs.io/en/stable/) library and
+allows you to search items in a STAC Catalog. The search can be done by
+specifying the item ID, collection ID, datatime or by using a search
+query. The full list of search parameters and documentation can be found
+at [PySTAC\_Client
+ItemSearch](https://pystac-client.readthedocs.io/en/stable/api.html#item-search).
+
+## NOTES
+
+The *t.stac.item* tool is part of the
+[t.stac](https://grass.osgeo.org/grass-stable/manuals/t.stac.html)
+temporal data processing framework. The tool requries that the data
+provider has implement the STAC API and conforms to *Item Search*
+specification.
+
+## REQUIREMENTS
+
+- [PySTAC
+    (1.10.x)](https://pystac.readthedocs.io/en/stable/installation.html)
+- [PySTAC\_Client
+    (0.8)](https://pystac-client.readthedocs.io/en/stable/)
+- tqdm (4.66.x)
+- numpy (1.26.x)
+
+## EXAMPLES
+
+### Get the item metadata from a STAC API
+
+```sh
+    t.stac.catalog url="https://earth-search.aws.element84.com/v1/"
+    t.stac.collection url="https://earth-search.aws.element84.com/v1/" collection_id="sentinel-2-l2a"
+    t.stac.item -i url="https://earth-search.aws.element84.com/v1/" collection_id="sentinel-2-l2a" item_id="S2B_36QWD_20220301_0_L2A"
+```
+
+### Get the asset metadata from a STAC API
+
+```sh
+    t.stac.catalog url="https://earth-search.aws.element84.com/v1/"
+    t.stac.collection url="https://earth-search.aws.element84.com/v1/" collection_id="sentinel-2-l2a"
+    t.stac.item -a url="https://earth-search.aws.element84.com/v1/" collection_id="sentinel-2-l2a" item_id="S2B_36QWD_20220301_0_L2A"
+```
+
+### Use datetime filter
+
+```sh
+    t.stac.item url="https://earth-search.aws.element84.com/v1/" collection_id="sentinel-2-l2a" datetime=2017-06-10/2017-06-11
+```
+
+### Use query option
+
+```sh
+    t.stac.item url="https://earth-search.aws.element84.com/v1/" collection_id="sentinel-2-l2a" query='{"eo:cloud_cover":{"lt":10}}'
+```
+
+To read more about `query` option please look at [pystac_client documentation](https://pystac-client.readthedocs.io/en/stable/tutorials/cql2-filter.html)
+
+### Dpwnload the asset from a STAC API
+
+```sh
+    t.stac.item -d url="https://earth-search.aws.element84.com/v1/" collection_id="sentinel-2-l2a" item_id="S2B_36QWD_20220301_0_L2A"
+```
+
+### Download and import filtering by asset
+
+```sh
+    t.stac.item url="https://earth-search.aws.element84.com/v1/" collection_id="sentinel-2-l2a" query='{"eo:cloud_cover":{"lt":10}}' asset=red,nir
+```
+
+## SEE ALSO
+
+*Requirements
+[t.stac.collection](https://grass.osgeo.org/grass-stable/manuals/t.stac.collection.html),
+[t.stac.catalog](https://grass.osgeo.org/grass-stable/manuals/t.stac.catalog.html)*
+
+[GRASS GIS Wiki: temporal data
+processing](https://grasswiki.osgeo.org/wiki/Temporal_data_processing)
+
+## AUTHORS
+
+Corey T. White
+
+## Sponsors
+
+- [OpenPlains Inc.](https://openplains.com)
+- [NCSU GeoForAll Lab](https://geospatial.ncsu.edu/geoforall/)
+
+Center for Geospatial Analytics at North Carolina State University
 

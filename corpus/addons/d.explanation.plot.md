@@ -1,7 +1,7 @@
 # d.explanation.plot
 
-> **Provenance**: grass-addons-emit-radiance (own GitHub repo) - `/home/yann/dev/grass-addons-emit-radiance/src/display`
-> **Language**: make, python. Entry point: `d.explanation.plot/d.explanation.plot.py`.
+> **Provenance**: grassAddonsIHyperDev: nested folder (local repo (not necessarily online)) - `/home/yann/dev/grassAddonsIHyperDev/src/display/d.explanation.plot`
+> **Language**: make, python. Entry point: `d.explanation.plot.py`.
 > **Status**: local source; not necessarily published online.
 
 Draw a plot of multiple rasters to explain a raster operation for example a + b = c
@@ -31,9 +31,210 @@ Options:
 
 ## Source map
 
-- `d.explanation.plot/d.explanation.plot.py`: `make_frame@135`, `main@153`
-- `d.frame/d.frame.py`: `check_monitor@83`, `read_monitor_file@88`, `check_monitor_file@105`, `write_monitor_file@115`, `erase@128`, `find_frame@142`, `print_frames@152`, `get_frame_name@165`, `calculate_frame@170`, `create_frame@192`, `select_frame@222`, `main@237`
-- `d.mon2/d.mon2.py`: `main@76`
-- `d.region.grid/d.region.grid.py`: `main@62`
-- `d.vect.thematic2/d.vect.thematic2.py`: `cleanup@219`, `subs@230`, `msg@234`, `out@241`, `main@245`
+- `d.explanation.plot.py`: `make_frame@135`, `main@153`
+
+## Documentation found in the project
+
+<!-- source: d.explanation.plot.html -->
+
+## DESCRIPTION
+
+*d.explantion.plot* creates a plot of rasters and their relations which can serve as an explanation of a raster operation performed by a module or function.
+
+Up to four rasters are supported. The default operators assume rasters to have the following relation:
+
+*a + b -\> c*
+
+## EXAMPLES
+
+### Example using generated data
+
+In Bash:
+
+<div class="code">
+
+    g.region n=99 s=0 e=99 w=0 rows=3 cols=3
+    r.mapcalc expression="a = rand(0., 5)" seed=1
+    r.mapcalc expression="b = rand(0., 5)" seed=2
+    r.mapcalc expression="c = rand(0., 5)" seed=3
+    r.series input=a,b,c output=d method=average
+
+</div>
+
+In Python:
+
+<div class="code">
+
+    import grass.jupyter as gj
+    plot = gj.Map(use_region=True, width=700, height=700)
+    plot.d_background(color="white")
+    plot.run("d.explanation.plot", a="a", b="b", c="c", d="d", operator_font="FreeMono:Regular")
+    plot.show()
+
+</div>
+
+![](d_explanation_plot_with_r_series.png)
+
+*Figure: Resulting image for r.series*
+
+### Example using artificial data
+
+<div class="code">
+
+    r.in.ascii input=- output=input_1 <<EOF
+    north: 103
+    south: 100
+    east: 103
+    west: 100
+    rows: 3
+    cols: 3
+    5 * 9
+    * 5 *
+    * 5 5
+    EOF
+    r.in.ascii input=- output=input_2 <<EOF
+    north: 103
+    south: 100
+    east: 103
+    west: 100
+    rows: 3
+    cols: 3
+    3 4 4
+    2 2 2
+    2 1 1
+    EOF
+    r.colors map=input_1,input_2 color=viridis
+    g.region raster=input_1
+    r.patch input=input_1,input_2 output=result
+    d.mon wx0 width=400 height=400 output=r_patch.png
+    d.explanation.plot a=input_1 b=input_2 c=result
+
+</div>
+
+![](d_explanation_plot.png)
+
+*Figure: Resulting image for r.patch*
+
+## KNOWN ISSUES
+
+- Issue [\#3381](https://trac.osgeo.org/grass/ticket/3381) prevents d.rast.num to be used with `d.mon cairo`, so `d.mon wx0` needs to be used with this module. Using environmental variables for rendering directly or using tools such as *Map* from *grass.jupyter* avoids the issues.
+- Issue [\#3382](https://trac.osgeo.org/grass/ticket/3382) prevents usage of centered text with `d.mon wx0`, so the hardcoded values for text does not work perfectly.
+- Issue [\#3383](https://trac.osgeo.org/grass/ticket/3383) prevents d.rast.num to be saved to the image with `d.mon wx0`, taking screenshot is necessary (with a powerful screenshot tool, this also addresses the copping issue below).
+- The size of the display must be square to have rasters and their cells as squares, e.g., `d.mon wx0 width=400 height=400` must be used. The image needs to be cropped afterwards, e.g. using ImageMagic's `mogrify -trim image.png`.
+
+## SEE ALSO
+
+*[g.region](https://grass.osgeo.org/grass-stable/manuals/g.region.html), [d.frame](https://grass.osgeo.org/grass-stable/manuals/d.frame.html), [d.rast.num](https://grass.osgeo.org/grass-stable/manuals/d.rast.num.html), [d.grid](https://grass.osgeo.org/grass-stable/manuals/d.grid.html), [d.mon](https://grass.osgeo.org/grass-stable/manuals/d.mon.html), [v.mkgrid](https://grass.osgeo.org/grass-stable/manuals/v.mkgrid.html)*
+
+## AUTHOR
+
+Vaclav Petras, [NCSU GeoForAll Lab](https://geospatial.ncsu.edu/geoforall/)
+
+<!-- source: d.explanation.plot.md -->
+
+## DESCRIPTION
+
+*d.explantion.plot* creates a plot of rasters and their relations which
+can serve as an explanation of a raster operation performed by a module
+or function.
+
+Up to four rasters are supported. The default operators assume rasters
+to have the following relation:
+
+*a + b -\> c*
+
+## EXAMPLES
+
+### Example using generated data
+
+In Bash:
+
+```sh
+g.region n=99 s=0 e=99 w=0 rows=3 cols=3
+r.mapcalc expression="a = rand(0., 5)" seed=1
+r.mapcalc expression="b = rand(0., 5)" seed=2
+r.mapcalc expression="c = rand(0., 5)" seed=3
+r.series input=a,b,c output=d method=average
+```
+
+In Python:
+
+```python
+import grass.jupyter as gj
+plot = gj.Map(use_region=True, width=700, height=700)
+plot.d_background(color="white")
+plot.run("d.explanation.plot", a="a", b="b", c="c", d="d", operator_font="FreeMono:Regular")
+plot.show()
+```
+
+![Resulting image for r.series](d_explanation_plot_with_r_series.png)  
+*Figure: Resulting image for r.series*
+
+### Example using artificial data
+
+```sh
+r.in.ascii input=- output=input_1 <<EOF
+north: 103
+south: 100
+east: 103
+west: 100
+rows: 3
+cols: 3
+5 * 9
+* 5 *
+* 5 5
+EOF
+r.in.ascii input=- output=input_2 <<EOF
+north: 103
+south: 100
+east: 103
+west: 100
+rows: 3
+cols: 3
+3 4 4
+2 2 2
+2 1 1
+EOF
+r.colors map=input_1,input_2 color=viridis
+g.region raster=input_1
+r.patch input=input_1,input_2 output=result
+d.mon wx0 width=400 height=400 output=r_patch.png
+d.explanation.plot a=input_1 b=input_2 c=result
+```
+
+![Resulting image for r.patch](d_explanation_plot.png)  
+*Figure: Resulting image for r.patch*
+
+## KNOWN ISSUES
+
+- Issue [\#3381](https://trac.osgeo.org/grass/ticket/3381) prevents
+    d.rast.num to be used with `d.mon cairo`, so `d.mon wx0` needs to be
+    used with this module. Using environmental variables for rendering
+    directly or using tools such as *Map* from *grass.jupyter* avoids
+    the issues.
+- Issue [\#3382](https://trac.osgeo.org/grass/ticket/3382) prevents
+    usage of centered text with `d.mon wx0`, so the hardcoded values for
+    text does not work perfectly.
+- Issue [\#3383](https://trac.osgeo.org/grass/ticket/3383) prevents
+    d.rast.num to be saved to the image with `d.mon wx0`, taking
+    screenshot is necessary (with a powerful screenshot tool, this also
+    addresses the copping issue below).
+- The size of the display must be square to have rasters and their
+    cells as squares, e.g., `d.mon wx0 width=400 height=400` must be
+    used. The image needs to be cropped afterwards, e.g. using
+    ImageMagic's `mogrify -trim image.png`.
+
+## SEE ALSO
+
+*[g.region](https://grass.osgeo.org/grass-stable/manuals/g.region.html),
+[d.frame](https://grass.osgeo.org/grass-stable/manuals/d.frame.html),
+[d.rast.num](https://grass.osgeo.org/grass-stable/manuals/d.rast.num.html),
+[d.grid](https://grass.osgeo.org/grass-stable/manuals/d.grid.html),
+[d.mon](https://grass.osgeo.org/grass-stable/manuals/d.mon.html),
+[v.mkgrid](https://grass.osgeo.org/grass-stable/manuals/v.mkgrid.html)*
+
+## AUTHOR
+
+Vaclav Petras, [NCSU GeoForAll
+Lab](https://geospatial.ncsu.edu/geoforall/)
 

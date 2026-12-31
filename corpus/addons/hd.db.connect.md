@@ -1,7 +1,7 @@
 # hd.db.connect
 
-> **Provenance**: grass-addons-emit-radiance (own GitHub repo) - `/home/yann/dev/grass-addons-emit-radiance/src/hadoop`
-> **Language**: make, python. Entry point: `hd/hd.db.connect/hd.db.connect.py`.
+> **Provenance**: grassAddonsIHyperDev: nested folder (local repo (not necessarily online)) - `/home/yann/dev/grassAddonsIHyperDev/src/hadoop/hd/hd.db.connect`
+> **Language**: make, python. Entry point: `hd.db.connect.py`.
 > **Status**: local source; not necessarily published online.
 
 Connection manager for Hive and Hadoop database
@@ -33,20 +33,120 @@ Options:
 
 ## Source map
 
-- `hd/hd.db.connect/hd.db.connect.py`: `main@124`
-- `hd/hd.esri2vector/hd.esri2vector.py`: `main@46`
-- `hd/hd.hdfs.in.fs/hd.hdfs.in.fs.py`: `main@49`
-- `hd/hd.hdfs.in.vector/hd.hdfs.in.vector.py`: `main@55`
-- `hd/hd.hdfs.info/hd.hdfs.info.py`: `main@48`
-- `hd/hd.hdfs.out.vector/hd.hdfs.out.vector.py`: `main@71`
-- `hd/hd.hive.csv.table/hd.hive.csv.table.py`: `main@108`
-- `hd/hd.hive.execute/hd.hive.execute.py`: `main@47`
-- `hd/hd.hive.info/hd.hive.info.py`: `main@61`
-- `hd/hd.hive.json.table/hd.hive.json.table.py`: `main@91`
-- `hd/hd.hive.load/hd.hive.load.py`: `main@55`
-- `hd/hd.hive.select/hd.hive.select.py`: `main@55`
-- `hd/hdfsgrass/hdfs_grass_util.py`: `save_dict@6`, `read_dict@16`, `get_tmp_folder@35`
-- `hd/hdfswrapper/security_utils.py`: `get_kerberos_principal@26`, `get_components@38`, `replace_hostname_pattern@48`, `get_localhost_name@55`, `get_fqdn@59`
-- `hd/hdfswrapper/settings.py`: `configure_logging@44`
-- `hd/hdfswrapper/utils.py`: `TemporaryDirectory@12`, `generate_fernet_key@25`, `string2dict@33`, `find_ST_fnc@43`
+- `hd.db.connect.py`: `main@124`
+
+## Documentation found in the project
+
+<!-- source: hd.db.connect.html -->
+
+## DESCRIPTION
+
+*hd.db.connect* providing connection manager for GRASS Hadoop Framework
+
+The module provides storing of connection profiles in default GRASS GIS database backend which is SQLite by default. The usage of the database manager is derived from current GRASS db.\* modules. Thus, based on set up primary connection which is use for all involved modules.
+
+## NOTES
+
+### Defining connection
+
+Parameter *driver* and *conn_id* are mandatory for each connection profile. Parameter *driver* defines the protocol for communication with database and *conn_id* is a free unique string of connection profile. Other parameters as *host*, *port*, *login*, *passwd*, *schema*, *authmechanism* depends on a configuration of database server. After a new connection is added, the module automatically set the new one as active. In case of controlling several Hadoop clusters it is suitable to define its connection profiles and switching between by flag *-a* with parameter *conn_id* and *driver*.
+
+### Local hosts
+
+For accessing HDFS from GRASS Hadoop Framework the driver must know all external IP addresses of master and workers of cluster. After the client accesses HDFS daemon (port 50700) then it receives message with local host and port of workers instead of IP address. If the client is running from different machine than master, these IP addresses and local host names must be defined. In Linux systems the configuration of local hosts are declared in file */etc/hosts*.
+
+## EXAMPLES
+
+Defining connection of Hive database (hiserver2 driver):
+
+<div class="code">
+
+    hd.db.connect driver=hiveserver2 conn_id=hive_spatial  host=cluster-4-m.c.hadoop port=10000 login=matt schema=default
+
+</div>
+
+Defining connection of Hadoop Namenode(WebHDFS REST API) :
+
+<div class="code">
+
+    hd.db.connect.py driver=webhdfs conn_id=hdfs_spatial login=matt host=cluster-4-m.c.hadoop port=50070
+
+</div>
+
+## SEE ALSO
+
+*[hd.hdfs.in.fs](hd.hdfs.in.fs.html), [hd.hdfs.in.vector](hd.hdfs.in.vector.html), [hd.hdfs.out.vector](hd.hdfs.out.vector.html), [hd.hdfs.info](hd.hdfs.info.html), [hd.hive.execute](hd.hive.execute.html), [hd.hive.csv.table](hd.hive.csv.table.html), [hd.hive.select](hd.hive.select.html), [hd.hive.info](hd.hive.info.html), [hd.hive.json.table](hd.hive.json.table.html)*
+
+See also related [wiki page](https://grasswiki.osgeo.org/wiki/).
+
+## AUTHOR
+
+Matej Krejci, [OSGeoREL](https://geo.fsv.cvut.cz/gwiki/osgeorel) at the Czech Technical University in Prague, developed during master thesis project 2016 (mentor: Martin Landa)
+
+<!-- source: hd.db.connect.md -->
+
+## DESCRIPTION
+
+*hd.db.connect* providing connection manager for GRASS Hadoop Framework
+
+The module provides storing of connection profiles in default GRASS GIS
+database backend which is SQLite by default. The usage of the database
+manager is derived from current GRASS db.\* modules. Thus, based on set
+up primary connection which is use for all involved modules.
+
+## NOTES
+
+### Defining connection
+
+Parameter *driver* and *conn\_id* are mandatory for each connection
+profile. Parameter *driver* defines the protocol for communication with
+database and *conn\_id* is a free unique string of connection profile.
+Other parameters as *host*, *port*, *login*, *passwd*, *schema*,
+*authmechanism* depends on a configuration of database server. After a
+new connection is added, the module automatically set the new one as
+active. In case of controlling several Hadoop clusters it is suitable to
+define its connection profiles and switching between by flag *-a* with
+parameter *conn\_id* and *driver*.
+
+### Local hosts
+
+For accessing HDFS from GRASS Hadoop Framework the driver must know all
+external IP addresses of master and workers of cluster. After the client
+accesses HDFS daemon (port 50700) then it receives message with local
+host and port of workers instead of IP address. If the client is running
+from different machine than master, these IP addresses and local host
+names must be defined. In Linux systems the configuration of local hosts
+are declared in file */etc/hosts*.
+
+## EXAMPLES
+
+Defining connection of Hive database (hiserver2 driver):
+
+```sh
+hd.db.connect driver=hiveserver2 conn_id=hive_spatial  host=cluster-4-m.c.hadoop port=10000 login=matt schema=default
+```
+
+Defining connection of Hadoop Namenode(WebHDFS REST API) :
+
+```sh
+hd.db.connect.py driver=webhdfs conn_id=hdfs_spatial login=matt host=cluster-4-m.c.hadoop port=50070
+```
+
+## SEE ALSO
+
+*[hd.hdfs.in.fs](hd.hdfs.in.fs.md),
+[hd.hdfs.in.vector](hd.hdfs.in.vector.md),
+[hd.hdfs.out.vector](hd.hdfs.out.vector.md),
+[hd.hdfs.info](hd.hdfs.info.md), [hd.hive.execute](hd.hive.execute.md),
+[hd.hive.csv.table](hd.hive.csv.table.md),
+[hd.hive.select](hd.hive.select.md), [hd.hive.info](hd.hive.info.md),
+[hd.hive.json.table](hd.hive.json.table.md)*
+
+See also related [wiki page](https://grasswiki.osgeo.org/wiki/).
+
+## AUTHOR
+
+Matej Krejci, [OSGeoREL](https://geo.fsv.cvut.cz/gwiki/osgeorel) at the
+Czech Technical University in Prague, developed during master thesis
+project 2016 (mentor: Martin Landa)
 
