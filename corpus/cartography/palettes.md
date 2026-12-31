@@ -74,7 +74,7 @@ r.colors map=dem rules=$GRASSGIS/corpus/cartography/assets/colors/ign_classique_
 
 - **standard**: `AT-BEV-0001` - **origin**: measured: CMYK, widths and dashes read from the vector comparison sheet
 - **ink model**: CMYK percent (from the file) -> sRGB (converted, unprofiled)
-- **classes**: 62 named / 148 styled of 149 (41.6%), 87 substituted
+- **classes**: 62 of 149 named by the standard (41.6%), 86 given a group or neutral ink instead, 1 not drawn
 - **contrast**: min 1.05:1, max 21.00:1, 15 inks below 3:1
 - **provenance**: BEV, comparison of the symbol keys of the ÖK50 raster (to 2020) and vector (from 2021), pages 2 and 3. The document prints no figure; each value is that of the path in the row, at the size of the sheet. Tints of the land use table and the lettering are pictures in the file and were sampled.
 
@@ -107,7 +107,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/symbol_overlay.sh) \
 
 - **standard**: `EU-DE-0002` - **origin**: measured
 - **ink model**: CMYK percent (normative) -> sRGB (converted)
-- **classes**: 99 named / 147 styled of 149 (66.4%), 48 substituted
+- **classes**: 99 of 149 named by the standard (66.4%), 48 given a group or neutral ink instead, 2 not drawn
 - **contrast**: min 1.01:1, max 21.00:1, 18 inks below 3:1
 - **source**: https://sg.geodatenzentrum.de/web_public/adv/sk/v2.1.3/atkis/docAtkisSK25/html/ColorTable-SYCAT025.html (accessed 2026-12-20)
 - **provenance**: Parsed from the colour table published by the AdV via BKG (https://sg.geodatenzentrum.de/web_public/adv/sk/v2.1.3/atkis/docAtkisSK25/html/ColorTable-SYCAT025.html). The standard defines each ink by a CMYK quadruplet only, addressed by a semantic German name; the hex values below are a synthetic conversion without ICC profile or paper gain, recorded so the screen plate is honest about being a translation of a print st
@@ -141,7 +141,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/symbol_overlay.sh) \
 
 - **standard**: `BE-NGI-0002` - **origin**: published legend: CMYK of its plates and sizes measured at 600 dpi
 - **ink model**: CMYK percent (published raster) -> sRGB (converted, unprofiled)
-- **classes**: 68 named / 148 styled of 149 (45.6%), 81 substituted
+- **classes**: 68 of 149 named by the standard (45.6%), 80 given a group or neutral ink instead, 1 not drawn
 - **contrast**: min 1.03:1, max 21.00:1, 19 inks below 3:1
 - **provenance**: National Geographic Institute, legend sheet. The PDF holds the four printing plates as one CMYK raster, so inks are exact and widths are good to 0.04 mm. Double carriageways are one fill here. The institute asks that reuse of its legend be agreed beforehand.
 
@@ -174,7 +174,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/symbol_overlay.sh) \
 
 - **standard**: `BE-NGI-0002` - **origin**: published legend: CMYK of its plates and sizes measured at 600 dpi
 - **ink model**: CMYK percent (published raster) -> sRGB (converted, unprofiled)
-- **classes**: 68 named / 148 styled of 149 (45.6%), 81 substituted
+- **classes**: 68 of 149 named by the standard (45.6%), 80 given a group or neutral ink instead, 1 not drawn
 - **contrast**: min 1.06:1, max 21.00:1, 21 inks below 3:1
 - **provenance**: National Geographic Institute, legend sheet. The PDF holds the four printing plates as one CMYK raster, so inks are exact and widths are good to 0.04 mm. Double carriageways are one fill here. The institute asks that reuse of its legend be agreed beforehand.
 
@@ -207,7 +207,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/symbol_overlay.sh) \
 
 - **standard**: `CA-NRCAN-0001` - **origin**: converted: CMYK recipes as published, hex by synthetic conversion (no ICC)
 - **ink model**: CMYK percent (normative) -> sRGB (converted, unprofiled)
-- **classes**: 145 named / 149 styled of 149 (97.3%), 4 substituted
+- **classes**: 145 of 149 named by the standard (97.3%), 4 given a group or neutral ink instead, 0 not drawn
 - **contrast**: min 1.09:1, max 21.00:1, 9 inks below 3:1
 - **source**: https://ftp.maps.canada.ca/pub/nrcan_rncan/raster/toporama/doc/maps.nrcan.gc.ca_cartospecs.pdf (accessed 2026-12-20)
 - **provenance**: Colour recipes and symbol number blocks from the NTS Polychrome Map Standards and Specifications at 1:50 000, version 2.0, as retrieved from the official mirror (see research/D-north-america.md [CA-NRCAN-0001], [CA-NRCAN-0007]). Nine printing colours; boundaries are drawn in three screens of black; hydrography and the UTM grid share one blue.
@@ -241,7 +241,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/symbol_overlay.sh) \
 
 - **standard**: `EU-CH-0004` - **origin**: published style: colours as written, widths near zoom 15 to 16
 - **ink model**: RGB (published)
-- **classes**: 48 named / 148 styled of 149 (32.2%), 101 substituted
+- **classes**: 48 of 149 named by the standard (32.2%), 100 given a group or neutral ink instead, 1 not drawn
 - **contrast**: min 1.09:1, max 21.00:1, 19 inks below 3:1
 - **provenance**: Federal Office of Topography swisstopo, style of the vector tiles ch.swisstopo.basemap.vt. Colours with an opacity are flattened on white. Widths are the style's pixels at 1/96 inch. The printed national maps have another design, whose colours are not published.
 
@@ -274,7 +274,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/symbol_overlay.sh) \
 
 - **standard**: `CZ-CUZK-0003` - **origin**: published: CMYK and RGB of each colour, sizes in mm per sign
 - **ink model**: published RGB, with the published CMYK beside it
-- **classes**: 86 named / 148 styled of 149 (57.7%), 62 substituted
+- **classes**: 86 of 149 named by the standard (57.7%), 62 given a group or neutral ink instead, 1 not drawn
 - **contrast**: min 1.07:1, max 20.87:1, 14 inks below 3:1
 - **provenance**: Symbol key of the basic topographic maps of the Czech Republic, state of 1 January 2026: colour table (pp. 54-55, CMYK and RGB both printed; the RGB is used) and the ZTM25 column of the sign tables. Where the sign table shows a colour without naming it, the uses listed in the colour table settle it.
 
@@ -307,7 +307,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/symbol_overlay.sh) \
 
 - **standard**: `EU-ES-0006` - **origin**: published: CMYK and mm, read from the vector drawing of each sign
 - **ink model**: CMYK percent (published) -> sRGB (converted, unprofiled)
-- **classes**: 69 named / 148 styled of 149 (46.3%), 80 substituted
+- **classes**: 69 of 149 named by the standard (46.3%), 79 given a group or neutral ink instead, 1 not drawn
 - **contrast**: min 1.03:1, max 21.00:1, 17 inks below 3:1
 - **provenance**: Instituto Geográfico Nacional, sign catalogue of the MTN25. Inks and widths are the vector paths of the catalogue itself. The motorway axis (0.1 mm, red) is not drawn. Letter sizes are those of the printed specimens.
 
@@ -340,7 +340,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/symbol_overlay.sh) \
 
 - **standard**: `EU-CLC-COLOURS` - **origin**: measured (as shipped by an engine)
 - **ink model**: sRGB decimal triplets
-- **classes**: 28 named / 147 styled of 149 (18.8%), 119 substituted
+- **classes**: 28 of 149 named by the standard (18.8%), 119 given a group or neutral ink instead, 2 not drawn
 - **contrast**: min 1.04:1, max 21.00:1, 20 inks below 3:1
 - **provenance**: Read from the colour rules file installed by GRASS GIS (/usr/local/grass86/etc/colors/corine), which is a verbatim implementation of the EEA CLC legend: `r.color -c corine` applies it. Chosen over a transcription of the EEA document because the report is about how a standard reaches the plate, and this is the transmission observed in situ. The palette is bound to the 3-digit CLC code, never to the class name, which i
 
@@ -373,7 +373,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/symbol_overlay.sh) \
 
 - **standard**: `FI-MAV-0001` - **origin**: measured: CMYK, widths and dashes read from the vector legend sheet
 - **ink model**: CMYK percent (from the file) -> sRGB (converted, unprofiled)
-- **classes**: 57 named / 148 styled of 149 (38.3%), 92 substituted
+- **classes**: 57 of 149 named by the standard (38.3%), 91 given a group or neutral ink instead, 1 not drawn
 - **contrast**: min 1.02:1, max 21.00:1, 18 inks below 3:1
 - **provenance**: Legend sheet of the 1:100 000 topographic map raster, 8 May 2012. The document prints no figure for colour or width; each value is that of the path drawn in the row, at the size of the sheet. The state boundary also has a hatched band, left out here.
 
@@ -406,7 +406,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/symbol_overlay.sh) \
 
 - **standard**: `FR-IGN-0001` - **origin**: reconstructed: six ink families of the printed sheet, anchored on the inks measured in FR-IGN-0004
 - **ink model**: six separations, each with one full-strength value and one screen tint
-- **classes**: 145 named / 149 styled of 149 (97.3%), 4 substituted
+- **classes**: 145 of 149 named by the standard (97.3%), 4 given a group or neutral ink instead, 0 not drawn
 - **contrast**: min 1.01:1, max 18.24:1, 6 inks below 3:1
 - **provenance**: The 1:25 000 specification of IGN (edition 2010) assigns each sign to one of six printing inks and prescribes screen percentages rather than colours. The families below are taken from that document; the hex values are the measured inks of the agency's own current digital style, one per family, so the plate differs from the digital product only in the number of inks allowed. Converting a family to a hue is an interpre
 
@@ -439,7 +439,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/symbol_overlay.sh) \
 
 - **standard**: `ID-BIG-0001` - **origin**: published: CMYK and RGB per sign; no line width
 - **ink model**: CMYK percent and RGB, both normative
-- **classes**: 69 named / 148 styled of 149 (46.3%), 82 substituted
+- **classes**: 69 of 149 named by the standard (46.3%), 79 given a group or neutral ink instead, 1 not drawn
 - **contrast**: min 1.05:1, max 21.00:1, 12 inks below 3:1
 - **provenance**: Annex A of SNI 6502.2:2010 gives name, drawing, CMYK and RGB for every sign, as extracted to data/styles/e3/id/id-big-sni6502-lampiranA-cmyk-rgb.csv. Its RGB is the arithmetic conversion of its CMYK, so the hex is both. The drawings carry no dimensions: line widths are those of the report's scheme. Letter heights are those of annex B.
 
@@ -472,7 +472,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/symbol_overlay.sh) \
 
 - **standard**: `IE-TE-0002` - **origin**: published legend: CMYK of its plates and sizes measured at 300 dpi
 - **ink model**: CMYK percent (published raster) -> sRGB (converted, unprofiled)
-- **classes**: 55 named / 148 styled of 149 (36.9%), 94 substituted
+- **classes**: 55 of 149 named by the standard (36.9%), 93 given a group or neutral ink instead, 1 not drawn
 - **contrast**: min 1.04:1, max 20.70:1, 19 inks below 3:1
 - **hypsometry**: 11 bands, lowest at 0 m
 - **provenance**: Ordnance Survey Ireland (Tailte Éireann), legend of the Discovery Series. The PDF holds the printing plates as one CMYK raster, so inks are exact and widths are good to 0.08 mm. Woods are screens; their mean colour is used.
@@ -494,7 +494,7 @@ ingest note: render_ie_disc50.legend written with 160 legend row(s): draw it wit
 
 - **standard**: `FR-IGN-0004` - **origin**: measured
 - **ink model**: hex sRGB, as published
-- **classes**: 122 named / 147 styled of 149 (81.9%), 25 substituted
+- **classes**: 122 of 149 named by the standard (81.9%), 25 given a group or neutral ink instead, 2 not drawn
 - **contrast**: min 1.05:1, max 21.00:1, 48 inks below 3:1
 - **hypsometry**: 8 bands, lowest at 1500 m
 - **source**: https://data.geopf.fr/annexes/ressources/vectorTiles/styles/PLAN.IGN/attenue.json (accessed 2026-12-20)
@@ -517,7 +517,7 @@ ingest note: render_ign_attenue.legend written with 166 legend row(s): draw it w
 
 - **standard**: `FR-IGN-0004` - **origin**: measured
 - **ink model**: hex sRGB, as published
-- **classes**: 122 named / 147 styled of 149 (81.9%), 25 substituted
+- **classes**: 122 of 149 named by the standard (81.9%), 25 given a group or neutral ink instead, 2 not drawn
 - **contrast**: min 1.08:1, max 21.00:1, 28 inks below 3:1
 - **hypsometry**: 8 bands, lowest at 1500 m
 - **source**: https://data.geopf.fr/annexes/ressources/vectorTiles/styles/PLAN.IGN/classique.json (accessed 2026-12-20)
@@ -540,7 +540,7 @@ ingest note: render_ign_classique.legend written with 166 legend row(s): draw it
 
 - **standard**: `FR-IGN-0004` - **origin**: measured
 - **ink model**: hex sRGB, as published
-- **classes**: 122 named / 147 styled of 149 (81.9%), 25 substituted
+- **classes**: 122 of 149 named by the standard (81.9%), 25 given a group or neutral ink instead, 2 not drawn
 - **contrast**: min 1.06:1, max 21.00:1, 29 inks below 3:1
 - **hypsometry**: 8 bands, lowest at 1000 m
 - **source**: https://data.geopf.fr/annexes/ressources/vectorTiles/styles/PLAN.IGN/gris.json (accessed 2026-12-20)
@@ -563,7 +563,7 @@ ingest note: render_ign_gris.legend written with 166 legend row(s): draw it with
 
 - **standard**: `FR-IGN-0004` - **origin**: measured
 - **ink model**: hex sRGB, as published
-- **classes**: 122 named / 147 styled of 149 (81.9%), 25 substituted
+- **classes**: 122 of 149 named by the standard (81.9%), 25 given a group or neutral ink instead, 2 not drawn
 - **contrast**: min 1.11:1, max 21.00:1, 36 inks below 3:1
 - **hypsometry**: 8 bands, lowest at 1500 m
 - **source**: https://data.geopf.fr/annexes/ressources/vectorTiles/styles/PLAN.IGN/standard.json (accessed 2026-12-20)
@@ -586,7 +586,7 @@ ingest note: render_ign_planign.legend written with 166 legend row(s): draw it w
 
 - **standard**: `FR-IGN-0004` - **origin**: measured
 - **ink model**: hex sRGB, as published
-- **classes**: 122 named / 147 styled of 149 (81.9%), 25 substituted
+- **classes**: 122 of 149 named by the standard (81.9%), 25 given a group or neutral ink instead, 2 not drawn
 - **contrast**: min 1.11:1, max 21.00:1, 34 inks below 3:1
 - **hypsometry**: 8 bands, lowest at 1500 m
 - **source**: https://data.geopf.fr/annexes/ressources/vectorTiles/styles/PLAN.IGN/transparent.json (accessed 2026-12-20)
@@ -609,7 +609,7 @@ ingest note: render_ign_transparent.legend written with 166 legend row(s): draw 
 
 - **standard**: `JP-GSI-0001` - **origin**: published: RGB and width in mm per sign
 - **ink model**: RGB, 0 to 255 (normative)
-- **classes**: 67 named / 148 styled of 149 (45.0%), 82 substituted
+- **classes**: 67 of 149 named by the standard (45.0%), 81 given a group or neutral ink instead, 1 not drawn
 - **contrast**: min 1.01:1, max 21.00:1, 11 inks below 3:1
 - **provenance**: Display standard of the electronic topographic map 25000, 2012, as amended on 30 March 2026. The width of a road is that of its width class and its colour that of its administrative class; one of each is combined here for every road class of the scheme. The boundary signs are read on the drawings: a stroke of 2.0 or 3.0 mm, then dots.
 
@@ -642,7 +642,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/symbol_overlay.sh) \
 
 - **standard**: `NATO-DGIWG-0001` - **origin**: published portrayal rules: CMYK and millimetres
 - **ink model**: CMYK percent (published) -> sRGB (converted, unprofiled)
-- **classes**: 103 named / 103 styled of 149 (69.1%), 46 substituted
+- **classes**: 103 of 149 named by the standard (69.1%), 0 given a group or neutral ink instead, 46 not drawn
 - **contrast**: min 1.06:1, max 21.00:1, 10 inks below 3:1
 - **provenance**: Defence Geospatial Information Working Group, MGCP Portrayal Standard 2.0.1, 29 May 2015, for hardcopy at 1:50 000 and 1:100 000. Fill patterns and point signs are the forms of this scheme in the inks of the rule.
 
@@ -675,7 +675,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/symbol_overlay.sh) \
 
 - **standard**: `EU-NO-0001` - **origin**: published: RGB and mm per object type
 - **ink model**: RGB (published)
-- **classes**: 73 named / 148 styled of 149 (49.0%), 76 substituted
+- **classes**: 73 of 149 named by the standard (49.0%), 75 given a group or neutral ink instead, 1 not drawn
 - **contrast**: min 1.01:1, max 21.00:1, 15 inks below 3:1
 - **provenance**: Kartverket, Spesifikasjon for skjermkartografi, version 2.0 of 1 January 2023: the rules of the data set N50 for the scale band that holds 1:25 000. Each rule states RGB, hexadecimal, width in pixels, points and millimetres, and the dash in points.
 
@@ -708,7 +708,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/symbol_overlay.sh) \
 
 - **standard**: `NZ-LINZ-0002` - **origin**: published as code: QML and QGIS project, RGB with CMYK beside it
 - **ink model**: RGB as shipped, with the CMYK of the project palette where given
-- **classes**: 71 named / 148 styled of 149 (47.7%), 79 substituted
+- **classes**: 71 of 149 named by the standard (47.7%), 77 given a group or neutral ink instead, 1 not drawn
 - **contrast**: min 1.08:1, max 21.00:1, 10 inks below 3:1
 - **provenance**: Map-side layers (*_map.qml and the inline styles of nztopo50.qgs) of the public linz/topographic-qgis repository, reference scale 1:50 000. The style reaches its tints by transparency (alpha 51 and 64 of 255); they are printed here as the equivalent opaque tint on white. The project has no administrative boundary layer, hence no boundary sign.
 
@@ -741,7 +741,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/symbol_overlay.sh) \
 
 - **standard**: `UN-HOT-0001` - **origin**: style sheets published under CC0 1.0
 - **ink model**: sRGB (published)
-- **classes**: 69 named / 69 styled of 149 (46.3%), 81 substituted
+- **classes**: 69 of 149 named by the standard (46.3%), 0 given a group or neutral ink instead, 80 not drawn
 - **contrast**: min 1.07:1, max 14.70:1, 31 inks below 3:1
 - **provenance**: Humanitarian Data Model style (HDM-CartoCSS) for the Humanitarian OpenStreetMap Team. Widths are those of zoom 15 at 1/96 inch, or of the first zoom that shows the sign. Shades that the style computes are computed here.
 
@@ -774,7 +774,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/symbol_overlay.sh) \
 
 - **standard**: `PH-JICA-0001` - **origin**: published: ink names with screen percentages and sizes in mm
 - **ink model**: named plates with screens; green and black, cyan, white have numbers
-- **classes**: 75 named / 148 styled of 149 (50.3%), 76 substituted
+- **classes**: 75 of 149 named by the standard (50.3%), 73 given a group or neutral ink instead, 1 not drawn
 - **contrast**: min 1.11:1, max 21.00:1, 12 inks below 3:1
 - **provenance**: JICA and NAMRIA, Specifications for Topographic Mapping at Scale of 1:50,000, Volume III, March 2008 (catalogue PMS50K). Green is the spot colour of Manual IV-9, C 55 M 0 Y 85 K 0 (PH-JICA-0002). Neither document gives a value for brown: the contour colour of the agency's web service, #A8946C, is a stand-in, and its screens follow from it.
 
@@ -807,7 +807,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/symbol_overlay.sh) \
 
 - **standard**: `PL-GUGIK-0002` - **origin**: published: CMYK per sign element and sizes in mm; hex by synthetic conversion
 - **ink model**: CMYK percent (normative) -> sRGB (converted, unprofiled)
-- **classes**: 84 named / 148 styled of 149 (56.4%), 65 substituted
+- **classes**: 84 of 149 named by the standard (56.4%), 64 given a group or neutral ink instead, 1 not drawn
 - **contrast**: min 1.03:1, max 21.00:1, 19 inks below 3:1
 - **provenance**: Regulation of 27 July 2021 (Dz.U. 2021 poz. 1412), annex 5, chapter 2, Dziennik Ustaw pp. 118-160. Colours are the CMYK of each row, widths are read on the dimensioned drawings. Dual carriageways are drawn in the document as two fills with a 0.2 mm gap; they are one fill here. Letter heights are in Didot points, with a floor of 5 pt body size here.
 
@@ -840,7 +840,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/symbol_overlay.sh) \
 
 - **standard**: `FR-ENV-0001` - **origin**: de-facto: the code prescribes the document, not the ink; orange/yellow for clay hazard are published values
 - **ink model**: sRGB, thematic overlay over a neutralised base
-- **classes**: 28 named / 149 styled of 149 (18.8%), 121 substituted
+- **classes**: 28 of 149 named by the standard (18.8%), 121 given a group or neutral ink instead, 0 not drawn
 - **contrast**: min 1.26:1, max 15.53:1, 5 inks below 3:1
 - **provenance**: Zone definitions from articles R. 562-1 to R. 562-11-9 of the Code de l'environnement (FR-ENV-0001) and from the national clay shrink-swell hazard map specification at 1:125 000 (FR-ENV-0002). No colour value is prescribed by the PPR text; the palette records the convention observed in published plans and marks it as unattributable, which is itself the finding.
 
@@ -873,7 +873,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/symbol_overlay.sh) \
 
 - **standard**: `PT-DGT-0001` - **origin**: published: RGB table and colour number per object; pen numbers, not mm
 - **ink model**: RGB (published)
-- **classes**: 71 named / 148 styled of 149 (47.7%), 78 substituted
+- **classes**: 71 of 149 named by the standard (47.7%), 77 given a group or neutral ink instead, 1 not drawn
 - **contrast**: min 1.30:1, max 21.00:1, 3 inks below 3:1
 - **provenance**: Direção-Geral do Território, technical specifications of the 1:10 000 cartography, table I (colours) and annex (objects), output model MNC. Where the annex gives two colours, e.g. 3/31, the first is used. Line widths are pen numbers 0 to 2; 0.10, 0.20 and 0.30 mm are chosen here.
 
@@ -906,7 +906,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/symbol_overlay.sh) \
 
 - **standard**: `SG-SLA-0003` - **origin**: measured: no colour specification is published
 - **ink model**: RGB (measured)
-- **classes**: 20 named / 147 styled of 149 (13.4%), 132 substituted
+- **classes**: 20 of 149 named by the standard (13.4%), 127 given a group or neutral ink instead, 2 not drawn
 - **contrast**: min 1.06:1, max 19.82:1, 8 inks below 3:1
 - **provenance**: Singapore Land Authority, OneMap, default raster tiles. The published style file names the tiles and no colour, so the values are the most frequent pixel colours of a sample of tiles. A record of what the map looks like, not of a rule.
 
@@ -939,7 +939,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/symbol_overlay.sh) \
 
 - **standard**: `EU-UK-0002` - **origin**: published: hexadecimal colours and widths per feature description
 - **ink model**: RGB hexadecimal (published)
-- **classes**: 45 named / 148 styled of 149 (30.2%), 104 substituted
+- **classes**: 45 of 149 named by the standard (30.2%), 103 given a group or neutral ink instead, 1 not drawn
 - **contrast**: min 1.07:1, max 21.00:1, 22 inks below 3:1
 - **provenance**: Ordnance Survey stylesheets, schema version 9, outdoor style v2, under the Open Government Licence. Made for 1:4 000 and larger. Widths are metres on the ground, converted for a sheet at 1:2 500. The data set holds a road as an area without a class, so no class of road is named.
 
@@ -972,7 +972,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/symbol_overlay.sh) \
 
 - **standard**: `UN-OCHA-0001` - **origin**: published table of layers
 - **ink model**: CMYK percent (published) -> sRGB (converted, unprofiled)
-- **classes**: 12 named / 12 styled of 149 (8.1%), 144 substituted
+- **classes**: 12 of 149 named by the standard (8.1%), 0 given a group or neutral ink instead, 137 not drawn
 - **contrast**: min 1.13:1, max 15.13:1, 5 inks below 3:1
 - **provenance**: OCHA Graphics Stylebook, chapter on maps, January 2018: table of layers of the A3 example. The ground is white because the sheet shows the featured country; other countries are K 10. Signs of towns are left out: the specimen has no such points.
 
@@ -1005,7 +1005,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/symbol_overlay.sh) \
 
 - **standard**: `UN-UNHCR-0001` - **origin**: published table of layers
 - **ink model**: CMYK, RGB and hexadecimal (published)
-- **classes**: 11 named / 11 styled of 149 (7.4%), 144 substituted
+- **classes**: 11 of 149 named by the standard (7.4%), 0 given a group or neutral ink instead, 138 not drawn
 - **contrast**: min 1.18:1, max 17.40:1, 6 inks below 3:1
 - **provenance**: UNHCR Mapping Guidelines, 2024: table of layers, values of an A4 map. The ground is white because the sheet shows the featured country; other countries are #EAE6E4. Signs of towns are left out: the specimen has no such points.
 
@@ -1038,7 +1038,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/symbol_overlay.sh) \
 
 - **standard**: `US-USGS-0008` - **origin**: reconstructed: plate assignment measured from Table 5-1, ink values ours
 - **ink model**: five numbered separations plus screens; ink values reconstructed
-- **classes**: 145 named / 149 styled of 149 (97.3%), 4 substituted
+- **classes**: 145 of 149 named by the standard (97.3%), 4 given a group or neutral ink instead, 0 not drawn
 - **contrast**: min 1.12:1, max 17.04:1, 7 inks below 3:1
 - **provenance**: Feature-to-separation assignment from Table 5-1 "Color Composites and Feature Separations" of USGS Standards for Topographic Maps, Part 5, and from the six-colour statement of US-USGS-0025 (black, blue, green, red, brown, purple: green for woodland, brown for contours). The USGS publishes no numeric colour in that document, so the inks below are reconstructions of the traditional quadrangle hues and are marked as suc
 
@@ -1071,7 +1071,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/symbol_overlay.sh) \
 
 - **standard**: `VN-BTNMT-0003` - **origin**: measured
 - **ink model**: CMYK percent (normative) -> sRGB (converted)
-- **classes**: 30 named / 149 styled of 149 (20.1%), 121 substituted
+- **classes**: 30 of 149 named by the standard (20.1%), 119 given a group or neutral ink instead, 0 not drawn
 - **contrast**: min 1.07:1, max 21.00:1, 11 inks below 3:1
 - **source**: https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/9/59-bnnmt-kem.pdf (accessed 2026-12-20)
 - **provenance**: Parsed from the colour-roles table of QCVN 88:2025/BNNMT annex D (national fundamental geographic database, presentation annex), 1:25 000 column, as extracted to data/styles/e3/vn/vn-qcvn-colour-roles-by-scale.csv. The regulation is mandatory (QCVN) and gives CMYK only; the hex values are a synthetic conversion without ICC profile or paper gain. The regulation fixes no line weight and no point size: widths below are 
@@ -1105,7 +1105,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/symbol_overlay.sh) \
 
 - **standard**: `ZA-NGI-0003` - **origin**: published: RGB (0-255) and screen percentages as printed, hex from RGB
 - **ink model**: screen RGB (normative), 0-255 and percent in lamps
-- **classes**: 22 named / 147 styled of 149 (14.8%), 131 substituted
+- **classes**: 22 of 149 named by the standard (14.8%), 125 given a group or neutral ink instead, 2 not drawn
 - **contrast**: min 1.13:1, max 21.00:1, 9 inks below 3:1
 - **provenance**: QLAS.SD.20_PROV_v3 (2023-03-24), provincial map series specification, colour pallet section, as extracted to data/styles/e4/za-ngi-qlas-sd20-provincial-pallet.csv. 34 entries, including entry 1 as paper white. No CMYK is published; none is invented.
 
@@ -1138,7 +1138,7 @@ SPEC=spec MS_DPI=300 GRASS_ETCDIR=$(scripts/symbol_overlay.sh) \
 
 - **standard**: `ZA-NGI-0002` - **origin**: published: colour numbers and CMYK/RGB/Lab as printed, hex from the RGB
 - **ink model**: RGB, CMYK and CIELAB, all three as published; RGB is drawn
-- **classes**: 55 named / 148 styled of 149 (36.9%), 96 substituted
+- **classes**: 55 of 149 named by the standard (36.9%), 93 given a group or neutral ink instead, 1 not drawn
 - **contrast**: min 1.29:1, max 21.00:1, 8 inks below 3:1
 - **hypsometry**: 12 bands, lowest at 0 m
 - **provenance**: Appendix B, table B.5.3.4 of QLAS.SD.6_PRINT_v4 (2024-02-28), the mandatory CD:NGI printing specification, as extracted to data/styles/e4/za-ngi-qlas-sd6-colour-code-tables.csv. 32 colours. Signs: inferred from SD.12 (ZA-NGI-0005) by equal colour, not published.
@@ -1160,7 +1160,7 @@ ingest note: render_za_sd6_1000k.legend written with 160 legend row(s): draw it 
 
 - **standard**: `ZA-NGI-0004` - **origin**: published: colour numbers and CMYK/RGB/Lab as printed, hex from the RGB
 - **ink model**: RGB, CMYK and CIELAB, all three as published; RGB is drawn
-- **classes**: 62 named / 148 styled of 149 (41.6%), 89 substituted
+- **classes**: 62 of 149 named by the standard (41.6%), 86 given a group or neutral ink instead, 1 not drawn
 - **contrast**: min 1.24:1, max 21.00:1, 9 inks below 3:1
 - **hypsometry**: 14 bands, lowest at 0 m
 - **provenance**: Appendix B, table B.5.3.2 of QLAS.SD.6_PRINT_v4 (2024-02-28), the mandatory CD:NGI printing specification, as extracted to data/styles/e4/za-ngi-qlas-sd6-colour-code-tables.csv. 32 colours. Signs, widths and tints: QLAS.SD.11 TOPO 250K v4, style chart (ZA-NGI-0004).
@@ -1182,7 +1182,7 @@ ingest note: render_za_sd6_250k.legend written with 162 legend row(s): draw it w
 
 - **standard**: `ZA-NGI-0005` - **origin**: published: colour numbers and CMYK/RGB/Lab as printed, hex from the RGB
 - **ink model**: RGB, CMYK and CIELAB, all three as published; RGB is drawn
-- **classes**: 58 named / 148 styled of 149 (38.9%), 93 substituted
+- **classes**: 58 of 149 named by the standard (38.9%), 90 given a group or neutral ink instead, 1 not drawn
 - **contrast**: min 1.24:1, max 21.00:1, 9 inks below 3:1
 - **hypsometry**: 9 bands, lowest at 0 m
 - **provenance**: Appendix B, table B.5.3.3 of QLAS.SD.6_PRINT_v4 (2024-02-28), the mandatory CD:NGI printing specification, as extracted to data/styles/e4/za-ngi-qlas-sd6-colour-code-tables.csv. 30 colours. Signs, widths and tints: QLAS.SD.12 TOPO 500K v3, style chart (ZA-NGI-0005).
@@ -1204,7 +1204,7 @@ ingest note: render_za_sd6_500k.legend written with 162 legend row(s): draw it w
 
 - **standard**: `ZA-NGI-0002` - **origin**: published: colour numbers and CMYK/RGB/Lab as printed, hex from the RGB
 - **ink model**: RGB, CMYK and CIELAB, all three as published; RGB is drawn
-- **classes**: 88 named / 147 styled of 149 (59.1%), 61 substituted
+- **classes**: 88 of 149 named by the standard (59.1%), 59 given a group or neutral ink instead, 2 not drawn
 - **contrast**: min 1.29:1, max 21.00:1, 10 inks below 3:1
 - **provenance**: Appendix B, table B.5.3.1 of QLAS.SD.6_PRINT_v4 (2024-02-28), the mandatory CD:NGI printing specification, as extracted to data/styles/e4/za-ngi-qlas-sd6-colour-code-tables.csv. 21 colours. Signs, widths and lettering: QLAS.SD.10 TOPO 50K v4 (ZA-NGI-0001), B 3 and C 2.
 

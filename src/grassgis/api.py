@@ -339,6 +339,15 @@ def mapstyle(query: str = "", palette: str = "", cls: str = "", standard: str = 
     return truncate("\n".join(lines), max_chars)
 
 
+def _unnamed_classes(palette: dict) -> str:
+    """Say what happens to the classes a standard does not name: a stand-in ink, or left off the map."""
+    try:
+        named, styled, total = (int(palette[f"classes_{k}"]) for k in ("named", "styled", "total"))
+    except (KeyError, TypeError, ValueError):
+        return "the others not counted"
+    return f"{styled - named} given a group or neutral ink instead, {total - styled} not drawn"
+
+
 def _mapstyle_palette(name: str, palettes: dict[str, dict]) -> str:
     key = name.strip().lower()
     hit = palettes.get(key) or next((p for k, p in palettes.items() if key in k), None)
@@ -351,8 +360,8 @@ def _mapstyle_palette(name: str, palettes: dict[str, dict]) -> str:
     lines += [f"- **ink model**: {hit.get('ink_model', '')}"]
     lines += [
         (
-            f"- **classes**: {hit.get('classes_named', '?')} named / {hit.get('classes_styled', '?')} styled of "
-            f"{hit.get('classes_total', '?')} ({hit.get('coverage_pct', '?')}%), {hit.get('substitutions', '?')} substituted"
+            f"- **classes**: {hit.get('classes_named', '?')} of {hit.get('classes_total', '?')} named by the standard "
+            f"({hit.get('coverage_pct', '?')}%), {_unnamed_classes(hit)}"
         )
     ]
     lines += [

@@ -224,6 +224,15 @@ def yaml_top_sections(path: Path) -> dict[str, list[str]]:
     return sections
 
 
+def _unnamed_classes(palette: dict) -> str:
+    """Say what happens to the classes a standard does not name: a stand-in ink, or left off the map."""
+    try:
+        named, styled, total = (int(palette[f"classes_{k}"]) for k in ("named", "styled", "total"))
+    except (KeyError, TypeError, ValueError):
+        return "the others not counted"
+    return f"{styled - named} given a group or neutral ink instead, {total - styled} not drawn"
+
+
 def build_palettes_md(palettes: dict[str, dict], render_check: dict | None = None) -> str:
     lines = [
         "# Compiled map styles (palettes) and how to apply them in GRASS",
@@ -275,8 +284,8 @@ def build_palettes_md(palettes: dict[str, dict], render_check: dict | None = Non
         lines += [f"- **ink model**: {p.get('ink_model', '')}"]
         lines += [
             (
-                f"- **classes**: {p.get('classes_named', '?')} named / {p.get('classes_styled', '?')} styled of "
-                f"{p.get('classes_total', '?')} ({p.get('coverage_pct', '?')}%), {p.get('substitutions', '?')} substituted"
+                f"- **classes**: {p.get('classes_named', '?')} of {p.get('classes_total', '?')} named by the standard "
+                f"({p.get('coverage_pct', '?')}%), {_unnamed_classes(p)}"
             )
         ]
         lines += [

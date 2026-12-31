@@ -94,6 +94,8 @@ def test_cartography_is_served():
     assert len(reg["palettes"]) >= 11 and len(reg["classes"]) >= 149 and len(reg["standards"]) >= 300
     card = api.mapstyle(palette="ign_classique")
     assert "assets/render/render_ign_classique.sh" in card, "the palette card must point at runnable assets"
+    assert "0 given a group or neutral ink instead, 137 not drawn" in api.mapstyle(palette="un_ocha")
+    assert "119 given a group or neutral ink instead, 2 not drawn" in api.mapstyle(palette="eu_clc")
     cls = api.mapstyle(cls="road.motorway")
     assert "road.motorway" in cls
     assert api.mapstyle().count("|") > 20, "the overview lists every palette as a table row"
