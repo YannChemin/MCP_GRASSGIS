@@ -141,23 +141,26 @@ canvas unless put in a `GRASS_RENDER_FRAME` band), `d.mon start=cairo|png|ps|htm
 `d.redraw`, `d.frame` (records rectangles for the wxGUI only — headless its geometry is not
 applied), `d.out.file` (writes nothing on this build), and relief via `r.relief` +
 `d.shade brighten=` or `r.blend percent` (whose `-c` is broken here by the local
-`r.composite` addon). None of them is used by the shipped scripts, which render one plate per
-script with `GRASS_RENDER_IMMEDIATE` + `GRASS_RENDER_FILE_READ=TRUE`.
+`r.composite` addon). None of them is used by the shipped scripts, which draw a stack of images
+with `GRASS_RENDER_IMMEDIATE` + `GRASS_RENDER_FILE_READ=TRUE` and blend it with `g.pnmcomp`.
 
 ## A plate, end to end
+
+`px_pt` is the helper of `cartography/grass-styling`, and `relief`, `road` and `place` stand for
+your own maps:
 
 ```bash
 export GRASS_RENDER_IMMEDIATE=png GRASS_RENDER_WIDTH=1500 GRASS_RENDER_HEIGHT=1200 DPI=150
 export GRASS_RENDER_FILE=plate.png GRASS_RENDER_FILE_READ=TRUE
 d.erase -f
-d.vect map=spec layer=$L_relief type=area fill_color=234:220:193 color=none   # body of the map
-d.vect map=spec layer=$L_road  type=line color=26:26:26 width=$(px_pt 1.1)
-d.vect map=spec layer=$L_label size=0 attribute_column=name label_size=$(px_pt 6) -s
+d.vect map=relief type=area fill_color=234:220:193 color=none   # body of the map
+d.vect map=road type=line color=26:26:26 width=$(px_pt 1.1)
+d.vect map=place type=point size=0 attribute_column=name label_size=$(px_pt 6) -s
 d.legend.vect -b input=render_ign_classique.legend at=2,25 \
                title="Plan IGN (BD TOPO), style «classique»" font=DejaVuSans fontsize=$(px_pt 8)
 d.barscale at=2,8 units=kilometers segment=4 style=mixed_checker color=26:26:26 bgcolor=none
 d.northarrow at=94,90 style=1a color=26:26:26 fontsize=$(px_pt 9)
-d.text -b size=1.4 align=ll at=2,2 color=60:60:60 text="style ign_classique - 149 classes - 150 dpi"
+d.text -b size=1.4 align=ll at=2,2 color=60:60:60 text="style ign_classique - 150 dpi"
 ```
 
 Every `d.*` line is a separate process: order is z-order, and with

@@ -1,11 +1,11 @@
 # Styling a class scheme in GRASS: the d.vect call list *is* the style
 
 GRASS has no style objects: no `.sld`, no named style, no renderer template. What a
-published cartographic style becomes here is an **ordered list of `d.vect` calls**, one
-per drawing pass, each filtering the same map on a class column. Eleven such scripts are
-shipped in `corpus/cartography/assets/render/` (1 740 `d.*` calls) and every one of them
-runs on this build without an error; the numbers below were measured on GRASS 8.6.0dev in
-`/usr/local/grass86`, mostly in a scratch `grass --tmp-project XY` session.
+published cartographic style becomes here is an **ordered list of drawing calls**, one per
+class and per pass. One script per compiled style is shipped in
+`corpus/cartography/assets/render/`, and `scripts/check_render_runtime.sh` runs them all and
+reads the colour of every class back from the sheet. The numbers below were measured on GRASS
+8.6.0dev in `/usr/local/grass86`, mostly in a scratch `grass --tmp-project XY` session.
 
 Reach the data with `grass_mapstyle(palette=…)` (one style), `grass_mapstyle(cls=…)` (one
 class in every style) and `grass_mapstyle(standard=…)`; the machine table behind them is
@@ -13,25 +13,41 @@ class in every style) and `grass_mapstyle(standard=…)`; the machine table behi
 fill_rgb, width_pt, dash, casing_rgb, casing_pt, glyph, symbol_line, opacity,
 named_in_standard, provenance`.
 
-## The shape of one pass
+## How a shipped script is built
+
+A script defines four helpers and then calls them, one line per class and pass, bottom to top:
 
 ```bash
-DPI=150                                        # paper units -> device pixels
-px_pt() { awk -v v="$1" -v d="$DPI" 'BEGIN{w=v/72*d; printf "%d", (w<1&&w>0)?1:int(w+0.5)}'; }
-px_cm() { awk -v v="$1" -v d="$DPI" 'BEGIN{w=v/2.54*d; printf "%d", (w<1&&w>0)?1:int(w+0.5)}'; }
-L_hydro=1                                      # layer= is numeric, see below
+ms_area  hydro_area 170:213:233 1            # map  colour  opacity
+ms_line  hydro_area 63:134:190 0.4 1         # map  colour  width in pt  opacity
+ms_point pub_church church 10 20:20:20 1     # map  sign  size in pt  colour  opacity
+ms_label hydro /path/font.otf 7 63:134:190 255:254:249   # kind  font  size in pt  colour  halo
+```
 
-d.vect map=spec layer=$L_hydro where="cls = 'hydro.area'" type=area \
+* **Draw order is call order**, later calls on top. A published style therefore encodes
+  itself as an ordering, not as a z field: fills, casings, lines, signs, then names.
+* **One vector map per class**, named `<SPEC>_<class with its dots as underscores>`:
+  `road.motorway` is `spec_road_motorway`. There is no `where=` and no class column.
+* **A map that does not exist is skipped without a message** (`ms_have`), so a script runs on
+  whatever part of the scheme you have. The reverse holds too: a misspelt map name is silent.
+* **Names after a double underscore are derived maps**, cut at paper size before drawing:
+  `__d` dashes, `__h` hatches, `__p` area patterns, `__m` marks along a line, `__f` line
+  fills. They come from the report's `scripts/derive_engraving.py`. A class that is only
+  dashed, such as `road.track` in most styles, **draws nothing until its `__d` map exists**.
+* Sizes stay in points in the calls; `ms_px` turns them into pixels from `MS_DPI`.
+
+To draw one class from a single map with a class column instead, filter it yourself:
+
+```bash
+DPI=150
+px_pt() { awk -v v="$1" -v d="$DPI" 'BEGIN{w=v/72*d; printf "%d", (w<1&&w>0)?1:int(w+0.5)}'; }
+d.vect map=topo layer=1 where="cls = 'hydro.area'" type=area \
        fill_color=179:217:255 color=179:217:255 width=$(px_pt 0.4) \
        legend_label="Surface d'eau"
 ```
 
-* **Draw order is call order**, later calls on top. A published style therefore encodes
-  itself as an ordering, not as a z field: casings, then lines, then labels.
-* The class column is a plain text attribute (`cls`); `where=` is ordinary SQL without the
-  keyword. One value per class, dotted group (`hydro.area`, `road.motorway`).
-* `legend_label=` is what `d.vect` writes into the legend row for this pass
-  (see `cartography/legends-layout`).
+`where=` is ordinary SQL without the keyword, and `legend_label=` is what `d.vect` writes
+into the legend row of this pass (see `cartography/legends-layout`).
 
 ## `type=` — what each value actually draws
 
@@ -47,9 +63,8 @@ Verified values on this build: `point, line, boundary, centroid, area, face`
 | `type=auto` | **rejected**: `ERROR: Value <auto> out of range for parameter <type>`, `Legal range: point,line,boundary,centroid,area,face`, rc 1 — there is no "auto" here, even though omitting `type=` really does default to something (`point,line,area,face`, read out of the interface: **no `centroid`, no `boundary`**) |
 | `icon=… size=24` with no `type=`, on a map of areas | draws the areas and **no symbol** (measured on a 10×10 grid: 360 000 ink px, 6 colours). Symbols live on points; to put one on an area, ask for `type=centroid` (same call: 17 700 ink px, 53 colours). `type=point` on that map draws nothing at all: 0 ink px, rc 0, no message |
 
-`440` of those legacy `boundary+centroid` calls were rewritten during ingest, and the
-report's `type=area`-with-no-centroid cases are why the shipped scripts fill and stroke in
-one call rather than two.
+The shipped scripts give a filled and outlined class two calls, `type=area` with `color=none`
+and then `type=line,boundary`, so that the outline can lie above its neighbours' fills.
 
 ## Units: device pixels, not paper
 
@@ -64,9 +79,9 @@ this `d.vect` takes **device pixels**.
 | `fontsize=` (`d.legend.vect`) | float, default 12 | pixels |
 | `d.text size=` | 0-100, default 5 | **percent of frame height**, not px |
 
-So `px = pt × DPI / 72` and `px = mm × DPI / 25.4`, computed at run time by `px_pt`/`px_cm`
-above — that is how the shipped scripts keep the paper numbers readable and stay correct
-when the frame changes. `DPI=150` is the default in every script.
+So `px = pt × DPI / 72` and `px = mm × DPI / 25.4`, computed at run time: the shipped scripts
+keep the paper numbers readable and stay correct when the resolution changes. They read it
+from `MS_DPI`, 300 by default.
 
 Two clamps matter when the numbers get small:
 
@@ -75,16 +90,14 @@ Two clamps matter when the numbers get small:
   150 dpi anything under ~0.5 pt is a 1 px line, and a style that separates classes by
   0.15 pt is not separable on screen;
 * `width_scale=` only scales `width_column=`, it does *not* scale `width=`.
-* `size=0` hides a glyph completely (1 ink pixel vs 33 measured) — that is how the ingest
-  silenced 8 classes whose glyph this build cannot draw, without deleting the pass.
+* `size=0` hides a glyph completely (1 ink pixel vs 33 measured).
 
 ## `layer=` is a number
 
 `d.vect --help` says "Layer number or name", but a name parses as 0 and dies inside the
-category code: `ERROR: Option <layer> must be > 0`. Themed layer names therefore become
-shell variables (`L_hydro=1`, `L_road=2`, …) — 1 729 calls ported this way. Default `1`;
-`-1` means all layers. Keep one variable per theme even when they all equal 1: the
-collision stays visible in the script, which is what a layer *name* was buying.
+category code: `ERROR: Option <layer> must be > 0`. Default `1`; `-1` means all layers. The
+shipped scripts avoid the question with one map per class. If you keep several themes in the
+layers of one map, give each number a shell variable (`L_hydro=1`, `L_road=2`).
 
 ## What this build cannot express, and what to do instead
 
@@ -94,33 +107,32 @@ patterns, **no vector transparency anywhere** (`d.vect` has no alpha; the manual
 
 | style feature | GRASS workaround |
 |---|---|
-| dashed line | draw the class in its own ink; if the distinction is load-bearing, cut a dash into a symbol |
+| dashed line | cut the line into dashes at paper size and draw those (the `__d` maps) |
 | casing / halo line | two passes on the same geometry: wide + light first, narrow + dark on top |
-| hatched fill | keep the tint, name the engraving in the legend |
-| 40 % opacity | lighten the ink toward paper yourself, or `fill_color=none` |
+| hatched or patterned fill | draw the tint, then the hatch or the signs as geometry (the `__h` and `__p` maps) |
+| 40 % opacity | draw the class into an image of its own and blend with `g.pnmcomp`, as the scripts do |
+| label halo | shifted copies of the label under it: see `cartography/type-labels` |
 
-The ingest dropped 440 `alpha=` values and 1 342 `icon_area=0`/`icon_line=0` options for
-exactly this reason, and each script's header lists every rewrite applied to it.
+With `MS_OUT=sheet.png` a script opens a new image each time the opacity changes and `ms_end`
+blends the stack over the paper colour (`cartography/output-composition`). Without `MS_OUT`
+the calls draw straight into the current monitor or `GRASS_RENDER_FILE`, all opaque.
 
 ## Glyphs (`icon=`)
 
 `icon=dir/name` is a **closed option**: `d.vect` validates it against the list
-`icon_files()` (`display/d.vect/main.c:528`) builds by scanning `$GISBASE/etc/symbol`
-**only**. A glyph in the mapset, or
+`icon_files()` (`display/d.vect/main.c:528`) builds by scanning `$GRASS_ETCDIR/symbol`
+**only**, which is `$GISBASE/etc/symbol` unless you set the variable. A glyph in the mapset, or
 on `GIS_DATA_PATH`, is rejected before anything is read —
 `Value <mapstyle_x/glyph> out of range for parameter <icon>` — even though the reader
 (`S_read()` in `lib/symbol/read.c`) would have found it via `G_find_file()`. (`ps.map`'s
 `vpoints symbol=` has exactly that free resolution and draws these glyphs —
 `cartography/psmap-print`.) The shipped
-scripts therefore link their glyph directory into `$GISBASE/etc/symbol` in a small
-preamble (11 links, one per style) and unlink their own links again at the end of the
-script (`trap`, only links still pointing at its own `GLYPHS=`), so the install
-accumulates nothing; that directory is user-writable
-on this machine. The links are still **shared global state while a run lasts**: anything that
-deletes them mid-sheet (an older script without the trap, a cleanup, a reinstall,
-`g.extension`) silently drops every symbol from the run
-still in progress — measured as a plate of 556 colours becoming one of 64 with no new error
-message. Count the plate's colours, do not read the exit code.
+scripts therefore need `GRASS_ETCDIR` to point at a folder that holds the signs, and
+`scripts/symbol_overlay.sh` makes one: links to everything in the installed `etc`, plus the
+`mapstyle_*` signs. Set the variable **inside** the session (GRASS sets its own at start-up),
+and do not unset it there: `d.vect` then stops with `Variable 'GRASS_ETCDIR' not set`. Earlier
+versions linked the signs into the installed GRASS for the length of a run, and lost them
+whenever another job tidied that folder.
 
 The grammar the reader accepts (`lib/symbol/read.c`, all verified by running it):
 
@@ -158,55 +170,46 @@ shipped tree by `grassify_symbol()`:
 `icon_area=`/`icon_line=` are *not* "area/line glyphs": they are the **legend** symbols for
 the row `d.vect` appends, and `0` aborts the call.
 
-## Reproducing a shipped plate
+## Drawing your own data with a shipped script
 
-The scripts read one vector map (`$SPEC`, default name `specimen`) and nothing else. What it
-needs in its table is printed in each script's header; in short, `cls` for every style and
-`name` for the four that label features (`ca_nts50`, `fr_ign25`, `ppr_hazard`, `us_usgs_tm`):
+Tested as written, from a checkout of this repository. `topo` stands for a map with a class
+column `cls`; the signs and names are points:
 
 ```bash
+export ETCO=$(bash scripts/symbol_overlay.sh)
 grass --tmp-project XY --exec bash -c '
-  export GRASS_RENDER_IMMEDIATE=cairo GRASS_RENDER_FILE=/tmp/plate.png \
-         GRASS_RENDER_WIDTH=900 GRASS_RENDER_HEIGHT=900 GRASS_RENDER_FILE_READ=TRUE
-  export SPEC=spec DPI=150
-  v.mkgrid --overwrite map=spec grid=25,25 type=area
-  v.db.addcolumn map=spec columns="cls varchar(60), name varchar(60)"
-  v.db.update map=spec column=cls value="hydro.area"       where="cat%4=0"
-  v.db.update map=spec column=cls value="area.forest"      where="cat%4=1"
-  v.db.update map=spec column=cls value="boundary.commune" where="cat%4=2"
-  v.db.update map=spec column=cls value="pub.beacon"       where="cat%4=3"
-  v.db.update map=spec column=name value="spec feature"
+  g.region -s n=100 s=0 e=100 w=0 res=1
+  v.mkgrid map=topo grid=5,5 type=area
+  v.db.addcolumn map=topo columns="cls varchar(60)"
+  v.db.update map=topo column=cls value=hydro.area where="cat % 2 = 0"
+  v.db.update map=topo column=cls value=cover.wood.mixed where="cat % 2 = 1"
+  for c in $(v.db.select -c map=topo columns=cls group=cls); do     # one map per class
+    v.extract input=topo where="cls = '"'"'$c'"'"'" output=spec_${c//./_}
+  done
+  v.random output=spec_pub_church npoints=12 seed=1
+  echo "20|50|Vienne|VIENNE" | v.in.ascii input=- output=spec_label_city format=point \
+    columns="x double precision, y double precision, name varchar(40), caps varchar(40)"
+  export GRASS_ETCDIR=$ETCO GRASS_RENDER_WIDTH=900 GRASS_RENDER_HEIGHT=900
+  export SPEC=spec MS_DPI=150 MS_OUT=/tmp/sheet.png
   bash corpus/cartography/assets/render/render_ign_classique.sh'
 ```
 
-That four-class smoke test is verified: rc 0, no stderr, `plate.png` 40 525 B, 674 678 ink px,
-276 colours. Feeding it every code of the style (the loop in `scripts/check_render_runtime.sh`)
-gives 46 426 B, 624 427 ink px, 556 colours.
+* `GRASS_RENDER_WIDTH` and `GRASS_RENDER_HEIGHT` are required with `MS_OUT` and for names:
+  without them the script stops at the first label or at the blend with `unbound variable`.
+  Give the frame the proportions of the region.
+* A label map is `<SPEC>_label_<kind>`, points with a column `name`; the kinds a style sets in
+  capitals read a column `caps` instead, because neither `v.label` nor `d.vect` changes case.
+* Each `ms_label` line names a **font file**. One that is not on the machine is reported,
+  `ERROR: no font file …`, and that kind of name is left out.
+* `v.random` and `v.mkgrid` maps need no table: only the label maps are read for attributes.
+* Never export `GRASS_LEGEND_FILE` (see `cartography/legends-layout`).
 
-* without `GRASS_RENDER_FILE_READ=TRUE` the run is **silent and wrong**: `render_ign_classique.sh`
-  on the 625-area specimen gives 32 295 B / 18 810 ink px / 259 colours instead of
-  46 426 B / 624 427 ink px / 556 colours, rc 0 and no stderr either way
-  (`cartography/output-composition`);
-* an **areas-only specimen leaves the `icon=` and label calls drawing nothing** — no error,
-  just empty: a symbol needs point geometry, and the label calls in these sheets say
-  `type=point` explicitly. Add a point specimen for that:
-  `v.random n=500 out=spec_pt`, then `v.db.addtable` **before** `v.db.addcolumn` (`v.random`
-  writes no attribute table, so an `addcolumn`+`UPDATE` alone leaves `cls` empty and the
-  filters match nothing). `render_ign_classique.sh` on 500 such points: 93 442 B / 42 649 ink
-  px / 1 466 colours — glyph anti-aliasing is what makes the count jump over the area plate's
-  556. On areas, `render_ca_nts50.sh` measured 45 836 B / 530 colours **with and without** the
-  `name` column filled: the labels were never reached;
-* a missing `name` column is a **hard error** where the labels are reached, not a skip:
-  `ERROR: Unable to open select cursor: 'select name from spec_pt where cat = 147'`, rc 1, once
-  per labelled call, after the symbols were already drawn. With the column present the same
-  sheet paints its lettering: 101 175 B / 46 439 ink px / 1 800 colours on points.
-
-`scripts/check_render_runtime.sh` does all of this over the eleven sheets and prints the table
-(`grass --tmp-project XY --exec bash scripts/check_render_runtime.sh`, ~15 min for all four
-sections, `SECTIONS=contrast,areas` or `ONLY=render_ign_*` to run part of it). Set
-`GRASS_RENDER_FILE` **per call** if you script it by hand (a named `layer=` or a session with no
-monitor aborts early in `--tmp-project`), and never export `GRASS_LEGEND_FILE` (see
-`cartography/legends-layout`).
+`scripts/check_render_runtime.sh` does this for every style. It gives each of the @MAPS@ maps
+the scripts name a cell of its own, draws every sheet, and compares the colour in each cell
+with the call that drew it: @CELLS@ cells over @STYLES@ styles, all as called. A missing sign,
+font or map leaves an empty cell and is named; an exit code would not show it. The full run
+takes about @MIN@ minutes on this machine; `ONLY="render_ign_*"` and `SECTIONS=sheets,legends`
+limit it.
 
 ## Check it yourself
 

@@ -18,7 +18,7 @@ Reach the style side with `grass_mapstyle(cls=…)` (the class table has `ink_rg
 | `label_color=` | colour | `red` | |
 | `label_bgcolor=` | colour | `none` | behind the glyph |
 | `label_bcolor=` | colour | `none` | outline around the glyph — the halo |
-| `font=` | name | - | a fontconfig name; the shipped scripts use `DejaVuSans` |
+| `font=` | name | - | a fontcap name or the path of a font file; see the last section |
 | `encoding=` | name | - | TrueType charset |
 | `xref=` / `yref=` | left/center/right · top/center/bottom | `left`/`center` | justification of the label at the feature |
 | `minreg=` / `maxreg=` | float | - | draw only while the region's average extent is inside this window: the scale-dependency mechanism |
@@ -38,9 +38,8 @@ Verified behaviours:
   **empty** says nothing at all: rc 0, no message, and in immediate mode not even an output
   file, because no draw call reaches the driver (`d.vect map=sa type=point
   attribute_column=name label_size=10` on 100 areas with `name` all NULL: 0 ink px);
-* labels follow the geometry `type=` selects, and the shipped sheets ask for `type=point`, so
-  an areas-only specimen draws no text whatever the table holds (identical plates with the
-  label column filled and with it empty — see `cartography/grass-styling`);
+* labels follow the geometry `type=` selects: with `type=point`, a map that holds only areas
+  draws no text, whatever its table holds;
 * `label_bcolor=0:0:0` around white glyphs adds a dark outline (329 outline pixels on a
   18 px label, none without the option), so `d.vect` labels *do* have a one-colour halo;
 * there is no curved or along-line labelling, no label collision engine and no
@@ -60,27 +59,41 @@ d.vect map=spec type=point size=0 attribute_column=name \
 ```
 
 `label_size` is an integer, so a 6 pt label at 96 dpi (8 px) and at 150 dpi (12.5→13 px)
-are different renderings of the *same* standard. The shipped render scripts carry
-`label_size=$(px_pt 6.0)` and `DPI=150` at the top for exactly that reason
-(1 611 paper-unit values ported across all 11 scripts). A 0.4 pt label at print scale
-rounds to 1 px on screen and stops being the distinction the standard intended: below
-about 5 pt at 150 dpi, the sizes in a scheme are no longer separable.
+are different renderings of the *same* standard. The shipped render scripts keep every size in
+points and convert when they run, from `MS_DPI`. Below about 5 pt at 150 dpi, the sizes in a
+scheme are no longer separable.
+
+## Names with a halo: `v.label` and `d.labels`
+
+The shipped scripts do not use `d.vect` labels. `ms_label` writes a label file with `v.label`
+and draws it with `d.labels`, which takes a font **file** and sets real proportional text.
+Three things to know, read in `display/d.labels/do_labels.c` and measured:
+
+* **`size=` is in map units**, and the text is set at 100 dots per 72 points. For a size of
+  `p` points: `size = p × 0.72 × DPI / 72 × (n - s) / GRASS_RENDER_HEIGHT`.
+* **`highlight_width=` is a whole number of map units, not pixels.** The halo is made of copies
+  shifted by 1, 2, … `highlight_width` map units. On a 1:2 500 sheet that gives detached ghost
+  letters around the name, and at 1:1 000 000 the shift is far below a pixel and there is no
+  halo at all. So the option only works near one map unit per pixel.
+* The scripts therefore draw the halo themselves: they rewrite the label file so that 24 copies
+  of each name in the halo colour, 0.9 pt away and half that, come before all the names. One
+  `d.labels` call draws both, and no halo covers a neighbouring name.
 
 ## Getting labels on top, and out of the legend
 
-`d.vect` draws geometry and text in the same call, so the last call wins. The shipped
-scripts keep a dedicated label theme (`layer=$L_label`, `cls = 'label'`) drawn last:
+`d.vect` draws geometry and text in the same call, so the last call wins. Keep the names in
+point maps of their own and draw them last, as the shipped scripts do with one map per kind of
+name (`spec_label_city`, `spec_label_hydro`). With `d.vect`:
 
 ```bash
-d.vect map=spec layer=$L_road  type=line color=26:26:26 width=$(px_pt 1.1)   # geometry
-d.vect map=spec layer=$L_label size=0 attribute_column=name \
+d.vect map=road type=line color=26:26:26 width=$(px_pt 1.1)                  # geometry
+d.vect map=place type=point size=0 attribute_column=name \
        label_size=$(px_pt 6.0) -s                                            # text, -s: not in the legend
 ```
 
 `-s` matters: without it the text pass appends its own row to the legend file. Label
 features need their own point geometry — a label attached to a line has nothing to sit on
-in GRASS, which is why the compiled schemes carry `cls = 'label'` points instead of naming
-the line features.
+in GRASS.
 
 ## Type that varies by attribute
 
@@ -92,7 +105,7 @@ settlement hierarchy is three passes, and the tiers have to be real SQL bands:
 
 ```bash
 while read -r band size; do
-  d.vect map=spec layer=$L_place type=point where="$band" size=0 \
+  d.vect map=place type=point where="$band" size=0 \
          attribute_column=name label_size=$size label_color=26:26:26 xref=center -s
 done <<'BANDS'
 cat >= 200000    10
@@ -103,8 +116,8 @@ BANDS
 
 Same for colour-coded lettering (blue water names, green wood names, brown relief names):
 one call per class, in the standard's order, each with its own `label_color=`. `-s` keeps
-those text-only passes out of the legend. The report's compiled schemes do exactly this -
-their label theme is `cls = 'label'` points carrying the size and ink the standard names.
+those text-only passes out of the legend. The shipped scripts do the same with up to 13 kinds of
+name, each with the font, size and ink its standard gives.
 
 ## Plate text (`d.text`)
 
@@ -134,7 +147,7 @@ with print resolution, `d.text size=1.6` for furniture that must scale with the 
 
 ## Fonts: fontcap names, and the silent fallback to `romans`
 
-`font=` is **not** a fontconfig family name and not a file name: it is a name from the GRASS
+`font=` is **not** a fontconfig family name: it is the path of a font file, or a name from the GRASS
 font configuration file, `$GISBASE/etc/fontcap` (or the file named by `GRASS_FONT_CAP`,
 `lib/driver/parse_ftcap.c:80-88`). One line per font, `|`-separated
 (`name|long name|type|path|face index|encoding|`), and `type` is `0` for GRASS stroke fonts
@@ -142,8 +155,9 @@ font configuration file, `$GISBASE/etc/fontcap` (or the file named by `GRASS_FON
 names, 23 of them matching `dejavu`, because `g.mkfontcap` scanned
 `/usr/lib/X11/fonts`, `/usr/share/X11/fonts`, `/usr/share/fonts` and `$GISBASE/fonts` and
 wrote `DejaVuSans|DejaVu Sans|1|/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf|0|utf-8|`.
-Note the name has no space, while the fontconfig family is `DejaVu Sans`: that is why every
-shipped call says `font=DejaVuSans`.
+Note the name has no space, while the fontconfig family is `DejaVu Sans`. The full path of a font
+file is accepted too, and that is what the shipped scripts pass: a path does not depend on the
+fontcap of the machine, and a script can check that the file is there.
 
 **The default font is `romans`, a stroke font, and a name that does not resolve is replaced
 by it without a word.** Measured on one `d.text size=6` string in a 300×120 device (`size=` is
