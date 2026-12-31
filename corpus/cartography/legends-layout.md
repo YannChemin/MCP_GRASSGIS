@@ -116,6 +116,51 @@ Measured on a 400×400 frame (bounding box of non-white ink):
 | `d.barscale at=0,0` / `at=100,*` | **nothing on the plate** — it is drawn off-frame; keep the second value ≥ ~5 and the first small |
 | `d.legend.vect at=0,0` / `at=100,100` | nothing on the plate — the box grows from the anchor, so give it room (the shipped scripts use `at=2,25`) |
 
+### Pitfall: `d.barscale length=` is an integer, so short bars vanish
+
+`main()` reads `length=` with `atof()`, but `draw_scale()` takes `int length`
+(`display/d.barscale/draw_scale.c:60`) and prints the label with `"%d %s"`. A fractional
+length is truncated, and `0` means "pick a length automatically". Measured with GRASS
+8.7.0dev on a 400×400 frame over a region 1.5 m wide:
+
+| call | ink |
+|---|---|
+| `length=0.5 units=meters` | **nothing** |
+| `length=1 units=meters` | bar x 29-280 |
+| `length=2 units=meters` | bar x 29-400, runs off the frame |
+| `length=50 units=centimeters` | bar x 29-400, runs off the frame, no label in the ink box |
+
+So a plate under a few metres across (a target close-up, a lab bench) cannot get its bar
+from `d.barscale`; the centimetre case is wrong as well (cause not traced, TODO verify).
+Draw the bar yourself with `d.graph` in **frame percent** (see the next pitfall for why not
+`-m`): alternate filled `polygon`s for the segments, a white box behind, the label with
+`d.text`. Keep the label **above** the bar: with `text_position=over` and a large
+`fontsize`, `d.barscale`'s own label overprints the bar.
+
+### Pitfall: `d.graph -m` reads map coordinates in single precision
+
+`display/d.graph/do_graph.c` parses every coordinate with `sscanf(..., "%f %f")` into
+`float`. A float has 24 bits of mantissa: at a UTM northing of 4.8 × 10⁶ m that is a step of
+0.5 m, so anything smaller collapses. Measured on a 400×400 frame, the same 1 × 0.1 m
+`polygon` drawn with `d.graph -m`:
+
+| region | ink |
+|---|---|
+| northing 1000-1002 | x 100-300, y 280-300 — correct |
+| northing 4824851-4824853 | **nothing** — the 0.1 m height rounds to zero |
+
+No error, rc 0. In projected CRSs with large false northings (UTM, Lambert-93), use
+`d.graph` without `-m` — coordinates in percent of the frame, `[0,0]` lower left — and
+convert map to percent yourself in double precision.
+
+### Pitfall: computing coordinates in `awk` loses digits too
+
+The usual shell glue has the same trap one level up: awk's `print` formats numbers with
+`OFMT`/`CONVFMT`, default `%.6g`, so `awk 'BEGIN { print 4824842 + 0.85 }'` prints
+`4.82484e+06`. Every coordinate a script passes to a `d.*` module — bar origins, legend
+anchors, region edges — must go through `printf "%.6f"`. In one plate script this rounding
+put the scale bar and its labels 2 m below the map.
+
 `d.text` takes `at=` in the same percentage space (`align=` picks which corner of the text
 sits on it) or `-p` for pixels with `[0,0]` at the **top left**, or `-g` for map coordinates
 — the one module where you can choose the space you think in.

@@ -413,6 +413,90 @@ Measured on a 400×400 device with a map frame (`100,400`) and a `d.colortable` 
 (`0,100`): with `TRUE` the map keeps all 90 000 px and the strip adds 37 033 px; unset, the
 map area is empty and only the strip remains.
 
+### A map frame with margins: body inside, coordinates and credit outside
+
+A report map wants its body framed, the coordinate labels **outside** the frame line, and a
+credit line under it, so that no furniture text sits on the data. One immediate-mode plate
+does it:
+
+1. **Size the plate from print.** Width in pixels = printed width (mm) × dpi / 25.4 (160 mm
+   at 300 dpi → 1890 px), so a size in points is that size on paper (`px = pt × dpi / 72`,
+   `px_pt` in `cartography/type-labels`). Margins in points too, e.g. left 46 pt for
+   seven-digit northings, bottom 30 pt for eastings plus two credit lines.
+2. **Body height from the region's aspect**: `ih = iw × (n − s) / (e − w)`, plate height =
+   `ih` + top + bottom margins, then `GRASS_RENDER_FRAME=t,t+ih,l,l+iw` for the body. The
+   map then fills its frame exactly, with no letterbox.
+3. **Draw the body** (`d.rast`, `d.vect`), then `d.grid size=… -c -t` (crosses and the
+   border ticks, **no** labels — `d.grid` labels are drawn inside the frame, over the data).
+4. **Furniture inside the body**: north arrow, scale bar (`cartography/legends-layout`
+   pitfalls: `d.barscale` cannot draw a bar shorter than 1 unit), legend boxes. Draw them
+   after the grid, so the crosses do not print over a key.
+5. **Margin text** with `d.text -p` under a page region with the image's aspect
+   (`WIND_OVERRIDE`, see `cartography/type-labels`, "places, sizes and clips against the
+   map rectangle"): eastings `align=uc` under each grid line, northings `align=cr` left of
+   the frame, credit lines `align=ul`. Skip a label whose half-width would cross the
+   image's edge.
+
+Use one helper for every map of a document, so that type sizes, inks and the credit line
+are identical across plates. One ships here: `assets/frame/plate.sh` (`plate_begin`,
+`plate_frame`, `plate_legend_row`, `plate_legend`, `plate_end`), with `check_plate.sh`, which
+renders test plates and checks where the ink lands; see `cartography/assets/frame/README.md`.
+Write the legend file yourself (nine fields, `cartography/legends-layout`) instead of
+exporting `GRASS_LEGEND_FILE`.
+
+**Scale bar length**: 1, 2 or 5 × 10ⁿ m nearest below a fifth of the body width (112 m →
+20 m, 1.5 m → 20 cm), and a tick spacing equal to it or to half of it.
+
+**Anchor corner furniture in points, not percent.** A percentage that suits a squarish
+plate leaves too little room on a short one: on a 2:1 plate whose body is about 195 pt high,
+`d.northarrow at=96,93` (7 % = 14 pt from the top) was cut at the top edge, while the same
+call sat inside the frame on the squarish plates of the same document. Convert a distance in points from
+the corner into percent of the body: `x = 100 − 100 × pt(10) / body_width_px`,
+`y = 100 − 100 × pt(16) / body_height_px`.
+
+### Pitfall: an exported `GRASS_RENDER_FRAME` carries over to the next image
+
+The driver reads `GRASS_RENDER_FRAME` at every module start, so a frame exported for one
+plate applies to every later render in the same shell, whatever its size. Measured: frame
+`20,120,30,130` exported for a 400×400 plate, then `d.rast` into a new 200×200 file with no
+frame meant → the map lands in x 30-130, y 20-120 of the new image; the same call under
+`env -u GRASS_RENDER_FRAME` fills it (x 0-200). Unset the frame when a plate is done, or
+run one-off renders under `env -u GRASS_RENDER_FRAME`.
+
+### A clean basemap for another plotter
+
+To hand a GRASS raster to matplotlib or a layout tool as an image, render it with one device
+pixel per cell and no frame, so that the image's corners are the region's:
+
+```bash
+eval "$(g.region -g | grep -E '^(rows|cols)=')"
+env -u GRASS_RENDER_FRAME GRASS_RENDER_IMMEDIATE=cairo GRASS_RENDER_FILE=base.png \
+    GRASS_RENDER_WIDTH=$cols GRASS_RENDER_HEIGHT=$rows GRASS_RENDER_TRUECOLOR=TRUE \
+    d.rast map=ortho_rgb@PERMANENT
+```
+
+then place it with the region's extent (`imshow(..., extent=(w, e, s, n), origin="upper")`).
+This keeps the colour table and composite exactly as GRASS draws them, which `r.out.gdal`
+of a palette or `r.composite` map does not.
+
+### Render from a mapset of your own; read PERMANENT
+
+A plate script changes things: colour tables, category labels, the region, imported
+overlays, intermediate maps. Run it in a mapset of its own (`grass -c <project>/report_maps
+-e` once) and name the data `map@PERMANENT`. Measured in a two-mapset project, map `c` in
+PERMANENT with a grey table, a session in mapset `other`:
+
+* `r.colors map=c@PERMANENT color=viridis` succeeds and writes the table to
+  `other/colr2/PERMANENT/c`; PERMANENT's own `colr/c` is unchanged (same checksum), and
+  `r.colors.out map=c` reads viridis from `other` and grey from PERMANENT. A colour table
+  for a plate is therefore an override local to the plate's mapset.
+* `r.category map=c@PERMANENT rules=...` stops: `Raster map <c@PERMANENT> not found in
+  current mapset`. Put class names in the legend file instead of the map's categories.
+* `g.region` changes the region of the mapset the session runs in, so a plate script run in
+  PERMANENT rewrites the user's own region; in `report_maps` it rewrites only that mapset's.
+* `v.import`, `v.extract` and `r.mapcalc` outputs land in the plate's mapset; reading
+  `PERMANENT` by name keeps the data's owner mapset untouched.
+
 ## Graticules, collars, relief
 
 **`d.grid`** — `size=` in map units or degrees (`0` = the region's ns-res: 124 880 ink px

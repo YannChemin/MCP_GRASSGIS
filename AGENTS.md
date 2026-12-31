@@ -12,7 +12,7 @@ remote-sensing scientist; write for that level.
   classes,standards,glyphs}.md` and `src/grassgis/data/*.json` come from
   `scripts/`. Change the generator, then rebuild; never hand-edit generated
   pages. Hand-written: `corpus/languages/`, `corpus/architecture/`,
-  `corpus/recipes/`, `corpus/cartography/{README,grass-styling,colour-tables,
+  `corpus/recipes/`, `corpus/cartography/assets/frame/`, `corpus/cartography/{README,grass-styling,colour-tables,
   type-labels,legends-layout,output-composition,psmap-print}.md`,
   `corpus/INDEX.md`.
 - For GRASS internals, prefer the local sources over the web: `~/dev/grass`

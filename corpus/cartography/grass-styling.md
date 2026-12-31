@@ -77,7 +77,7 @@ this `d.vect` takes **device pixels**.
 | `size=` (symbol) | float, default 5 | pixels (identical px at 600/1200/2400 px frames) |
 | `label_size=` | integer, default 8 | pixels |
 | `fontsize=` (`d.legend.vect`) | float, default 12 | pixels |
-| `d.text size=` | 0-100, default 5 | **percent of frame height**, not px |
+| `d.text size=` | 0-100, default 5 | **percent of the map rectangle height** (the region fitted to the frame; equal to the frame height only when their aspects match — `cartography/type-labels`), not px |
 
 So `px = pt × DPI / 72` and `px = mm × DPI / 25.4`, computed at run time: the shipped scripts
 keep the paper numbers readable and stay correct when the resolution changes. They read it
@@ -203,6 +203,13 @@ grass --tmp-project XY --exec bash -c '
   `ERROR: no font file …`, and that kind of name is left out.
 * `v.random` and `v.mkgrid` maps need no table: only the label maps are read for attributes.
 * Never export `GRASS_LEGEND_FILE` (see `cartography/legends-layout`).
+* **Quote SQL values with single quotes, even inside `bash -c '...'`.** In SQLite a
+  double-quoted word is an identifier first and a string only if no column has that name.
+  Measured with SQLite 3.46.1 on a map with a `label` column holding `tree`, `label`, `grass`:
+  `where="label = 'tree'"` and `where="label = \"tree\""` both select one row, but
+  `where="label = \"label\""` selects **all three** (the column compared with itself), and
+  `where="label = 'label'"` the one row. A class named like a column silently takes every
+  feature. Inside a single-quoted `bash -c` block write `'"'"'tree'"'"'`, as above.
 
 `scripts/check_render_runtime.sh` does this for every style. It gives each of the 451 maps
 the scripts name a cell of its own, draws every sheet, and compares the colour in each cell

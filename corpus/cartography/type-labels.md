@@ -145,6 +145,50 @@ So a plate usually mixes both: `label_size=$(px_pt 6)` for feature names that mu
 with print resolution, `d.text size=1.6` for furniture that must scale with the sheet.
 `d.legend`/`d.legend.vect` sizes are their own story — see `cartography/legends-layout`.
 
+### Pitfall: `d.text` places, sizes and clips against the map rectangle, not the frame
+
+`d.text` takes its window from `D_get_dst()` (`display/d.text/main.c:301`): the **current
+region fitted to the frame by its aspect ratio**, not the frame. Three things follow, all
+silent (rc 0, no warning):
+
+* `-p at=x,y` counts pixels from that rectangle's corner (`*x = e + win.l`,
+  `get_coordinates()`), not from the image's;
+* `size=` is a percentage of that rectangle's height;
+* the text is **clipped to the rectangle**, and a string whose anchor falls outside it is
+  not drawn at all.
+
+Measured with GRASS 8.7.0dev on a 1000×400 cairo frame, a 100×100 m region (so the map
+rectangle is x 300-700), `d.text -p size=6.25 font=DejaVuSans text=4824852.5`:
+
+| call | ink bounding box |
+|---|---|
+| `at=0,200 align=ll` | x 301-450 — starts at the rectangle, not at x 0 |
+| `at=100,200 align=ll` | x 401-550 |
+| `at=450,200 align=ll` | **nothing** — anchor at x 750, outside the rectangle |
+| `at=100,200 align=lr` | x 301-396 — cut at the rectangle's left edge |
+| `at=500,200 align=cc` | **nothing** |
+
+So margin text — coordinate labels, a credit line under the body — moves, is cut, or
+vanishes whenever the region and the image differ in aspect, which is exactly the case once
+the map body sits in an inner `GRASS_RENDER_FRAME` with margins round it. The cure is a
+region with the **image's** aspect for the `d.text` calls only, through `WIND_OVERRIDE`,
+which leaves the session region alone:
+
+```bash
+# Body region grown by the margins (in metres: margin px x metres per px), saved once.
+g.region save=plate_body --overwrite
+g.region n=$N_PAGE s=$S_PAGE e=$E_PAGE w=$W_PAGE save=plate_page --overwrite
+g.region region=plate_body
+WIND_OVERRIDE=plate_page env -u GRASS_RENDER_FRAME \
+    d.text -p at=$X,$Y align=uc size=$SIZE font=DejaVuSans text="722850"
+```
+
+Same frame and text under a `WIND_OVERRIDE` region of 250×100 m (the frame's aspect):
+`at=0,200 ll` → x 1-150, `at=500,200 cc` → x 424-573 (centred: `draw_text()` pads the
+measured width by 0.2 × size), `at=990,200 lr` → x 837-986, `at=450,200 ll` → x 451-600;
+`g.region -g` afterwards still shows the session region. With that, `d.text`'s own
+`align=` centring and right alignment are correct; no outside text measurement is needed.
+
 ## Fonts: fontcap names, and the silent fallback to `romans`
 
 `font=` is **not** a fontconfig family name: it is the path of a font file, or a name from the GRASS

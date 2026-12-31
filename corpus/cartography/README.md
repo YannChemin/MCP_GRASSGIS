@@ -22,15 +22,20 @@ cls=…, standard=…, query=…)`.
   the halo that does exist, why the highlight of `d.labels` fails at most scales, labels on top and out of the legend, why a line label needs a
   point, scale-dependency with `minreg=`/`maxreg=`, and the font plumbing: fontcap names,
   the silent fallback to the `romans` stroke font, `GRASS_FONT`, `GRASS_FONT_CAP`,
-  `g.mkfontcap extradirs=`.
+  `g.mkfontcap extradirs=`, and why `d.text -p` text moves, is cut or vanishes in a margin
+  (it counts from and clips to the map rectangle; `WIND_OVERRIDE` fixes it).
 - [legends-layout.md](legends-layout.md) — the 9-field legend file and the three ways to
   segfault `d.legend.vect`, subtitle rows, `GRASS_LEGEND_FILE`, `d.legend` for banded
-  rasters, and where `at=` really puts a barscale, a north arrow or a legend box.
+  rasters, where `at=` really puts a barscale, a north arrow or a legend box, and three
+  silent precision traps: `d.barscale length=` is an `int`, `d.graph -m` reads `float`
+  coordinates, awk prints `%.6g`.
 - [output-composition.md](output-composition.md) — immediate mode vs a monitor, the
   `GRASS_RENDER_*` variables, the file extension as the format switch (PDF/PS/SVG), what is
   vector in a GRASS PDF and what is a 72-ppi bitmap, why layers do not accumulate on a
   vector surface, per-class translucency by compositing `g.pnmcomp`, `GRASS_RENDER_FRAME`
-  for panels and legend strips, `d.grid`, `d.colortable`, `r.relief`+`d.shade`, and the
+  for panels and legend strips, a map frame with margins (coordinates and credit outside
+  the body) and its shipped helper `assets/frame/plate.sh`, the carried-over frame, a clean
+  basemap for another plotter, rendering from a mapset of your own, `d.grid`, `d.colortable`, `r.relief`+`d.shade`, and the
   print checklist.
 - [psmap-print.md](psmap-print.md) — the print tier: `ps.map` instruction files (blocks to
   a lone `end`), `paper`/`maploc`/`scale 1:25000`, EPS fill patterns from
