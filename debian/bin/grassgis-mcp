@@ -1,0 +1,10 @@
+#!/usr/bin/python3
+"""Start grassgis.mcp_server, with the MCP library that the package python3-mcp-private installs."""
+
+import sys
+
+sys.path.insert(0, "/usr/lib/python3-mcp-private")
+
+from grassgis.mcp_server import main  # noqa: E402
+
+sys.exit(main())

@@ -37,6 +37,20 @@ query time.
 
 ## Install and register
 
+### Debian package (Debian 13)
+
+```bash
+dpkg-buildpackage -b -us -uc          # the package goes to the parent folder
+sudo apt install ../python3-mcp-private_2.4.1_amd64.deb ../grassgis-mcp_0.1.1_all.deb
+```
+
+`python3-mcp-private` has the MCP library, which Debian 13 lacks; its source is `~/dev/python3-mcp-private`.
+Then register it with `/usr/bin/grassgis register`. The corpus is in `/usr/share/grassgis-mcp`, read-only;
+the first `grassgis build` makes a copy in `~/.local/share/grassgis` and uses it from then on. To serve the
+corpus of a checkout instead: `ln -s ~/dev/MCP_GRASSGIS ~/.local/share/grassgis`.
+
+### From a checkout
+
 ```sh
 ./install.sh            # uv venv .venv; uv pip install -e .; grassgis register
 ```

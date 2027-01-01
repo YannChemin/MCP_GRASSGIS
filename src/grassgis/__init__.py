@@ -7,4 +7,4 @@ through the Model Context Protocol.
 SPDX-License-Identifier: Unlicense
 """
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"

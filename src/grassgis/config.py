@@ -11,11 +11,25 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-# Repository root: src/grassgis/config.py -> src/grassgis -> src -> repo.
-REPO = Path(__file__).resolve().parents[2]
+#: The corpus that the Debian package installs, read-only.
+SYSTEM_TREE = Path("/usr/share/grassgis-mcp")
+#: The corpus that an installed ``grassgis build`` makes. It may be a link to a checkout.
+USER_TREE = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local" / "share") / "grassgis"
+
+
+def find_tree(checkout: Path) -> Path:
+    """The folder that holds corpus/, scripts/ and src/grassgis/data/."""
+    for tree in (checkout, USER_TREE):
+        if (tree / "corpus").is_dir():
+            return tree
+    return SYSTEM_TREE
+
+
+# In a checkout: src/grassgis/config.py -> src/grassgis -> src -> repo.
+REPO = find_tree(Path(__file__).resolve().parents[2])
 
 CORPUS = Path(os.environ.get("GRASSGIS_CORPUS", REPO / "corpus"))
-DATA = Path(os.environ.get("GRASSGIS_DATA", Path(__file__).resolve().parent / "data"))
+DATA = Path(os.environ.get("GRASSGIS_DATA", REPO / "src" / "grassgis" / "data"))
 CACHE = Path(os.environ.get("GRASSGIS_CACHE", Path.home() / ".cache" / "grassgis"))
 
 #: Sub-folders of the corpus, in the order an agent should read them.

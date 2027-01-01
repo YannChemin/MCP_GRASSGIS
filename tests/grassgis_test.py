@@ -168,3 +168,29 @@ if __name__ == "__main__":
             fn()
             print(f"ok {name}")
     print("all tests passed")
+
+
+def test_the_corpus_of_a_checkout_then_of_the_user_then_of_the_package(tmp_path, monkeypatch):
+    monkeypatch.setattr(config, "USER_TREE", tmp_path / "user")
+    assert config.find_tree(tmp_path / "repo") == config.SYSTEM_TREE
+    (tmp_path / "user" / "corpus").mkdir(parents=True)
+    assert config.find_tree(tmp_path / "repo") == tmp_path / "user"
+    (tmp_path / "repo" / "corpus").mkdir(parents=True)
+    assert config.find_tree(tmp_path / "repo") == tmp_path / "repo"
+
+
+def test_an_installed_build_works_on_a_copy(tmp_path, monkeypatch):
+    import subprocess
+
+    from grassgis import cli
+
+    system, user = tmp_path / "system", tmp_path / "home" / "grassgis"
+    (system / "corpus").mkdir(parents=True)
+    (system / "corpus" / "INDEX.md").write_text("installed")
+    for name, value in (("SYSTEM_TREE", system), ("USER_TREE", user), ("REPO", system)):
+        monkeypatch.setattr(config, name, value)
+    calls = []
+    monkeypatch.setattr(subprocess, "call", lambda cmd, cwd: calls.append((cmd, cwd)) or 0)
+    assert cli.main(["build", "addons"]) == 0
+    assert (user / "corpus" / "INDEX.md").read_text() == "installed"
+    assert calls == [(["python3", str(user / "scripts" / "harvest_addons.py")], user)]

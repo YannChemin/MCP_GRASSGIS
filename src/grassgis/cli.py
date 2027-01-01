@@ -122,9 +122,20 @@ def main(argv: list[str] | None = None) -> int:
 def _build(what: str) -> int:
     """Run the corpus generators in order (slow ones first)."""
     import os
+    import shutil
     import subprocess
 
-    repo = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    from . import config
+
+    repo = config.REPO
+    if repo == config.SYSTEM_TREE:
+        # The installed corpus is read-only: work on a copy, which the server then prefers.
+        repo = config.USER_TREE
+        print(f"Copying {config.SYSTEM_TREE} to {repo}")
+        part = repo.with_name(repo.name + ".part")
+        shutil.rmtree(part, ignore_errors=True)
+        shutil.copytree(config.SYSTEM_TREE, part)
+        part.rename(repo)
     scripts = os.path.join(repo, "scripts")
 
     def run(cmd: list[str]) -> int:

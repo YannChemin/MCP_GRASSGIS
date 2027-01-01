@@ -1,0 +1,5 @@
+debian/bin/* usr/bin
+usr/lib/python3*
+usr/bin/grassgis
+corpus usr/share/grassgis-mcp
+scripts usr/share/grassgis-mcp

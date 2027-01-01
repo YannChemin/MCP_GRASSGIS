@@ -1,0 +1,19 @@
+#!/usr/bin/make -f
+# SPDX-License-Identifier: Unlicense
+SITE = $(CURDIR)/debian/tmp/usr/lib/python$(shell py3versions -dv)/dist-packages
+
+%:
+	dh $@ --buildsystem=pybuild --with python3
+
+# The tests run on the installed files, below.
+override_dh_auto_test:
+
+override_dh_auto_install:
+	dh_auto_install --destdir=debian/tmp
+	# debian/bin has the commands that add the MCP library to the path.
+	rm debian/tmp/usr/bin/grassgis-mcp
+ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
+	GRASSGIS_CORPUS=$(CURDIR)/corpus GRASSGIS_DATA=$(SITE)/grassgis/data GRASSGIS_CACHE=$(CURDIR)/debian/cache \
+	PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/usr/lib/python3-mcp-private:$(SITE) \
+	    python3 -s -P -m pytest -q -p no:cacheprovider tests
+endif
